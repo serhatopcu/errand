@@ -47,6 +47,19 @@ Only you can do this, from the panel. The browser agent has no tool for it and w
 
 <br clear="right">
 
+The panel only sees sessions running **inside tmux** on the server. Start Claude Code like this:
+
+```bash
+tmux new -s myproject      # a tmux session named "myproject" (the name shown in the panel)
+claude                     # start Claude Code inside it
+```
+
+Or in one line: `tmux new -s myproject claude`. Detach with `Ctrl+b` then `d`; Claude keeps running even if your SSH connection drops. Come back with `tmux attach -t myproject`.
+
+A session already running outside tmux can't be moved into it. Exit it, then run `tmux new -s myproject` in the same folder and start `claude --continue` inside to pick up the last conversation.
+
+Remote tasks (section 2) don't need tmux: any Claude Code session on the server can use `errand`.
+
 ## How it works
 
 ![Architecture: Chrome + Errand, the local bridge and claude on your computer; Claude Code, remote-mcp.js and tmux sessions on your server](docs/how-it-works.png)

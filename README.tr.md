@@ -47,6 +47,19 @@ Bunu yalnızca sen panelden yapabilirsin. Tarayıcı ajanının bunun için arac
 
 <br clear="right">
 
+Panel yalnızca sunucuda **tmux içinde** çalışan oturumları görür. Claude Code'u şöyle başlat:
+
+```bash
+tmux new -s projem      # "projem" adında tmux oturumu (panelde bu ad görünür)
+claude                  # Claude Code'u içinde başlat
+```
+
+Ya da tek satırda: `tmux new -s projem claude`. Ayrılmak için `Ctrl+b`, sonra `d`; SSH bağlantın kopsa bile Claude çalışmaya devam eder. Geri dönmek için `tmux attach -t projem`.
+
+tmux dışında açılmış bir oturum sonradan tmux'a taşınamaz. Onu kapat, aynı klasörde `tmux new -s projem` aç ve içinde `claude --continue` çalıştır; son konuşma kaldığı yerden devam eder.
+
+Sunucudan tarayıcına görev vermek (2. bölüm) için tmux gerekmez: sunucudaki her Claude Code oturumu `errand`'ı kullanabilir.
+
 ## Nasıl çalışır
 
 ![Mimari: bilgisayarında Chrome + Errand, yerel köprü ve claude; sunucunda Claude Code, remote-mcp.js ve tmux oturumları](docs/how-it-works.png)
