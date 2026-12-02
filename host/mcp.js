@@ -1,0 +1,197 @@
+#!/usr/bin/env node
+// stdio MCP server started by Claude Code. Relays tool calls over a Unix socket
+// to host.js, which forwards them to the browser extension.
+'use strict';
+const net = require('net');
+const readline = require('readline');
+
+const SOCK = process.env.CC_SOCK;
+const TOOL_TIMEOUT_MS = 180_000;
+
+const tabId = { type: 'number', description: 'Target tab id. Defaults to the agent\'s active tab.' };
+
+const TOOLS = [
+  {
+    name: 'tabs_context',
+    description: 'Lists the tabs in the agent tab group (tabId, title, URL) and marks the active one. Call before starting work.',
+    inputSchema: { type: 'object', properties: {} },
+  },
+  {
+    name: 'tabs_create',
+    description: 'Opens a new tab in the agent group and makes it the active tab.',
+    inputSchema: { type: 'object', properties: { url: { type: 'string' } } },
+  },
+  {
+    name: 'navigate',
+    description: 'Navigates the tab to a URL; "back" or "forward" move through history. Waits for the page to load.',
+    inputSchema: { type: 'object', properties: { url: { type: 'string' }, tabId }, required: ['url'] },
+  },
+  {
+    name: 'computer',
+    description:
+      'Uses the page with mouse and keyboard and takes screenshots. Coordinates are pixels of the latest screenshot. ' +
+      'Instead of a coordinate you can pass a ref from read_page/find. Actions: screenshot, left_click, right_click, ' +
+      'double_click, triple_click, hover, type, key, scroll, scroll_to, left_click_drag, wait, zoom.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        action: {
+          type: 'string',
+          enum: ['screenshot', 'left_click', 'right_click', 'double_click', 'triple_click', 'hover', 'type', 'key',
+            'scroll', 'scroll_to', 'left_click_drag', 'wait', 'zoom'],
+        },
+        coordinate: { type: 'array', items: { type: 'number' }, description: '[x, y]' },
+        start_coordinate: { type: 'array', items: { type: 'number' }, description: 'left_click_drag start [x, y]' },
+        ref: { type: 'string', description: 'ref from read_page/find (e.g. ref_12)' },
+        text: { type: 'string', description: 'text for type; keys for key (e.g. "Enter", "cmd+a", "Tab Tab")' },
+        scroll_direction: { type: 'string', enum: ['up', 'down', 'left', 'right'] },
+        scroll_amount: { type: 'number', description: 'Scroll steps (default 3)' },
+        duration: { type: 'number', description: 'Seconds for wait (max 10)' },
+        region: { type: 'array', items: { type: 'number' }, description: '[x0, y0, x1, y1] for zoom' },
+        modifiers: { type: 'string', description: 'Modifier keys held while clicking, e.g. "cmd" or "shift"' },
+        tabId,
+      },
+      required: ['action'],
+    },
+  },
+  {
+    name: 'read_page',
+    description: 'Returns an accessibility-tree-like outline of the page with element refs. filter="interactive" returns only clickable/fillable elements.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        filter: { type: 'string', enum: ['interactive', 'all'] },
+        ref_id: { type: 'string', description: 'Read only the subtree under this ref' },
+        depth: { type: 'number' },
+        tabId,
+      },
+    },
+  },
+  {
+    name: 'find',
+    description: 'Finds elements described in natural language (e.g. "search box", "add to cart button") and returns their refs.',
+    inputSchema: { type: 'object', properties: { query: { type: 'string' }, tabId }, required: ['query'] },
+  },
+  {
+    name: 'form_input',
+    description: 'Sets the value of a form field (input, textarea, select, checkbox, radio) by ref.',
+    inputSchema: {
+      type: 'object',
+      properties: { ref: { type: 'string' }, value: { type: ['string', 'boolean', 'number'] }, tabId },
+      required: ['ref', 'value'],
+    },
+  },
+  {
+    name: 'get_page_text',
+    description: 'Returns the page\'s plain text (for articles, product descriptions and other long content).',
+    inputSchema: { type: 'object', properties: { tabId } },
+  },
+  {
+    name: 'javascript_tool',
+    description: 'Evaluates JavaScript in the page and returns the value of the last expression. Promises are awaited.',
+    inputSchema: { type: 'object', properties: { text: { type: 'string' }, tabId }, required: ['text'] },
+  },
+  {
+    name: 'read_console_messages',
+    description: 'Returns the tab\'s console messages (recorded since the agent first attached to the tab).',
+    inputSchema: {
+      type: 'object',
+      properties: { pattern: { type: 'string', description: 'Regex filter' }, onlyErrors: { type: 'boolean' }, clear: { type: 'boolean' }, limit: { type: 'number' }, tabId },
+    },
+  },
+  {
+    name: 'read_network_requests',
+    description: 'Returns the tab\'s network requests (recorded since the agent first attached to the tab).',
+    inputSchema: {
+      type: 'object',
+      properties: { urlPattern: { type: 'string' }, clear: { type: 'boolean' }, limit: { type: 'number' }, tabId },
+    },
+  },
+  {
+    name: 'resize_window',
+    description: 'Resizes the browser window.',
+    inputSchema: { type: 'object', properties: { width: { type: 'number' }, height: { type: 'number' }, tabId }, required: ['width', 'height'] },
+  },
+];
+
+// --- host socket ---
+let sock = null;
+let sockBuf = '';
+let nextId = 1;
+const pending = new Map();
+
+function connect() {
+  if (sock) return Promise.resolve(sock);
+  return new Promise((resolve, reject) => {
+    const s = net.createConnection(SOCK);
+    s.setEncoding('utf8');
+    s.once('connect', () => { sock = s; resolve(s); });
+    s.once('error', (e) => { sock = null; reject(e); });
+    s.on('data', (d) => {
+      sockBuf += d;
+      let i;
+      while ((i = sockBuf.indexOf('\n')) >= 0) {
+        const line = sockBuf.slice(0, i);
+        sockBuf = sockBuf.slice(i + 1);
+        if (!line) continue;
+        const msg = JSON.parse(line);
+        const p = pending.get(msg.id);
+        if (p) { pending.delete(msg.id); clearTimeout(p.timer); p.resolve(msg); }
+      }
+    });
+    s.on('close', () => {
+      sock = null;
+      for (const [id, p] of pending) { clearTimeout(p.timer); p.resolve({ id, isError: true, content: [{ type: 'text', text: 'The browser bridge closed.' }] }); }
+      pending.clear();
+    });
+  });
+}
+
+async function callBrowser(name, args) {
+  try {
+    await connect();
+  } catch (e) {
+    return { isError: true, content: [{ type: 'text', text: `Could not connect to the browser bridge: ${e.message}` }] };
+  }
+  const id = nextId++;
+  return new Promise((resolve) => {
+    const timer = setTimeout(() => {
+      pending.delete(id);
+      resolve({ isError: true, content: [{ type: 'text', text: 'The tool timed out.' }] });
+    }, TOOL_TIMEOUT_MS);
+    pending.set(id, { resolve, timer });
+    sock.write(JSON.stringify({ id, name, args }) + '\n');
+  });
+}
+
+// --- MCP JSON-RPC over stdio (one message per line) ---
+function reply(id, result) { process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id, result }) + '\n'); }
+function replyError(id, code, message) { process.stdout.write(JSON.stringify({ jsonrpc: '2.0', id, error: { code, message } }) + '\n'); }
+
+const rl = readline.createInterface({ input: process.stdin });
+rl.on('line', async (line) => {
+  if (!line.trim()) return;
+  let msg;
+  try { msg = JSON.parse(line); } catch { return; }
+  const { id, method, params } = msg;
+  if (id === undefined) return; // notification
+  switch (method) {
+    case 'initialize':
+      return reply(id, {
+        protocolVersion: params?.protocolVersion || '2025-06-18',
+        capabilities: { tools: {} },
+        serverInfo: { name: 'browser', version: '1.0.0' },
+      });
+    case 'ping':
+      return reply(id, {});
+    case 'tools/list':
+      return reply(id, { tools: TOOLS });
+    case 'tools/call': {
+      const res = await callBrowser(params.name, params.arguments || {});
+      return reply(id, { content: res.content, isError: !!res.isError });
+    }
+    default:
+      return replyError(id, -32601, `Method not supported: ${method}`);
+  }
+});
+rl.on('close', () => process.exit(0));

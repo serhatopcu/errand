@@ -1,0 +1,266 @@
+{
+  "extName": {
+    "message": "Errand"
+  },
+  "extDescription": {
+    "message": "Chat with Claude in the side panel; it sees, reads and uses your tabs. Runs through Claude Code on your computer and can take tasks from Claude Code on your server."
+  },
+  "commandOpen": {
+    "message": "Open the side panel"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "newChat": {
+    "message": "New chat"
+  },
+  "model": {
+    "message": "Model"
+  },
+  "modelSonnet": {
+    "message": "Sonnet (balanced)"
+  },
+  "modelOpus": {
+    "message": "Opus (most capable)"
+  },
+  "modelHaiku": {
+    "message": "Haiku (fastest)"
+  },
+  "permMode": {
+    "message": "Permissions"
+  },
+  "modeAsk": {
+    "message": "Ask on each new site"
+  },
+  "modeAuto": {
+    "message": "Act without asking"
+  },
+  "modeAskHint": {
+    "message": "Claude asks before reading or acting on a site for the first time."
+  },
+  "modeAutoHint": {
+    "message": "Claude works on any site without asking. Use only for tasks you trust."
+  },
+  "allowedSites": {
+    "message": "Always-allowed sites"
+  },
+  "noneYet": {
+    "message": "None yet"
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "emptyTitle": {
+    "message": "What should we do in this tab?"
+  },
+  "emptyBody": {
+    "message": "Claude sees, reads, clicks and types in the open tab. Tell it what you need."
+  },
+  "chip1": {
+    "message": "Summarize this page"
+  },
+  "chip2": {
+    "message": "Help me fill in the form on this page"
+  },
+  "chip3": {
+    "message": "Turn the prices on this page into a table"
+  },
+  "inputPlaceholder": {
+    "message": "Give Claude a task…"
+  },
+  "send": {
+    "message": "Send (Enter)"
+  },
+  "stop": {
+    "message": "Stop"
+  },
+  "activityWorking": {
+    "message": "Working…"
+  },
+  "activityThinking": {
+    "message": "Thinking…"
+  },
+  "imagesAttached": {
+    "message": "$1 image(s) attached"
+  },
+  "fromServer": {
+    "message": "From Claude on your server"
+  },
+  "permTitle": {
+    "message": "Permission to act on $1"
+  },
+  "permAllowedSuffix": {
+    "message": " — allowed"
+  },
+  "permDeniedSuffix": {
+    "message": " — denied"
+  },
+  "permOnce": {
+    "message": "Allow this time"
+  },
+  "permAlways": {
+    "message": "Always allow on this site"
+  },
+  "permDeny": {
+    "message": "Deny"
+  },
+  "hostNotInstalledTitle": {
+    "message": "The bridge is not installed."
+  },
+  "hostNotInstalledBody": {
+    "message": "Run this once from the project folder in a terminal, then press Retry:"
+  },
+  "hostErrorTitle": {
+    "message": "Could not connect to the bridge."
+  },
+  "retry": {
+    "message": "Retry"
+  },
+  "errRemoteRunning": {
+    "message": "A task from your server is running. Wait for it to finish or stop it."
+  },
+  "errRemoteRunningNewChat": {
+    "message": "Can't start a new chat while a task from your server is running. Stop it first."
+  },
+  "errHostLost": {
+    "message": "Lost connection to the bridge: $1"
+  },
+  "errClaudeExited": {
+    "message": "Claude Code exited unexpectedly. $1"
+  },
+  "errSpawnFailed": {
+    "message": "Could not start Claude Code: $1"
+  },
+  "errBusy": {
+    "message": "Claude is still working on the previous task."
+  },
+  "errNotInstalled": {
+    "message": "The bridge is not installed. See the setup steps."
+  },
+  "infoStopped": {
+    "message": "Stopped."
+  },
+  "infoRemoteTask": {
+    "message": "Claude on your server sent a task."
+  },
+  "notifPermTitle": {
+    "message": "Errand is asking for permission on $1"
+  },
+  "notifPermBody": {
+    "message": "$1. Clicking this notification allows it once."
+  },
+  "tabGroupTitle": {
+    "message": "Agent"
+  },
+  "actScreenshot": {
+    "message": "Screenshot"
+  },
+  "actClick": {
+    "message": "Click"
+  },
+  "actRightClick": {
+    "message": "Right click"
+  },
+  "actDoubleClick": {
+    "message": "Double click"
+  },
+  "actTripleClick": {
+    "message": "Triple click"
+  },
+  "actHover": {
+    "message": "Hover"
+  },
+  "actType": {
+    "message": "Type"
+  },
+  "actKey": {
+    "message": "Key"
+  },
+  "actScroll": {
+    "message": "Scroll"
+  },
+  "actScrollTo": {
+    "message": "Scroll to element"
+  },
+  "actDrag": {
+    "message": "Drag"
+  },
+  "actWait": {
+    "message": "Wait"
+  },
+  "actZoom": {
+    "message": "Zoom"
+  },
+  "toolNavigate": {
+    "message": "Navigating"
+  },
+  "toolNewTab": {
+    "message": "New tab"
+  },
+  "toolTabs": {
+    "message": "Checking tabs"
+  },
+  "toolReadPage": {
+    "message": "Reading page"
+  },
+  "toolFind": {
+    "message": "Finding"
+  },
+  "toolFormInput": {
+    "message": "Filling form"
+  },
+  "toolPageText": {
+    "message": "Reading text"
+  },
+  "toolJavascript": {
+    "message": "Running JavaScript"
+  },
+  "toolConsole": {
+    "message": "Reading console"
+  },
+  "toolNetwork": {
+    "message": "Reading network requests"
+  },
+  "toolResize": {
+    "message": "Resizing window"
+  },
+  "permOpenTab": {
+    "message": "Open a page in a new tab"
+  },
+  "permBack": {
+    "message": "Go back"
+  },
+  "permForward": {
+    "message": "Go forward"
+  },
+  "permNavigate": {
+    "message": "Navigate to a page"
+  },
+  "permReadPage": {
+    "message": "Read the page"
+  },
+  "permFind": {
+    "message": "Search the page"
+  },
+  "permFormInput": {
+    "message": "Fill in a form field"
+  },
+  "permPageText": {
+    "message": "Read the page text"
+  },
+  "permJavascript": {
+    "message": "Run JavaScript on the page"
+  },
+  "permConsole": {
+    "message": "Read the console"
+  },
+  "permNetwork": {
+    "message": "Read network requests"
+  },
+  "overlayWorking": {
+    "message": "Claude is working in this tab"
+  },
+  "overlayStop": {
+    "message": "Stop"
+  }
+}

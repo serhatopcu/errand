@@ -1,0 +1,315 @@
+#!/usr/bin/env node
+// Chrome native messaging host: the bridge between the extension and the local Claude Code.
+//  - writes the user's messages to a `claude -p` (stream-json) process,
+//  - streams Claude's output back to the extension,
+//  - relays browser tool calls from mcp.js to the extension and returns the results,
+//  - optionally accepts tasks from Claude Code on a remote server (via an SSH tunnel).
+'use strict';
+const { spawn } = require('child_process');
+const fs = require('fs');
+const net = require('net');
+const os = require('os');
+const path = require('path');
+
+const VERSION = '1.0.0';
+const DATA_DIR = path.join(os.homedir(), '.errand');
+const WORK_DIR = path.join(DATA_DIR, 'work');
+const LOG_FILE = path.join(DATA_DIR, 'host.log');
+const SOCK_PATH = path.join(DATA_DIR, `bridge-${process.pid}.sock`);
+const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
+const REMOTE_FILE = path.join(DATA_DIR, 'remote.json'); // { port, token }, written by remote-setup.sh
+
+fs.mkdirSync(WORK_DIR, { recursive: true });
+fs.chmodSync(DATA_DIR, 0o700); // holds the tool socket and the remote token
+
+function log(...args) {
+  try {
+    const line = `[${new Date().toISOString()}] ${args.map((a) => (typeof a === 'string' ? a : JSON.stringify(a))).join(' ')}\n`;
+    fs.appendFileSync(LOG_FILE, line);
+  } catch {}
+}
+
+// --- native messaging framing (4-byte length + JSON) ---
+let inBuf = Buffer.alloc(0);
+process.stdin.on('data', (chunk) => {
+  inBuf = Buffer.concat([inBuf, chunk]);
+  while (inBuf.length >= 4) {
+    const len = inBuf.readUInt32LE(0);
+    if (inBuf.length < 4 + len) break;
+    const body = inBuf.subarray(4, 4 + len).toString('utf8');
+    inBuf = inBuf.subarray(4 + len);
+    try { onExtension(JSON.parse(body)); } catch (e) { log('bad message', e.message); }
+  }
+});
+process.stdin.on('end', shutdown);
+
+function send(msg) {
+  const body = Buffer.from(JSON.stringify(msg), 'utf8');
+  const head = Buffer.alloc(4);
+  head.writeUInt32LE(body.length, 0);
+  process.stdout.write(Buffer.concat([head, body]));
+}
+
+// --- socket the MCP server connects to ---
+const toolSockets = new Map(); // tool call id -> { socket, mcpId }
+let nextCallId = 1;
+
+try { fs.unlinkSync(SOCK_PATH); } catch {}
+const server = net.createServer((socket) => {
+  socket.setEncoding('utf8');
+  let buf = '';
+  socket.on('data', (d) => {
+    buf += d;
+    let i;
+    while ((i = buf.indexOf('\n')) >= 0) {
+      const line = buf.slice(0, i);
+      buf = buf.slice(i + 1);
+      if (!line) continue;
+      const { id, name, args } = JSON.parse(line);
+      const callId = nextCallId++;
+      toolSockets.set(callId, { socket, mcpId: id });
+      send({ type: 'tool_call', callId, name, args });
+    }
+  });
+  socket.on('error', () => {});
+});
+server.listen(SOCK_PATH);
+
+// --- tasks from a remote server (SSH tunnel -> 127.0.0.1:port, token-authenticated) ---
+const remoteTasks = new Map(); // taskId -> { socket, id }
+let nextTaskId = 1;
+let remoteServer = null;
+
+function startRemoteServer() {
+  let cfg;
+  try { cfg = JSON.parse(fs.readFileSync(REMOTE_FILE, 'utf8')); } catch { return; }
+  const token = Buffer.from(cfg.token);
+  remoteServer = net.createServer((socket) => {
+    socket.setEncoding('utf8');
+    let buf = '';
+    let authed = false;
+    const authTimer = setTimeout(() => socket.destroy(), 5000);
+    socket.on('data', (d) => {
+      buf += d;
+      if (buf.length > 1_000_000) return socket.destroy();
+      let i;
+      while ((i = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, i);
+        buf = buf.slice(i + 1);
+        let msg;
+        try { msg = JSON.parse(line); } catch { return socket.destroy(); }
+        if (!authed) {
+          const got = Buffer.from(String(msg.auth || ''));
+          if (got.length !== token.length || !require('crypto').timingSafeEqual(got, token)) {
+            log('remote auth failed');
+            return socket.destroy();
+          }
+          authed = true;
+          clearTimeout(authTimer);
+          socket.write(JSON.stringify({ type: 'hello', busy }) + '\n');
+          continue;
+        }
+        onRemote(socket, msg);
+      }
+    });
+    socket.on('error', () => {});
+    socket.on('close', () => {
+      for (const [taskId, t] of remoteTasks) if (t.socket === socket) remoteTasks.delete(taskId);
+    });
+  });
+  remoteServer.on('error', (e) => { log('remote server error', e.message); remoteServer = null; });
+  remoteServer.listen(cfg.port, '127.0.0.1', () => log('remote listening', cfg.port));
+}
+
+function onRemote(socket, msg) {
+  const reply = (o) => { try { socket.write(JSON.stringify({ id: msg.id, ...o }) + '\n'); } catch {} };
+  if (msg.type === 'status') return reply({ text: busy ? 'The browser agent is busy.' : 'The browser agent is ready.' });
+  if (msg.type !== 'task') return reply({ isError: true, text: `Unknown request: ${msg.type}` });
+  if (busy || remoteTasks.size) return reply({ isError: true, text: 'The browser agent is busy with another task. Try again shortly.' });
+  const taskId = nextTaskId++;
+  remoteTasks.set(taskId, { socket, id: msg.id });
+  send({ type: 'remote_task', taskId, text: String(msg.text || ''), newSession: !!msg.newSession, screenshot: !!msg.screenshot });
+}
+
+// --- Claude Code process ---
+const SYSTEM_PROMPT = fs.readFileSync(path.join(__dirname, 'system-prompt.md'), 'utf8');
+let proc = null;
+let procModel = null;
+let sessionId = null;
+let busy = false;
+let stderrTail = '';
+
+function startClaude(model, resumeId) {
+  const mcpConfig = {
+    mcpServers: {
+      browser: { command: CONFIG.node, args: [path.join(__dirname, 'mcp.js')], env: { CC_SOCK: SOCK_PATH } },
+    },
+  };
+  const args = [
+    '-p',
+    '--input-format', 'stream-json',
+    '--output-format', 'stream-json',
+    '--verbose',
+    '--include-partial-messages',
+    '--tools', '',
+    '--setting-sources', '',
+    '--strict-mcp-config',
+    '--mcp-config', JSON.stringify(mcpConfig),
+    '--allowedTools', 'mcp__browser',
+    '--permission-mode', 'dontAsk',
+    '--system-prompt', SYSTEM_PROMPT,
+  ];
+  if (model) args.push('--model', model);
+  if (resumeId) args.push('--resume', resumeId);
+
+  // With an API key in the environment Claude Code bills the API instead of the user's
+  // Claude Code login; drop it unless the user opted in (install.sh --use-api-key).
+  const env = { ...process.env, PATH: CONFIG.path };
+  if (!CONFIG.useApiKey) {
+    delete env.ANTHROPIC_API_KEY;
+    delete env.ANTHROPIC_AUTH_TOKEN;
+  }
+
+  log('spawn claude', { model, resumeId });
+  stderrTail = '';
+  const p = spawn(CONFIG.claude, args, { cwd: WORK_DIR, env, stdio: ['pipe', 'pipe', 'pipe'] });
+  proc = p;
+  procModel = model;
+
+  let outBuf = '';
+  p.stdout.setEncoding('utf8');
+  p.stdout.on('data', (d) => {
+    outBuf += d;
+    let i;
+    while ((i = outBuf.indexOf('\n')) >= 0) {
+      const line = outBuf.slice(0, i);
+      outBuf = outBuf.slice(i + 1);
+      if (!line.trim()) continue;
+      try { onClaudeEvent(JSON.parse(line)); } catch (e) { log('bad claude line', line.slice(0, 200)); }
+    }
+  });
+  p.stderr.setEncoding('utf8');
+  p.stderr.on('data', (d) => { stderrTail = (stderrTail + d).slice(-2000); log('claude stderr', d); });
+  p.on('exit', (code, signal) => {
+    log('claude exit', { code, signal });
+    if (proc !== p) return;
+    proc = null;
+    if (busy) {
+      busy = false;
+      if (!p.killedByUs) {
+        send({ type: 'error', code: 'claude_exited', detail: `(exit ${code}) ${stderrTail.trim()}`.trim() });
+      }
+      send({ type: 'turn_end', stopped: !!p.killedByUs });
+    }
+  });
+  p.on('error', (e) => {
+    log('spawn error', e.message);
+    if (proc === p) proc = null;
+    busy = false;
+    send({ type: 'error', code: 'spawn_failed', detail: e.message });
+    send({ type: 'turn_end' });
+  });
+}
+
+function stopClaude() {
+  if (!proc) return;
+  proc.killedByUs = true;
+  try { proc.kill('SIGTERM'); } catch {}
+  const p = proc;
+  setTimeout(() => { try { p.kill('SIGKILL'); } catch {} }, 3000);
+}
+
+function onClaudeEvent(ev) {
+  switch (ev.type) {
+    case 'system':
+      if (ev.subtype === 'init') {
+        sessionId = ev.session_id;
+        log('session init', { sessionId, model: ev.model, apiKeySource: ev.apiKeySource });
+        send({ type: 'session', sessionId, model: ev.model });
+      }
+      break;
+    case 'stream_event': {
+      const e = ev.event;
+      if (ev.parent_tool_use_id) break;
+      if (e.type === 'content_block_start' && e.content_block?.type === 'text') send({ type: 'text_start' });
+      else if (e.type === 'content_block_delta' && e.delta?.type === 'text_delta') send({ type: 'text_delta', text: e.delta.text });
+      else if (e.type === 'content_block_start' && e.content_block?.type === 'thinking') send({ type: 'thinking' });
+      break;
+    }
+    case 'result':
+      busy = false;
+      if (ev.is_error) send({ type: 'error', detail: ev.result || ev.subtype || 'Unknown error' });
+      send({ type: 'turn_end', usage: ev.usage, durationMs: ev.duration_ms, numTurns: ev.num_turns });
+      break;
+    default:
+      break;
+  }
+}
+
+function onExtension(msg) {
+  switch (msg.type) {
+    case 'hello':
+      send({ type: 'ready', version: VERSION, busy, sessionId });
+      break;
+    case 'user_message': {
+      if (busy) { send({ type: 'error', code: 'busy' }); return; }
+      if (msg.sessionId !== undefined && msg.sessionId !== sessionId) {
+        // The extension switched conversations (or the host restarted): resume that session.
+        stopClaude();
+        proc = null;
+        sessionId = msg.sessionId;
+      }
+      if (proc && procModel !== (msg.model || null)) { stopClaude(); proc = null; }
+      if (!proc) startClaude(msg.model || null, sessionId);
+      busy = true;
+      const content = [];
+      for (const img of msg.images || []) {
+        content.push({ type: 'image', source: { type: 'base64', media_type: img.mediaType, data: img.data } });
+      }
+      content.push({ type: 'text', text: msg.text });
+      proc.stdin.write(JSON.stringify({ type: 'user', message: { role: 'user', content } }) + '\n');
+      break;
+    }
+    case 'stop':
+      // Don't wait for the process to die; the next message starts a new one with --resume.
+      stopClaude();
+      proc = null;
+      if (busy) { busy = false; send({ type: 'turn_end', stopped: true }); }
+      break;
+    case 'new_chat':
+      stopClaude();
+      proc = null;
+      sessionId = null;
+      busy = false;
+      break;
+    case 'remote_task_result': {
+      const t = remoteTasks.get(msg.taskId);
+      if (!t) return;
+      remoteTasks.delete(msg.taskId);
+      try { t.socket.write(JSON.stringify({ id: t.id, text: msg.text, isError: !!msg.isError, image: msg.image || null }) + '\n'); } catch {}
+      break;
+    }
+    case 'tool_result': {
+      const entry = toolSockets.get(msg.callId);
+      if (!entry) return;
+      toolSockets.delete(msg.callId);
+      entry.socket.write(JSON.stringify({ id: entry.mcpId, content: msg.content, isError: !!msg.isError }) + '\n');
+      break;
+    }
+    default:
+      log('unknown message', msg.type);
+  }
+}
+
+function shutdown() {
+  stopClaude();
+  try { server.close(); } catch {}
+  try { remoteServer?.close(); } catch {}
+  try { fs.unlinkSync(SOCK_PATH); } catch {}
+  setTimeout(() => process.exit(0), 200);
+}
+process.on('SIGTERM', shutdown);
+process.on('SIGINT', shutdown);
+
+startRemoteServer();
+log('host started', { pid: process.pid });

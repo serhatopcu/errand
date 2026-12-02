@@ -1,0 +1,266 @@
+{
+  "extName": {
+    "message": "Errand"
+  },
+  "extDescription": {
+    "message": "Yan panelde Claude ile konuş; sekmelerini görür, okur ve kullanır. Bilgisayarındaki Claude Code ile çalışır, sunucudaki Claude Code'dan görev alabilir."
+  },
+  "commandOpen": {
+    "message": "Yan paneli aç"
+  },
+  "settings": {
+    "message": "Ayarlar"
+  },
+  "newChat": {
+    "message": "Yeni sohbet"
+  },
+  "model": {
+    "message": "Model"
+  },
+  "modelSonnet": {
+    "message": "Sonnet (dengeli)"
+  },
+  "modelOpus": {
+    "message": "Opus (en güçlü)"
+  },
+  "modelHaiku": {
+    "message": "Haiku (hızlı)"
+  },
+  "permMode": {
+    "message": "İzin kipi"
+  },
+  "modeAsk": {
+    "message": "Her yeni sitede sor"
+  },
+  "modeAuto": {
+    "message": "Sormadan uygula"
+  },
+  "modeAskHint": {
+    "message": "Claude yeni bir sitede okuma ya da işlem yapmadan önce izin ister."
+  },
+  "modeAutoHint": {
+    "message": "Claude her sitede izin istemeden çalışır. Yalnızca güvendiğin işlerde kullan."
+  },
+  "allowedSites": {
+    "message": "Her zaman izinli siteler"
+  },
+  "noneYet": {
+    "message": "Henüz yok"
+  },
+  "remove": {
+    "message": "Kaldır"
+  },
+  "emptyTitle": {
+    "message": "Bu sekmede ne yapalım?"
+  },
+  "emptyBody": {
+    "message": "Claude açık sekmeyi görür, okur, tıklar ve yazar. Ne istediğini yaz."
+  },
+  "chip1": {
+    "message": "Bu sayfayı özetle"
+  },
+  "chip2": {
+    "message": "Bu sayfadaki formu doldurmama yardım et"
+  },
+  "chip3": {
+    "message": "Bu sayfadaki fiyatları tablo yap"
+  },
+  "inputPlaceholder": {
+    "message": "Claude'a bir görev ver…"
+  },
+  "send": {
+    "message": "Gönder (Enter)"
+  },
+  "stop": {
+    "message": "Durdur"
+  },
+  "activityWorking": {
+    "message": "Çalışıyor…"
+  },
+  "activityThinking": {
+    "message": "Düşünüyor…"
+  },
+  "imagesAttached": {
+    "message": "$1 görsel eklendi"
+  },
+  "fromServer": {
+    "message": "Sunucudaki Claude'dan"
+  },
+  "permTitle": {
+    "message": "$1 üzerinde işlem izni"
+  },
+  "permAllowedSuffix": {
+    "message": " — izin verildi"
+  },
+  "permDeniedSuffix": {
+    "message": " — reddedildi"
+  },
+  "permOnce": {
+    "message": "Bu seferlik izin ver"
+  },
+  "permAlways": {
+    "message": "Bu sitede hep izin ver"
+  },
+  "permDeny": {
+    "message": "Reddet"
+  },
+  "hostNotInstalledTitle": {
+    "message": "Köprü kurulu değil."
+  },
+  "hostNotInstalledBody": {
+    "message": "Proje klasöründe terminalden bunu bir kez çalıştır, sonra Tekrar dene'ye bas:"
+  },
+  "hostErrorTitle": {
+    "message": "Köprüye bağlanılamadı."
+  },
+  "retry": {
+    "message": "Tekrar dene"
+  },
+  "errRemoteRunning": {
+    "message": "Şu an sunucudan gelen bir görev çalışıyor. Bitmesini bekle ya da durdur."
+  },
+  "errRemoteRunningNewChat": {
+    "message": "Sunucudan gelen görev sürerken yeni sohbet açılamaz. Önce durdur."
+  },
+  "errHostLost": {
+    "message": "Köprü bağlantısı koptu: $1"
+  },
+  "errClaudeExited": {
+    "message": "Claude Code beklenmedik biçimde kapandı. $1"
+  },
+  "errSpawnFailed": {
+    "message": "Claude Code başlatılamadı: $1"
+  },
+  "errBusy": {
+    "message": "Claude hâlâ önceki işi yapıyor."
+  },
+  "errNotInstalled": {
+    "message": "Köprü kurulu değil. Kurulum adımlarına bak."
+  },
+  "infoStopped": {
+    "message": "Durduruldu."
+  },
+  "infoRemoteTask": {
+    "message": "Sunucudaki Claude bir görev gönderdi."
+  },
+  "notifPermTitle": {
+    "message": "Errand $1 için izin istiyor"
+  },
+  "notifPermBody": {
+    "message": "$1. Bildirime tıklarsan yalnızca bu sefer izin verilir."
+  },
+  "tabGroupTitle": {
+    "message": "Ajan"
+  },
+  "actScreenshot": {
+    "message": "Ekran görüntüsü"
+  },
+  "actClick": {
+    "message": "Tıklama"
+  },
+  "actRightClick": {
+    "message": "Sağ tıklama"
+  },
+  "actDoubleClick": {
+    "message": "Çift tıklama"
+  },
+  "actTripleClick": {
+    "message": "Üçlü tıklama"
+  },
+  "actHover": {
+    "message": "İmleç"
+  },
+  "actType": {
+    "message": "Yazma"
+  },
+  "actKey": {
+    "message": "Tuş"
+  },
+  "actScroll": {
+    "message": "Kaydırma"
+  },
+  "actScrollTo": {
+    "message": "Öğeye kaydırma"
+  },
+  "actDrag": {
+    "message": "Sürükleme"
+  },
+  "actWait": {
+    "message": "Bekleme"
+  },
+  "actZoom": {
+    "message": "Yakınlaştırma"
+  },
+  "toolNavigate": {
+    "message": "Gidiliyor"
+  },
+  "toolNewTab": {
+    "message": "Yeni sekme"
+  },
+  "toolTabs": {
+    "message": "Sekmelere bakılıyor"
+  },
+  "toolReadPage": {
+    "message": "Sayfa okunuyor"
+  },
+  "toolFind": {
+    "message": "Aranıyor"
+  },
+  "toolFormInput": {
+    "message": "Form dolduruluyor"
+  },
+  "toolPageText": {
+    "message": "Metin okunuyor"
+  },
+  "toolJavascript": {
+    "message": "JavaScript çalıştırılıyor"
+  },
+  "toolConsole": {
+    "message": "Konsol okunuyor"
+  },
+  "toolNetwork": {
+    "message": "Ağ istekleri okunuyor"
+  },
+  "toolResize": {
+    "message": "Pencere boyutlandırılıyor"
+  },
+  "permOpenTab": {
+    "message": "Yeni sekmede sayfa açma"
+  },
+  "permBack": {
+    "message": "Geri gitme"
+  },
+  "permForward": {
+    "message": "İleri gitme"
+  },
+  "permNavigate": {
+    "message": "Sayfaya gitme"
+  },
+  "permReadPage": {
+    "message": "Sayfayı okuma"
+  },
+  "permFind": {
+    "message": "Sayfada arama"
+  },
+  "permFormInput": {
+    "message": "Form alanını doldurma"
+  },
+  "permPageText": {
+    "message": "Sayfa metnini okuma"
+  },
+  "permJavascript": {
+    "message": "Sayfada JavaScript çalıştırma"
+  },
+  "permConsole": {
+    "message": "Konsolu okuma"
+  },
+  "permNetwork": {
+    "message": "Ağ isteklerini okuma"
+  },
+  "overlayWorking": {
+    "message": "Claude bu sekmede çalışıyor"
+  },
+  "overlayStop": {
+    "message": "Durdur"
+  }
+}

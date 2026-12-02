@@ -1,0 +1,86 @@
+#!/usr/bin/env bash
+# Lets Claude Code on a remote server send tasks to Errand on this computer.
+#  1) a persistent SSH reverse tunnel from this computer to the server (launchd on macOS,
+#     systemd --user on Linux), bound to 127.0.0.1 on the server only
+#  2) remote/remote-mcp.js + a shared secret on the server, registered as the
+#     "errand" MCP server in the server's Claude Code (user scope)
+#
+# Usage: ./remote-setup.sh <ssh-target> [port]     e.g. ./remote-setup.sh me@my-server
+# The ssh target must work non-interactively (key-based auth). Safe to re-run.
+set -euo pipefail
+
+TARGET="${1:?usage: ./remote-setup.sh <ssh-target> [port]}"
+PORT="${2:-47800}"
+DIR="$(cd "$(dirname "$0")" && pwd)"
+DATA="$HOME/.errand"
+CFG="$DATA/remote.json"
+LABEL="dev.errand.tunnel"
+
+mkdir -p "$DATA"
+if [ ! -f "$CFG" ] || ! grep -q "\"port\": $PORT" "$CFG"; then
+  TOKEN="$(openssl rand -hex 32)"
+  (umask 077; printf '{ "port": %s, "token": "%s" }\n' "$PORT" "$TOKEN" > "$CFG")
+  echo "✓ New shared secret generated"
+fi
+TOKEN="$(sed -E 's/.*"token": "([^"]+)".*/\1/' "$CFG")"
+
+echo "→ Configuring $TARGET"
+ssh -o BatchMode=yes "$TARGET" 'mkdir -p ~/.errand-remote && chmod 700 ~/.errand-remote'
+scp -q "$DIR/remote/remote-mcp.js" "$TARGET:.errand-remote/remote-mcp.js"
+printf '{ "port": %s, "token": "%s" }\n' "$PORT" "$TOKEN" | ssh -o BatchMode=yes "$TARGET" 'umask 077; cat > ~/.errand-remote.json'
+ssh -o BatchMode=yes "$TARGET" 'bash -lc "
+  claude mcp remove -s user errand >/dev/null 2>&1 || true
+  claude mcp add -s user errand -- \$(command -v node) \$HOME/.errand-remote/remote-mcp.js
+"'
+echo "✓ Server: errand MCP server registered"
+
+SSH_ARGS=(-N -o BatchMode=yes -o ExitOnForwardFailure=yes -o ServerAliveInterval=30 -o ServerAliveCountMax=3
+          -R "127.0.0.1:$PORT:127.0.0.1:$PORT" "$TARGET")
+
+case "$(uname -s)" in
+  Darwin)
+    PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
+    {
+      echo '<?xml version="1.0" encoding="UTF-8"?>'
+      echo '<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">'
+      echo '<plist version="1.0"><dict>'
+      echo "  <key>Label</key><string>$LABEL</string>"
+      echo '  <key>ProgramArguments</key><array>'
+      echo '    <string>/usr/bin/ssh</string>'
+      for a in "${SSH_ARGS[@]}"; do echo "    <string>$a</string>"; done
+      echo '  </array>'
+      echo '  <key>RunAtLoad</key><true/>'
+      echo '  <key>KeepAlive</key><true/>'
+      echo '  <key>ThrottleInterval</key><integer>15</integer>'
+      echo "  <key>StandardErrorPath</key><string>$DATA/tunnel.log</string>"
+      echo '</dict></plist>'
+    } > "$PLIST"
+    launchctl bootout "gui/$(id -u)/$LABEL" 2>/dev/null || true
+    launchctl bootstrap "gui/$(id -u)" "$PLIST"
+    ;;
+  Linux)
+    UNIT_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
+    mkdir -p "$UNIT_DIR"
+    cat > "$UNIT_DIR/errand-tunnel.service" <<UNIT
+[Unit]
+Description=Errand SSH tunnel to $TARGET
+After=network-online.target
+
+[Service]
+ExecStart=$(command -v ssh) ${SSH_ARGS[*]}
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=default.target
+UNIT
+    systemctl --user daemon-reload
+    systemctl --user enable --now errand-tunnel.service
+    ;;
+  *) echo "ERROR: only macOS and Linux are supported."; exit 1 ;;
+esac
+echo "✓ This computer: persistent tunnel to $TARGET"
+echo
+echo "Reload the extension (chrome://extensions → ↻). Then tell Claude Code on the server, e.g.:"
+echo "  \"Use errand to open my GitHub notifications and summarize them.\""
+echo "To remove: ./uninstall.sh $TARGET"

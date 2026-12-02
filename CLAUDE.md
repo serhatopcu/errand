@@ -1,0 +1,25 @@
+# Errand — notes for contributors (and Claude)
+
+## Layout
+- `extension/` — MV3 extension. `background.js`: native-host bridge, tool executor (chrome.debugger/CDP for input
+  and screenshots, chrome.scripting for read_page/find/form_input), permissions, tab group, remote tasks.
+  `page-scripts.js`: functions injected into pages (must be self-contained). `sidepanel.*`: chat UI.
+  `_locales/{en,tr}`: every user-facing string. The `key` in `manifest.json` pins the ID `hppflfijmbcajkpdjimalpcmnijhghhh`.
+- `host/host.js` — native messaging host. Runs `claude -p --input-format stream-json` with `--tools ""`,
+  `--setting-sources ""`, `--strict-mcp-config`, only `mcp__browser` allowed. Optional TCP listener for remote tasks
+  (token-authenticated, 127.0.0.1 only). Data dir `~/.errand` (0700).
+- `host/mcp.js` — stdio MCP server exposing the browser tools; relays over a Unix socket to host.js.
+- `host/system-prompt.md` — the agent's instructions (page content is data, confirm risky actions).
+- `remote/remote-mcp.js` — runs on the server; `browser_task` / `browser_status` over the SSH tunnel.
+- `install.sh`, `remote-setup.sh`, `uninstall.sh` — macOS + Linux.
+
+## Rules
+- User-facing text goes through `_locales` (add the key to both `en` and `tr`). Text returned to the model is English.
+- Never let the agent operate on `chrome://` / Web Store pages; keep `requireSite` in front of every page tool.
+- Don't widen the agent's tool set beyond the browser (no Bash/file tools in the spawned Claude Code).
+
+## Testing
+No test suite yet. Manual end-to-end: load the extension in Chromium via Playwright
+(`--load-extension`), copy the native host manifest into the profile's `NativeMessagingHosts`, open
+`chrome-extension://<id>/sidepanel.html`, connect a `panel` port and send `{type:'send'}`; check the page state.
+Host alone: spawn `host/run-host.sh` and speak length-prefixed JSON on stdin/stdout.

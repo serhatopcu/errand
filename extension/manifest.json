@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "__MSG_extName__",
+  "version": "1.0.0",
+  "description": "__MSG_extDescription__",
+  "default_locale": "en",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA84pAoyW7WEgkAugkh14wTbblLe89yFp5mDeTsjSHsJJq4jpGMXPXW25/4lpQxgLS9lyvzWPTUbwEl3X8HNkgQjh2bbLyFSn3VlXjrZzS7okCmraiYnmdHafyVMzmg+bVlmdrUejdNj01Ta1x5S3N36JPrjIGVHCV/+VE8OGyj7+7PC3sPqdoCS8bKDIJ9OTgXgbTObAUODqETGaCFXKx+pCAI15LFiHj2eKfDhREkyVzsNrLUapIHpDy0yNHAofazfEBkOFy5nT+dRjdVkJL43Zgo/klLiNYKVTbKjvvvKl2vvlGKXxOSotsLUYsOj9REemKFD/g+PWwCbswc6JELwIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "sidePanel",
+    "nativeMessaging",
+    "debugger",
+    "tabs",
+    "tabGroups",
+    "scripting",
+    "storage",
+    "notifications"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "action": {
+    "default_title": "__MSG_extName__",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+E",
+        "mac": "Command+Shift+E"
+      },
+      "description": "__MSG_commandOpen__"
+    }
+  }
+}

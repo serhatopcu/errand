@@ -1,0 +1,780 @@
+// Background service worker: bridges the side panel and the native host, and executes browser tools.
+import { pageReadTree, pageRefRect, pageFormInput, pageText, pageViewport, pageOverlay } from './page-scripts.js';
+
+const HOST_NAME = 'dev.errand.host';
+const DEFAULT_SETTINGS = { model: 'sonnet', mode: 'ask', allowedSites: [] };
+const SHOT_MAX = 1456; // max long edge of screenshots sent to the model (px)
+
+// User-facing strings come from _locales; strings returned to the model stay in English.
+const t = (key, ...subs) => chrome.i18n.getMessage(key, subs.map(String)) || key;
+
+chrome.runtime.onInstalled.addListener(() => chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }));
+chrome.runtime.onStartup.addListener(() => chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }));
+
+// ---------------------------------------------------------------- state
+let state = { events: [], busy: false, sessionId: null, remoteSessionId: null, groupId: null, agentTabId: null };
+let remoteTask = null; // { taskId, startIdx, screenshot } while a task from the server is running
+let textIdx = null; // index of the assistant text event currently streaming
+const stateReady = chrome.storage.session.get('state').then((r) => { if (r.state) state = { ...state, ...r.state, busy: false }; });
+let saveTimer = null;
+function saveState() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => chrome.storage.session.set({ state }), 300);
+}
+
+async function getSettings() {
+  const { settings } = await chrome.storage.local.get('settings');
+  return { ...DEFAULT_SETTINGS, ...settings };
+}
+async function setSettings(patch) {
+  const s = { ...(await getSettings()), ...patch };
+  await chrome.storage.local.set({ settings: s });
+  broadcast({ op: 'settings', settings: s });
+  return s;
+}
+
+// ---------------------------------------------------------------- side panel
+const panels = new Set();
+function broadcast(msg) { for (const p of panels) { try { p.postMessage(msg); } catch {} } }
+function pushEvent(ev) {
+  state.events.push(ev);
+  const idx = state.events.length - 1;
+  broadcast({ op: 'push', idx, ev });
+  saveState();
+  return idx;
+}
+function updateEvent(idx) {
+  if (idx < 0) return; // event belongs to a conversation that was cleared
+  broadcast({ op: 'update', idx, ev: state.events[idx] });
+  saveState();
+}
+function setBusy(b) {
+  state.busy = b;
+  if (!b) textIdx = null;
+  broadcast({ op: 'busy', busy: b });
+  if (!b) { for (const id of overlayTabs) overlay(id, 'remove'); overlayTabs.clear(); }
+  chrome.action.setBadgeText({ text: b ? '…' : '' });
+  chrome.action.setBadgeBackgroundColor({ color: '#d97757' });
+  saveState();
+}
+
+chrome.runtime.onMessage.addListener((m) => {
+  if (m?.type === 'agent_stop') { denyAllPerms(); hostPost({ type: 'stop' }); }
+});
+
+chrome.runtime.onConnect.addListener(async (port) => {
+  if (port.name !== 'panel') return;
+  await stateReady;
+  panels.add(port);
+  port.onDisconnect.addListener(() => panels.delete(port));
+  port.onMessage.addListener((m) => onPanel(m).catch((e) => pushEvent({ kind: 'error', text: e.message })));
+  connectHost();
+  port.postMessage({ op: 'init', events: state.events, busy: state.busy, host: hostInfo(), settings: await getSettings() });
+});
+
+async function onPanel(m) {
+  switch (m.type) {
+    case 'send':
+      if (remoteTask) { pushEvent({ kind: 'error', text: t('errRemoteRunning') }); return; }
+      return sendUserMessage(m.text, m.windowId, m.images || []);
+    case 'stop':
+      denyAllPerms();
+      hostPost({ type: 'stop' });
+      return;
+    case 'new_chat':
+      if (remoteTask) { pushEvent({ kind: 'error', text: t('errRemoteRunningNewChat') }); return; }
+      denyAllPerms();
+      hostPost({ type: 'new_chat' });
+      state.events = []; state.sessionId = null; setBusy(false);
+      broadcast({ op: 'reset' });
+      saveState();
+      return;
+    case 'perm': return resolvePerm(m.id, m.decision);
+    case 'settings': return setSettings(m.patch);
+    case 'retry_host':
+      host = null; connectHost();
+      return;
+  }
+}
+
+// ---------------------------------------------------------------- native host
+let host = null;
+let hostStatus = 'disconnected';
+let hostError = '';
+function hostInfo() { return { status: hostStatus, error: hostError }; }
+function setHostStatus(s, err = '') { hostStatus = s; hostError = err; broadcast({ op: 'host', host: hostInfo() }); }
+
+function connectHost() {
+  if (host) return;
+  setHostStatus('connecting');
+  try {
+    host = chrome.runtime.connectNative(HOST_NAME);
+  } catch (e) {
+    host = null;
+    setHostStatus('error', e.message);
+    return;
+  }
+  const port = host;
+  port.onMessage.addListener((m) => onHost(m).catch((e) => console.error(e)));
+  port.onDisconnect.addListener(() => {
+    const err = chrome.runtime.lastError?.message || 'Connection closed';
+    if (host === port) host = null;
+    setHostStatus(/not found|forbidden|not allowed/i.test(err) ? 'not_installed' : 'error', err);
+    denyAllPerms();
+    remoteTask = null; // host is gone; the server-side call fails when the tunnel connection closes
+    if (state.busy) { pushEvent({ kind: 'error', text: t('errHostLost', err) }); setBusy(false); }
+  });
+  port.postMessage({ type: 'hello' });
+}
+function hostPost(msg) {
+  if (!host) connectHost();
+  if (host) host.postMessage(msg);
+}
+
+const HOST_ERRORS = { claude_exited: 'errClaudeExited', spawn_failed: 'errSpawnFailed', busy: 'errBusy' };
+
+async function onHost(m) {
+  await stateReady;
+  switch (m.type) {
+    case 'ready':
+      setHostStatus('ready');
+      break;
+    case 'session':
+      if (remoteTask) state.remoteSessionId = m.sessionId;
+      else state.sessionId = m.sessionId;
+      saveState();
+      break;
+    case 'thinking':
+      broadcast({ op: 'activity', text: t('activityThinking') });
+      break;
+    case 'text_start':
+      textIdx = pushEvent({ kind: 'assistant', text: '' });
+      break;
+    case 'text_delta':
+      if (textIdx === null) textIdx = pushEvent({ kind: 'assistant', text: '' });
+      state.events[textIdx].text += m.text;
+      updateEvent(textIdx);
+      break;
+    case 'tool_call':
+      textIdx = null;
+      runTool(m.callId, m.name, m.args || {});
+      break;
+    case 'error':
+      pushEvent({ kind: 'error', text: HOST_ERRORS[m.code] ? t(HOST_ERRORS[m.code], m.detail || '') : m.detail || m.code });
+      break;
+    case 'turn_end':
+      if (m.stopped) pushEvent({ kind: 'info', text: t('infoStopped') });
+      if (remoteTask) await finishRemoteTask(!!m.stopped);
+      setBusy(false);
+      break;
+    case 'remote_task':
+      await startRemoteTask(m);
+      break;
+  }
+}
+
+async function sendUserMessage(text, windowId, images, remote = false) {
+  await stateReady;
+  if (state.busy) return false;
+  if (hostStatus === 'not_installed') {
+    pushEvent({ kind: 'error', text: t('errNotInstalled') });
+    return false;
+  }
+  const settings = await getSettings();
+  const [tab] = await chrome.tabs.query({ active: true, windowId: windowId ?? chrome.windows.WINDOW_ID_CURRENT });
+  let ctx = '[Browser context] No active tab.';
+  if (tab) {
+    state.agentTabId = tab.id;
+    if (/^(https?|file):/.test(tab.url || '')) await addToGroup(tab.id);
+    ctx = `[Browser context] The user is looking at tabId=${tab.id}, title="${tab.title}", url=${tab.url}`;
+  }
+  pushEvent({ kind: 'user', text, images: images.length, remote });
+  setBusy(true);
+  const sessionId = remote ? state.remoteSessionId : state.sessionId;
+  hostPost({ type: 'user_message', text: `${ctx}\n\n${text}`, model: settings.model, sessionId, images });
+  return true;
+}
+
+// ---------------------------------------------------------------- tasks from the server
+async function startRemoteTask(m) {
+  await stateReady;
+  if (state.busy || remoteTask) {
+    hostPost({ type: 'remote_task_result', taskId: m.taskId, isError: true, text: 'The browser agent is busy with another task. Try again shortly.' });
+    return;
+  }
+  if (m.newSession) state.remoteSessionId = null;
+  const win = await chrome.windows.getLastFocused({ windowTypes: ['normal'] }).catch(() => null);
+  remoteTask = { taskId: m.taskId, startIdx: state.events.length, screenshot: m.screenshot };
+  pushEvent({ kind: 'info', text: t('infoRemoteTask') });
+  const ok = await sendUserMessage(m.text, win?.id, [], true);
+  if (!ok) {
+    const task = remoteTask;
+    remoteTask = null;
+    hostPost({ type: 'remote_task_result', taskId: task.taskId, isError: true, text: 'Could not start the task (bridge or browser not ready).' });
+  }
+}
+
+async function finishRemoteTask(stopped) {
+  const task = remoteTask;
+  remoteTask = null;
+  const evs = state.events.slice(task.startIdx);
+  const answer = evs.filter((e) => e.kind === 'assistant').map((e) => e.text.trim()).filter(Boolean).join('\n\n');
+  const errors = evs.filter((e) => e.kind === 'error').map((e) => e.text);
+  const steps = evs.filter((e) => e.kind === 'tool').map((e) => `${e.status === 'error' ? '✗' : '✓'} ${e.name}${e.summary ? ` ${e.summary}` : ''}`);
+  let text = answer || '(The agent returned no text.)';
+  if (steps.length) text += `\n\n--- Steps taken in the browser ---\n${steps.join('\n')}`;
+  if (errors.length) text += `\n\n--- Errors ---\n${errors.join('\n')}`;
+  if (stopped) text = `The user stopped the task in the browser.\n\n${text}`;
+  let image = null;
+  if (task.screenshot && state.agentTabId != null) {
+    try {
+      const tab = await chrome.tabs.get(state.agentTabId);
+      const s = await screenshot(tab);
+      image = { data: s.data, mimeType: 'image/jpeg' };
+      const fresh = await chrome.tabs.get(tab.id);
+      text += `\n\nFinal state: "${fresh.title}" ${fresh.url}`;
+    } catch (e) {
+      text += `\n\n(Could not take a screenshot: ${e.message})`;
+    }
+  }
+  hostPost({ type: 'remote_task_result', taskId: task.taskId, text, isError: stopped || (!answer && errors.length > 0), image });
+}
+
+// ---------------------------------------------------------------- site permissions
+const pendingPerms = new Map();
+let permSeq = 0;
+function askPermission(domain, label) {
+  const id = `p${++permSeq}`;
+  const ev = { kind: 'perm', id, domain, label, status: 'pending' };
+  const idx = pushEvent(ev);
+  // show the request above the step that is waiting for it
+  const prev = state.events[idx - 1];
+  if (prev?.kind === 'tool' && prev.status === 'running') {
+    state.events[idx - 1] = ev;
+    state.events[idx] = prev;
+    updateEvent(idx - 1);
+    updateEvent(idx);
+  }
+  if (!panels.size) {
+    chrome.notifications.create(id, {
+      type: 'basic', iconUrl: 'icons/128.png', requireInteraction: true, priority: 2,
+      title: t('notifPermTitle', domain),
+      message: t('notifPermBody', label),
+      buttons: [{ title: t('permAlways') }, { title: t('permDeny') }],
+    });
+  }
+  return new Promise((resolve) => pendingPerms.set(id, { resolve, ev }));
+}
+async function resolvePerm(id, decision) {
+  const p = pendingPerms.get(id);
+  if (!p) return;
+  pendingPerms.delete(id);
+  const { ev } = p;
+  ev.status = decision === 'deny' ? 'denied' : 'allowed';
+  if (decision === 'always') {
+    const s = await getSettings();
+    if (!s.allowedSites.includes(ev.domain)) await setSettings({ allowedSites: [...s.allowedSites, ev.domain] });
+  }
+  updateEvent(state.events.indexOf(ev));
+  chrome.notifications.clear(id);
+  p.resolve(decision);
+}
+chrome.notifications.onButtonClicked.addListener((id, i) => resolvePerm(id, i === 0 ? 'always' : 'deny'));
+chrome.notifications.onClicked.addListener((id) => resolvePerm(id, 'once'));
+chrome.notifications.onClosed.addListener((id, byUser) => { if (byUser) resolvePerm(id, 'deny'); });
+function denyAllPerms() { for (const id of [...pendingPerms.keys()]) resolvePerm(id, 'deny'); }
+
+function siteOf(url) {
+  let u;
+  try { u = new URL(url); } catch { throw new Error(`Invalid URL: ${url}`); }
+  if (!['http:', 'https:', 'file:'].includes(u.protocol)) {
+    throw new Error(`Cannot operate on this page (${u.protocol}//). Browser-internal and extension pages are protected.`);
+  }
+  if (/^chromewebstore\.google\.com$|^chrome\.google\.com$/.test(u.hostname)) throw new Error('Cannot operate on Chrome Web Store pages.');
+  return u.protocol === 'file:' ? 'file://' : u.hostname;
+}
+async function requireSite(url, label) {
+  const domain = siteOf(url);
+  const s = await getSettings();
+  if (s.mode === 'auto' || s.allowedSites.includes(domain)) return;
+  const d = await askPermission(domain, label);
+  if (d === 'deny') throw new Error(`The user denied this action on ${domain}. Do not look for a workaround; ask the user what they want to do.`);
+}
+
+// ---------------------------------------------------------------- tabs and the agent tab group
+async function addToGroup(tabId) {
+  try {
+    const tab = await chrome.tabs.get(tabId);
+    if (state.groupId != null) {
+      try {
+        const g = await chrome.tabGroups.get(state.groupId);
+        if (g.windowId !== tab.windowId) state.groupId = null;
+      } catch { state.groupId = null; }
+    }
+    if (tab.groupId !== -1 && tab.groupId === state.groupId) return;
+    if (tab.groupId !== -1) return; // never steal a tab from the user's own group
+    const gid = await chrome.tabs.group(state.groupId != null ? { tabIds: [tabId], groupId: state.groupId } : { tabIds: [tabId] });
+    if (state.groupId == null) await chrome.tabGroups.update(gid, { title: t('tabGroupTitle'), color: 'orange' });
+    state.groupId = gid;
+    saveState();
+  } catch {}
+}
+
+async function resolveTab(args) {
+  const id = args.tabId ?? state.agentTabId;
+  if (id == null) throw new Error('No active tab. Use tabs_context or tabs_create.');
+  try {
+    const tab = await chrome.tabs.get(id);
+    state.agentTabId = tab.id;
+    markActive(tab.id);
+    return tab;
+  } catch {
+    throw new Error(`Tab not found (tabId=${id}); it may have been closed. Call tabs_context.`);
+  }
+}
+async function focusTab(tab) {
+  if (!tab.active) await chrome.tabs.update(tab.id, { active: true });
+}
+async function waitForLoad(tabId, timeout = 20000) {
+  const start = Date.now();
+  await sleep(300);
+  while (Date.now() - start < timeout) {
+    const tab = await chrome.tabs.get(tabId).catch(() => null);
+    if (!tab) throw new Error('The tab was closed.');
+    if (tab.status === 'complete') return tab;
+    await sleep(250);
+  }
+  return chrome.tabs.get(tabId);
+}
+
+// ---------------------------------------------------------------- CDP (chrome.debugger)
+const dbg = new Map(); // tabId -> { console: [], network: [], netById: Map, scale }
+function cdp(tabId, method, params = {}) { return chrome.debugger.sendCommand({ tabId }, method, params); }
+
+async function ensureDebugger(tabId) {
+  let info = dbg.get(tabId);
+  if (info) return info;
+  try {
+    await chrome.debugger.attach({ tabId }, '1.3');
+  } catch (e) {
+    if (!/already attached/i.test(e.message)) throw new Error(`Could not attach to the tab: ${e.message}`);
+    // after a service worker restart the old attachment may still be there
+    try { await chrome.debugger.detach({ tabId }); await chrome.debugger.attach({ tabId }, '1.3'); }
+    catch { throw new Error('Another debugger (e.g. DevTools) is attached to this tab. Ask the user to close it.'); }
+  }
+  info = { console: [], network: [], netById: new Map(), scale: 1 };
+  dbg.set(tabId, info);
+  await cdp(tabId, 'Runtime.enable').catch(() => {});
+  await cdp(tabId, 'Network.enable').catch(() => {});
+  return info;
+}
+chrome.debugger.onDetach.addListener((src) => dbg.delete(src.tabId));
+chrome.tabs.onRemoved.addListener((tabId) => dbg.delete(tabId));
+chrome.debugger.onEvent.addListener((src, method, p) => {
+  const info = dbg.get(src.tabId);
+  if (!info) return;
+  const cap = (arr) => { if (arr.length > 500) arr.splice(0, arr.length - 500); };
+  if (method === 'Runtime.consoleAPICalled') {
+    const text = p.args.map((a) => (a.value !== undefined ? (typeof a.value === 'string' ? a.value : JSON.stringify(a.value)) : a.description || a.type)).join(' ');
+    info.console.push({ level: p.type, text, url: p.stackTrace?.callFrames?.[0]?.url || '' });
+    cap(info.console);
+  } else if (method === 'Runtime.exceptionThrown') {
+    info.console.push({ level: 'exception', text: p.exceptionDetails.exception?.description || p.exceptionDetails.text, url: p.exceptionDetails.url || '' });
+    cap(info.console);
+  } else if (method === 'Network.requestWillBeSent') {
+    const e = { method: p.request.method, url: p.request.url, type: p.type || '', status: '' };
+    info.network.push(e); info.netById.set(p.requestId, e); cap(info.network);
+    if (info.netById.size > 1000) info.netById.clear();
+  } else if (method === 'Network.responseReceived') {
+    const e = info.netById.get(p.requestId); if (e) e.status = p.response.status;
+  } else if (method === 'Network.loadingFailed') {
+    const e = info.netById.get(p.requestId); if (e) e.status = `failed: ${p.errorText}`;
+  }
+});
+
+async function screenshot(tab, region) {
+  await focusTab(tab);
+  const info = await ensureDebugger(tab.id);
+  const [{ result: vp }] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: pageViewport });
+  const params = { format: 'png' };
+  let cssW = vp.w, cssH = vp.h;
+  if (region) {
+    const [x0, y0, x1, y1] = region.map((v) => v * info.scale);
+    cssW = Math.max(1, x1 - x0); cssH = Math.max(1, y1 - y0);
+    params.clip = { x: x0, y: y0, width: cssW, height: cssH, scale: 1 };
+  }
+  await overlay(tab.id, 'hide');
+  let data;
+  try { ({ data } = await cdp(tab.id, 'Page.captureScreenshot', params)); }
+  finally { await overlay(tab.id, 'show'); }
+  const bmp = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
+  let w = region ? bmp.width : cssW, h = region ? bmp.height : cssH;
+  const k = Math.min(1, SHOT_MAX / Math.max(w, h));
+  w = Math.round(w * k); h = Math.round(h * k);
+  const canvas = new OffscreenCanvas(w, h);
+  canvas.getContext('2d').drawImage(bmp, 0, 0, w, h);
+  const blob = await canvas.convertToBlob({ type: 'image/jpeg', quality: 0.75 });
+  if (!region) info.scale = vp.w / w;
+  return { data: await blobToBase64(blob), w, h };
+}
+
+const MOD = { alt: 1, option: 1, ctrl: 2, control: 2, cmd: 4, command: 4, meta: 4, super: 4, win: 4, shift: 8 };
+function parseMods(s) { return (s || '').toLowerCase().split(/[+\s]+/).reduce((m, k) => m | (MOD[k] || 0), 0); }
+
+async function mouseClick(tabId, x, y, button = 'left', count = 1, modifiers = 0) {
+  await cdp(tabId, 'Input.dispatchMouseEvent', { type: 'mouseMoved', x, y, modifiers });
+  for (let i = 1; i <= count; i++) {
+    await cdp(tabId, 'Input.dispatchMouseEvent', { type: 'mousePressed', x, y, button, clickCount: i, modifiers });
+    await cdp(tabId, 'Input.dispatchMouseEvent', { type: 'mouseReleased', x, y, button, clickCount: i, modifiers });
+  }
+}
+
+const NAMED_KEYS = {
+  enter: ['Enter', 'Enter', 13, '\r'], return: ['Enter', 'Enter', 13, '\r'], tab: ['Tab', 'Tab', 9],
+  escape: ['Escape', 'Escape', 27], esc: ['Escape', 'Escape', 27], backspace: ['Backspace', 'Backspace', 8],
+  delete: ['Delete', 'Delete', 46], space: [' ', 'Space', 32, ' '], up: ['ArrowUp', 'ArrowUp', 38],
+  arrowup: ['ArrowUp', 'ArrowUp', 38], down: ['ArrowDown', 'ArrowDown', 40], arrowdown: ['ArrowDown', 'ArrowDown', 40],
+  left: ['ArrowLeft', 'ArrowLeft', 37], arrowleft: ['ArrowLeft', 'ArrowLeft', 37], right: ['ArrowRight', 'ArrowRight', 39],
+  arrowright: ['ArrowRight', 'ArrowRight', 39], home: ['Home', 'Home', 36], end: ['End', 'End', 35],
+  pageup: ['PageUp', 'PageUp', 33], page_up: ['PageUp', 'PageUp', 33], pagedown: ['PageDown', 'PageDown', 34], page_down: ['PageDown', 'PageDown', 34],
+};
+for (let i = 1; i <= 12; i++) NAMED_KEYS[`f${i}`] = [`F${i}`, `F${i}`, 111 + i];
+const EDIT_COMMANDS = { a: 'selectAll', c: 'copy', x: 'cut', v: 'paste', z: 'undo', y: 'redo' };
+
+async function pressCombo(tabId, combo) {
+  const parts = combo.split('+');
+  const keyName = parts.pop();
+  const modifiers = parseMods(parts.join('+'));
+  let def = NAMED_KEYS[keyName.toLowerCase()];
+  if (!def) {
+    if (keyName.length !== 1) throw new Error(`Unknown key: ${keyName}`);
+    const ch = keyName;
+    const up = ch.toUpperCase();
+    const code = /[a-z]/i.test(ch) ? `Key${up}` : /\d/.test(ch) ? `Digit${ch}` : '';
+    def = [ch, code, up.charCodeAt(0), ch];
+  }
+  const [key, code, vk, text] = def;
+  const withCmd = modifiers & (2 | 4);
+  const params = { key, code, windowsVirtualKeyCode: vk, nativeVirtualKeyCode: vk, modifiers };
+  const cmd = withCmd && EDIT_COMMANDS[key.toLowerCase()];
+  if (cmd) params.commands = [modifiers & 8 && cmd === 'undo' ? 'redo' : cmd];
+  await cdp(tabId, 'Input.dispatchKeyEvent', { ...params, type: text && !withCmd ? 'keyDown' : 'rawKeyDown', text: withCmd ? undefined : text });
+  await cdp(tabId, 'Input.dispatchKeyEvent', { ...params, type: 'keyUp' });
+}
+
+// ---------------------------------------------------------------- tool executor
+const txt = (text) => ({ content: [{ type: 'text', text }] });
+
+// action -> _locales key for the step label shown in the panel
+const COMPUTER_LABELS = {
+  screenshot: 'actScreenshot', left_click: 'actClick', right_click: 'actRightClick', double_click: 'actDoubleClick',
+  triple_click: 'actTripleClick', hover: 'actHover', type: 'actType', key: 'actKey', scroll: 'actScroll',
+  scroll_to: 'actScrollTo', left_click_drag: 'actDrag', wait: 'actWait', zoom: 'actZoom',
+};
+const computerLabel = (action) => (COMPUTER_LABELS[action] ? t(COMPUTER_LABELS[action]) : action);
+
+// short, language-neutral detail used both in the panel label and in the server step list
+function toolSummary(name, a) {
+  switch (name) {
+    case 'computer':
+      if (a.action === 'type') return `"${(a.text || '').slice(0, 40)}"`;
+      if (a.action === 'key') return a.text || '';
+      if (a.ref) return `(${a.ref})`;
+      if (a.coordinate) return `(${a.coordinate.map(Math.round).join(', ')})`;
+      return '';
+    case 'navigate': case 'tabs_create': return a.url || '';
+    case 'find': return a.query || '';
+    case 'form_input': return `(${a.ref})`;
+    case 'resize_window': return `${a.width}×${a.height}`;
+    default: return '';
+  }
+}
+function toolLabel(name, a) {
+  const summary = toolSummary(name, a);
+  const base = {
+    computer: computerLabel(a.action), navigate: t('toolNavigate'), tabs_create: t('toolNewTab'),
+    tabs_context: t('toolTabs'), read_page: t('toolReadPage'), find: t('toolFind'), form_input: t('toolFormInput'),
+    get_page_text: t('toolPageText'), javascript_tool: t('toolJavascript'), read_console_messages: t('toolConsole'),
+    read_network_requests: t('toolNetwork'), resize_window: t('toolResize'),
+  }[name] || name;
+  return summary ? `${base}: ${summary}` : base;
+}
+
+async function runTool(callId, rawName, args) {
+  const name = rawName.replace(/^mcp__browser__/, '');
+  const summary = toolSummary(name, args);
+  const ev = { kind: 'tool', name: name === 'computer' ? args.action : name, summary, label: toolLabel(name, args), status: 'running' };
+  pushEvent(ev);
+  let res;
+  try {
+    res = await execTool(name, args);
+  } catch (e) {
+    res = { isError: true, content: [{ type: 'text', text: e.message || String(e) }] };
+  }
+  ev.status = res.isError ? 'error' : 'done';
+  const firstText = res.content.find((c) => c.type === 'text')?.text;
+  if (res.isError || name === 'navigate' || name === 'javascript_tool') ev.detail = (firstText || '').slice(0, 300);
+  updateEvent(state.events.indexOf(ev));
+  hostPost({ type: 'tool_result', callId, content: res.content, isError: !!res.isError });
+}
+
+async function execTool(name, a) {
+  switch (name) {
+    case 'tabs_context': {
+      let tabs = [];
+      if (state.groupId != null) tabs = await chrome.tabs.query({ groupId: state.groupId }).catch(() => []);
+      if (state.agentTabId != null && !tabs.some((tab) => tab.id === state.agentTabId)) {
+        const tab = await chrome.tabs.get(state.agentTabId).catch(() => null);
+        if (tab) tabs.unshift(tab);
+      }
+      if (!tabs.length) return txt('No tabs in the agent group. Open one with tabs_create.');
+      return txt(tabs.map((tab) => `${tab.id === state.agentTabId ? '* ' : '  '}tabId=${tab.id} "${tab.title}" ${tab.url}`).join('\n') + '\n(* = active tab)');
+    }
+
+    case 'tabs_create': {
+      let url = a.url || 'about:blank';
+      if (a.url && !/^[a-z]+:/i.test(url)) url = `https://${url}`;
+      if (a.url) await requireSite(url, t('permOpenTab'));
+      const base = state.agentTabId != null ? await chrome.tabs.get(state.agentTabId).catch(() => null) : null;
+      const tab = await chrome.tabs.create({ url, active: true, windowId: base?.windowId });
+      state.agentTabId = tab.id;
+      await addToGroup(tab.id);
+      const loaded = a.url ? await waitForLoad(tab.id) : tab;
+      return txt(`New tab: tabId=${loaded.id} "${loaded.title || ''}" ${loaded.url || url}`);
+    }
+
+    case 'navigate': {
+      const tab = await resolveTab(a);
+      const u = String(a.url || '');
+      if (u === 'back' || u === 'forward') {
+        await requireSite(tab.url, u === 'back' ? t('permBack') : t('permForward'));
+        await (u === 'back' ? chrome.tabs.goBack(tab.id) : chrome.tabs.goForward(tab.id));
+      } else {
+        const url = /^[a-z]+:/i.test(u) ? u : `https://${u}`;
+        await requireSite(url, t('permNavigate'));
+        await chrome.tabs.update(tab.id, { url });
+      }
+      const loaded = await waitForLoad(tab.id);
+      markActive(tab.id);
+      return txt(`Loaded: "${loaded.title}" ${loaded.url}`);
+    }
+
+    case 'computer': return computer(a);
+
+    case 'read_page': {
+      const tab = await resolveTab(a);
+      await requireSite(tab.url, t('permReadPage'));
+      const [{ result }] = await chrome.scripting.executeScript({
+        target: { tabId: tab.id }, func: pageReadTree, args: [a.filter || 'all', a.ref_id || null, a.depth || 0, null],
+      });
+      return txt(result);
+    }
+
+    case 'find': {
+      const tab = await resolveTab(a);
+      await requireSite(tab.url, t('permFind'));
+      const [{ result }] = await chrome.scripting.executeScript({
+        target: { tabId: tab.id }, func: pageReadTree, args: ['interactive', null, 0, a.query],
+      });
+      return txt(result);
+    }
+
+    case 'form_input': {
+      const tab = await resolveTab(a);
+      await requireSite(tab.url, t('permFormInput'));
+      const [{ result }] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: pageFormInput, args: [a.ref, a.value] });
+      return result.startsWith('Error') ? { isError: true, ...txt(result) } : txt(result);
+    }
+
+    case 'get_page_text': {
+      const tab = await resolveTab(a);
+      await requireSite(tab.url, t('permPageText'));
+      const [{ result }] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: pageText });
+      return txt(result);
+    }
+
+    case 'javascript_tool': {
+      const tab = await resolveTab(a);
+      await requireSite(tab.url, t('permJavascript'));
+      await ensureDebugger(tab.id);
+      const r = await cdp(tab.id, 'Runtime.evaluate', { expression: a.text, awaitPromise: true, returnByValue: true, userGesture: true, replMode: true });
+      if (r.exceptionDetails) return { isError: true, ...txt(r.exceptionDetails.exception?.description || r.exceptionDetails.text) };
+      const v = r.result.value;
+      const out = v === undefined ? (r.result.description || 'undefined') : typeof v === 'string' ? v : JSON.stringify(v, null, 2);
+      return txt(out.length > 30000 ? out.slice(0, 30000) + '\n… (truncated)' : out);
+    }
+
+    case 'read_console_messages': {
+      const tab = await resolveTab(a);
+      await requireSite(tab.url, t('permConsole'));
+      const info = await ensureDebugger(tab.id);
+      let list = info.console;
+      if (a.onlyErrors) list = list.filter((m) => m.level === 'error' || m.level === 'exception');
+      if (a.pattern) { const re = new RegExp(a.pattern, 'i'); list = list.filter((m) => re.test(m.text)); }
+      list = list.slice(-(a.limit || 100));
+      if (a.clear) info.console = [];
+      return txt(list.length ? list.map((m) => `[${m.level}] ${m.text}${m.url ? ` (${m.url})` : ''}`).join('\n') : 'No console messages (recording starts when the agent first attaches to this tab; reload the page if needed).');
+    }
+
+    case 'read_network_requests': {
+      const tab = await resolveTab(a);
+      await requireSite(tab.url, t('permNetwork'));
+      const info = await ensureDebugger(tab.id);
+      let list = info.network;
+      if (a.urlPattern) list = list.filter((e) => e.url.includes(a.urlPattern));
+      list = list.slice(-(a.limit || 100));
+      if (a.clear) { info.network = []; info.netById.clear(); }
+      return txt(list.length ? list.map((e) => `${e.method} ${e.status || '…'} ${e.type} ${e.url}`).join('\n') : 'No network requests (recording starts when the agent first attaches to this tab; reload the page if needed).');
+    }
+
+    case 'resize_window': {
+      const tab = await resolveTab(a);
+      await chrome.windows.update(tab.windowId, { width: Math.round(a.width), height: Math.round(a.height), state: 'normal' });
+      return txt(`Window resized to ${a.width}×${a.height}.`);
+    }
+
+    default:
+      return { isError: true, ...txt(`Unknown tool: ${name}`) };
+  }
+}
+
+async function computer(a) {
+  const tab = await resolveTab(a);
+  if (a.action === 'wait') {
+    const s = Math.min(Math.max(Number(a.duration) || 1, 0), 10);
+    await sleep(s * 1000);
+    return txt(`Waited ${s} seconds.`);
+  }
+  await requireSite(tab.url, computerLabel(a.action));
+  await focusTab(tab);
+  const info = await ensureDebugger(tab.id);
+  const id = tab.id;
+
+  // convert the target to CSS pixels (centre of the element when a ref is given)
+  const point = async (coord = a.coordinate) => {
+    if (a.ref) {
+      const [{ result }] = await chrome.scripting.executeScript({ target: { tabId: id }, func: pageRefRect, args: [a.ref, true] });
+      if (result.error) throw new Error(result.error);
+      return [result.x, result.y];
+    }
+    if (!coord) throw new Error('coordinate or ref is required.');
+    return [coord[0] * info.scale, coord[1] * info.scale];
+  };
+  const mods = parseMods(a.modifiers);
+
+  switch (a.action) {
+    case 'screenshot': {
+      const s = await screenshot(tab);
+      return { content: [{ type: 'image', data: s.data, mimeType: 'image/jpeg' }, { type: 'text', text: `Screenshot ${s.w}×${s.h} (tabId=${id}, ${tab.url})` }] };
+    }
+    case 'zoom': {
+      if (!a.region || a.region.length !== 4) throw new Error('zoom requires region [x0, y0, x1, y1].');
+      const s = await screenshot(tab, a.region);
+      return { content: [{ type: 'image', data: s.data, mimeType: 'image/jpeg' }, { type: 'text', text: `Zoomed region ${s.w}×${s.h}. Do not use this image's coordinates for clicks.` }] };
+    }
+    case 'left_click': case 'right_click': case 'double_click': case 'triple_click': {
+      const [x, y] = await point();
+      const button = a.action === 'right_click' ? 'right' : 'left';
+      const count = { double_click: 2, triple_click: 3 }[a.action] || 1;
+      await overlay(id, 'move', x, y);
+      await mouseClick(id, x, y, button, count, mods);
+      overlay(id, 'click', x, y);
+      await sleep(500);
+      return txt(`${a.action} done at (${Math.round(x)}, ${Math.round(y)}) CSS px.`);
+    }
+    case 'hover': {
+      const [x, y] = await point();
+      await overlay(id, 'move', x, y);
+      await cdp(id, 'Input.dispatchMouseEvent', { type: 'mouseMoved', x, y });
+      await sleep(300);
+      return txt('Pointer moved.');
+    }
+    case 'type': {
+      if (a.ref) {
+        const [x, y] = await point();
+        await overlay(id, 'move', x, y);
+        await mouseClick(id, x, y);
+        overlay(id, 'click', x, y);
+      }
+      const lines = String(a.text ?? '').split('\n');
+      for (let i = 0; i < lines.length; i++) {
+        if (i > 0) await pressCombo(id, 'Enter');
+        if (lines[i]) await cdp(id, 'Input.insertText', { text: lines[i] });
+      }
+      await sleep(300);
+      return txt(`Typed ${String(a.text ?? '').length} characters.`);
+    }
+    case 'key': {
+      const combos = String(a.text || '').trim().split(/\s+/).filter(Boolean);
+      if (!combos.length) throw new Error('key requires text (e.g. "Enter", "cmd+a").');
+      for (const c of combos) await pressCombo(id, c);
+      await sleep(400);
+      return txt(`Pressed: ${combos.join(' ')}`);
+    }
+    case 'scroll': {
+      let x, y;
+      if (a.coordinate || a.ref) [x, y] = await point();
+      else {
+        const [{ result: vp }] = await chrome.scripting.executeScript({ target: { tabId: id }, func: pageViewport });
+        x = vp.w / 2; y = vp.h / 2;
+      }
+      const n = (Number(a.scroll_amount) || 3) * 100;
+      const dir = a.scroll_direction || 'down';
+      const deltaX = dir === 'left' ? -n : dir === 'right' ? n : 0;
+      const deltaY = dir === 'up' ? -n : dir === 'down' ? n : 0;
+      await overlay(id, 'move', x, y);
+      await cdp(id, 'Input.dispatchMouseEvent', { type: 'mouseWheel', x, y, deltaX, deltaY });
+      await sleep(500);
+      return txt(`Scrolled ${dir} ${n}px.`);
+    }
+    case 'scroll_to': {
+      if (!a.ref) throw new Error('scroll_to requires ref.');
+      await point();
+      await sleep(300);
+      return txt(`${a.ref} scrolled into view.`);
+    }
+    case 'left_click_drag': {
+      if (!a.start_coordinate || !a.coordinate) throw new Error('start_coordinate and coordinate are required.');
+      const [sx, sy] = [a.start_coordinate[0] * info.scale, a.start_coordinate[1] * info.scale];
+      const [ex, ey] = [a.coordinate[0] * info.scale, a.coordinate[1] * info.scale];
+      await overlay(id, 'move', sx, sy);
+      await cdp(id, 'Input.dispatchMouseEvent', { type: 'mouseMoved', x: sx, y: sy });
+      await cdp(id, 'Input.dispatchMouseEvent', { type: 'mousePressed', x: sx, y: sy, button: 'left', clickCount: 1 });
+      overlay(id, 'move', ex, ey);
+      for (let i = 1; i <= 8; i++) {
+        await cdp(id, 'Input.dispatchMouseEvent', { type: 'mouseMoved', x: sx + ((ex - sx) * i) / 8, y: sy + ((ey - sy) * i) / 8, button: 'left', buttons: 1 });
+        await sleep(30);
+      }
+      await cdp(id, 'Input.dispatchMouseEvent', { type: 'mouseReleased', x: ex, y: ey, button: 'left', clickCount: 1 });
+      await sleep(300);
+      return txt('Dragged.');
+    }
+    default:
+      throw new Error(`Unknown action: ${a.action}`);
+  }
+}
+
+// ---------------------------------------------------------------- on-page overlay (pointer, border)
+const overlayTabs = new Set();
+async function overlay(tabId, cmd, x = 0, y = 0) {
+  try {
+    await chrome.scripting.executeScript({ target: { tabId }, func: pageOverlay, args: [cmd, x, y] });
+  } catch {} // protected pages (chrome:// etc.) — skip silently
+}
+function markActive(tabId) {
+  if (!state.busy) return;
+  overlayTabs.add(tabId);
+  overlay(tabId, 'active');
+}
+
+// ---------------------------------------------------------------- helpers
+function sleep(ms) { return new Promise((r) => setTimeout(r, ms)); }
+async function blobToBase64(blob) {
+  const bytes = new Uint8Array(await blob.arrayBuffer());
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+
+// Keep the bridge connected while the browser is open so tasks from the server can arrive.
+stateReady.then(connectHost);
