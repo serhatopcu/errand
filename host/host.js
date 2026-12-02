@@ -182,7 +182,7 @@ async function onTmux(msg) {
     if (!SESSION_RE.test(msg.session || '')) return reply({ ok: false, error: 'bad session name' });
     const target = `=${msg.session}:`; // exact session name, its active pane
     if (msg.op === 'read') {
-      const out = await ssh(`tmux capture-pane -p -J -t '${target}' -S -200`);
+      const out = await ssh(`tmux capture-pane -p -e -J -t '${target}' -S -200`); // -e keeps the colours
       return reply({ ok: true, text: out.replace(/\s+$/, '') });
     }
     if (msg.op === 'send') {

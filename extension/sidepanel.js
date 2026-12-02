@@ -354,10 +354,80 @@ function srvPick(name) {
   srvInput.title = t('srvDigitHint');
   srvNote('');
   $('srv-screen').textContent = '';
+  delete $('srv-screen').dataset.raw;
   srvRead(true);
 }
 
 let srvAgain = false;
+// ---- terminal colours: SGR escape codes from `tmux capture-pane -e` -> styled spans (never innerHTML)
+const ANSI16 = ['#3b3b39', '#e06c75', '#98c379', '#e5c07b', '#61afef', '#c678dd', '#56b6c2', '#d8d6d0',
+  '#6f6d68', '#ff7b86', '#b5e890', '#ffd68a', '#82c4ff', '#dda0f0', '#7fd8e0', '#ffffff'];
+function color256(n) {
+  if (n < 16) return ANSI16[n];
+  if (n >= 232) { const v = 8 + (n - 232) * 10; return `rgb(${v},${v},${v})`; }
+  n -= 16;
+  const c = (v) => (v ? 55 + v * 40 : 0);
+  return `rgb(${c(Math.floor(n / 36))},${c(Math.floor(n / 6) % 6)},${c(n % 6)})`;
+}
+function applySgr(st, params) {
+  const p = params.length ? params : [0];
+  for (let i = 0; i < p.length; i++) {
+    const n = p[i];
+    if (n === 0) { st.fg = st.bg = null; st.bold = st.dim = st.italic = st.under = st.inverse = false; }
+    else if (n === 1) st.bold = true;
+    else if (n === 2) st.dim = true;
+    else if (n === 3) st.italic = true;
+    else if (n === 4) st.under = true;
+    else if (n === 7) st.inverse = true;
+    else if (n === 22) st.bold = st.dim = false;
+    else if (n === 23) st.italic = false;
+    else if (n === 24) st.under = false;
+    else if (n === 27) st.inverse = false;
+    else if (n >= 30 && n <= 37) st.fg = ANSI16[n - 30];
+    else if (n >= 90 && n <= 97) st.fg = ANSI16[n - 82];
+    else if (n === 39) st.fg = null;
+    else if (n >= 40 && n <= 47) st.bg = ANSI16[n - 40];
+    else if (n >= 100 && n <= 107) st.bg = ANSI16[n - 92];
+    else if (n === 49) st.bg = null;
+    else if (n === 38 || n === 48) {
+      let col = null;
+      if (p[i + 1] === 5) { col = color256(p[i + 2] || 0); i += 2; }
+      else if (p[i + 1] === 2) { col = `rgb(${p[i + 2] || 0},${p[i + 3] || 0},${p[i + 4] || 0})`; i += 4; }
+      if (n === 38) st.fg = col; else st.bg = col;
+    }
+  }
+}
+function renderAnsi(el, raw) {
+  const frag = document.createDocumentFragment();
+  const st = { fg: null, bg: null, bold: false, dim: false, italic: false, under: false, inverse: false };
+  for (const line of raw.split('\n')) {
+    const parts = line.split(/\x1b\[([0-9;]*)m/); // text, params, text, params, ...
+    const visible = parts.filter((_, i) => i % 2 === 0).join('');
+    if ((visible.match(/[─━═]/g) || []).length > 20 && /^[─━═\s]+$/.test(visible)) { // full-width separator: one thin rule
+      const hr = document.createElement('span'); hr.className = 'rule'; frag.appendChild(hr);
+      parts.forEach((x, i) => { if (i % 2) applySgr(st, x.split(';').filter(Boolean).map(Number)); });
+      continue;
+    }
+    parts.forEach((x, i) => {
+      if (i % 2) { applySgr(st, x.split(';').filter(Boolean).map(Number)); return; }
+      if (!x) return;
+      const s = document.createElement('span');
+      s.textContent = x;
+      const fg = st.inverse ? (st.bg || '#1e1e1c') : st.fg;
+      const bg = st.inverse ? (st.fg || '#e8e6e1') : st.bg;
+      if (fg) s.style.color = fg;
+      if (bg) s.style.background = bg;
+      if (st.bold) s.style.fontWeight = '700';
+      if (st.dim) s.style.opacity = '.6';
+      if (st.italic) s.style.fontStyle = 'italic';
+      if (st.under) s.style.textDecoration = 'underline';
+      frag.appendChild(s);
+    });
+    frag.appendChild(document.createTextNode('\n'));
+  }
+  el.replaceChildren(frag);
+}
+
 async function srvRead(force) {
   if (!srvSession) return;
   if (srvReading) { srvAgain = true; return; } // read again once the current one is back
@@ -369,7 +439,7 @@ async function srvRead(force) {
   if (!r.ok) { srvNote(srvError(r), true); return; }
   const screen = $('srv-screen');
   const atBottom = screen.scrollHeight - screen.scrollTop - screen.clientHeight < 40;
-  if (screen.textContent !== r.text) screen.textContent = r.text;
+  if (screen.dataset.raw !== r.text) { screen.dataset.raw = r.text; renderAnsi(screen, r.text); }
   if (force || atBottom) screen.scrollTop = screen.scrollHeight;
 }
 
