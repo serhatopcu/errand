@@ -298,5 +298,8 @@
   },
   "srvDigitHint": {
     "message": "Type a single number (1–9) to pick that option in a Claude Code menu."
+  },
+  "srvScreenHint": {
+    "message": "Click here to use the keyboard in the session: arrows, Enter, Esc, Tab, Space, 1–9. With the message box empty, arrows, Esc, Tab and Enter work there too."
   }
 }

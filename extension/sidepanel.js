@@ -411,8 +411,30 @@ $('btn-server').addEventListener('click', () => serverView($('server').hidden));
 $('srv-session').addEventListener('change', (e) => srvPick(e.target.value));
 $('srv-refresh').addEventListener('click', () => srvList());
 $('srv-composer').addEventListener('submit', (e) => { e.preventDefault(); srvSend(); });
+// Keyboard: with the message box empty, or with the screen focused, navigation keys go to the session.
+const NAV_KEYS = { ArrowUp: 'Up', ArrowDown: 'Down', ArrowLeft: 'Left', ArrowRight: 'Right', Escape: 'Escape', Tab: 'Tab' };
+function navKey(e) {
+  if (e.isComposing || e.metaKey || e.ctrlKey || e.altKey) return null;
+  if (e.key === 'Tab' && e.shiftKey) return 'BTab';
+  return NAV_KEYS[e.key] || null;
+}
 srvInput.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); srvSend(); }
+  const key = !srvInput.value && navKey(e);
+  if (key) { e.preventDefault(); srvKey(key); return; }
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+    e.preventDefault();
+    if (srvInput.value.trim()) srvSend(); else srvKey('Enter');
+  }
+});
+$('srv-screen').addEventListener('keydown', (e) => {
+  let key = navKey(e);
+  if (!key && !e.metaKey && !e.ctrlKey && !e.altKey) {
+    if (e.key === 'Enter') key = 'Enter';
+    else if (e.key === ' ') key = 'Space';
+    else if (/^[1-9]$/.test(e.key)) key = e.key;
+    else if (e.key.length === 1) { srvInput.focus(); return; } // typing text goes to the message box
+  }
+  if (key) { e.preventDefault(); srvKey(key); }
 });
 document.querySelectorAll('.srv-key').forEach((b) => b.addEventListener('click', () => srvKey(b.dataset.key)));
 

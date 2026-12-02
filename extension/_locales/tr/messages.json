@@ -298,5 +298,8 @@
   },
   "srvDigitHint": {
     "message": "Claude Code menüsünde bir seçeneği seçmek için yalnızca numarasını (1–9) yazıp gönderin."
+  },
+  "srvScreenHint": {
+    "message": "Oturumda klavyeyi kullanmak için buraya tıklayın: oklar, Enter, Esc, Tab, Boşluk, 1–9. Mesaj kutusu boşken oklar, Esc, Tab ve Enter orada da çalışır."
   }
 }
