@@ -119,9 +119,6 @@
   "errRemoteRunning": {
     "message": "A task from your server is running. Wait for it to finish or stop it."
   },
-  "errRemoteRunningNewChat": {
-    "message": "Can't start a new chat while a task from your server is running. Stop it first."
-  },
   "errHostLost": {
     "message": "Lost connection to the bridge: $1"
   },
@@ -301,5 +298,53 @@
   },
   "srvScreenHint": {
     "message": "Click here to use the keyboard in the session: arrows, Enter, Esc, Tab, Space, 1–9. With the message box empty, arrows, Esc, Tab and Enter work there too."
+  },
+  "historyTitle": {
+    "message": "Chat history"
+  },
+  "historyEmpty": {
+    "message": "No conversations yet."
+  },
+  "historyClear": {
+    "message": "Clear all"
+  },
+  "historyClearConfirm": {
+    "message": "Click again to delete all"
+  },
+  "historyDelete": {
+    "message": "Delete"
+  },
+  "historyRemote": {
+    "message": "from the server"
+  },
+  "historyRunning": {
+    "message": "working"
+  },
+  "historyNote": {
+    "message": "Stored only on this computer, in this browser profile. Deleting here doesn’t delete Claude Code’s own session files."
+  },
+  "untitled": {
+    "message": "Untitled"
+  },
+  "chatScope": {
+    "message": "Conversations"
+  },
+  "scopeTab": {
+    "message": "A separate chat for each tab"
+  },
+  "scopeShared": {
+    "message": "One chat for all tabs"
+  },
+  "elsewhereLocal": {
+    "message": "Claude is working in another chat."
+  },
+  "elsewhereRemote": {
+    "message": "Claude on your server sent a task and it’s running."
+  },
+  "show": {
+    "message": "Show"
+  },
+  "errBusyElsewhere": {
+    "message": "Claude is busy in another chat. Wait for it to finish or stop it."
   }
 }

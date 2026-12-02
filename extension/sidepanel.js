@@ -12,37 +12,53 @@ const MODEL_NAMES = { sonnet: 'Sonnet', opus: 'Opus', haiku: 'Haiku' };
 
 let port;
 let events = [];
-let busy = false;
-let settings = { model: 'sonnet', mode: 'ask', allowedSites: [] };
+let convId = null; // the conversation this panel shows
+let run = null; // { convId, remote } while Claude works on any conversation
+let busy = false; // Claude is working on *this* conversation
+let history = [];
+let myWindowId = null;
+let viewTabId = null;
+let settings = { model: 'sonnet', mode: 'ask', allowedSites: [], chatScope: 'tab' };
 let hostState = { status: 'connecting', error: '' };
 let attachments = []; // { mediaType, data, url }
 const nodes = []; // events[i] -> DOM node
 
 // ---------------------------------------------------------------- connection
-function connect() {
+async function connect() {
   port = chrome.runtime.connect({ name: 'panel' });
   port.onMessage.addListener(onMessage);
   port.onDisconnect.addListener(() => setTimeout(connect, 500)); // reconnect if the service worker restarted
+  await sendView();
 }
 function post(msg) { port.postMessage(msg); }
+// Tell the background which tab this panel is showing; it answers with that tab's conversation.
+async function sendView() {
+  if (myWindowId == null) myWindowId = (await chrome.windows.getCurrent()).id;
+  const [tab] = await chrome.tabs.query({ active: true, windowId: myWindowId });
+  viewTabId = tab?.id ?? null;
+  post({ type: 'view', tabId: viewTabId });
+}
+chrome.tabs.onActivated.addListener((info) => { if (info.windowId === myWindowId) sendView(); });
 
 function onMessage(m) {
   switch (m.op) {
     case 'init':
-      events = m.events; busy = m.busy; settings = m.settings; hostState = m.host;
-      renderAll(); renderSettings(); renderHost(); renderBusy();
+      convId = m.convId; events = m.events; run = m.run; settings = m.settings; hostState = m.host; history = m.history;
+      renderAll(); renderSettings(); renderHost(); renderBusy(); renderHistory();
       break;
-    case 'push':
+    case 'push': case 'update':
+      if (m.convId !== convId) break;
       events[m.idx] = m.ev; renderEvent(m.idx); scrollDown();
       break;
-    case 'update':
-      events[m.idx] = m.ev; renderEvent(m.idx); scrollDown();
+    case 'run':
+      run = m.run; renderBusy(); renderHistory();
       break;
-    case 'reset':
-      events = []; renderAll();
+    case 'history':
+      history = m.history; renderHistory();
       break;
-    case 'busy':
-      busy = m.busy; renderBusy();
+    case 'notice':
+      $('activity-text').textContent = '';
+      showNotice(m.text);
       break;
     case 'activity':
       $('activity-text').textContent = m.text;
@@ -141,10 +157,23 @@ function renderEvent(i) {
 }
 
 function renderBusy() {
+  busy = !!run && !!convId && run.convId === convId;
   $('send').hidden = busy;
   $('stop').hidden = !busy;
   $('activity').hidden = !busy;
   if (busy) $('activity-text').textContent = t('activityWorking');
+  // Claude is busy with another conversation (another tab, or a task from the server)
+  const other = !!run && !busy;
+  $('elsewhere').hidden = !other;
+  if (other) $('elsewhere-text').textContent = t(run.remote ? 'elsewhereRemote' : 'elsewhereLocal');
+}
+let noticeTimer = null;
+function showNotice(text) {
+  const n = $('notice');
+  n.textContent = text;
+  n.hidden = false;
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => { n.hidden = true; }, 5000);
 }
 
 function renderHost() {
@@ -167,6 +196,7 @@ function renderHost() {
 function renderSettings() {
   $('set-model').value = settings.model;
   $('set-mode').value = settings.mode;
+  $('set-scope').value = settings.chatScope || 'tab';
   $('model-tag').textContent = MODEL_NAMES[settings.model] || settings.model;
   $('mode-hint').textContent = settings.mode === 'ask' ? t('modeAskHint') : t('modeAutoHint');
   const ul = $('site-list');
@@ -245,11 +275,10 @@ function markdown(src) {
 async function send(text) {
   text = text.trim();
   if ((!text && !attachments.length) || busy) return;
-  const win = await chrome.windows.getCurrent();
+  if (run) { showNotice(t(run.remote ? 'errRemoteRunning' : 'errBusyElsewhere')); return; }
   post({
     type: 'send',
     text: text || 'Look at the attached image.',
-    windowId: win.id,
     images: attachments.map(({ mediaType, data }) => ({ mediaType, data })),
   });
   input.value = '';
@@ -265,7 +294,9 @@ input.addEventListener('keydown', (e) => {
 function autosize() { input.style.height = 'auto'; input.style.height = `${Math.min(input.scrollHeight, 200)}px`; }
 input.addEventListener('input', autosize);
 $('stop').addEventListener('click', () => post({ type: 'stop' }));
-$('btn-new').addEventListener('click', () => { if (events.length) post({ type: 'new_chat' }); input.focus(); });
+$('btn-new').addEventListener('click', () => { historyView(false); if (convId) post({ type: 'new_chat' }); input.focus(); });
+$('elsewhere-show').addEventListener('click', () => { if (run) post({ type: 'open', convId: run.convId }); });
+$('elsewhere-stop').addEventListener('click', () => post({ type: 'stop' }));
 document.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => send(c.textContent)));
 
 // image paste
@@ -303,6 +334,54 @@ function renderAttachments() {
 $('btn-settings').addEventListener('click', () => { $('settings').hidden = !$('settings').hidden; });
 $('set-model').addEventListener('change', (e) => post({ type: 'settings', patch: { model: e.target.value } }));
 $('set-mode').addEventListener('change', (e) => post({ type: 'settings', patch: { mode: e.target.value } }));
+$('set-scope').addEventListener('change', (e) => post({ type: 'settings', patch: { chatScope: e.target.value } }));
+
+// ---------------------------------------------------------------- history
+function historyView(on) {
+  document.body.classList.toggle('history-on', on);
+  $('history').hidden = !on;
+  $('btn-history').classList.toggle('on', on);
+  if (on) { if (!$('server').hidden) serverView(false); renderHistory(); }
+}
+function when(ts) {
+  const d = new Date(ts);
+  const today = new Date();
+  const lang = chrome.i18n.getUILanguage();
+  if (d.toDateString() === today.toDateString()) return d.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' });
+  return d.toLocaleDateString(lang, { day: 'numeric', month: 'short' });
+}
+let clearArmed = false;
+function renderHistory() {
+  if ($('history').hidden) return;
+  const ul = $('history-list');
+  ul.innerHTML = '';
+  $('history-empty').hidden = history.length > 0;
+  $('history-clear').hidden = !history.length;
+  for (const c of history) {
+    const li = document.createElement('li');
+    li.className = c.id === convId ? 'current' : '';
+    li.innerHTML = '<button class="h-open"><span class="h-title"></span><span class="h-meta"></span></button><button class="h-del">×</button>';
+    li.querySelector('.h-title').textContent = c.title || t('untitled');
+    const meta = [when(c.updatedAt)];
+    if (c.remote) meta.push(t('historyRemote'));
+    if (run?.convId === c.id) meta.push(t('historyRunning'));
+    li.querySelector('.h-meta').textContent = meta.join(' · ');
+    li.querySelector('.h-open').addEventListener('click', () => { post({ type: 'open', convId: c.id }); historyView(false); });
+    const del = li.querySelector('.h-del');
+    del.setAttribute('aria-label', t('historyDelete'));
+    del.title = t('historyDelete');
+    del.disabled = run?.convId === c.id;
+    del.addEventListener('click', () => post({ type: 'delete', convId: c.id }));
+    ul.appendChild(li);
+  }
+  $('history-clear').textContent = t(clearArmed ? 'historyClearConfirm' : 'historyClear');
+}
+$('btn-history').addEventListener('click', () => historyView($('history').hidden));
+$('history-clear').addEventListener('click', () => {
+  if (!clearArmed) { clearArmed = true; renderHistory(); setTimeout(() => { clearArmed = false; renderHistory(); }, 4000); return; }
+  clearArmed = false;
+  post({ type: 'clear_history' });
+});
 
 // ---------------------------------------------------------------- server view (tmux sessions over SSH)
 const tmuxPending = new Map();
@@ -453,7 +532,7 @@ function serverView(on) {
   $('server').hidden = !on;
   $('btn-server').classList.toggle('on', on);
   srvPoll(on);
-  if (on) { srvList(); srvInput.focus(); } else input.focus();
+  if (on) { if (!$('history').hidden) historyView(false); srvList(); srvInput.focus(); } else input.focus();
 }
 
 async function srvKey(key) {

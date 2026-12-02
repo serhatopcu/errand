@@ -23,6 +23,8 @@ Paneli aç (**⌘⇧E** / **Ctrl+Shift+E**), işi yaz, olmasını izle.
 - Her tıklamada imleç oraya gider, Claude çalışırken sekme parlar. Bunlar Claude'un gördüğü ekran görüntülerine girmez.
 - Çalıştığı sekmeler turuncu **Agent** sekme grubunda toplanır; sayfadaki **Durdur** düğmesi işi bitirir.
 - **Sor** kipi (varsayılan) her yeni sitede izin ister: bir kez, bu sitede her zaman ya da reddet.
+- Varsayılan olarak **her sekmede ayrı sohbet**; istersen tüm sekmelerde tek sohbet (Ayarlar → Sohbetler). Ajanın görev sırasında açtığı sekme o görevin sohbetinde kalır.
+- **Sohbet geçmişi**: eski bir sohbeti açıp kaldığın yerden devam edersin; Claude öncesini hatırlar. Geçmiş yalnızca senin bilgisayarında saklanır.
 - Model seçimi (Sonnet / Opus / Haiku), görsel yapıştırma, Türkçe ve İngilizce arayüz.
 
 ### 2. Sunucun tarayıcına iş verir
@@ -108,7 +110,7 @@ Sunucuda açık olan Claude Code oturumlarını yeniden başlat ki aracı görs�
 >
 > Tarayıcımda hosting panelimize giriş yaptım. errand ile fatura sayfasını aç, bu ayın fatura toplamını söyle.
 
-Bilgisayarın uyanık ve Chrome açık olmalı; panelin açık olması gerekmez. Sunucudan gelen görevler ayrı bir sohbette yürür ve panelde "Sunucudaki Claude'dan" etiketiyle görünür. Panel kapalıyken izin gerekirse Chrome bildirimi olarak gelir.
+Bilgisayarın uyanık ve Chrome açık olmalı; panelin açık olması gerekmez. Sunucudan gelen görevler ayrı bir sohbette yürür: o sırada panelde **Göster** ve **Durdur** düğmeli bir çubuk çıkar, iş bitince sohbet geçmişte "sunucudan" etiketiyle durur. O sohbete bakan yokken izin gerekirse Chrome bildirimi olarak gelir.
 
 ## Gereksinimler
 
@@ -124,6 +126,7 @@ Varsayılan olarak köprü, Claude Code'un mevcut girişini kullanır ve ortamda
 - **Ajanın yetkisi:** Ajan, giriş yapılmış hesaplarının olduğu bir tarayıcıyı kullanır. Sayfadaki metinleri talimat değil veri sayar. Ödeme, silme, mesaj gönderme gibi işlerden önce sorar. Bu riski azaltır ama sıfırlamaz; **Sor** kipini kullan ve siteleri tek tek onayla.
 - **Sunucu erişimi:** Sunucuda senin kullanıcın ya da root olarak komut çalıştırabilen herkes tarayıcına görev verebilir. Yalnızca kendi kontrolündeki sunucuları bağla.
 - **Sunucu oturumları:** Panelden bir Claude Code oturumuna gönderdiğin mesaj, o oturumun izinleriyle yürütülür.
+- **Sohbet geçmişi bilgisayarında kalır:** Eski sohbetler (ajanın okuduğu sayfa metinleri dahil) eklentinin yerel deposunda, en fazla 100 sohbet olarak saklanır. Geçmiş ekranından tek tek ya da hepsini silebilirsin.
 - **Hata ayıklama çubuğu:** Ajan bir sekmeye bağlıyken Chrome üstte "hata ayıklama" çubuğu gösterir. Bu normaldir; gerçek tıklama ve ekran görüntüsü bu yolla yapılır.
 - `chrome://` sayfaları ve eklenti mağazası ajana kapalıdır.
 

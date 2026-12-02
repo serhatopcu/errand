@@ -5,6 +5,9 @@
   and screenshots, chrome.scripting for read_page/find/form_input), permissions, tab group, remote tasks.
   `page-scripts.js`: functions injected into pages (must be self-contained). `sidepanel.*`: chat UI.
   `_locales/{en,tr}`: every user-facing string. The `key` in `manifest.json` pins the ID `hppflfijmbcajkpdjimalpcmnijhghhh`.
+- Conversations: `background.js` keeps one record per chat in `storage.local` (`convIndex` + `conv:<id>`), and
+  which tab shows which chat in `storage.session` (`tabConv`). One chat runs at a time (`run`); every host event goes
+  to the running chat, never to "the displayed one". Panels send `{type:'view', tabId}` and get `init` for that chat.
 - `host/host.js` — native messaging host. Runs `claude -p --input-format stream-json` with `--tools ""`,
   `--setting-sources ""`, `--strict-mcp-config`, only `mcp__browser` allowed. Optional TCP listener for remote tasks
   (token-authenticated, 127.0.0.1 only). Data dir `~/.errand` (0700).

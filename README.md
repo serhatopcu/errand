@@ -23,6 +23,8 @@ Open the panel (**⌘⇧E** / **Ctrl+Shift+E**), type a task, watch it happen.
 - An animated pointer shows every click and the tab glows while Claude works. None of it shows up in the screenshots Claude sees.
 - Tabs it works in are collected in an orange **Agent** tab group; an on-page **Stop** button ends the task.
 - **Ask** mode (the default) asks before acting on each new site: allow once, always on this site, or deny.
+- **A separate chat for each tab** by default, or one chat for all tabs (Settings → Conversations). A tab the agent opens during a task stays in that task's chat.
+- **Chat history**: reopen any past conversation and carry on; Claude remembers it (each chat is a resumable Claude Code session). Stored only on your computer.
 - Model picker (Sonnet / Opus / Haiku), image paste, English and Turkish UI.
 
 ### 2. Your server hands tasks to your browser
@@ -115,7 +117,7 @@ The server gets two tools:
 | `browser_task` | Runs a task in your browser and returns the agent's answer, the steps it took and (by default) a final screenshot. `new_session: true` starts a fresh conversation. |
 | `browser_status` | Checks that the browser is reachable and idle. |
 
-Your computer must be awake with Chrome open; the panel doesn't need to be open. Tasks from the server run in their own conversation and show up in the panel marked "From Claude on your server". If a permission is needed while the panel is closed, it arrives as a Chrome notification.
+Your computer must be awake with Chrome open; the panel doesn't need to be open. Tasks from the server run in their own conversation: while one runs, the panel shows a bar with **Show** and **Stop**, and afterwards it's in the chat history marked "from the server". If a permission is needed while nobody is looking at that conversation, it arrives as a Chrome notification.
 
 ## Requirements
 
@@ -137,6 +139,7 @@ Errand gives an AI agent control of a browser where you are logged in to things.
 - **Prompt injection is real.** The agent is told that page content is data, not instructions, and it asks before purchases, deletions, sending messages and similar actions. That reduces risk; it does not remove it. Prefer **Ask** mode and allow sites one by one.
 - **Remote access = browser access.** Anyone who can run commands as your user (or root) on the server can read the secret and send tasks to your browser. Only connect servers you control.
 - **The server view types into live sessions.** A message you send to a Claude Code session there is acted on with whatever permissions that session has.
+- **Chat history stays on your computer.** Past conversations (including page text the agent read) are kept in the extension's local storage, up to 100 conversations. Delete one, or all, from the history view. Claude Code also keeps its own session files under `~/.claude/projects/`.
 - The bridge's data directory (`~/.errand`) is `0700`; the tool socket and the secret live there.
 - Chrome shows a "started debugging this browser" bar while the agent is attached to a tab. That's expected; it's how real clicks and screenshots work.
 - Browser-internal pages (`chrome://`, the Web Store) are off-limits.
@@ -163,6 +166,7 @@ Then remove the extension in `chrome://extensions`.
 ## Limitations
 
 - One browser profile at a time can receive remote tasks.
+- Claude works on one conversation at a time; the others wait (the panel says so).
 - The server view types into the active pane of a tmux session; sessions outside tmux can't be reached.
 - Elements inside cross-origin iframes are not in `read_page`; Claude falls back to screenshots and coordinates.
 - Linux support (install paths, `systemd --user` tunnel) has not been tested yet; reports welcome.

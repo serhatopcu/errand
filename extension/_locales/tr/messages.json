@@ -119,9 +119,6 @@
   "errRemoteRunning": {
     "message": "Şu an sunucudan gelen bir görev çalışıyor. Bitmesini bekle ya da durdur."
   },
-  "errRemoteRunningNewChat": {
-    "message": "Sunucudan gelen görev sürerken yeni sohbet açılamaz. Önce durdur."
-  },
   "errHostLost": {
     "message": "Köprü bağlantısı koptu: $1"
   },
@@ -301,5 +298,53 @@
   },
   "srvScreenHint": {
     "message": "Oturumda klavyeyi kullanmak için buraya tıklayın: oklar, Enter, Esc, Tab, Boşluk, 1–9. Mesaj kutusu boşken oklar, Esc, Tab ve Enter orada da çalışır."
+  },
+  "historyTitle": {
+    "message": "Sohbet geçmişi"
+  },
+  "historyEmpty": {
+    "message": "Henüz sohbet yok."
+  },
+  "historyClear": {
+    "message": "Tümünü sil"
+  },
+  "historyClearConfirm": {
+    "message": "Hepsini silmek için tekrar tıklayın"
+  },
+  "historyDelete": {
+    "message": "Sil"
+  },
+  "historyRemote": {
+    "message": "sunucudan"
+  },
+  "historyRunning": {
+    "message": "çalışıyor"
+  },
+  "historyNote": {
+    "message": "Yalnızca bu bilgisayarda, bu tarayıcı profilinde saklanır. Buradan silmek Claude Code’un kendi oturum dosyalarını silmez."
+  },
+  "untitled": {
+    "message": "Adsız"
+  },
+  "chatScope": {
+    "message": "Sohbetler"
+  },
+  "scopeTab": {
+    "message": "Her sekmede ayrı sohbet"
+  },
+  "scopeShared": {
+    "message": "Tüm sekmelerde tek sohbet"
+  },
+  "elsewhereLocal": {
+    "message": "Claude başka bir sohbette çalışıyor."
+  },
+  "elsewhereRemote": {
+    "message": "Sunucudaki Claude bir görev gönderdi, çalışıyor."
+  },
+  "show": {
+    "message": "Göster"
+  },
+  "errBusyElsewhere": {
+    "message": "Claude başka bir sohbette çalışıyor. Bitmesini bekleyin ya da durdurun."
   }
 }

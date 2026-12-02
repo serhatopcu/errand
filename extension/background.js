@@ -2,7 +2,9 @@
 import { pageReadTree, pageRefRect, pageFormInput, pageText, pageViewport, pageOverlay } from './page-scripts.js';
 
 const HOST_NAME = 'dev.errand.host';
-const DEFAULT_SETTINGS = { model: 'sonnet', mode: 'ask', allowedSites: [] };
+const DEFAULT_SETTINGS = { model: 'sonnet', mode: 'ask', allowedSites: [], chatScope: 'tab' };
+const MAX_CONVS = 100; // conversations kept in history
+const MAX_SAVED_EVENTS = 400; // per conversation, on disk
 const SHOT_MAX = 1456; // max long edge of screenshots sent to the model (px)
 
 // User-facing strings come from _locales; strings returned to the model stay in English.
@@ -12,15 +14,97 @@ chrome.runtime.onInstalled.addListener(() => chrome.sidePanel.setPanelBehavior({
 chrome.runtime.onStartup.addListener(() => chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }));
 
 // ---------------------------------------------------------------- state
-let state = { events: [], busy: false, sessionId: null, remoteSessionId: null, groupId: null, agentTabId: null };
+// Conversations live in storage.local: 'convIndex' (newest first) + one 'conv:<id>' key each, so the
+// panel's history survives restarts. Which tab shows which conversation lives in storage.session
+// (tab ids don't survive a restart). One conversation runs at a time: the host drives one Claude Code.
+let state = { tabConv: {}, sharedConvId: null, remoteConvId: null, groupId: null, agentTabId: null };
+let convIndex = []; // [{ id, title, updatedAt, remote }]
+const convs = new Map(); // id -> { id, title, createdAt, updatedAt, sessionId, remote, events }
+let run = null; // { convId } while Claude works on a turn
 let remoteTask = null; // { taskId, startIdx, screenshot } while a task from the server is running
 let textIdx = null; // index of the assistant text event currently streaming
-const stateReady = chrome.storage.session.get('state').then((r) => { if (r.state) state = { ...state, ...r.state, busy: false }; });
+const stateReady = Promise.all([
+  chrome.storage.session.get('state').then((r) => {
+    if (!r.state) return;
+    const { tabConv, sharedConvId, remoteConvId, groupId, agentTabId } = r.state;
+    state = { ...state, tabConv: tabConv || {}, sharedConvId, remoteConvId, groupId, agentTabId };
+  }),
+  chrome.storage.local.get('convIndex').then((r) => { convIndex = r.convIndex || []; }),
+]);
 let saveTimer = null;
 function saveState() {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => chrome.storage.session.set({ state }), 300);
 }
+
+async function getConv(id) {
+  if (!id) return null;
+  if (convs.has(id)) return convs.get(id);
+  const key = `conv:${id}`;
+  const c = (await chrome.storage.local.get(key))[key];
+  if (c) convs.set(id, c);
+  return c || null;
+}
+function newConv(remote = false) {
+  const now = Date.now();
+  const conv = { id: crypto.randomUUID(), title: '', createdAt: now, updatedAt: now, sessionId: null, remote, events: [] };
+  convs.set(conv.id, conv);
+  return conv;
+}
+const convTimers = new Map();
+function saveConv(conv) {
+  conv.updatedAt = Date.now();
+  clearTimeout(convTimers.get(conv.id));
+  convTimers.set(conv.id, setTimeout(() => {
+    convTimers.delete(conv.id);
+    if (!convs.has(conv.id)) return; // deleted meanwhile
+    chrome.storage.local.set({ [`conv:${conv.id}`]: { ...conv, events: conv.events.slice(-MAX_SAVED_EVENTS) } });
+    const entry = { id: conv.id, title: conv.title, updatedAt: conv.updatedAt, remote: !!conv.remote };
+    convIndex = [entry, ...convIndex.filter((c) => c.id !== conv.id)];
+    const dropped = convIndex.slice(MAX_CONVS).filter((c) => c.id !== run?.convId);
+    if (dropped.length) {
+      convIndex = convIndex.filter((c) => !dropped.includes(c));
+      chrome.storage.local.remove(dropped.map((c) => `conv:${c.id}`));
+      dropped.forEach((c) => convs.delete(c.id));
+    }
+    chrome.storage.local.set({ convIndex });
+    broadcast({ op: 'history', history: convIndex });
+  }, 400));
+}
+async function deleteConvs(ids) {
+  ids = ids.filter((id) => id !== run?.convId);
+  if (!ids.length) return;
+  for (const id of ids) { convs.delete(id); clearTimeout(convTimers.get(id)); convTimers.delete(id); }
+  convIndex = convIndex.filter((c) => !ids.includes(c.id));
+  await chrome.storage.local.remove(ids.map((id) => `conv:${id}`));
+  await chrome.storage.local.set({ convIndex });
+  for (const [tabId, cid] of Object.entries(state.tabConv)) if (ids.includes(cid)) delete state.tabConv[tabId];
+  if (ids.includes(state.sharedConvId)) state.sharedConvId = null;
+  if (ids.includes(state.remoteConvId)) state.remoteConvId = null;
+  saveState();
+  broadcast({ op: 'history', history: convIndex });
+  await refreshPanels();
+}
+
+// The conversation a panel shows: per tab, or one shared conversation (settings.chatScope).
+async function viewConvId(tabId) {
+  const s = await getSettings();
+  return s.chatScope === 'shared' ? state.sharedConvId : state.tabConv[tabId] ?? null;
+}
+async function bindView(tabId, convId) {
+  const s = await getSettings();
+  if (s.chatScope === 'shared') state.sharedConvId = convId;
+  else if (tabId != null) { if (convId) state.tabConv[tabId] = convId; else delete state.tabConv[tabId]; }
+  saveState();
+  await refreshPanels();
+}
+// A tab the agent opens or switches to during a run keeps showing that run's conversation.
+function adoptTab(tabId) {
+  if (!run || tabId == null || state.tabConv[tabId]) return;
+  state.tabConv[tabId] = run.convId;
+  saveState();
+}
+chrome.tabs.onRemoved.addListener((tabId) => { if (state.tabConv[tabId]) { delete state.tabConv[tabId]; saveState(); } });
 
 async function getSettings() {
   const { settings } = await chrome.storage.local.get('settings');
@@ -34,28 +118,47 @@ async function setSettings(patch) {
 }
 
 // ---------------------------------------------------------------- side panel
-const panels = new Set();
+const panels = new Set(); // ports; each has .tabId (the tab it is showing) and .convId
 function broadcast(msg) { for (const p of panels) { try { p.postMessage(msg); } catch {} } }
-function pushEvent(ev) {
-  state.events.push(ev);
-  const idx = state.events.length - 1;
-  broadcast({ op: 'push', idx, ev });
-  saveState();
+function convCast(convId, msg) { for (const p of panels) if (p.convId === convId) { try { p.postMessage(msg); } catch {} } }
+async function sendInit(port) {
+  const conv = await getConv(await viewConvId(port.tabId));
+  port.convId = conv?.id || null;
+  port.postMessage({
+    op: 'init', convId: port.convId, events: conv?.events || [], run: runInfo(), host: hostInfo(),
+    settings: await getSettings(), history: convIndex,
+  });
+}
+async function refreshPanels() {
+  for (const p of panels) {
+    if (p.tabId === undefined) continue;
+    if ((await viewConvId(p.tabId)) !== p.convId) await sendInit(p).catch(() => {});
+  }
+}
+function runInfo() { return run ? { convId: run.convId, remote: !!convs.get(run.convId)?.remote } : null; }
+
+function runConv() { return run ? convs.get(run.convId) : null; }
+function pushTo(conv, ev) {
+  conv.events.push(ev);
+  const idx = conv.events.length - 1;
+  if (!conv.title && ev.kind === 'user') conv.title = ev.text.replace(/\s+/g, ' ').slice(0, 80);
+  convCast(conv.id, { op: 'push', convId: conv.id, idx, ev });
+  saveConv(conv);
   return idx;
 }
-function updateEvent(idx) {
-  if (idx < 0) return; // event belongs to a conversation that was cleared
-  broadcast({ op: 'update', idx, ev: state.events[idx] });
-  saveState();
+function pushEvent(ev) { const conv = runConv(); return conv ? pushTo(conv, ev) : -1; }
+function updateEvent(idx, conv = runConv()) {
+  if (!conv || idx < 0) return;
+  convCast(conv.id, { op: 'update', convId: conv.id, idx, ev: conv.events[idx] });
+  saveConv(conv);
 }
-function setBusy(b) {
-  state.busy = b;
-  if (!b) textIdx = null;
-  broadcast({ op: 'busy', busy: b });
-  if (!b) { for (const id of overlayTabs) overlay(id, 'remove'); overlayTabs.clear(); }
-  chrome.action.setBadgeText({ text: b ? '…' : '' });
+function setRun(convId) {
+  run = convId ? { convId } : null;
+  textIdx = null;
+  broadcast({ op: 'run', run: runInfo() });
+  if (!run) { for (const id of overlayTabs) overlay(id, 'remove'); overlayTabs.clear(); }
+  chrome.action.setBadgeText({ text: run ? '…' : '' });
   chrome.action.setBadgeBackgroundColor({ color: '#d97757' });
-  saveState();
 }
 
 chrome.runtime.onMessage.addListener((m) => {
@@ -70,30 +173,41 @@ chrome.runtime.onConnect.addListener(async (port) => {
     panels.delete(port);
     for (const [id, r] of tmuxRequests) if (r.port === port) tmuxRequests.delete(id);
   });
-  port.onMessage.addListener((m) => onPanel(m, port).catch((e) => pushEvent({ kind: 'error', text: e.message })));
+  port.onMessage.addListener((m) => onPanel(m, port).catch((e) => port.postMessage({ op: 'notice', text: e.message })));
   connectHost();
-  port.postMessage({ op: 'init', events: state.events, busy: state.busy, host: hostInfo(), settings: await getSettings() });
+  // the panel answers with { type: 'view', tabId }, which triggers 'init'
 });
 
 async function onPanel(m, port) {
   switch (m.type) {
-    case 'send':
-      if (remoteTask) { pushEvent({ kind: 'error', text: t('errRemoteRunning') }); return; }
-      return sendUserMessage(m.text, m.windowId, m.images || []);
+    case 'view':
+      port.tabId = m.tabId ?? null;
+      return sendInit(port);
+    case 'send': {
+      if (run) { port.postMessage({ op: 'notice', text: t(runInfo().remote ? 'errRemoteRunning' : 'errBusyElsewhere') }); return; }
+      let conv = await getConv(await viewConvId(port.tabId));
+      if (!conv) { conv = newConv(); await bindView(port.tabId, conv.id); }
+      return sendUserMessage(conv, m.text, port.tabId, m.images || []);
+    }
     case 'stop':
       denyAllPerms();
       hostPost({ type: 'stop' });
       return;
-    case 'new_chat':
-      if (remoteTask) { pushEvent({ kind: 'error', text: t('errRemoteRunningNewChat') }); return; }
-      denyAllPerms();
-      hostPost({ type: 'new_chat' });
-      state.events = []; state.sessionId = null; setBusy(false);
-      broadcast({ op: 'reset' });
-      saveState();
+    case 'new_chat': // only detaches the view; a running conversation keeps running
+      return bindView(port.tabId, null);
+    case 'open': {
+      const conv = await getConv(m.convId);
+      if (conv) await bindView(port.tabId, conv.id);
       return;
+    }
+    case 'delete': return deleteConvs([m.convId]);
+    case 'clear_history': return deleteConvs(convIndex.map((c) => c.id));
     case 'perm': return resolvePerm(m.id, m.decision);
-    case 'settings': return setSettings(m.patch);
+    case 'settings': {
+      await setSettings(m.patch);
+      if ('chatScope' in m.patch) await refreshPanels();
+      return;
+    }
     case 'retry_host':
       host = null; connectHost();
       return;
@@ -135,7 +249,7 @@ function connectHost() {
     setHostStatus(/not found|forbidden|not allowed/i.test(err) ? 'not_installed' : 'error', err);
     denyAllPerms();
     remoteTask = null; // host is gone; the server-side call fails when the tunnel connection closes
-    if (state.busy) { pushEvent({ kind: 'error', text: t('errHostLost', err) }); setBusy(false); }
+    if (run) { pushEvent({ kind: 'error', text: t('errHostLost', err) }); setRun(null); }
   });
   port.postMessage({ type: 'hello' });
 }
@@ -152,11 +266,11 @@ async function onHost(m) {
     case 'ready':
       setHostStatus('ready');
       break;
-    case 'session':
-      if (remoteTask) state.remoteSessionId = m.sessionId;
-      else state.sessionId = m.sessionId;
-      saveState();
+    case 'session': {
+      const conv = runConv();
+      if (conv) { conv.sessionId = m.sessionId; saveConv(conv); }
       break;
+    }
     case 'thinking':
       broadcast({ op: 'activity', text: t('activityThinking') });
       break;
@@ -165,7 +279,8 @@ async function onHost(m) {
       break;
     case 'text_delta':
       if (textIdx === null) textIdx = pushEvent({ kind: 'assistant', text: '' });
-      state.events[textIdx].text += m.text;
+      if (textIdx < 0) break;
+      runConv().events[textIdx].text += m.text;
       updateEvent(textIdx);
       break;
     case 'tool_call':
@@ -178,7 +293,7 @@ async function onHost(m) {
     case 'turn_end':
       if (m.stopped) pushEvent({ kind: 'info', text: t('infoStopped') });
       if (remoteTask) await finishRemoteTask(!!m.stopped);
-      setBusy(false);
+      setRun(null);
       break;
     case 'remote_task':
       await startRemoteTask(m);
@@ -192,40 +307,45 @@ async function onHost(m) {
   }
 }
 
-async function sendUserMessage(text, windowId, images, remote = false) {
+// tabId: the tab the user is looking at (the panel's tab); null = the active tab of the focused window
+async function sendUserMessage(conv, text, tabId, images, remote = false) {
   await stateReady;
-  if (state.busy) return false;
+  if (run) return false;
   if (hostStatus === 'not_installed') {
-    pushEvent({ kind: 'error', text: t('errNotInstalled') });
+    pushTo(conv, { kind: 'error', text: t('errNotInstalled') });
     return false;
   }
   const settings = await getSettings();
-  const [tab] = await chrome.tabs.query({ active: true, windowId: windowId ?? chrome.windows.WINDOW_ID_CURRENT });
+  let tab = tabId != null ? await chrome.tabs.get(tabId).catch(() => null) : null;
+  if (!tab) {
+    const win = await chrome.windows.getLastFocused({ windowTypes: ['normal'] }).catch(() => null);
+    [tab] = await chrome.tabs.query({ active: true, windowId: win?.id ?? chrome.windows.WINDOW_ID_CURRENT });
+  }
   let ctx = '[Browser context] No active tab.';
   if (tab) {
     state.agentTabId = tab.id;
     if (/^(https?|file):/.test(tab.url || '')) await addToGroup(tab.id);
     ctx = `[Browser context] The user is looking at tabId=${tab.id}, title="${tab.title}", url=${tab.url}`;
   }
-  pushEvent({ kind: 'user', text, images: images.length, remote });
-  setBusy(true);
-  const sessionId = remote ? state.remoteSessionId : state.sessionId;
-  hostPost({ type: 'user_message', text: `${ctx}\n\n${text}`, model: settings.model, sessionId, images });
+  setRun(conv.id);
+  pushTo(conv, { kind: 'user', text, images: images.length, remote });
+  // null (not undefined) makes the host start a fresh Claude Code session for a new conversation
+  hostPost({ type: 'user_message', text: `${ctx}\n\n${text}`, model: settings.model, sessionId: conv.sessionId ?? null, images });
   return true;
 }
 
 // ---------------------------------------------------------------- tasks from the server
 async function startRemoteTask(m) {
   await stateReady;
-  if (state.busy || remoteTask) {
+  if (run || remoteTask) {
     hostPost({ type: 'remote_task_result', taskId: m.taskId, isError: true, text: 'The browser agent is busy with another task. Try again shortly.' });
     return;
   }
-  if (m.newSession) state.remoteSessionId = null;
-  const win = await chrome.windows.getLastFocused({ windowTypes: ['normal'] }).catch(() => null);
-  remoteTask = { taskId: m.taskId, startIdx: state.events.length, screenshot: m.screenshot };
-  pushEvent({ kind: 'info', text: t('infoRemoteTask') });
-  const ok = await sendUserMessage(m.text, win?.id, [], true);
+  let conv = m.newSession ? null : await getConv(state.remoteConvId);
+  if (!conv) { conv = newConv(true); state.remoteConvId = conv.id; saveState(); }
+  remoteTask = { taskId: m.taskId, convId: conv.id, startIdx: conv.events.length, screenshot: m.screenshot };
+  pushTo(conv, { kind: 'info', text: t('infoRemoteTask') });
+  const ok = await sendUserMessage(conv, m.text, null, [], true);
   if (!ok) {
     const task = remoteTask;
     remoteTask = null;
@@ -236,7 +356,7 @@ async function startRemoteTask(m) {
 async function finishRemoteTask(stopped) {
   const task = remoteTask;
   remoteTask = null;
-  const evs = state.events.slice(task.startIdx);
+  const evs = (convs.get(task.convId)?.events || []).slice(task.startIdx);
   const answer = evs.filter((e) => e.kind === 'assistant').map((e) => e.text.trim()).filter(Boolean).join('\n\n');
   const errors = evs.filter((e) => e.kind === 'error').map((e) => e.text);
   const steps = evs.filter((e) => e.kind === 'tool').map((e) => `${e.status === 'error' ? '✗' : '✓'} ${e.name}${e.summary ? ` ${e.summary}` : ''}`);
@@ -265,16 +385,17 @@ let permSeq = 0;
 function askPermission(domain, label) {
   const id = `p${++permSeq}`;
   const ev = { kind: 'perm', id, domain, label, status: 'pending' };
+  const conv = runConv();
   const idx = pushEvent(ev);
   // show the request above the step that is waiting for it
-  const prev = state.events[idx - 1];
+  const prev = conv?.events[idx - 1];
   if (prev?.kind === 'tool' && prev.status === 'running') {
-    state.events[idx - 1] = ev;
-    state.events[idx] = prev;
+    conv.events[idx - 1] = ev;
+    conv.events[idx] = prev;
     updateEvent(idx - 1);
     updateEvent(idx);
   }
-  if (!panels.size) {
+  if (![...panels].some((p) => p.convId === conv?.id)) { // nobody is looking at this conversation
     chrome.notifications.create(id, {
       type: 'basic', iconUrl: 'icons/128.png', requireInteraction: true, priority: 2,
       title: t('notifPermTitle', domain),
@@ -282,19 +403,19 @@ function askPermission(domain, label) {
       buttons: [{ title: t('permAlways') }, { title: t('permDeny') }],
     });
   }
-  return new Promise((resolve) => pendingPerms.set(id, { resolve, ev }));
+  return new Promise((resolve) => pendingPerms.set(id, { resolve, ev, conv }));
 }
 async function resolvePerm(id, decision) {
   const p = pendingPerms.get(id);
   if (!p) return;
   pendingPerms.delete(id);
-  const { ev } = p;
+  const { ev, conv } = p;
   ev.status = decision === 'deny' ? 'denied' : 'allowed';
   if (decision === 'always') {
     const s = await getSettings();
     if (!s.allowedSites.includes(ev.domain)) await setSettings({ allowedSites: [...s.allowedSites, ev.domain] });
   }
-  updateEvent(state.events.indexOf(ev));
+  if (conv) updateEvent(conv.events.indexOf(ev), conv);
   chrome.notifications.clear(id);
   p.resolve(decision);
 }
@@ -344,6 +465,7 @@ async function resolveTab(args) {
   if (id == null) throw new Error('No active tab. Use tabs_context or tabs_create.');
   try {
     const tab = await chrome.tabs.get(id);
+    adoptTab(tab.id);
     state.agentTabId = tab.id;
     markActive(tab.id);
     return tab;
@@ -523,6 +645,7 @@ async function runTool(callId, rawName, args) {
   const name = rawName.replace(/^mcp__browser__/, '');
   const summary = toolSummary(name, args);
   const ev = { kind: 'tool', name: name === 'computer' ? args.action : name, summary, label: toolLabel(name, args), status: 'running' };
+  const conv = runConv();
   pushEvent(ev);
   let res;
   try {
@@ -533,7 +656,7 @@ async function runTool(callId, rawName, args) {
   ev.status = res.isError ? 'error' : 'done';
   const firstText = res.content.find((c) => c.type === 'text')?.text;
   if (res.isError || name === 'navigate' || name === 'javascript_tool') ev.detail = (firstText || '').slice(0, 300);
-  updateEvent(state.events.indexOf(ev));
+  if (conv) updateEvent(conv.events.indexOf(ev), conv);
   hostPost({ type: 'tool_result', callId, content: res.content, isError: !!res.isError });
 }
 
@@ -556,6 +679,7 @@ async function execTool(name, a) {
       if (a.url) await requireSite(url, t('permOpenTab'));
       const base = state.agentTabId != null ? await chrome.tabs.get(state.agentTabId).catch(() => null) : null;
       const tab = await chrome.tabs.create({ url, active: true, windowId: base?.windowId });
+      adoptTab(tab.id);
       state.agentTabId = tab.id;
       await addToGroup(tab.id);
       const loaded = a.url ? await waitForLoad(tab.id) : tab;
@@ -781,7 +905,7 @@ async function overlay(tabId, cmd, x = 0, y = 0) {
   } catch {} // protected pages (chrome:// etc.) — skip silently
 }
 function markActive(tabId) {
-  if (!state.busy) return;
+  if (!run) return;
   overlayTabs.add(tabId);
   overlay(tabId, 'active');
 }
