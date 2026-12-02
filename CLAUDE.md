@@ -11,6 +11,9 @@
 - `host/mcp.js` — stdio MCP server exposing the browser tools; relays over a Unix socket to host.js.
 - `host/system-prompt.md` — the agent's instructions (page content is data, confirm risky actions).
 - `remote/remote-mcp.js` — runs on the server; `browser_task` / `browser_status` over the SSH tunnel.
+- Server view (panel → server): `host.js` `onTmux` runs `tmux` over SSH (target `ssh` in `~/.errand/remote.json`,
+  shared ControlMaster socket in `~/.errand`). Session names and keys are whitelisted; text goes in via stdin +
+  bracketed paste. Only the panel can trigger it, never the agent.
 - `install.sh`, `remote-setup.sh`, `uninstall.sh` — macOS + Linux.
 
 ## Rules

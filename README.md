@@ -1,56 +1,64 @@
 # Errand
 
-**Let Claude Code use your real Chrome — from a side panel on your computer, or from Claude Code running on a remote server.**
+**Give Claude Code your real Chrome: from a side panel on your laptop, or from Claude Code running on your server.**
 
 [Türkçe](README.tr.md)
 
-![Errand working in a tab](docs/overlay.png)
+![Claude adding the cheapest oak chair to the cart, with the Errand side panel showing each step](docs/hero.png)
 
-Errand is a Chrome extension plus a small local bridge. You chat with Claude in the browser's side panel and it sees, reads, clicks and types in your tabs. Under the hood it drives the official `claude` CLI on your own computer, so it runs on whatever Claude Code is logged into there.
+Errand is a Chrome extension plus a small local bridge. You give Claude a task in the browser's side panel; it reads the page, clicks, types and reports back, with a visible pointer on the page and a Stop button. Under the hood it runs the official `claude` CLI on your own computer, so it uses whatever Claude Code is already logged in to there.
 
-What sets it apart is **task handoff from a server**: Claude Code running on a server can give tasks to the browser on your laptop. A persistent SSH tunnel connects the two machines and the server gets a `browser_task` tool. Claude on the server says *"open my GitHub notifications and summarize them"*; a full agent inside your browser does the work and the server gets back the answer, the steps taken and a final screenshot. Anthropic's Chrome integration needs Claude Code and Chrome on the same machine, and the request for remote support was closed as not planned ([anthropics/claude-code#15450](https://github.com/anthropics/claude-code/issues/15450)).
-
-Other open-source projects (for example [reliefeai/browser-relay](https://github.com/reliefeai/browser-relay)) let a remote agent drive your Chrome directly with low-level commands. Errand takes a different approach: the agent runs next to the browser, with its own side panel, visible pointer and per-site permissions, and the server delegates whole tasks in plain language.
+What sets it apart is that it also works **from your server**. Claude Code on a remote machine can hand a task to the browser on your laptop, where you're already logged in to everything, and get the answer back. And from the same panel you can watch and message the Claude Code sessions running on that server.
 
 > Not affiliated with or endorsed by Anthropic. Claude is a trademark of Anthropic.
 
-## Features
+## What it does
 
-- **Side panel chat** with streaming replies, model picker (Sonnet / Opus / Haiku), stop button, image paste.
-- **Real input** through the Chrome DevTools Protocol: clicks, typing, keys, scrolling, drag, screenshots, zoom.
-- **Page understanding**: accessibility-style page outline with element refs, natural-language `find`, form filling, page text, console and network logs, JavaScript evaluation.
-- **Visible agent**: an animated pointer moves to each click, the tab glows while the agent works, and an on-page **Stop** button ends the task. None of it shows up in the screenshots the model sees.
-- **Agent tab group**: tabs the agent works in are collected in an orange "Agent" group.
-- **Per-site permissions**: in "Ask" mode Claude asks before acting on a new site (*allow once / always on this site / deny*). When the panel is closed, the request arrives as a Chrome notification.
-- **Remote tasks**: Claude Code on a server can send tasks through an SSH tunnel; they run in their own conversation and show up in the panel.
-- **English and Turkish** UI (follows the browser language).
+### 1. A browser agent in your side panel
 
-<img src="docs/panel.png" alt="Side panel with the steps of a finished task" width="360">
+Open the panel (**⌘⇧E** / **Ctrl+Shift+E**), type a task, watch it happen.
+
+- Real input through the Chrome DevTools Protocol: clicks, typing, keys, scrolling, drag, screenshots, zoom.
+- Reads pages like a person would: page outline with element refs, natural-language `find`, form filling, page text, console and network logs.
+- An animated pointer shows every click and the tab glows while Claude works. None of it shows up in the screenshots Claude sees.
+- Tabs it works in are collected in an orange **Agent** tab group; an on-page **Stop** button ends the task.
+- **Ask** mode (the default) asks before acting on each new site: allow once, always on this site, or deny.
+- Model picker (Sonnet / Opus / Haiku), image paste, English and Turkish UI.
+
+### 2. Your server hands tasks to your browser
+
+Claude Code on your server gets an `errand` tool. It describes the job in plain language; the agent next to your browser does it and returns the answer, the steps it took and a final screenshot.
+
+![Claude Code on a server calls errand; the chair is added to the cart in Chrome on the laptop](docs/handoff.png)
+
+Useful when the server-side agent needs something only your browser can reach: a site you're logged in to, a dashboard behind SSO, a page that blocks datacenter IPs.
+
+Anthropic's Chrome integration needs Claude Code and Chrome on the same machine; the request for remote support was closed as not planned ([anthropics/claude-code#15450](https://github.com/anthropics/claude-code/issues/15450)).
+
+### 3. Talk to your server sessions from the panel
+
+<img src="docs/server-view.png" alt="The panel's server view showing a Claude Code session on the server" width="380" align="right">
+
+The terminal button at the top of the panel lists the tmux sessions on your server. Pick one to see its screen, refreshed every few seconds, and type into it. A multi-line message arrives in Claude Code as one block and is submitted with Enter. **Esc** interrupts Claude mid-task; **Enter** answers a waiting prompt.
+
+So the loop closes both ways: your server can use your browser, and your browser can talk to your server.
+
+Only you can do this, from the panel. The browser agent has no tool for it and web pages can't reach it.
+
+<br clear="right">
 
 ## How it works
 
-```
- Chrome extension ──native messaging──► host/host.js ──spawns──► claude -p (stream-json)
-   ▲  side panel, CDP input,                 ▲                        │
-   │  page scripts, overlay                  │ Unix socket            │ MCP (stdio)
-   └──────────── tool calls / results ───────┴──── host/mcp.js ◄──────┘
+![Architecture: Chrome + Errand, the local bridge and claude on your computer; Claude Code, remote-mcp.js and tmux sessions on your server](docs/how-it-works.png)
 
- Optional, remote:
- server: Claude Code ─► remote/remote-mcp.js ─► 127.0.0.1:47800 ═SSH -R tunnel═► host.js ─► extension
-```
+- The bridge (`host/host.js`) runs Claude Code with **only** the browser tools. Built-in tools (shell, file editing, web fetch) are off, and your own MCP servers and settings are not loaded. The agent can use the browser and nothing else on your machine.
+- Each panel conversation is a normal Claude Code session, stored under `~/.claude/projects/`.
+- Remote tasks come in through an SSH reverse tunnel that listens on `127.0.0.1` on the server only, authenticated with a 256-bit shared secret.
+- The server view reuses the same SSH target, over one shared connection.
 
-- `host.js` runs Claude Code with **only** the browser tools: built-in tools (Bash, file editing, web fetch) are disabled, your MCP servers and settings are not loaded. The agent can use the browser and nothing else on your machine.
-- Each panel conversation is a normal Claude Code session (stored under `~/.claude/projects/`).
-- Remote tasks are authenticated with a 256-bit shared secret; the tunnel only listens on `127.0.0.1` on the server.
+## Quick start
 
-## Requirements
-
-- macOS, or Linux (experimental, not yet tested), with Chrome (or Chromium, Brave, Edge, Arc) 116+
-- Node.js 18+
-- [Claude Code](https://code.claude.com) installed and logged in (`claude` works in a terminal)
-- For remote tasks: SSH key access to the server, and Claude Code + Node on the server
-
-## Install
+### On your computer
 
 ```bash
 git clone https://github.com/serhatopcu/errand.git
@@ -58,32 +66,34 @@ cd errand
 ./install.sh
 ```
 
-Then open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the `extension` folder. The extension ID must be `hppflfijmbcajkpdjimalpcmnijhghhh` (fixed by the key in the manifest; the bridge only accepts this ID).
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Click **Load unpacked** and pick the `extension` folder. The ID must be `hppflfijmbcajkpdjimalpcmnijhghhh`; the bridge only talks to this ID.
+3. Click the toolbar icon or press **⌘⇧E** / **Ctrl+Shift+E**.
 
-Click the toolbar icon or press **⌘⇧E** / **Ctrl+Shift+E** to open the panel.
+Try:
 
-Re-run `./install.sh` if you switch Node versions or move the folder.
+> Find the cheapest oak chair on this page and add it to the cart.
+>
+> Summarize this article in five bullet points.
+>
+> Fill this form with the details from the email in my other tab. Don't submit it.
 
-### Authentication
-
-By default the bridge runs Claude Code with whatever login it has, and removes `ANTHROPIC_API_KEY` from its environment so a stray key doesn't silently switch billing. To use an API key instead, run `./install.sh --use-api-key`.
-
-Errand does not read, copy or proxy any credentials. It starts the official `claude` binary on your machine, the same as you would in a terminal. Make sure your use complies with [Anthropic's terms](https://www.anthropic.com/legal) for the plan you use.
-
-## Remote tasks from a server
+### Connect your server (optional)
 
 ```bash
 ./remote-setup.sh you@your-server        # optional second argument: port (default 47800)
 ```
 
-This:
+This checks the server first (SSH key login, Claude Code, Node, tmux), then:
 1. generates a shared secret in `~/.errand/remote.json`,
 2. copies `remote/remote-mcp.js` and the secret to the server and registers it as the `errand` MCP server in the server's Claude Code (user scope),
 3. installs a persistent reverse tunnel on your computer (`launchd` on macOS, `systemd --user` on Linux).
 
-Then, in Claude Code on the server:
+Restart any Claude Code session that's already open on the server so it picks up the tool. Then, on the server:
 
-> Use errand to open my Hacker News front page and list the top 5 stories with their scores.
+> Use errand to open my GitHub notifications and summarize the unread ones.
+>
+> I'm logged in to our hosting panel in my browser. Use errand to open the billing page and tell me this month's invoice total.
 
 The server gets two tools:
 
@@ -92,16 +102,30 @@ The server gets two tools:
 | `browser_task` | Runs a task in your browser and returns the agent's answer, the steps it took and (by default) a final screenshot. `new_session: true` starts a fresh conversation. |
 | `browser_status` | Checks that the browser is reachable and idle. |
 
-Your computer must be awake with Chrome open; the panel doesn't need to be open.
+Your computer must be awake with Chrome open; the panel doesn't need to be open. Tasks from the server run in their own conversation and show up in the panel marked "From Claude on your server". If a permission is needed while the panel is closed, it arrives as a Chrome notification.
 
-## Security model — read this
+## Requirements
+
+- macOS, or Linux (experimental, not yet tested), with Chrome (or Chromium, Brave, Edge, Arc) 116+
+- Node.js 18+
+- [Claude Code](https://code.claude.com) installed and logged in (`claude` works in a terminal)
+- For the server: SSH key login (no password prompt), Claude Code + Node 18+ on the server, SSH port forwarding allowed there (the default). For the server view: tmux on the server.
+
+### Authentication
+
+By default the bridge runs Claude Code with whatever login it has and removes `ANTHROPIC_API_KEY` from its environment, so a stray key doesn't silently switch billing. To use an API key instead, run `./install.sh --use-api-key`.
+
+Errand does not read, copy or proxy any credentials. It starts the official `claude` binary on your machine, the same as you would in a terminal. Make sure your use complies with [Anthropic's terms](https://www.anthropic.com/legal) for the plan you use.
+
+## Security model: read this
 
 Errand gives an AI agent control of a browser where you are logged in to things. Be deliberate about it.
 
 - **Prompt injection is real.** The agent is told that page content is data, not instructions, and it asks before purchases, deletions, sending messages and similar actions. That reduces risk; it does not remove it. Prefer **Ask** mode and allow sites one by one.
 - **Remote access = browser access.** Anyone who can run commands as your user (or root) on the server can read the secret and send tasks to your browser. Only connect servers you control.
+- **The server view types into live sessions.** A message you send to a Claude Code session there is acted on with whatever permissions that session has.
 - The bridge's data directory (`~/.errand`) is `0700`; the tool socket and the secret live there.
-- Chrome shows a "started debugging this browser" bar while the agent is attached to a tab. That's expected (it's how real clicks and screenshots work).
+- Chrome shows a "started debugging this browser" bar while the agent is attached to a tab. That's expected; it's how real clicks and screenshots work.
 - Browser-internal pages (`chrome://`, the Web Store) are off-limits.
 
 ## Uninstall
@@ -120,15 +144,23 @@ Then remove the extension in `chrome://extensions`.
 | Panel says the bridge isn't installed | Run `./install.sh`, then **Retry**. Is the extension ID `hppflfijmbcajkpdjimalpcmnijhghhh`? |
 | Claude Code exits right away | `~/.errand/host.log`; run `claude` in a terminal once to make sure you're logged in. |
 | Server can't reach the browser | Is the computer awake and Chrome open? `~/.errand/tunnel.log`; on the server: `ss -ltn \| grep 47800`. |
+| Server view says no server is set up | Run `./remote-setup.sh you@your-server` again, then reload the extension. |
 | "Another debugger is attached" | Close DevTools on that tab. |
 
 ## Limitations
 
 - One browser profile at a time can receive remote tasks.
-- Elements inside cross-origin iframes are not in `read_page`; use screenshots and coordinates.
+- The server view types into the active pane of a tmux session; sessions outside tmux can't be reached.
+- Elements inside cross-origin iframes are not in `read_page`; Claude falls back to screenshots and coordinates.
 - Linux support (install paths, `systemd --user` tunnel) has not been tested yet; reports welcome.
 - Windows is not supported yet.
+
+## Feedback
+
+Found a bug or have an idea? [Open an issue](https://github.com/serhatopcu/errand/issues).
 
 ## License
 
 [AGPL-3.0](LICENSE). If you modify Errand and offer it to others over a network, you must share your changes under the same license.
+
+Built by [aientegre](https://aientegre.com).

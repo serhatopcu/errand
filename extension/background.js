@@ -66,13 +66,16 @@ chrome.runtime.onConnect.addListener(async (port) => {
   if (port.name !== 'panel') return;
   await stateReady;
   panels.add(port);
-  port.onDisconnect.addListener(() => panels.delete(port));
-  port.onMessage.addListener((m) => onPanel(m).catch((e) => pushEvent({ kind: 'error', text: e.message })));
+  port.onDisconnect.addListener(() => {
+    panels.delete(port);
+    for (const [id, r] of tmuxRequests) if (r.port === port) tmuxRequests.delete(id);
+  });
+  port.onMessage.addListener((m) => onPanel(m, port).catch((e) => pushEvent({ kind: 'error', text: e.message })));
   connectHost();
   port.postMessage({ op: 'init', events: state.events, busy: state.busy, host: hostInfo(), settings: await getSettings() });
 });
 
-async function onPanel(m) {
+async function onPanel(m, port) {
   switch (m.type) {
     case 'send':
       if (remoteTask) { pushEvent({ kind: 'error', text: t('errRemoteRunning') }); return; }
@@ -94,8 +97,18 @@ async function onPanel(m) {
     case 'retry_host':
       host = null; connectHost();
       return;
+    case 'tmux': {
+      // Server view: the host runs the tmux command over SSH and answers this panel only.
+      const reqId = nextTmuxReq++;
+      hostPost({ type: 'tmux', reqId, op: m.op, session: m.session, text: m.text, key: m.key });
+      if (host) tmuxRequests.set(reqId, { port, id: m.id });
+      else port.postMessage({ op: 'tmux', id: m.id, ok: false, error: hostError });
+      return;
+    }
   }
 }
+const tmuxRequests = new Map(); // host reqId -> { port, id } of the asking panel
+let nextTmuxReq = 1;
 
 // ---------------------------------------------------------------- native host
 let host = null;
@@ -170,6 +183,12 @@ async function onHost(m) {
     case 'remote_task':
       await startRemoteTask(m);
       break;
+    case 'tmux_result': {
+      const r = tmuxRequests.get(m.reqId);
+      tmuxRequests.delete(m.reqId);
+      try { r?.port.postMessage({ op: 'tmux', id: r.id, ok: m.ok, error: m.error, code: m.code, sessions: m.sessions, text: m.text }); } catch {}
+      break;
+    }
   }
 }
 

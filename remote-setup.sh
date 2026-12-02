@@ -4,6 +4,7 @@
 #     systemd --user on Linux), bound to 127.0.0.1 on the server only
 #  2) remote/remote-mcp.js + a shared secret on the server, registered as the
 #     "errand" MCP server in the server's Claude Code (user scope)
+#  3) the side panel's "Server" view can then read and type into the server's tmux sessions
 #
 # Usage: ./remote-setup.sh <ssh-target> [port]     e.g. ./remote-setup.sh me@my-server
 # The ssh target must work non-interactively (key-based auth). Safe to re-run.
@@ -17,14 +18,22 @@ CFG="$DATA/remote.json"
 LABEL="dev.errand.tunnel"
 
 mkdir -p "$DATA"
-if [ ! -f "$CFG" ] || ! grep -q "\"port\": $PORT" "$CFG"; then
+if [ -f "$CFG" ] && grep -q "\"port\": $PORT," "$CFG"; then
+  TOKEN="$(sed -E 's/.*"token": "([^"]+)".*/\1/' "$CFG")"
+else
   TOKEN="$(openssl rand -hex 32)"
-  (umask 077; printf '{ "port": %s, "token": "%s" }\n' "$PORT" "$TOKEN" > "$CFG")
   echo "✓ New shared secret generated"
 fi
-TOKEN="$(sed -E 's/.*"token": "([^"]+)".*/\1/' "$CFG")"
+# "ssh" lets the side panel reach the server's tmux sessions.
+(umask 077; printf '{ "port": %s, "token": "%s", "ssh": "%s" }\n' "$PORT" "$TOKEN" "$TARGET" > "$CFG")
 
 echo "→ Configuring $TARGET"
+# Check the server before changing anything on it.
+CHECK="$(ssh -o BatchMode=yes "$TARGET" 'bash -lc "command -v claude >/dev/null || echo missing:claude; command -v node >/dev/null || echo missing:node; command -v tmux >/dev/null || echo missing:tmux"')" || {
+  echo "ERROR: can't log in to $TARGET without a password. Set up SSH key login first (ssh-copy-id $TARGET)."; exit 1; }
+case "$CHECK" in *missing:claude*) echo "ERROR: Claude Code isn't installed on $TARGET (or not on PATH)."; exit 1 ;; esac
+case "$CHECK" in *missing:node*) echo "ERROR: Node.js 18+ is needed on $TARGET for the errand MCP server."; exit 1 ;; esac
+case "$CHECK" in *missing:tmux*) echo "! tmux isn't installed on $TARGET: tasks will work, the panel's server view won't." ;; esac
 ssh -o BatchMode=yes "$TARGET" 'mkdir -p ~/.errand-remote && chmod 700 ~/.errand-remote'
 scp -q "$DIR/remote/remote-mcp.js" "$TARGET:.errand-remote/remote-mcp.js"
 printf '{ "port": %s, "token": "%s" }\n' "$PORT" "$TOKEN" | ssh -o BatchMode=yes "$TARGET" 'umask 077; cat > ~/.errand-remote.json'

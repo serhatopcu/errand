@@ -3,7 +3,8 @@
 //  - writes the user's messages to a `claude -p` (stream-json) process,
 //  - streams Claude's output back to the extension,
 //  - relays browser tool calls from mcp.js to the extension and returns the results,
-//  - optionally accepts tasks from Claude Code on a remote server (via an SSH tunnel).
+//  - optionally accepts tasks from Claude Code on a remote server (via an SSH tunnel),
+//  - lets the panel read and type into tmux sessions on that server.
 'use strict';
 const { spawn } = require('child_process');
 const fs = require('fs');
@@ -11,13 +12,13 @@ const net = require('net');
 const os = require('os');
 const path = require('path');
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 const DATA_DIR = path.join(os.homedir(), '.errand');
 const WORK_DIR = path.join(DATA_DIR, 'work');
 const LOG_FILE = path.join(DATA_DIR, 'host.log');
 const SOCK_PATH = path.join(DATA_DIR, `bridge-${process.pid}.sock`);
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
-const REMOTE_FILE = path.join(DATA_DIR, 'remote.json'); // { port, token }, written by remote-setup.sh
+const REMOTE_FILE = path.join(DATA_DIR, 'remote.json'); // { port, token, ssh }, written by remote-setup.sh
 
 fs.mkdirSync(WORK_DIR, { recursive: true });
 fs.chmodSync(DATA_DIR, 0o700); // holds the tool socket and the remote token
@@ -129,6 +130,78 @@ function onRemote(socket, msg) {
   const taskId = nextTaskId++;
   remoteTasks.set(taskId, { socket, id: msg.id });
   send({ type: 'remote_task', taskId, text: String(msg.text || ''), newSession: !!msg.newSession, screenshot: !!msg.screenshot });
+}
+
+// --- tmux sessions on the server: the panel reads them and types into them over SSH ---
+const SESSION_RE = /^[A-Za-z0-9_.-]{1,64}$/;
+const TMUX_KEYS = new Set(['Escape', 'Enter']);
+
+function sshTarget() {
+  try { return JSON.parse(fs.readFileSync(REMOTE_FILE, 'utf8')).ssh || null; } catch { return null; }
+}
+
+// Runs a shell command on the server. One shared SSH connection keeps the panel's polling cheap.
+function ssh(cmd, input) {
+  return new Promise((resolve, reject) => {
+    const target = sshTarget();
+    if (!target) return reject(Object.assign(new Error('no ssh target'), { code: 'no_server' }));
+    const p = spawn('ssh', [
+      '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10',
+      '-o', 'ControlMaster=auto', '-o', `ControlPath=${path.join(DATA_DIR, 'ssh-%C')}`, '-o', 'ControlPersist=120',
+      // Non-interactive SSH shells often miss Homebrew / /usr/local paths.
+      target, `PATH="$PATH:/usr/local/bin:/opt/homebrew/bin"; ${cmd}`,
+    ], { stdio: ['pipe', 'pipe', 'pipe'] });
+    let out = '';
+    let err = '';
+    const timer = setTimeout(() => p.kill('SIGKILL'), 20000);
+    p.stdout.on('data', (d) => { out += d; });
+    p.stderr.on('data', (d) => { err += d; });
+    p.on('error', (e) => { clearTimeout(timer); reject(e); });
+    p.on('close', (code) => {
+      clearTimeout(timer);
+      if (code === 0) resolve(out);
+      else reject(new Error(err.trim() || `ssh exit ${code}`));
+    });
+    p.stdin.end(input || '');
+  });
+}
+
+async function onTmux(msg) {
+  const reply = (o) => send({ type: 'tmux_result', reqId: msg.reqId, ...o });
+  try {
+    if (msg.op === 'list') {
+      const out = await ssh("command -v tmux >/dev/null || { echo 'tmux is not installed on the server' >&2; exit 3; }; "
+        + "tmux list-sessions -F '#{session_name}|#{session_attached}|#{pane_current_command}' 2>/dev/null || true");
+      const sessions = out.split('\n').filter(Boolean).map((l) => {
+        const [name, attached, command] = l.split('|');
+        return { name, attached: attached !== '0', command };
+      });
+      return reply({ ok: true, sessions });
+    }
+    if (!SESSION_RE.test(msg.session || '')) return reply({ ok: false, error: 'bad session name' });
+    const target = `=${msg.session}:`; // exact session name, its active pane
+    if (msg.op === 'read') {
+      const out = await ssh(`tmux capture-pane -p -J -t '${target}' -S -200`);
+      return reply({ ok: true, text: out.replace(/\s+$/, '') });
+    }
+    if (msg.op === 'send') {
+      const text = String(msg.text || '');
+      if (!text.trim()) return reply({ ok: false, error: 'empty message' });
+      // Bracketed paste keeps a multi-line message in one piece; Enter then submits it.
+      const buf = `errand-${process.pid}-${Date.now()}`;
+      log('tmux send', { session: msg.session, chars: text.length });
+      await ssh(`tmux load-buffer -b ${buf} - && tmux paste-buffer -p -d -b ${buf} -t '${target}' && sleep 0.4 && tmux send-keys -t '${target}' Enter`, text);
+      return reply({ ok: true });
+    }
+    if (msg.op === 'key') {
+      if (!TMUX_KEYS.has(msg.key)) return reply({ ok: false, error: 'key not allowed' });
+      await ssh(`tmux send-keys -t '${target}' ${msg.key}`);
+      return reply({ ok: true });
+    }
+    reply({ ok: false, error: `unknown op ${msg.op}` });
+  } catch (e) {
+    reply({ ok: false, code: e.code, error: e.message });
+  }
 }
 
 // --- Claude Code process ---
@@ -289,6 +362,9 @@ function onExtension(msg) {
       try { t.socket.write(JSON.stringify({ id: t.id, text: msg.text, isError: !!msg.isError, image: msg.image || null }) + '\n'); } catch {}
       break;
     }
+    case 'tmux':
+      onTmux(msg);
+      break;
     case 'tool_result': {
       const entry = toolSockets.get(msg.callId);
       if (!entry) return;

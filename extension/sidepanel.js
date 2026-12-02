@@ -53,6 +53,10 @@ function onMessage(m) {
     case 'settings':
       settings = m.settings; renderSettings();
       break;
+    case 'tmux':
+      tmuxPending.get(m.id)?.(m);
+      tmuxPending.delete(m.id);
+      break;
   }
 }
 
@@ -299,6 +303,111 @@ function renderAttachments() {
 $('btn-settings').addEventListener('click', () => { $('settings').hidden = !$('settings').hidden; });
 $('set-model').addEventListener('change', (e) => post({ type: 'settings', patch: { model: e.target.value } }));
 $('set-mode').addEventListener('change', (e) => post({ type: 'settings', patch: { mode: e.target.value } }));
+
+// ---------------------------------------------------------------- server view (tmux sessions over SSH)
+const tmuxPending = new Map();
+let tmuxNext = 1;
+function tmux(req) {
+  return new Promise((resolve) => {
+    const id = tmuxNext++;
+    tmuxPending.set(id, resolve);
+    post({ type: 'tmux', id, ...req });
+  });
+}
+const srvInput = $('srv-input');
+let srvSession = '';
+let srvTimer = null;
+let srvReading = false;
+const SRV_LAST = 'errand.srvSession';
+
+function srvNote(text, isError) {
+  const n = $('srv-note');
+  n.hidden = !text;
+  n.textContent = text || '';
+  n.classList.toggle('err', !!isError);
+}
+function srvError(r) { return r.code === 'no_server' ? t('srvNoServer') : t('srvError', r.error || ''); }
+
+async function srvList() {
+  const r = await tmux({ op: 'list' });
+  if (!r.ok) { srvNote(srvError(r), true); return; }
+  const sel = $('srv-session');
+  sel.innerHTML = '';
+  for (const s of r.sessions) {
+    const o = document.createElement('option');
+    o.value = s.name;
+    o.textContent = s.command ? `${s.name} · ${s.command}` : s.name;
+    sel.appendChild(o);
+  }
+  if (!r.sessions.length) { srvNote(t('srvNoSessions')); srvSession = ''; $('srv-screen').textContent = ''; return; }
+  let last = '';
+  try { last = localStorage.getItem(SRV_LAST) || ''; } catch {}
+  const pick = [srvSession, last].find((n) => r.sessions.some((s) => s.name === n)) || r.sessions[0].name;
+  sel.value = pick;
+  srvPick(pick);
+}
+
+function srvPick(name) {
+  srvSession = name;
+  try { localStorage.setItem(SRV_LAST, name); } catch {}
+  srvInput.placeholder = t('srvPlaceholder', name);
+  srvNote('');
+  $('srv-screen').textContent = '';
+  srvRead(true);
+}
+
+async function srvRead(force) {
+  if (!srvSession || srvReading) return;
+  srvReading = true;
+  const name = srvSession;
+  const r = await tmux({ op: 'read', session: name });
+  srvReading = false;
+  if (name !== srvSession) return;
+  if (!r.ok) { srvNote(srvError(r), true); return; }
+  const screen = $('srv-screen');
+  const atBottom = screen.scrollHeight - screen.scrollTop - screen.clientHeight < 40;
+  if (screen.textContent !== r.text) screen.textContent = r.text;
+  if (force || atBottom) screen.scrollTop = screen.scrollHeight;
+}
+
+function srvPoll(on) {
+  clearInterval(srvTimer);
+  srvTimer = on ? setInterval(() => { if (!document.hidden) srvRead(); }, 2500) : null;
+}
+
+function serverView(on) {
+  document.body.classList.toggle('server-on', on);
+  $('server').hidden = !on;
+  $('btn-server').classList.toggle('on', on);
+  srvPoll(on);
+  if (on) { srvList(); srvInput.focus(); } else input.focus();
+}
+
+async function srvSend() {
+  const text = srvInput.value;
+  if (!text.trim() || !srvSession) return;
+  $('srv-send').disabled = true;
+  const r = await tmux({ op: 'send', session: srvSession, text });
+  $('srv-send').disabled = false;
+  if (!r.ok) { srvNote(srvError(r), true); return; }
+  srvInput.value = '';
+  srvNote(t('srvSent', srvSession));
+  setTimeout(() => srvRead(true), 800);
+}
+
+$('btn-server').addEventListener('click', () => serverView($('server').hidden));
+$('srv-session').addEventListener('change', (e) => srvPick(e.target.value));
+$('srv-refresh').addEventListener('click', () => srvList());
+$('srv-composer').addEventListener('submit', (e) => { e.preventDefault(); srvSend(); });
+srvInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); srvSend(); }
+});
+document.querySelectorAll('.srv-key').forEach((b) => b.addEventListener('click', async () => {
+  if (!srvSession) return;
+  const r = await tmux({ op: 'key', session: srvSession, key: b.dataset.key });
+  if (!r.ok) srvNote(srvError(r), true);
+  setTimeout(() => srvRead(true), 600);
+}));
 
 connect();
 input.focus();

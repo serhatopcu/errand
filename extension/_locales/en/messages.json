@@ -262,5 +262,35 @@
   },
   "overlayStop": {
     "message": "Stop"
+  },
+  "serverView": {
+    "message": "Server sessions"
+  },
+  "srvSession": {
+    "message": "tmux session on the server"
+  },
+  "srvRefresh": {
+    "message": "Refresh the session list"
+  },
+  "srvPlaceholder": {
+    "message": "Message to $1…"
+  },
+  "srvSent": {
+    "message": "Sent to $1."
+  },
+  "srvEscHint": {
+    "message": "Press Esc in the session (stops Claude Code mid-task)"
+  },
+  "srvEnterHint": {
+    "message": "Press Enter in the session"
+  },
+  "srvNoServer": {
+    "message": "No server is set up. Run ./remote-setup.sh you@your-server, then reload the extension."
+  },
+  "srvNoSessions": {
+    "message": "No tmux sessions are running on the server."
+  },
+  "srvError": {
+    "message": "Couldn’t reach the server: $1"
   }
 }

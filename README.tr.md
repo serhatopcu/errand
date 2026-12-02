@@ -1,18 +1,64 @@
 # Errand
 
-**Claude Code gerçek Chrome tarayıcını kullansın: bilgisayarındaki yan panelden ya da uzaktaki bir sunucuda çalışan Claude Code'dan.**
+**Claude Code gerçek Chrome tarayıcını kullansın: dizüstündeki yan panelden ya da sunucunda çalışan Claude Code'dan.**
 
 [English](README.md)
 
-Errand bir Chrome eklentisi ve küçük bir yerel köprüden oluşur. Tarayıcının yan panelinde Claude ile konuşursun; Claude sekmelerini görür, okur, tıklar ve yazar. Arka planda kendi bilgisayarındaki resmi `claude` komutunu çalıştırır, yani orada Claude Code hangi hesapla giriş yapmışsa onunla çalışır.
+![Claude en ucuz meşe sandalyeyi sepete ekliyor; Errand yan paneli her adımı gösteriyor](docs/hero.png)
 
-Farkı **sunucudan görev devri**: sunucuda çalışan Claude Code, dizüstü bilgisayarındaki tarayıcıya görev verebilir. İki makine kalıcı bir SSH tüneliyle bağlanır ve sunucuya `browser_task` aracı eklenir. Sunucudaki Claude *"GitHub bildirimlerimi aç ve özetle"* der, tarayıcının yanında çalışan tam bir ajan işi yapar; cevap, atılan adımlar ve son ekran görüntüsü sunucuya döner. Anthropic'in Chrome entegrasyonu, Claude Code ile Chrome'un aynı makinede olmasını gerektirir. Uzaktan destek talebi de "planlanmıyor" diye kapatıldı: [anthropics/claude-code#15450](https://github.com/anthropics/claude-code/issues/15450).
+Errand bir Chrome eklentisi ve küçük bir yerel köprüden oluşur. Tarayıcının yan panelinden Claude'a bir iş verirsin; sayfayı okur, tıklar, yazar ve sonucu söyler. Bunu yaparken sayfada görünür bir imleç ve bir Durdur düğmesi vardır. Arka planda kendi bilgisayarındaki resmi `claude` komutunu çalıştırır, yani orada Claude Code hangi hesapla giriş yapmışsa onunla çalışır.
 
-Başka açık kaynak projeler de var. Örneğin [reliefeai/browser-relay](https://github.com/reliefeai/browser-relay), uzaktaki ajanın Chrome'u alt seviye komutlarla doğrudan yönetmesini sağlıyor. Errand'ın yaklaşımı farklı: ajan tarayıcının yanında çalışır; kendi yan paneli, görünür imleci ve site izinleri vardır. Sunucu ona işin tamamını doğal dille devreder.
+Farkı, **sunucundan da** çalışması. Uzaktaki bir makinedeki Claude Code, her yere giriş yapmış olduğun dizüstündeki tarayıcına iş verebilir ve sonucu geri alır. Aynı panelden o sunucuda çalışan Claude Code oturumlarını izleyip onlara yazabilirsin.
 
 > Anthropic ile bağlantılı değildir, Anthropic tarafından onaylanmamıştır. Claude, Anthropic'in ticari markasıdır.
 
-## Kurulum
+## Ne yapar
+
+### 1. Yan panelde tarayıcı ajanı
+
+Paneli aç (**⌘⇧E** / **Ctrl+Shift+E**), işi yaz, olmasını izle.
+
+- Gerçek tıklama, yazma, tuş, kaydırma, sürükleme, ekran görüntüsü.
+- Sayfayı bir insan gibi okur: öğe haritası, doğal dille arama, form doldurma, sayfa metni, konsol ve ağ kayıtları.
+- Her tıklamada imleç oraya gider, Claude çalışırken sekme parlar. Bunlar Claude'un gördüğü ekran görüntülerine girmez.
+- Çalıştığı sekmeler turuncu **Agent** sekme grubunda toplanır; sayfadaki **Durdur** düğmesi işi bitirir.
+- **Sor** kipi (varsayılan) her yeni sitede izin ister: bir kez, bu sitede her zaman ya da reddet.
+- Model seçimi (Sonnet / Opus / Haiku), görsel yapıştırma, Türkçe ve İngilizce arayüz.
+
+### 2. Sunucun tarayıcına iş verir
+
+Sunucundaki Claude Code'a `errand` aracı eklenir. İşi düz cümleyle anlatır; tarayıcının yanındaki ajan işi yapar ve cevabı, attığı adımları ve son ekran görüntüsünü geri gönderir.
+
+![Sunucudaki Claude Code errand'ı çağırıyor; dizüstündeki Chrome'da sandalye sepete ekleniyor](docs/handoff.png)
+
+Sunucudaki ajanın yalnızca senin tarayıcının ulaşabildiği bir şeye ihtiyacı olduğunda işe yarar: giriş yaptığın bir site, şirket girişi arkasındaki bir panel, sunucu IP'lerini engelleyen bir sayfa.
+
+Anthropic'in Chrome entegrasyonu Claude Code ile Chrome'un aynı makinede olmasını gerektirir; uzaktan kullanım isteği "planlanmıyor" diye kapatıldı ([anthropics/claude-code#15450](https://github.com/anthropics/claude-code/issues/15450)).
+
+### 3. Panelden sunucu oturumlarına yaz
+
+<img src="docs/server-view.png" alt="Panelin sunucu görünümü, sunucudaki bir Claude Code oturumunu gösteriyor" width="380" align="right">
+
+Panelin üstündeki terminal düğmesi sunucundaki tmux oturumlarını listeler. Birini seçince ekranını birkaç saniyede bir yenilenerek görürsün ve ona yazabilirsin. Çok satırlı mesaj Claude Code'a tek parça gider ve Enter'la gönderilir. **Esc** Claude'u işin ortasında durdurur, **Enter** bekleyen bir soruyu cevaplar.
+
+Böylece döngü iki yönlü kapanır: sunucun tarayıcını kullanır, tarayıcın da sunucunla konuşur.
+
+Bunu yalnızca sen panelden yapabilirsin. Tarayıcı ajanının bunun için aracı yoktur, web sayfaları da erişemez.
+
+<br clear="right">
+
+## Nasıl çalışır
+
+![Mimari: bilgisayarında Chrome + Errand, yerel köprü ve claude; sunucunda Claude Code, remote-mcp.js ve tmux oturumları](docs/how-it-works.png)
+
+- Köprü (`host/host.js`) Claude Code'u **yalnızca** tarayıcı araçlarıyla çalıştırır. Kabuk, dosya düzenleme gibi araçlar kapalıdır; kendi MCP sunucuların ve ayarların yüklenmez. Ajan bilgisayarında tarayıcı dışında hiçbir şeye dokunamaz.
+- Her panel sohbeti normal bir Claude Code oturumudur ve `~/.claude/projects/` altında durur.
+- Sunucudan gelen görevler, sunucuda yalnızca `127.0.0.1`'i dinleyen bir SSH tüneliyle ve 256 bitlik ortak bir şifreyle gelir.
+- Sunucu görünümü aynı SSH bağlantısını kullanır.
+
+## Hızlı başlangıç
+
+### Bilgisayarında
 
 ```bash
 git clone https://github.com/serhatopcu/errand.git
@@ -21,37 +67,70 @@ cd errand
 ```
 
 1. `chrome://extensions` adresini aç ve **Geliştirici modu**nu aç.
-2. **Paketlenmemiş öğe yükle**'ye bas ve `extension` klasörünü seç. Eklenti kimliği `hppflfijmbcajkpdjimalpcmnijhghhh` olmalı.
+2. **Paketlenmemiş öğe yükle**'ye bas ve `extension` klasörünü seç. Eklenti kimliği `hppflfijmbcajkpdjimalpcmnijhghhh` olmalı; köprü yalnızca bu kimlikle konuşur.
 3. Simgeye tıkla ya da **⌘⇧E** / **Ctrl+Shift+E** tuşlarına bas.
 
-Gereksinimler:
-- macOS ya da Linux (Linux deneysel, henüz test edilmedi)
-- Chrome 116+
-- Node 18+
-- Giriş yapılmış Claude Code
+Şunları dene:
 
-Varsayılan olarak köprü, Claude Code'un mevcut girişini kullanır ve ortamdaki `ANTHROPIC_API_KEY`'i yok sayar. API anahtarı kullanmak için: `./install.sh --use-api-key`. Kullanımının, kullandığın plan için [Anthropic koşullarına](https://www.anthropic.com/legal) uygun olduğundan emin ol.
+> Bu sayfadaki en ucuz meşe sandalyeyi bul ve sepete ekle.
+>
+> Bu yazıyı beş maddede özetle.
+>
+> Diğer sekmedeki e-postadaki bilgilerle bu formu doldur. Gönderme.
 
-## Sunucudan görev vermek
+### Sunucunu bağla (isteğe bağlı)
 
 ```bash
-./remote-setup.sh sen@sunucun
+./remote-setup.sh sen@sunucun        # isteğe bağlı ikinci değer: port (varsayılan 47800)
 ```
 
-Sonra sunucudaki Claude Code'a örneğin şunu de: *"errand ile Trendyol siparişlerim sayfasını aç, son 5 siparişi listele."* Bilgisayarın uyanık ve Chrome açık olmalı; panelin açık olması gerekmez.
+Önce sunucuyu kontrol eder (şifresiz SSH girişi, Claude Code, Node, tmux), sonra:
+1. `~/.errand/remote.json` içinde ortak bir şifre üretir,
+2. `remote/remote-mcp.js` dosyasını ve şifreyi sunucuya kopyalar, sunucudaki Claude Code'a `errand` aracı olarak ekler,
+3. bilgisayarına kalıcı bir SSH tüneli kurar (macOS'ta `launchd`, Linux'ta `systemd --user`).
+
+Sunucuda açık olan Claude Code oturumlarını yeniden başlat ki aracı görsünler. Sonra sunucuda örneğin:
+
+> errand ile GitHub bildirimlerimi aç, okunmamışları özetle.
+>
+> Tarayıcımda hosting panelimize giriş yaptım. errand ile fatura sayfasını aç, bu ayın fatura toplamını söyle.
+
+Bilgisayarın uyanık ve Chrome açık olmalı; panelin açık olması gerekmez. Sunucudan gelen görevler ayrı bir sohbette yürür ve panelde "Sunucudaki Claude'dan" etiketiyle görünür. Panel kapalıyken izin gerekirse Chrome bildirimi olarak gelir.
+
+## Gereksinimler
+
+- macOS ya da Linux (deneysel, henüz test edilmedi); Chrome (ya da Chromium, Brave, Edge, Arc) 116+
+- Node.js 18+
+- Kurulu ve giriş yapılmış [Claude Code](https://code.claude.com) (terminalde `claude` çalışıyor olmalı)
+- Sunucu için: şifresiz SSH anahtarıyla giriş, sunucuda Claude Code + Node 18+, SSH port yönlendirmenin açık olması (varsayılan). Sunucu görünümü için sunucuda tmux.
+
+Varsayılan olarak köprü, Claude Code'un mevcut girişini kullanır ve ortamdaki `ANTHROPIC_API_KEY`'i yok sayar. API anahtarı kullanmak için: `./install.sh --use-api-key`. Errand hiçbir giriş bilgisini okumaz, kopyalamaz ya da başka yere iletmez. Kullanımının, kullandığın plan için [Anthropic koşullarına](https://www.anthropic.com/legal) uygun olduğundan emin ol.
 
 ## Güvenlik
 
-- **Ajanın yetkisi:** Ajan, giriş yapılmış hesaplarının olduğu bir tarayıcıyı kullanır. Sayfadaki metinleri talimat değil veri sayar. Ödeme, silme, mesaj gönderme gibi işlerden önce sorar. Yine de **"Her yeni sitede sor"** kipini kullanman önerilir.
+- **Ajanın yetkisi:** Ajan, giriş yapılmış hesaplarının olduğu bir tarayıcıyı kullanır. Sayfadaki metinleri talimat değil veri sayar. Ödeme, silme, mesaj gönderme gibi işlerden önce sorar. Bu riski azaltır ama sıfırlamaz; **Sor** kipini kullan ve siteleri tek tek onayla.
 - **Sunucu erişimi:** Sunucuda senin kullanıcın ya da root olarak komut çalıştırabilen herkes tarayıcına görev verebilir. Yalnızca kendi kontrolündeki sunucuları bağla.
-- **Hata ayıklama uyarısı:** Ajan bir sekmeye bağlıyken Chrome üstte "hata ayıklama" çubuğu gösterir. Bu normaldir.
+- **Sunucu oturumları:** Panelden bir Claude Code oturumuna gönderdiğin mesaj, o oturumun izinleriyle yürütülür.
+- **Hata ayıklama çubuğu:** Ajan bir sekmeye bağlıyken Chrome üstte "hata ayıklama" çubuğu gösterir. Bu normaldir; gerçek tıklama ve ekran görüntüsü bu yolla yapılır.
+- `chrome://` sayfaları ve eklenti mağazası ajana kapalıdır.
 
 ## Kaldırma
 
-`./uninstall.sh` (ya da sunucu kurulumunu da kaldırmak için `./uninstall.sh sen@sunucun`). Ardından eklentiyi `chrome://extensions` sayfasından kaldır.
+```bash
+./uninstall.sh                 # yerel köprü + tünel
+./uninstall.sh sen@sunucun     # sunucu kurulumunu da kaldırır
+```
 
-Ayrıntılar ve sorun giderme için [README.md](README.md).
+Ardından eklentiyi `chrome://extensions` sayfasından kaldır.
+
+Sorun giderme ve sınırlar için [README.md](README.md).
+
+## Geri bildirim
+
+Hata buldun ya da bir fikrin mi var? [Issue aç](https://github.com/serhatopcu/errand/issues).
 
 ## Lisans
 
 [AGPL-3.0](LICENSE)
+
+[aientegre](https://aientegre.com) tarafından geliştirildi.

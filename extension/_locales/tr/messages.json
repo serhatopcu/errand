@@ -262,5 +262,35 @@
   },
   "overlayStop": {
     "message": "Durdur"
+  },
+  "serverView": {
+    "message": "Sunucu oturumları"
+  },
+  "srvSession": {
+    "message": "Sunucudaki tmux oturumu"
+  },
+  "srvRefresh": {
+    "message": "Oturum listesini yenile"
+  },
+  "srvPlaceholder": {
+    "message": "$1 oturumuna mesaj…"
+  },
+  "srvSent": {
+    "message": "$1 oturumuna gönderildi."
+  },
+  "srvEscHint": {
+    "message": "Oturumda Esc tuşuna bas (Claude Code’u işin ortasında durdurur)"
+  },
+  "srvEnterHint": {
+    "message": "Oturumda Enter tuşuna bas"
+  },
+  "srvNoServer": {
+    "message": "Sunucu kurulmamış. ./remote-setup.sh sen@sunucun komutunu çalıştır, sonra eklentiyi yeniden yükle."
+  },
+  "srvNoSessions": {
+    "message": "Sunucuda açık tmux oturumu yok."
+  },
+  "srvError": {
+    "message": "Sunucuya ulaşılamadı: $1"
   }
 }
