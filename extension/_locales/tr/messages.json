@@ -282,7 +282,7 @@
     "message": "Oturumda Esc tuşuna bas (Claude Code’u işin ortasında durdurur)"
   },
   "srvEnterHint": {
-    "message": "Oturumda Enter tuşuna bas"
+    "message": "Oturumda Enter tuşuna bas (seçili seçeneği onaylar)"
   },
   "srvNoServer": {
     "message": "Sunucu kurulmamış. ./remote-setup.sh sen@sunucun komutunu çalıştır, sonra eklentiyi yeniden yükle."
@@ -292,5 +292,11 @@
   },
   "srvError": {
     "message": "Sunucuya ulaşılamadı: $1"
+  },
+  "srvSpaceHint": {
+    "message": "Boşluk tuşuna bas (çoklu seçimli sorularda seçeneği işaretler)"
+  },
+  "srvDigitHint": {
+    "message": "Claude Code menüsünde bir seçeneği seçmek için yalnızca numarasını (1–9) yazıp gönderin."
   }
 }

@@ -351,18 +351,21 @@ function srvPick(name) {
   srvSession = name;
   try { localStorage.setItem(SRV_LAST, name); } catch {}
   srvInput.placeholder = t('srvPlaceholder', name);
+  srvInput.title = t('srvDigitHint');
   srvNote('');
   $('srv-screen').textContent = '';
   srvRead(true);
 }
 
+let srvAgain = false;
 async function srvRead(force) {
-  if (!srvSession || srvReading) return;
+  if (!srvSession) return;
+  if (srvReading) { srvAgain = true; return; } // read again once the current one is back
   srvReading = true;
   const name = srvSession;
   const r = await tmux({ op: 'read', session: name });
   srvReading = false;
-  if (name !== srvSession) return;
+  if (srvAgain || name !== srvSession) { srvAgain = false; return srvRead(true); }
   if (!r.ok) { srvNote(srvError(r), true); return; }
   const screen = $('srv-screen');
   const atBottom = screen.scrollHeight - screen.scrollTop - screen.clientHeight < 40;
@@ -383,9 +386,18 @@ function serverView(on) {
   if (on) { srvList(); srvInput.focus(); } else input.focus();
 }
 
+async function srvKey(key) {
+  if (!srvSession) return;
+  const r = await tmux({ op: 'key', session: srvSession, key });
+  if (!r.ok) srvNote(srvError(r), true);
+  setTimeout(() => srvRead(true), 400);
+}
+
 async function srvSend() {
   const text = srvInput.value;
   if (!text.trim() || !srvSession) return;
+  // A lone digit answers a menu ("1. …", "2. …"): press the key instead of pasting text + Enter.
+  if (/^\s*[1-9]\s*$/.test(text)) { srvInput.value = ''; return srvKey(text.trim()); }
   $('srv-send').disabled = true;
   const r = await tmux({ op: 'send', session: srvSession, text });
   $('srv-send').disabled = false;
@@ -402,12 +414,7 @@ $('srv-composer').addEventListener('submit', (e) => { e.preventDefault(); srvSen
 srvInput.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); srvSend(); }
 });
-document.querySelectorAll('.srv-key').forEach((b) => b.addEventListener('click', async () => {
-  if (!srvSession) return;
-  const r = await tmux({ op: 'key', session: srvSession, key: b.dataset.key });
-  if (!r.ok) srvNote(srvError(r), true);
-  setTimeout(() => srvRead(true), 600);
-}));
+document.querySelectorAll('.srv-key').forEach((b) => b.addEventListener('click', () => srvKey(b.dataset.key)));
 
 connect();
 input.focus();

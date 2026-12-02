@@ -134,7 +134,8 @@ function onRemote(socket, msg) {
 
 // --- tmux sessions on the server: the panel reads them and types into them over SSH ---
 const SESSION_RE = /^[A-Za-z0-9_.-]{1,64}$/;
-const TMUX_KEYS = new Set(['Escape', 'Enter']);
+// Keys the panel may press: enough to answer Claude Code's menus (arrows, Tab, Space, option numbers).
+const TMUX_KEYS = new Set(['Escape', 'Enter', 'Up', 'Down', 'Left', 'Right', 'Tab', 'BTab', 'Space', '1', '2', '3', '4', '5', '6', '7', '8', '9']);
 
 function sshTarget() {
   try { return JSON.parse(fs.readFileSync(REMOTE_FILE, 'utf8')).ssh || null; } catch { return null; }

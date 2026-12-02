@@ -282,7 +282,7 @@
     "message": "Press Esc in the session (stops Claude Code mid-task)"
   },
   "srvEnterHint": {
-    "message": "Press Enter in the session"
+    "message": "Press Enter in the session (confirms the highlighted option)"
   },
   "srvNoServer": {
     "message": "No server is set up. Run ./remote-setup.sh you@your-server, then reload the extension."
@@ -292,5 +292,11 @@
   },
   "srvError": {
     "message": "Couldn’t reach the server: $1"
+  },
+  "srvSpaceHint": {
+    "message": "Press Space (ticks an option in multi-choice questions)"
+  },
+  "srvDigitHint": {
+    "message": "Type a single number (1–9) to pick that option in a Claude Code menu."
   }
 }
