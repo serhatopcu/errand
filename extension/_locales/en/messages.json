@@ -1,5 +1,8 @@
 {
   "extName": {
+    "message": "Errand – AI browser agent for Claude Code"
+  },
+  "extShortName": {
     "message": "Errand"
   },
   "extDescription": {
