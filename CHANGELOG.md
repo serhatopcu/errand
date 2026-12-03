@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0 · 2026-12-03
+- Files on your computer: Claude can list, read and save files and upload a file to a web form.
+- By default only in `~/Documents/Errand` and with your approval each time. Settings → Files: choose the folders, and "Ask every time", "Don't ask in these folders" or "Off". Outside the folders and before any upload it always asks. No shell access.
+
 ## 1.4.1 · 2026-12-03
 - Store listing and README say it plainly: Errand runs on your Claude subscription through Claude Code; no API key needed.
 

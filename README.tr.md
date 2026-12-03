@@ -27,6 +27,7 @@ Paneli aç (**⌘⇧E** / **Ctrl+Shift+E**), işi yaz, olmasını izle.
 - **Sor** kipi (varsayılan) her yeni sitede izin ister: bir kez, bu sitede her zaman ya da reddet.
 - Varsayılan olarak **her sekmede ayrı sohbet**; istersen tüm sekmelerde tek sohbet (Ayarlar → Sohbetler). Ajanın görev sırasında açtığı sekme o görevin sohbetinde kalır.
 - **Sohbet geçmişi**: eski bir sohbeti açıp kaldığın yerden devam edersin; Claude öncesini hatırlar. Geçmiş yalnızca senin bilgisayarında saklanır.
+- **Bilgisayardaki dosyalar**: bir tabloyu ya da özeti dosyaya kaydeder, bir belgedeki bilgilerle form doldurur, bir dosyayı web formuna yükler. Varsayılan olarak yalnızca `~/Documents/Errand` içinde ve her seferinde onayınla; ayarlardan klasörleri ve sorup sormayacağını seçersin. Bu klasörlerin dışı ve bir siteye dosya yüklemek her zaman onay ister. Komut çalıştırma yetkisi yok.
 - Model seçimi (Sonnet / Opus / Haiku), görsel yapıştırma, Türkçe ve İngilizce arayüz.
 
 ### 2. Sunucun tarayıcına iş verir
@@ -148,6 +149,7 @@ Varsayılan olarak köprü, Claude Code'un mevcut girişini kullanır ve ortamda
 - **Ajanın yetkisi:** Ajan, giriş yapılmış hesaplarının olduğu bir tarayıcıyı kullanır. Sayfadaki metinleri talimat değil veri sayar. Ödeme, silme, mesaj gönderme gibi işlerden önce sorar. Bu riski azaltır ama sıfırlamaz; **Sor** kipini kullan ve siteleri tek tek onayla.
 - **Sunucu erişimi:** Sunucuda senin kullanıcın ya da root olarak komut çalıştırabilen herkes tarayıcına görev verebilir. Yalnızca kendi kontrolündeki sunucuları bağla.
 - **Sunucu oturumları gelen mesajı yürütür:** Bir Claude Code oturumuna giden mesaj (senin yazdığın ya da onayınla Claude'un gönderdiği) o oturumun izinleriyle yürütülür. Gönder'e basmadan önce onay kartındaki metni oku; bir web sayfası Claude'a bir şey gönderttirmeye çalışabilir.
+- **Dosyalar:** Claude'un okuduğu dosya içerikleri, sayfa içeriği gibi senin Claude Code'una gider. İzinli klasörleri dar tut; bir yüklemeye izin vermeden önce kartı oku, bir web sayfası Claude'a bir şey yükletmeye çalışabilir.
 - **Sohbet geçmişi bilgisayarında kalır:** Eski sohbetler (ajanın okuduğu sayfa metinleri dahil) eklentinin yerel deposunda, en fazla 100 sohbet olarak saklanır. Geçmiş ekranından tek tek ya da hepsini silebilirsin.
 - **Hata ayıklama çubuğu:** Ajan bir sekmeye bağlıyken Chrome üstte "hata ayıklama" çubuğu gösterir. Bu normaldir; gerçek tıklama ve ekran görüntüsü bu yolla yapılır.
 - `chrome://` sayfaları ve eklenti mağazası ajana kapalıdır.

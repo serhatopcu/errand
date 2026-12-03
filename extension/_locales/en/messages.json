@@ -433,5 +433,71 @@
   },
   "rel_1_4_1": {
     "message": "Store listing: Errand runs on your Claude subscription, no API key needed"
+  },
+  "filePermList": {
+    "message": "List the folder $1?"
+  },
+  "filePermRead": {
+    "message": "Read the file $1?"
+  },
+  "filePermWrite": {
+    "message": "Save the file $1?"
+  },
+  "filePermUpload": {
+    "message": "Upload $1 to $2?"
+  },
+  "filePermInside": {
+    "message": "Inside the folders you allowed in Settings."
+  },
+  "filePermOutside": {
+    "message": "Outside the folders you allowed in Settings."
+  },
+  "filePermAllow": {
+    "message": "Allow"
+  },
+  "filePermChat": {
+    "message": "Allow in this chat"
+  },
+  "permUpload": {
+    "message": "Upload a file"
+  },
+  "toolFilesList": {
+    "message": "Listing files"
+  },
+  "toolFileRead": {
+    "message": "Reading file"
+  },
+  "toolFileWrite": {
+    "message": "Saving file"
+  },
+  "toolUpload": {
+    "message": "Uploading file"
+  },
+  "fileAccess": {
+    "message": "Files on this computer"
+  },
+  "filesAsk": {
+    "message": "Ask every time"
+  },
+  "filesAuto": {
+    "message": "Don’t ask in these folders"
+  },
+  "filesOff": {
+    "message": "Off"
+  },
+  "filesHint": {
+    "message": "Claude can use the folders below. Outside them, and before uploading any file to a website, it always asks."
+  },
+  "folderPlaceholder": {
+    "message": "Add a folder, e.g. ~/Desktop/Invoices"
+  },
+  "add": {
+    "message": "Add"
+  },
+  "folderInvalid": {
+    "message": "Enter a full folder path, starting with / or ~"
+  },
+  "rel_1_5_0": {
+    "message": "Files on your computer: Claude can list, read and save files and upload them to web forms\nBy default only in ~/Documents/Errand and with your approval each time; you choose the folders and whether it asks"
   }
 }

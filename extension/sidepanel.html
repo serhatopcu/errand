@@ -49,6 +49,22 @@
         <option value="shared" data-i18n="scopeShared"></option>
       </select>
     </label>
+    <div class="files-set">
+      <label class="row">
+        <span data-i18n="fileAccess"></span>
+        <select id="set-files">
+          <option value="ask" data-i18n="filesAsk"></option>
+          <option value="auto" data-i18n="filesAuto"></option>
+          <option value="off" data-i18n="filesOff"></option>
+        </select>
+      </label>
+      <p class="hint" data-i18n="filesHint"></p>
+      <ul id="folder-list"></ul>
+      <form id="folder-add" class="folder-add">
+        <input id="folder-input" data-i18n-placeholder="folderPlaceholder" autocomplete="off">
+        <button type="submit" data-i18n="add"></button>
+      </form>
+    </div>
     <label class="row check">
       <span><span data-i18n="serverAccess"></span><span class="hint block" data-i18n="serverAccessHint"></span></span>
       <input type="checkbox" id="set-server">

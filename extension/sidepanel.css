@@ -122,6 +122,13 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .settings .row.check { align-items: flex-start; }
 .settings .row.check input { margin-top: 3px; accent-color: var(--accent); }
 .hint.block { display: block; }
+.files-set { display: grid; gap: 6px; }
+#folder-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+#folder-list li { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-family: ui-monospace, Menlo, monospace; }
+#folder-list li button { background: none; border: 0; color: var(--danger); font-size: 12px; font-family: inherit; }
+.folder-add { display: flex; gap: 6px; }
+.folder-add input { flex: 1; min-width: 0; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 4px 8px; font: 13px ui-monospace, Menlo, monospace; }
+.folder-add button { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; font-size: 13px; }
 .perm .btns button { border-radius: 8px; padding: 4px 10px; border: 1px solid var(--border); background: var(--bg); }
 .perm .btns .primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
 .perm.resolved { border-color: var(--border); opacity: .8; }

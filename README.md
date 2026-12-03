@@ -27,6 +27,7 @@ Open the panel (**⌘⇧E** / **Ctrl+Shift+E**), type a task, watch it happen.
 - **Ask** mode (the default) asks before acting on each new site: allow once, always on this site, or deny.
 - **A separate chat for each tab** by default, or one chat for all tabs (Settings → Conversations). A tab the agent opens during a task stays in that task's chat.
 - **Chat history**: reopen any past conversation and carry on; Claude remembers it (each chat is a resumable Claude Code session). Stored only on your computer.
+- **Files on your computer**: save a table or a summary to a file, fill a form from a document, upload a file to a web form. By default only in `~/Documents/Errand` and with your approval every time; in Settings you choose the folders and whether it asks. Outside those folders, and before any upload to a website, it always asks. No shell access.
 - Model picker (Sonnet / Opus / Haiku), image paste, English and Turkish UI.
 
 ### 2. Your server hands tasks to your browser
@@ -161,6 +162,7 @@ Errand gives an AI agent control of a browser where you are logged in to things.
 - **Prompt injection is real.** The agent is told that page content is data, not instructions, and it asks before purchases, deletions, sending messages and similar actions. That reduces risk; it does not remove it. Prefer **Ask** mode and allow sites one by one.
 - **Remote access = browser access.** Anyone who can run commands as your user (or root) on the server can read the secret and send tasks to your browser. Only connect servers you control.
 - **Server sessions run what they receive.** A message sent to a Claude Code session there, by you or by Claude after your approval, is acted on with whatever permissions that session has. Read the text on the approval card before you press Send; a web page could try to get Claude to send something.
+- **Files.** File contents Claude reads go to your Claude Code, like page content. Keep the allowed folders narrow, and read the approval card before you allow an upload: a web page could try to get Claude to upload something.
 - **Chat history stays on your computer.** Past conversations (including page text the agent read) are kept in the extension's local storage, up to 100 conversations. Delete one, or all, from the history view. Claude Code also keeps its own session files under `~/.claude/projects/`.
 - The bridge's data directory (`~/.errand`) is `0700`; the tool socket and the secret live there.
 - Chrome shows a "started debugging this browser" bar while the agent is attached to a tab. That's expected; it's how real clicks and screenshots work.

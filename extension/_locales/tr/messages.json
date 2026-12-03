@@ -433,5 +433,71 @@
   },
   "rel_1_4_1": {
     "message": "Mağaza metni: Errand Claude aboneliğinizle çalışır, API anahtarı gerekmez"
+  },
+  "filePermList": {
+    "message": "$1 klasörü listelensin mi?"
+  },
+  "filePermRead": {
+    "message": "$1 dosyası okunsun mu?"
+  },
+  "filePermWrite": {
+    "message": "$1 dosyası kaydedilsin mi?"
+  },
+  "filePermUpload": {
+    "message": "$1, $2 sitesine yüklensin mi?"
+  },
+  "filePermInside": {
+    "message": "Ayarlarda izin verdiğiniz klasörlerin içinde."
+  },
+  "filePermOutside": {
+    "message": "Ayarlarda izin verdiğiniz klasörlerin dışında."
+  },
+  "filePermAllow": {
+    "message": "İzin ver"
+  },
+  "filePermChat": {
+    "message": "Bu sohbette izin ver"
+  },
+  "permUpload": {
+    "message": "Dosya yüklemek"
+  },
+  "toolFilesList": {
+    "message": "Dosyalar listeleniyor"
+  },
+  "toolFileRead": {
+    "message": "Dosya okunuyor"
+  },
+  "toolFileWrite": {
+    "message": "Dosya kaydediliyor"
+  },
+  "toolUpload": {
+    "message": "Dosya yükleniyor"
+  },
+  "fileAccess": {
+    "message": "Bilgisayardaki dosyalar"
+  },
+  "filesAsk": {
+    "message": "Her seferinde sor"
+  },
+  "filesAuto": {
+    "message": "Bu klasörlerde sorma"
+  },
+  "filesOff": {
+    "message": "Kapalı"
+  },
+  "filesHint": {
+    "message": "Claude aşağıdaki klasörleri kullanabilir. Bunların dışındaki her dosya için ve bir siteye dosya yüklemeden önce her zaman sorar."
+  },
+  "folderPlaceholder": {
+    "message": "Klasör ekle, ör. ~/Desktop/Faturalar"
+  },
+  "add": {
+    "message": "Ekle"
+  },
+  "folderInvalid": {
+    "message": "/ ya da ~ ile başlayan tam bir klasör yolu yazın"
+  },
+  "rel_1_5_0": {
+    "message": "Bilgisayardaki dosyalar: Claude dosyaları listeler, okur, kaydeder ve web formlarına yükler\nVarsayılan olarak yalnızca ~/Documents/Errand içinde ve her seferinde onayınızla; klasörleri ve sorup sormayacağını siz seçersiniz"
   }
 }

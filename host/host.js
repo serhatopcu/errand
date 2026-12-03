@@ -12,7 +12,7 @@ const net = require('net');
 const os = require('os');
 const path = require('path');
 
-const VERSION = '1.4.1';
+const VERSION = '1.5.0';
 const DATA_DIR = path.join(os.homedir(), '.errand');
 const WORK_DIR = path.join(DATA_DIR, 'work');
 const LOG_FILE = path.join(DATA_DIR, 'host.log');
@@ -205,6 +205,73 @@ async function onTmux(msg) {
   }
 }
 
+// --- files on this computer: the extension decides (settings + the user's approval), the host does the work ---
+const IMAGE_TYPES = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp' };
+const MAX_TEXT = 300_000;
+const MAX_IMAGE = 5_000_000;
+
+function expandHome(p) { return p === '~' ? os.homedir() : p.startsWith('~/') ? path.join(os.homedir(), p.slice(2)) : p; }
+// Real path of p, following symlinks; for a path that doesn't exist yet, of its nearest existing parent.
+function realOf(p) {
+  let cur = p;
+  const rest = [];
+  for (;;) {
+    try { return path.join(fs.realpathSync(cur), ...rest.reverse()); } catch {}
+    const up = path.dirname(cur);
+    if (up === cur) return p;
+    rest.push(path.basename(cur));
+    cur = up;
+  }
+}
+function fsStat(raw, folders) {
+  const roots = (folders || []).map((f) => path.resolve(expandHome(f)));
+  const p = path.resolve(roots[0] || os.homedir(), expandHome(String(raw || roots[0] || '~')));
+  const real = realOf(p);
+  const realRoots = roots.map(realOf);
+  const folder = realRoots.find((r) => real === r || real.startsWith(r + path.sep)) || null;
+  let st = null;
+  try { st = fs.statSync(real); } catch {}
+  return { real, inside: !!folder, folder, exists: !!st, isDir: !!st?.isDirectory(), size: st?.size ?? 0 };
+}
+
+function onFs(msg) {
+  const reply = (o) => send({ type: 'fs_result', reqId: msg.reqId, ...o });
+  try {
+    const st = fsStat(msg.path, msg.folders);
+    if (msg.op === 'stat') return reply({ ok: true, ...st });
+    const real = st.real;
+    if (msg.op === 'list') {
+      if (!st.exists && st.inside) fs.mkdirSync(real, { recursive: true }); // the Errand folder on first use
+      const items = fs.readdirSync(real, { withFileTypes: true }).filter((d) => !d.name.startsWith('.')).slice(0, 500).map((d) => {
+        let size = 0;
+        try { size = d.isDirectory() ? 0 : fs.statSync(path.join(real, d.name)).size; } catch {}
+        return { name: d.name, dir: d.isDirectory(), size };
+      });
+      return reply({ ok: true, real, items });
+    }
+    if (msg.op === 'read') {
+      const type = IMAGE_TYPES[path.extname(real).toLowerCase()];
+      if (type) {
+        if (st.size > MAX_IMAGE) return reply({ ok: false, error: 'The image is larger than 5 MB.' });
+        return reply({ ok: true, real, image: { data: fs.readFileSync(real).toString('base64'), mimeType: type } });
+      }
+      if (st.size > MAX_TEXT) return reply({ ok: false, error: `The file is ${st.size} bytes; only text files up to ${MAX_TEXT} bytes can be read.` });
+      const buf = fs.readFileSync(real);
+      if (buf.subarray(0, 8000).includes(0)) return reply({ ok: false, error: 'This is a binary file. It can be uploaded to a page with upload_file, not read as text.' });
+      return reply({ ok: true, real, text: buf.toString('utf8') });
+    }
+    if (msg.op === 'write') {
+      fs.mkdirSync(path.dirname(real), { recursive: true });
+      fs.writeFileSync(real, String(msg.content ?? ''));
+      log('file write', { path: real, bytes: Buffer.byteLength(String(msg.content ?? '')) });
+      return reply({ ok: true, real });
+    }
+    reply({ ok: false, error: `unknown op ${msg.op}` });
+  } catch (e) {
+    reply({ ok: false, error: e.code === 'ENOENT' ? 'No such file or folder.' : e.message });
+  }
+}
+
 // --- Claude Code process ---
 const SYSTEM_PROMPT = fs.readFileSync(path.join(__dirname, 'system-prompt.md'), 'utf8');
 let proc = null;
@@ -365,6 +432,9 @@ function onExtension(msg) {
     }
     case 'tmux':
       onTmux(msg);
+      break;
+    case 'fs':
+      onFs(msg);
       break;
     case 'tool_result': {
       const entry = toolSockets.get(msg.callId);

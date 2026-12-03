@@ -199,6 +199,18 @@ function renderSettings() {
   $('set-mode').value = settings.mode;
   $('set-scope').value = settings.chatScope || 'tab';
   $('set-server').checked = settings.serverAccess !== false;
+  $('set-files').value = settings.files || 'ask';
+  const fl = $('folder-list');
+  fl.innerHTML = '';
+  for (const f of settings.fileFolders || []) {
+    const li = document.createElement('li');
+    li.innerHTML = '<span></span><button type="button"></button>';
+    li.querySelector('span').textContent = f;
+    li.querySelector('button').textContent = t('remove');
+    li.querySelector('button').addEventListener('click', () =>
+      post({ type: 'settings', patch: { fileFolders: settings.fileFolders.filter((x) => x !== f) } }));
+    fl.appendChild(li);
+  }
   $('model-tag').textContent = MODEL_NAMES[settings.model] || settings.model;
   $('mode-hint').textContent = settings.mode === 'ask' ? t('modeAskHint') : t('modeAutoHint');
   const ul = $('site-list');
@@ -343,6 +355,15 @@ $('set-model').addEventListener('change', (e) => post({ type: 'settings', patch:
 $('set-mode').addEventListener('change', (e) => post({ type: 'settings', patch: { mode: e.target.value } }));
 $('set-scope').addEventListener('change', (e) => post({ type: 'settings', patch: { chatScope: e.target.value } }));
 $('set-server').addEventListener('change', (e) => post({ type: 'settings', patch: { serverAccess: e.target.checked } }));
+$('set-files').addEventListener('change', (e) => post({ type: 'settings', patch: { files: e.target.value } }));
+$('folder-add').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const v = $('folder-input').value.trim().replace(/\/+$/, '');
+  if (!v || !(v.startsWith('/') || v.startsWith('~'))) { showNotice(t('folderInvalid')); return; }
+  const list = settings.fileFolders || [];
+  if (!list.includes(v)) post({ type: 'settings', patch: { fileFolders: [...list, v] } });
+  $('folder-input').value = '';
+});
 
 // ---------------------------------------------------------------- history
 function historyView(on) {
@@ -387,7 +408,7 @@ function renderHistory() {
 $('btn-history').addEventListener('click', () => historyView($('history').hidden));
 
 // ---------------------------------------------------------------- about: who made it, what's new, what's next
-const RELEASES = [['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
+const RELEASES = [['1.5.0', '2026-12-03'], ['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
 const LINKS = {
   aientegre: 'https://aientegre.com/?utm_source=errand&utm_medium=extension',
   updates: chrome.i18n.getUILanguage().startsWith('tr') ? 'https://aientegre.com/errand#guncellemeler' : 'https://aientegre.com/en/errand#updates',

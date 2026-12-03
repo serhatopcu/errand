@@ -27,6 +27,9 @@
 - Don't widen the agent's tool set beyond the browser (no Bash/file tools in the spawned Claude Code). The one
   exception is the server-session tools (`server_sessions/read/send`): reading needs the user's OK per session per chat,
   every send shows the exact text and needs its own OK (auto mode doesn't skip it), and they refuse during remote tasks.
+  Same for the file tools (`files_list/file_read/file_write/upload_file`): settings `files` off/ask/auto + `fileFolders`;
+  outside those folders and every upload always ask; outside folders refused during remote tasks; the host does the I/O
+  (`onFs`, realpath-checked), never a shell.
 
 ## Testing
 No test suite yet. Manual end-to-end: load the extension in Chromium via Playwright

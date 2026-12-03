@@ -172,6 +172,19 @@ export function pageText() {
   return `Page: ${document.title}\nURL: ${location.href}\n\n${t.length > LIMIT ? t.slice(0, LIMIT) + '\n… (truncated)' : t}`;
 }
 
+// The file input behind a ref (the input, its label, or the nearest one around it), tagged so CDP can find it.
+export function pageMarkFileInput(ref) {
+  const el = window.__agentRefs?.byRef.get(ref)?.deref();
+  if (!el || !el.isConnected) return { error: `Ref not found or no longer on the page: ${ref}. Read the page again.` };
+  const isFile = (n) => n && n.tagName === 'INPUT' && n.type === 'file';
+  let input = isFile(el) ? el : isFile(el.control) ? el.control : el.querySelector?.('input[type=file]');
+  for (let p = el.parentElement; !input && p && p !== document.documentElement; p = p.parentElement) input = p.querySelector('input[type=file]');
+  if (!input) return { error: 'No file upload field found at this ref. Look for the upload field with find or read_page.' };
+  document.querySelectorAll('[data-errand-file]').forEach((n) => n.removeAttribute('data-errand-file'));
+  input.setAttribute('data-errand-file', '1');
+  return { ok: true, multiple: input.multiple };
+}
+
 export function pageViewport() {
   return { w: innerWidth, h: innerHeight };
 }

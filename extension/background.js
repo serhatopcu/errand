@@ -1,8 +1,11 @@
 // Background service worker: bridges the side panel and the native host, and executes browser tools.
-import { pageReadTree, pageRefRect, pageFormInput, pageText, pageViewport, pageOverlay } from './page-scripts.js';
+import { pageReadTree, pageRefRect, pageFormInput, pageText, pageViewport, pageOverlay, pageMarkFileInput } from './page-scripts.js';
 
 const HOST_NAME = 'dev.errand.host';
-const DEFAULT_SETTINGS = { model: 'sonnet', mode: 'ask', allowedSites: [], chatScope: 'tab', serverAccess: true };
+const DEFAULT_SETTINGS = {
+  model: 'sonnet', mode: 'ask', allowedSites: [], chatScope: 'tab', serverAccess: true,
+  files: 'ask', fileFolders: ['~/Documents/Errand'], // files: 'off' | 'ask' | 'auto' (auto only inside fileFolders)
+};
 const MAX_CONVS = 100; // conversations kept in history
 const MAX_SAVED_EVENTS = 400; // per conversation, on disk
 const SHOT_MAX = 1456; // max long edge of screenshots sent to the model (px)
@@ -227,17 +230,19 @@ async function onPanel(m, port) {
   }
 }
 const tmuxRequests = new Map(); // host reqId -> { port, id } of the asking panel
-const tmuxWaiters = new Map(); // host reqId -> resolve, for the agent's server tools
-function hostTmux(req) {
+const hostWaiters = new Map(); // host reqId -> resolve, for the agent's server and file tools
+function hostRequest(type, req) {
   return new Promise((resolve) => {
     if (!host) connectHost();
     if (!host) { resolve({ ok: false, error: hostError || 'The bridge is not connected.' }); return; }
     const reqId = nextTmuxReq++;
-    tmuxWaiters.set(reqId, resolve);
-    hostPost({ type: 'tmux', reqId, ...req });
-    setTimeout(() => { if (tmuxWaiters.delete(reqId)) resolve({ ok: false, error: 'The server did not answer in time.' }); }, 30000);
+    hostWaiters.set(reqId, resolve);
+    hostPost({ type, reqId, ...req });
+    setTimeout(() => { if (hostWaiters.delete(reqId)) resolve({ ok: false, error: 'The bridge did not answer in time.' }); }, 30000);
   });
 }
+const hostTmux = (req) => hostRequest('tmux', req);
+const hostFs = async (req) => hostRequest('fs', { ...req, folders: (await getSettings()).fileFolders });
 let nextTmuxReq = 1;
 
 // ---------------------------------------------------------------- native host
@@ -314,9 +319,14 @@ async function onHost(m) {
     case 'remote_task':
       await startRemoteTask(m);
       break;
+    case 'fs_result': {
+      const w = hostWaiters.get(m.reqId);
+      if (w) { hostWaiters.delete(m.reqId); w(m); }
+      break;
+    }
     case 'tmux_result': {
-      const w = tmuxWaiters.get(m.reqId);
-      if (w) { tmuxWaiters.delete(m.reqId); w(m); break; }
+      const w = hostWaiters.get(m.reqId);
+      if (w) { hostWaiters.delete(m.reqId); w(m); break; }
       const r = tmuxRequests.get(m.reqId);
       tmuxRequests.delete(m.reqId);
       try { r?.port.postMessage({ op: 'tmux', id: r.id, ok: m.ok, error: m.error, code: m.code, sessions: m.sessions, text: m.text }); } catch {}
@@ -556,6 +566,70 @@ async function serverTool(name, a) {
   return txt(`Sent to "${session}". The session may take a while to answer; use server_read to check.`);
 }
 
+// ---------------------------------------------------------------- files on this computer (through the host)
+// Settings decide: 'off', 'ask' (default: a card for every access) or 'auto' (no card inside the chosen folders).
+// Outside the chosen folders every access asks, whatever the setting; during tasks from the server it's refused.
+// Uploading a file to a website always asks.
+const FILE_TITLES = { list: 'filePermList', read: 'filePermRead', write: 'filePermWrite' };
+async function fileAccess(op, rawPath, extra = {}) {
+  const s = await getSettings();
+  if (s.files === 'off') throw new Error('File access is turned off in Errand settings. Tell the user they can turn it on there.');
+  const st = await hostFs({ op: 'stat', path: rawPath });
+  if (!st.ok) throw new Error(st.error);
+  if (!st.inside && remoteTask) throw new Error('Only the folders chosen in Errand settings can be used during tasks sent from the server.');
+  const conv = runConv();
+  const upload = op === 'upload';
+  const chatOK = conv?.fileOK?.includes(st.folder);
+  if (upload || !st.inside || (s.files === 'ask' && !chatOK)) {
+    if (!conv || ![...panels].some((p) => p.convId === conv.id)) {
+      throw new Error('This needs the user\'s approval, but they are not looking at this chat. Ask them to open it in the side panel.');
+    }
+    const title = upload ? t('filePermUpload', st.real, extra.domain) : t(FILE_TITLES[op], st.real);
+    const label = t(st.inside ? 'filePermInside' : 'filePermOutside');
+    const buttons = st.inside && !upload ? ['once', 'always', 'deny'] : ['once', 'deny'];
+    const d = await askApproval({ title, label, body: extra.preview, buttons, labels: { once: 'filePermAllow', always: 'filePermChat' } });
+    if (d === 'deny') throw new Error(`The user did not allow this (${op} ${st.real}). Do not try another way; ask them what to do.`);
+    if (d === 'always' && conv) { conv.fileOK = [...(conv.fileOK || []), st.folder]; saveConv(conv); }
+  }
+  return st;
+}
+async function fileTool(name, a) {
+  if (name === 'files_list') {
+    const st = await fileAccess('list', a.path || '');
+    const r = await hostFs({ op: 'list', path: st.real });
+    if (!r.ok) throw new Error(r.error);
+    const lines = r.items.map((i) => (i.dir ? `${i.name}/` : `${i.name}  (${i.size} bytes)`));
+    return txt(`${r.real}\n${lines.join('\n') || '(empty)'}`);
+  }
+  if (name === 'file_read') {
+    const st = await fileAccess('read', a.path);
+    const r = await hostFs({ op: 'read', path: st.real });
+    if (!r.ok) throw new Error(r.error);
+    if (r.image) return { content: [{ type: 'image', data: r.image.data, mimeType: r.image.mimeType }, { type: 'text', text: r.real }] };
+    return txt(`${r.real}\n\n${r.text}`);
+  }
+  const content = String(a.content ?? '');
+  const st = await fileAccess('write', a.path, { preview: content.length > 2000 ? content.slice(0, 2000) + '\n…' : content });
+  const r = await hostFs({ op: 'write', path: st.real, content });
+  if (!r.ok) throw new Error(r.error);
+  return txt(`Saved ${r.real} (${content.length} characters).`);
+}
+async function uploadFile(a) {
+  const tab = await resolveTab(a);
+  await requireSite(tab.url, t('permUpload'));
+  if (!a.ref) throw new Error('upload_file needs the ref of the upload field (find it with find or read_page).');
+  const st = await fileAccess('upload', a.path, { domain: siteOf(tab.url) });
+  if (!st.exists || st.isDir) throw new Error(`No such file: ${st.real}`);
+  const [{ result }] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: pageMarkFileInput, args: [a.ref] });
+  if (result.error) throw new Error(result.error);
+  await ensureDebugger(tab.id);
+  const { root } = await cdp(tab.id, 'DOM.getDocument', { depth: 0 });
+  const { nodeId } = await cdp(tab.id, 'DOM.querySelector', { nodeId: root.nodeId, selector: '[data-errand-file]' });
+  if (!nodeId) throw new Error('The upload field disappeared. Read the page again.');
+  await cdp(tab.id, 'DOM.setFileInputFiles', { nodeId, files: [st.real] });
+  return txt(`Attached ${st.real} to the upload field. Check the page to see whether it still needs a click to upload.`);
+}
+
 // ---------------------------------------------------------------- CDP (chrome.debugger)
 const dbg = new Map(); // tabId -> { console: [], network: [], netById: Map, scale }
 function cdp(tabId, method, params = {}) { return chrome.debugger.sendCommand({ tabId }, method, params); }
@@ -696,6 +770,7 @@ function toolSummary(name, a) {
     case 'form_input': return `(${a.ref})`;
     case 'resize_window': return `${a.width}×${a.height}`;
     case 'server_read': case 'server_send': return a.session || '';
+    case 'files_list': case 'file_read': case 'file_write': case 'upload_file': return a.path || '';
     default: return '';
   }
 }
@@ -707,6 +782,7 @@ function toolLabel(name, a) {
     get_page_text: t('toolPageText'), javascript_tool: t('toolJavascript'), read_console_messages: t('toolConsole'),
     read_network_requests: t('toolNetwork'), resize_window: t('toolResize'),
     server_sessions: t('toolServerList'), server_read: t('toolServerRead'), server_send: t('toolServerSend'),
+    files_list: t('toolFilesList'), file_read: t('toolFileRead'), file_write: t('toolFileWrite'), upload_file: t('toolUpload'),
   }[name] || name;
   return summary ? `${base}: ${summary}` : base;
 }
@@ -775,6 +851,9 @@ async function execTool(name, a) {
     case 'computer': return computer(a);
 
     case 'server_sessions': case 'server_read': case 'server_send': return serverTool(name, a);
+
+    case 'files_list': case 'file_read': case 'file_write': return fileTool(name, a);
+    case 'upload_file': return uploadFile(a);
 
     case 'read_page': {
       const tab = await resolveTab(a);
