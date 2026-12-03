@@ -163,6 +163,7 @@ Errand gives an AI agent control of a browser where you are logged in to things.
 - The bridge's data directory (`~/.errand`) is `0700`; the tool socket and the secret live there.
 - Chrome shows a "started debugging this browser" bar while the agent is attached to a tab. That's expected; it's how real clicks and screenshots work.
 - Browser-internal pages (`chrome://`, the Web Store) are off-limits.
+- The extension itself sends nothing anywhere. The only page it opens on its own is a short, optional "why did you leave?" survey on aientegre.com after you uninstall it. Privacy policy: [aientegre.com/en/errand/privacy](https://aientegre.com/en/errand/privacy).
 
 ## Uninstall
 

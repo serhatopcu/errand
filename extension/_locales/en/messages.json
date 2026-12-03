@@ -391,5 +391,8 @@
   },
   "roadmap": {
     "message": "Chrome Web Store release\nMore accurate clicks when a page has many identical buttons\nElements inside embedded frames (iframes)\nSeveral chats working at the same time\nWindows support, and tested Linux support"
+  },
+  "rel_1_3_1": {
+    "message": "The \"Get updates\" link now opens the sign-up page on aientegre.com\nAfter an uninstall, a short optional \"why did you leave?\" page opens"
   }
 }

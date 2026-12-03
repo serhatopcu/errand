@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.1 · 2026-12-03
+- "Get updates" in About opens the sign-up page on aientegre.com.
+- After an uninstall, Chrome opens a short, optional "why did you leave?" page on aientegre.com (no e-mail asked).
+
 ## 1.3.0 · 2026-12-03
 - About screen (click the Errand name in the panel): version history and what's planned.
 - A "Made by aientegre" line on the empty chat screen and in Settings.

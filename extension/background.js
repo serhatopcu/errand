@@ -10,7 +10,12 @@ const SHOT_MAX = 1456; // max long edge of screenshots sent to the model (px)
 // User-facing strings come from _locales; strings returned to the model stay in English.
 const t = (key, ...subs) => chrome.i18n.getMessage(key, subs.map(String)) || key;
 
-chrome.runtime.onInstalled.addListener(() => chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }));
+chrome.runtime.onInstalled.addListener(() => {
+  chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
+  // After an uninstall Chrome opens a short "why did you leave?" page (answers are optional, no e-mail asked)
+  const lang = chrome.i18n.getUILanguage().startsWith('tr') ? '' : 'en/';
+  chrome.runtime.setUninstallURL(`https://aientegre.com/${lang}errand/bye?v=${chrome.runtime.getManifest().version}`);
+});
 chrome.runtime.onStartup.addListener(() => chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }));
 
 // ---------------------------------------------------------------- state

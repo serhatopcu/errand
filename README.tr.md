@@ -149,6 +149,7 @@ Varsayılan olarak köprü, Claude Code'un mevcut girişini kullanır ve ortamda
 - **Sohbet geçmişi bilgisayarında kalır:** Eski sohbetler (ajanın okuduğu sayfa metinleri dahil) eklentinin yerel deposunda, en fazla 100 sohbet olarak saklanır. Geçmiş ekranından tek tek ya da hepsini silebilirsin.
 - **Hata ayıklama çubuğu:** Ajan bir sekmeye bağlıyken Chrome üstte "hata ayıklama" çubuğu gösterir. Bu normaldir; gerçek tıklama ve ekran görüntüsü bu yolla yapılır.
 - `chrome://` sayfaları ve eklenti mağazası ajana kapalıdır.
+- Eklentinin kendisi hiçbir yere veri göndermez. Kendiliğinden açtığı tek sayfa, kaldırıldığında aientegre.com'daki kısa ve isteğe bağlı "neden bıraktınız?" anketidir. Gizlilik politikası: [aientegre.com/errand/gizlilik](https://aientegre.com/errand/gizlilik).
 
 ## Kaldırma
 

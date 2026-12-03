@@ -384,10 +384,10 @@ function renderHistory() {
 $('btn-history').addEventListener('click', () => historyView($('history').hidden));
 
 // ---------------------------------------------------------------- about: who made it, what's new, what's next
-const RELEASES = [['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
+const RELEASES = [['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
 const LINKS = {
   aientegre: 'https://aientegre.com/?utm_source=errand&utm_medium=extension',
-  updates: null, // the sign-up page on aientegre.com, once it is live
+  updates: chrome.i18n.getUILanguage().startsWith('tr') ? 'https://aientegre.com/errand#guncellemeler' : 'https://aientegre.com/en/errand#updates',
   feedback: 'https://github.com/serhatopcu/errand/issues',
   github: 'https://github.com/serhatopcu/errand',
 };
