@@ -10,7 +10,7 @@ DIR="$(cd "$(dirname "$0")" && pwd)"
 HOST_DIR="$DIR/host"
 NAME="dev.errand.host"
 # The unpacked extension in this repo, and the Chrome Web Store build (added once the store assigns its ID).
-EXT_IDS="hppflfijmbcajkpdjimalpcmnijhghhh"
+EXT_IDS="hppflfijmbcajkpdjimalpcmnijhghhh deigpcgihnbcpbgojfgoekdionmmnmpb"
 ORIGINS=$(for id in $EXT_IDS; do printf '"chrome-extension://%s/",' "$id"; done)
 ORIGINS="${ORIGINS%,}"
 USE_API_KEY=false
