@@ -3,7 +3,7 @@
     "message": "Errand"
   },
   "extDescription": {
-    "message": "Chat with Claude in the side panel; it sees, reads and uses your tabs. Runs through Claude Code on your computer and can take tasks from Claude Code on your server."
+    "message": "Claude Code in your side panel, working in your real tabs. Claude Code on your server can hand it tasks too."
   },
   "commandOpen": {
     "message": "Open the side panel"

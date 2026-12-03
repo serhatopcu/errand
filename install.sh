@@ -9,7 +9,10 @@ set -euo pipefail
 DIR="$(cd "$(dirname "$0")" && pwd)"
 HOST_DIR="$DIR/host"
 NAME="dev.errand.host"
-EXT_ID="hppflfijmbcajkpdjimalpcmnijhghhh"
+# The unpacked extension in this repo, and the Chrome Web Store build (added once the store assigns its ID).
+EXT_IDS="hppflfijmbcajkpdjimalpcmnijhghhh"
+ORIGINS=$(for id in $EXT_IDS; do printf '"chrome-extension://%s/",' "$id"; done)
+ORIGINS="${ORIGINS%,}"
 USE_API_KEY=false
 [ "${1:-}" = "--use-api-key" ] && USE_API_KEY=true
 
@@ -40,7 +43,7 @@ MANIFEST=$(cat <<JSON
   "description": "Errand bridge to Claude Code",
   "path": "$HOST_DIR/run-host.sh",
   "type": "stdio",
-  "allowed_origins": ["chrome-extension://$EXT_ID/"]
+  "allowed_origins": [$ORIGINS]
 }
 JSON
 )
@@ -74,4 +77,4 @@ echo "  claude: $CLAUDE ($("$CLAUDE" --version 2>/dev/null || echo '?'))"
 echo "  auth:   $([ "$USE_API_KEY" = true ] && echo 'ANTHROPIC_API_KEY from environment' || echo 'Claude Code login')"
 echo
 echo "Next: chrome://extensions → Developer mode → Load unpacked → $DIR/extension"
-echo "The extension ID must be $EXT_ID."
+echo "The extension ID must be one of: $EXT_IDS"

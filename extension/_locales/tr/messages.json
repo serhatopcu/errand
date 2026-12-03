@@ -3,7 +3,7 @@
     "message": "Errand"
   },
   "extDescription": {
-    "message": "Yan panelde Claude ile konuş; sekmelerini görür, okur ve kullanır. Bilgisayarındaki Claude Code ile çalışır, sunucudaki Claude Code'dan görev alabilir."
+    "message": "Yan panelde Claude Code gerçek sekmelerinde çalışır. Sunucundaki Claude Code da ona görev verebilir."
   },
   "commandOpen": {
     "message": "Yan paneli aç"

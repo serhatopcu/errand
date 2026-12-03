@@ -2,3 +2,4 @@ host/config.json
 host/run-host.sh
 CLAUDE.local.md
 .DS_Store
+store/*.zip
