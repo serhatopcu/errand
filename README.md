@@ -61,7 +61,7 @@ The terminal button at the top of the panel lists the tmux sessions on your serv
 
 So the loop closes both ways: your server can use your browser, and your browser can talk to your server.
 
-Only you can do this, from the panel. The browser agent has no tool for it and web pages can't reach it.
+You can also just ask Claude in the chat: *"Tell the aientegre session to check the order sync, then show me its answer."* Claude can list your sessions, read a session's screen and type into it, with you in the loop: it asks before reading a session (once per chat) and shows you the **exact text** of every message before sending it; you press **Send**. Auto mode doesn't skip these, they're off during tasks from the server, and you can turn them off in Settings.
 
 <br clear="right">
 
@@ -158,7 +158,7 @@ Errand gives an AI agent control of a browser where you are logged in to things.
 
 - **Prompt injection is real.** The agent is told that page content is data, not instructions, and it asks before purchases, deletions, sending messages and similar actions. That reduces risk; it does not remove it. Prefer **Ask** mode and allow sites one by one.
 - **Remote access = browser access.** Anyone who can run commands as your user (or root) on the server can read the secret and send tasks to your browser. Only connect servers you control.
-- **The server view types into live sessions.** A message you send to a Claude Code session there is acted on with whatever permissions that session has.
+- **Server sessions run what they receive.** A message sent to a Claude Code session there, by you or by Claude after your approval, is acted on with whatever permissions that session has. Read the text on the approval card before you press Send; a web page could try to get Claude to send something.
 - **Chat history stays on your computer.** Past conversations (including page text the agent read) are kept in the extension's local storage, up to 100 conversations. Delete one, or all, from the history view. Claude Code also keeps its own session files under `~/.claude/projects/`.
 - The bridge's data directory (`~/.errand`) is `0700`; the tool socket and the secret live there.
 - Chrome shows a "started debugging this browser" bar while the agent is attached to a tab. That's expected; it's how real clicks and screenshots work.

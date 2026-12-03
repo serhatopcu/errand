@@ -131,17 +131,18 @@ function renderEvent(i) {
     case 'perm': {
       el.className = `perm ${ev.status === 'pending' ? '' : 'resolved'}`;
       const status = ev.status === 'pending' ? '' : ev.status === 'allowed' ? t('permAllowedSuffix') : t('permDeniedSuffix');
-      el.innerHTML = `<strong></strong><div class="what"></div>
-        <div class="btns">
-          <button class="primary" data-d="once"></button>
-          <button data-d="always"></button>
-          <button data-d="deny"></button>
-        </div>`;
-      el.querySelector('[data-d=once]').textContent = t('permOnce');
-      el.querySelector('[data-d=always]').textContent = t('permAlways');
-      el.querySelector('[data-d=deny]').textContent = t('permDeny');
-      el.querySelector('strong').textContent = t('permTitle', ev.domain) + status;
+      el.innerHTML = '<strong></strong><div class="what"></div><pre class="perm-body" hidden></pre><div class="btns"></div>';
+      const LABELS = { once: 'permOnce', always: 'permAlways', deny: 'permDeny', ...(ev.labels || {}) };
+      (ev.buttons || ['once', 'always', 'deny']).forEach((d, i) => {
+        const b = document.createElement('button');
+        b.dataset.d = d;
+        b.textContent = t(LABELS[d]);
+        if (i === 0) b.className = 'primary';
+        el.querySelector('.btns').appendChild(b);
+      });
+      el.querySelector('strong').textContent = (ev.title || t('permTitle', ev.domain)) + status;
       el.querySelector('.what').textContent = ev.label;
+      if (ev.body) { const pre = el.querySelector('.perm-body'); pre.hidden = false; pre.textContent = ev.body; }
       el.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => post({ type: 'perm', id: ev.id, decision: b.dataset.d })));
       break;
     }
@@ -197,6 +198,7 @@ function renderSettings() {
   $('set-model').value = settings.model;
   $('set-mode').value = settings.mode;
   $('set-scope').value = settings.chatScope || 'tab';
+  $('set-server').checked = settings.serverAccess !== false;
   $('model-tag').textContent = MODEL_NAMES[settings.model] || settings.model;
   $('mode-hint').textContent = settings.mode === 'ask' ? t('modeAskHint') : t('modeAutoHint');
   const ul = $('site-list');
@@ -340,6 +342,7 @@ $('btn-settings').addEventListener('click', () => {
 $('set-model').addEventListener('change', (e) => post({ type: 'settings', patch: { model: e.target.value } }));
 $('set-mode').addEventListener('change', (e) => post({ type: 'settings', patch: { mode: e.target.value } }));
 $('set-scope').addEventListener('change', (e) => post({ type: 'settings', patch: { chatScope: e.target.value } }));
+$('set-server').addEventListener('change', (e) => post({ type: 'settings', patch: { serverAccess: e.target.checked } }));
 
 // ---------------------------------------------------------------- history
 function historyView(on) {
@@ -384,7 +387,7 @@ function renderHistory() {
 $('btn-history').addEventListener('click', () => historyView($('history').hidden));
 
 // ---------------------------------------------------------------- about: who made it, what's new, what's next
-const RELEASES = [['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
+const RELEASES = [['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
 const LINKS = {
   aientegre: 'https://aientegre.com/?utm_source=errand&utm_medium=extension',
   updates: chrome.i18n.getUILanguage().startsWith('tr') ? 'https://aientegre.com/errand#guncellemeler' : 'https://aientegre.com/en/errand#updates',

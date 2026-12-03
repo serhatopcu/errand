@@ -394,5 +394,41 @@
   },
   "rel_1_3_1": {
     "message": "\"Güncellemelerden haberdar ol\" bağlantısı artık aientegre.com'daki kayıt sayfasını açıyor\nEklenti kaldırılınca kısa ve isteğe bağlı bir \"neden bıraktınız?\" sayfası açılıyor"
+  },
+  "srvPermReadTitle": {
+    "message": "\"$1\" sunucu oturumu okunsun mu?"
+  },
+  "srvPermReadBody": {
+    "message": "Claude bu oturumun ekranını görmek istiyor. Yeni bir sohbette yeniden sorulur."
+  },
+  "srvPermAllowChat": {
+    "message": "Bu sohbette izin ver"
+  },
+  "srvPermSendTitle": {
+    "message": "\"$1\" sunucu oturumuna gönderilsin mi?"
+  },
+  "srvPermSendBody": {
+    "message": "Bu metin oturuma yazılıp Enter’a basılacak:"
+  },
+  "srvPermSend": {
+    "message": "Gönder"
+  },
+  "toolServerList": {
+    "message": "Sunucu oturumları listeleniyor"
+  },
+  "toolServerRead": {
+    "message": "Sunucu oturumu okunuyor"
+  },
+  "toolServerSend": {
+    "message": "Sunucu oturumuna gönderiliyor"
+  },
+  "serverAccess": {
+    "message": "Claude sunucu oturumlarını kullanabilsin"
+  },
+  "serverAccessHint": {
+    "message": "Sunucudaki tmux oturumlarını listeler, okur ve onlara mesaj gönderir. Bir oturumu okumadan önce ve her mesajdan önce sorar."
+  },
+  "rel_1_4_0": {
+    "message": "Sohbetteki Claude sunucu oturumlarını kullanabilir: listeler, okur, mesaj gönderir\nBir oturumu okumadan önce sorar, her mesajı onayınıza sunar; ayarlardan kapatılabilir"
   }
 }

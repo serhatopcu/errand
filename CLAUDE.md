@@ -24,7 +24,9 @@
 - Each release: bump `manifest.json` and `host.js` VERSION, add a `rel_x_y_z` key (en + tr) and a `RELEASES` entry in
   `sidepanel.js`, and a section in `CHANGELOG.md`. Keep the `roadmap` key and CHANGELOG's Planned list in sync.
 - Never let the agent operate on `chrome://` / Web Store pages; keep `requireSite` in front of every page tool.
-- Don't widen the agent's tool set beyond the browser (no Bash/file tools in the spawned Claude Code).
+- Don't widen the agent's tool set beyond the browser (no Bash/file tools in the spawned Claude Code). The one
+  exception is the server-session tools (`server_sessions/read/send`): reading needs the user's OK per session per chat,
+  every send shows the exact text and needs its own OK (auto mode doesn't skip it), and they refuse during remote tasks.
 
 ## Testing
 No test suite yet. Manual end-to-end: load the extension in Chromium via Playwright

@@ -118,6 +118,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .perm strong { display: block; margin-bottom: 2px; }
 .perm .what { color: var(--muted); margin-bottom: 8px; }
 .perm .btns { display: flex; gap: 6px; flex-wrap: wrap; }
+.perm-body { background: var(--code-bg); border-radius: 8px; padding: 8px 10px; margin: 0 0 8px; font: 12px/1.45 ui-monospace, Menlo, monospace; white-space: pre-wrap; word-break: break-word; max-height: 220px; overflow-y: auto; }
+.settings .row.check { align-items: flex-start; }
+.settings .row.check input { margin-top: 3px; accent-color: var(--accent); }
+.hint.block { display: block; }
 .perm .btns button { border-radius: 8px; padding: 4px 10px; border: 1px solid var(--border); background: var(--bg); }
 .perm .btns .primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
 .perm.resolved { border-color: var(--border); opacity: .8; }

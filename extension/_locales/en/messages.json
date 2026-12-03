@@ -394,5 +394,41 @@
   },
   "rel_1_3_1": {
     "message": "The \"Get updates\" link now opens the sign-up page on aientegre.com\nAfter an uninstall, a short optional \"why did you leave?\" page opens"
+  },
+  "srvPermReadTitle": {
+    "message": "Read the server session \"$1\"?"
+  },
+  "srvPermReadBody": {
+    "message": "Claude wants to see this session’s screen. You’ll be asked again in a new chat."
+  },
+  "srvPermAllowChat": {
+    "message": "Allow in this chat"
+  },
+  "srvPermSendTitle": {
+    "message": "Send to the server session \"$1\"?"
+  },
+  "srvPermSendBody": {
+    "message": "This text will be typed into the session and Enter pressed:"
+  },
+  "srvPermSend": {
+    "message": "Send"
+  },
+  "toolServerList": {
+    "message": "Listing server sessions"
+  },
+  "toolServerRead": {
+    "message": "Reading server session"
+  },
+  "toolServerSend": {
+    "message": "Sending to server session"
+  },
+  "serverAccess": {
+    "message": "Claude can use server sessions"
+  },
+  "serverAccessHint": {
+    "message": "List and read tmux sessions on your server and send them messages. Asks before reading a session and before every message."
+  },
+  "rel_1_4_0": {
+    "message": "Claude in the chat can use your server sessions: list them, read one, send it a message\nIt asks before reading a session and shows every message for you to approve; can be turned off in Settings"
   }
 }

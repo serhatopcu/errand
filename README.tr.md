@@ -61,7 +61,7 @@ Panelin üstündeki terminal düğmesi sunucundaki tmux oturumlarını listeler.
 
 Böylece döngü iki yönlü kapanır: sunucun tarayıcını kullanır, tarayıcın da sunucunla konuşur.
 
-Bunu yalnızca sen panelden yapabilirsin. Tarayıcı ajanının bunun için aracı yoktur, web sayfaları da erişemez.
+İstersen sohbette Claude'a da söyleyebilirsin: *"aientegre oturumuna sipariş senkronizasyonunu kontrol etmesini söyle, cevabını bana göster."* Claude oturumları listeler, ekranını okur ve ona yazar; ama her adımda sen karar verirsin: bir oturumu okumadan önce (sohbet başına bir kez) sorar, her mesajın **tam metnini** göndermeden önce gösterir, **Gönder**'e sen basarsın. Otomatik izin kipi bunları atlamaz, sunucudan gelen görevlerde kapalıdır, ayarlardan tamamen kapatabilirsin.
 
 <br clear="right">
 
@@ -145,7 +145,7 @@ Varsayılan olarak köprü, Claude Code'un mevcut girişini kullanır ve ortamda
 
 - **Ajanın yetkisi:** Ajan, giriş yapılmış hesaplarının olduğu bir tarayıcıyı kullanır. Sayfadaki metinleri talimat değil veri sayar. Ödeme, silme, mesaj gönderme gibi işlerden önce sorar. Bu riski azaltır ama sıfırlamaz; **Sor** kipini kullan ve siteleri tek tek onayla.
 - **Sunucu erişimi:** Sunucuda senin kullanıcın ya da root olarak komut çalıştırabilen herkes tarayıcına görev verebilir. Yalnızca kendi kontrolündeki sunucuları bağla.
-- **Sunucu oturumları:** Panelden bir Claude Code oturumuna gönderdiğin mesaj, o oturumun izinleriyle yürütülür.
+- **Sunucu oturumları gelen mesajı yürütür:** Bir Claude Code oturumuna giden mesaj (senin yazdığın ya da onayınla Claude'un gönderdiği) o oturumun izinleriyle yürütülür. Gönder'e basmadan önce onay kartındaki metni oku; bir web sayfası Claude'a bir şey gönderttirmeye çalışabilir.
 - **Sohbet geçmişi bilgisayarında kalır:** Eski sohbetler (ajanın okuduğu sayfa metinleri dahil) eklentinin yerel deposunda, en fazla 100 sohbet olarak saklanır. Geçmiş ekranından tek tek ya da hepsini silebilirsin.
 - **Hata ayıklama çubuğu:** Ajan bir sekmeye bağlıyken Chrome üstte "hata ayıklama" çubuğu gösterir. Bu normaldir; gerçek tıklama ve ekran görüntüsü bu yolla yapılır.
 - `chrome://` sayfaları ve eklenti mağazası ajana kapalıdır.

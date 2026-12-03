@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.0 · 2026-12-03
+- Claude in the panel can work with your server sessions: list them, read a session's screen and send it a message. It asks before reading a session (once per chat) and shows the exact text of every message for you to approve. Off during tasks from the server; can be turned off in Settings.
+
 ## 1.3.1 · 2026-12-03
 - "Get updates" in About opens the sign-up page on aientegre.com.
 - After an uninstall, Chrome opens a short, optional "why did you leave?" page on aientegre.com (no e-mail asked).
