@@ -143,7 +143,7 @@ Sorun giderme ve sınırlar için [README.md](README.md).
 
 ## Geri bildirim
 
-Hata buldun ya da bir fikrin mi var? [Issue aç](https://github.com/serhatopcu/errand/issues).
+Hata buldun ya da bir fikrin mi var? [Issue aç](https://github.com/serhatopcu/errand/issues). Neler değişti, neler planlanıyor: [CHANGELOG.md](CHANGELOG.md); panelde de Errand adına tıklayınca açılan **Hakkında** ekranında.
 
 ## Lisans
 

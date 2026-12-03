@@ -346,5 +346,50 @@
   },
   "errBusyElsewhere": {
     "message": "Claude is busy in another chat. Wait for it to finish or stop it."
+  },
+  "aboutTitle": {
+    "message": "About Errand"
+  },
+  "aboutLink": {
+    "message": "About Errand"
+  },
+  "madeBy": {
+    "message": "Made by aientegre"
+  },
+  "aboutVersion": {
+    "message": "Version $1"
+  },
+  "aboutBody": {
+    "message": "Errand is open source and made by aientegre. aientegre helps businesses put AI to work: custom AI agents for support, sales, social media, reporting and more, plus hands-on AI training."
+  },
+  "aboutUpdates": {
+    "message": "Get updates"
+  },
+  "aboutFeedback": {
+    "message": "Send feedback"
+  },
+  "aboutNew": {
+    "message": "What’s new"
+  },
+  "aboutPlanned": {
+    "message": "Planned"
+  },
+  "aboutPlannedNote": {
+    "message": "No dates promised; the order may change. Tell us what you need most via \"Send feedback\"."
+  },
+  "rel_1_3_0": {
+    "message": "This About screen: version history and what’s planned\nA \"Made by aientegre\" line on the empty chat screen"
+  },
+  "rel_1_2_0": {
+    "message": "Chat history: reopen a past conversation and carry on where you left off\nA separate chat for each tab, or one chat for all tabs (Settings)\nA bar shows when Claude is working in another chat or on a task from your server\nServer view: terminal colours, arrow / Tab / Space / number keys, and your keyboard works in the session\nNew icon"
+  },
+  "rel_1_1_0": {
+    "message": "Server view: see the tmux sessions on your server, watch one and type into it\nServer setup checks SSH, Claude Code, Node and tmux before changing anything"
+  },
+  "rel_1_0_0": {
+    "message": "First release: a browser agent in the side panel, running on your own Claude Code\nVisible pointer, Agent tab group, on-page Stop button\nPer-site permissions\nClaude Code on your server can hand tasks to your browser over an SSH tunnel\nEnglish and Turkish"
+  },
+  "roadmap": {
+    "message": "Chrome Web Store release\nMore accurate clicks when a page has many identical buttons\nElements inside embedded frames (iframes)\nSeveral chats working at the same time\nWindows support, and tested Linux support"
   }
 }

@@ -294,7 +294,7 @@ input.addEventListener('keydown', (e) => {
 function autosize() { input.style.height = 'auto'; input.style.height = `${Math.min(input.scrollHeight, 200)}px`; }
 input.addEventListener('input', autosize);
 $('stop').addEventListener('click', () => post({ type: 'stop' }));
-$('btn-new').addEventListener('click', () => { historyView(false); if (convId) post({ type: 'new_chat' }); input.focus(); });
+$('btn-new').addEventListener('click', () => { historyView(false); aboutView(false); if (convId) post({ type: 'new_chat' }); input.focus(); });
 $('elsewhere-show').addEventListener('click', () => { if (run) post({ type: 'open', convId: run.convId }); });
 $('elsewhere-stop').addEventListener('click', () => post({ type: 'stop' }));
 document.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => send(c.textContent)));
@@ -331,7 +331,12 @@ function renderAttachments() {
 }
 
 // settings
-$('btn-settings').addEventListener('click', () => { $('settings').hidden = !$('settings').hidden; });
+$('btn-settings').addEventListener('click', () => {
+  if (!$('about').hidden) aboutView(false);
+  if (!$('history').hidden) historyView(false);
+  if (!$('server').hidden) serverView(false);
+  $('settings').hidden = !$('settings').hidden;
+});
 $('set-model').addEventListener('change', (e) => post({ type: 'settings', patch: { model: e.target.value } }));
 $('set-mode').addEventListener('change', (e) => post({ type: 'settings', patch: { mode: e.target.value } }));
 $('set-scope').addEventListener('change', (e) => post({ type: 'settings', patch: { chatScope: e.target.value } }));
@@ -341,7 +346,7 @@ function historyView(on) {
   document.body.classList.toggle('history-on', on);
   $('history').hidden = !on;
   $('btn-history').classList.toggle('on', on);
-  if (on) { if (!$('server').hidden) serverView(false); renderHistory(); }
+  if (on) { if (!$('server').hidden) serverView(false); if (!$('about').hidden) aboutView(false); renderHistory(); }
 }
 function when(ts) {
   const d = new Date(ts);
@@ -377,6 +382,56 @@ function renderHistory() {
   $('history-clear').textContent = t(clearArmed ? 'historyClearConfirm' : 'historyClear');
 }
 $('btn-history').addEventListener('click', () => historyView($('history').hidden));
+
+// ---------------------------------------------------------------- about: who made it, what's new, what's next
+const RELEASES = [['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
+const LINKS = {
+  aientegre: 'https://aientegre.com/?utm_source=errand&utm_medium=extension',
+  updates: null, // the sign-up page on aientegre.com, once it is live
+  feedback: 'https://github.com/serhatopcu/errand/issues',
+  github: 'https://github.com/serhatopcu/errand',
+};
+function lines(key) { return t(key).split('\n').map((l) => l.trim()).filter(Boolean); }
+function fillAbout() {
+  $('about-version').textContent = t('aboutVersion', chrome.runtime.getManifest().version);
+  $('link-aientegre').href = LINKS.aientegre;
+  $('link-feedback').href = LINKS.feedback;
+  $('link-github').href = LINKS.github;
+  $('link-updates').hidden = !LINKS.updates;
+  if (LINKS.updates) $('link-updates').href = LINKS.updates;
+  const lang = chrome.i18n.getUILanguage();
+  const box = $('changelog');
+  box.innerHTML = '';
+  for (const [ver, date] of RELEASES) {
+    const d = document.createElement('div');
+    d.className = 'release';
+    d.innerHTML = '<b></b><ul></ul>';
+    d.querySelector('b').textContent = ver + ' ';
+    const when = document.createElement('span');
+    when.textContent = new Date(date + 'T12:00:00').toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' });
+    d.querySelector('b').appendChild(when);
+    for (const l of lines(`rel_${ver.replaceAll('.', '_')}`)) {
+      const li = document.createElement('li'); li.textContent = l; d.querySelector('ul').appendChild(li);
+    }
+    box.appendChild(d);
+  }
+  const ul = $('roadmap');
+  ul.innerHTML = '';
+  for (const l of lines('roadmap')) { const li = document.createElement('li'); li.textContent = l; ul.appendChild(li); }
+}
+function aboutView(on) {
+  document.body.classList.toggle('about-on', on);
+  $('about').hidden = !on;
+  $('btn-about').classList.toggle('on', on);
+  if (on) {
+    if (!$('history').hidden) historyView(false);
+    if (!$('server').hidden) serverView(false);
+    $('settings').hidden = true;
+    fillAbout();
+  }
+}
+$('btn-about').addEventListener('click', () => aboutView($('about').hidden));
+document.querySelectorAll('.made-by').forEach((b) => b.addEventListener('click', () => aboutView(true)));
 $('history-clear').addEventListener('click', () => {
   if (!clearArmed) { clearArmed = true; renderHistory(); setTimeout(() => { clearArmed = false; renderHistory(); }, 4000); return; }
   clearArmed = false;
@@ -532,7 +587,7 @@ function serverView(on) {
   $('server').hidden = !on;
   $('btn-server').classList.toggle('on', on);
   srvPoll(on);
-  if (on) { if (!$('history').hidden) historyView(false); srvList(); srvInput.focus(); } else input.focus();
+  if (on) { if (!$('history').hidden) historyView(false); if (!$('about').hidden) aboutView(false); srvList(); srvInput.focus(); } else input.focus();
 }
 
 async function srvKey(key) {

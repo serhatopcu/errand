@@ -45,7 +45,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
   display: flex; align-items: center; justify-content: space-between;
   padding: 10px 12px; border-bottom: 1px solid var(--border);
 }
-.brand { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 600; background: none; border: 0; padding: 4px 6px; margin-left: -6px; border-radius: 8px; }
+.brand:hover, .brand.on { background: var(--surface-2); }
 .top-actions { display: flex; gap: 4px; }
 .icon-btn {
   background: none; border: 0; padding: 6px; border-radius: 8px; color: var(--muted);
@@ -149,8 +150,29 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: var(--text); color: var(--bg); font-size: 11px; line-height: 18px; padding: 0;
 }
 
+/* about */
+body.about-on > .log, body.about-on > #composer, body.about-on > #activity, body.about-on > #settings, body.about-on > #history { display: none !important; }
+.about { flex: 1; min-height: 0; overflow-y: auto; padding: 14px 16px 20px; }
+.about-head { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.about-head img { border-radius: 10px; }
+.about-head strong { display: block; font-size: 17px; }
+.about-head span { color: var(--muted); font-size: 12.5px; }
+.about p { margin: 0 0 10px; }
+.about h2 { font-size: 14px; margin: 18px 0 6px; }
+.about-links { display: flex; flex-wrap: wrap; gap: 6px; }
+.about-links a { border: 1px solid var(--border); border-radius: 999px; padding: 3px 11px; font-size: 13px; color: var(--text); text-decoration: none; background: var(--surface); }
+.about-links a:hover { border-color: var(--accent); }
+.release { margin-bottom: 10px; }
+.release b { font-size: 13px; }
+.release b span { color: var(--muted); font-weight: 400; }
+.about ul { margin: 4px 0 0; padding-left: 18px; font-size: 13px; }
+.about li { margin-bottom: 2px; }
+.made-by { display: block; margin: 18px auto 0; background: none; border: 0; color: var(--muted); font-size: 12px; opacity: .8; }
+.made-by:hover { color: var(--text); text-decoration: underline; }
+.made-by.left { margin: 2px 0 0; padding: 0; }
+
 /* conversation history */
-body.history-on > .log, body.history-on > #composer, body.history-on > #activity, body.history-on > #settings { display: none !important; }
+body.history-on > .log, body.history-on > #composer, body.history-on > #activity, body.history-on > #settings, body.history-on > #about { display: none !important; }
 #btn-history.on { background: var(--surface-2); color: var(--accent); }
 .history { flex: 1; min-height: 0; overflow-y: auto; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
 .history-head { display: flex; justify-content: space-between; align-items: center; }
@@ -174,7 +196,7 @@ body.history-on > .log, body.history-on > #composer, body.history-on > #activity
 .notice { margin: 10px 12px 0; padding: 8px 10px; border-radius: 10px; font-size: 12.5px; color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, transparent); }
 
 /* server view: a tmux session on the server */
-body.server-on > .log, body.server-on > #composer, body.server-on > #activity, body.server-on > #settings, body.server-on > #history { display: none !important; }
+body.server-on > .log, body.server-on > #composer, body.server-on > #activity, body.server-on > #settings, body.server-on > #history, body.server-on > #about { display: none !important; }
 #btn-server.on { background: var(--surface-2); color: var(--accent); }
 .server { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .srv-bar { display: flex; gap: 6px; align-items: center; padding: 8px 10px; }

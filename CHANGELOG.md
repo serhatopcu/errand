@@ -1,0 +1,33 @@
+# Changelog
+
+## 1.3.0 · 2026-12-03
+- About screen (click the Errand name in the panel): version history and what's planned.
+- A "Made by aientegre" line on the empty chat screen and in Settings.
+
+## 1.2.0 · 2026-12-03
+- Chat history: reopen a past conversation and carry on; it resumes the same Claude Code session.
+- A separate chat for each tab (default) or one chat for all tabs (Settings → Conversations). Tabs the agent opens during a task stay in that task's chat.
+- One chat runs at a time; other views show a bar with Show / Stop. Tasks from the server get the same bar.
+- Server view: terminal colours; arrow, Tab, Space and number keys; your keyboard works in the session.
+- "New chat" no longer stops a running task.
+- New icon (the aientegre mark).
+
+## 1.1.0 · 2026-12-03
+- Server view: list the tmux sessions on your server, watch one and type into it.
+- `remote-setup.sh` checks SSH key login, Claude Code, Node and tmux on the server before changing anything.
+- New README with screenshots and an architecture diagram.
+
+## 1.0.0 · 2026-12-02
+- First release: a browser agent in Chrome's side panel, running on your own Claude Code.
+- Real input through the Chrome DevTools Protocol, page outline with element refs, form filling, console and network logs.
+- Visible pointer, Agent tab group, on-page Stop button, per-site permissions.
+- Claude Code on a server can hand tasks to your browser over an SSH tunnel (`browser_task`, `browser_status`).
+- English and Turkish UI.
+
+## Planned
+No dates promised; the order may change. [Tell us](https://github.com/serhatopcu/errand/issues) what you need most.
+- Chrome Web Store release
+- More accurate clicks when a page has many identical buttons
+- Elements inside embedded frames (iframes)
+- Several chats working at the same time
+- Windows support, and tested Linux support

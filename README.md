@@ -174,7 +174,7 @@ Then remove the extension in `chrome://extensions`.
 
 ## Feedback
 
-Found a bug or have an idea? [Open an issue](https://github.com/serhatopcu/errand/issues).
+Found a bug or have an idea? [Open an issue](https://github.com/serhatopcu/errand/issues). What changed and what's planned: [CHANGELOG.md](CHANGELOG.md), also under **About** in the panel (click the Errand name).
 
 ## License
 

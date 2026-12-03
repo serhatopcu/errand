@@ -346,5 +346,50 @@
   },
   "errBusyElsewhere": {
     "message": "Claude başka bir sohbette çalışıyor. Bitmesini bekleyin ya da durdurun."
+  },
+  "aboutTitle": {
+    "message": "Errand hakkında"
+  },
+  "aboutLink": {
+    "message": "Errand hakkında"
+  },
+  "madeBy": {
+    "message": "aientegre tarafından geliştirildi"
+  },
+  "aboutVersion": {
+    "message": "Sürüm $1"
+  },
+  "aboutBody": {
+    "message": "Errand açık kaynaktır ve aientegre tarafından geliştirildi. aientegre, işletmelerin yapay zekayı günlük işlerine katmasına yardım eder: müşteri hizmetleri, satış, sosyal medya, raporlama gibi işler için işletmeye özel yapay zeka ajanları ve birebir yapay zeka eğitimi."
+  },
+  "aboutUpdates": {
+    "message": "Güncellemelerden haberdar ol"
+  },
+  "aboutFeedback": {
+    "message": "Geri bildirim gönder"
+  },
+  "aboutNew": {
+    "message": "Yenilikler"
+  },
+  "aboutPlanned": {
+    "message": "Planlananlar"
+  },
+  "aboutPlannedNote": {
+    "message": "Tarih vermiyoruz, sıra değişebilir. En çok neye ihtiyacınız olduğunu \"Geri bildirim gönder\" ile bize yazın."
+  },
+  "rel_1_3_0": {
+    "message": "Bu \"Hakkında\" ekranı: sürüm geçmişi ve planlananlar\nBoş sohbet ekranında \"aientegre tarafından geliştirildi\" satırı"
+  },
+  "rel_1_2_0": {
+    "message": "Sohbet geçmişi: eski bir sohbeti açıp kaldığınız yerden devam edin\nHer sekmede ayrı sohbet ya da tüm sekmelerde tek sohbet (Ayarlar)\nClaude başka bir sohbette ya da sunucudan gelen bir görevde çalışırken bunu gösteren çubuk\nSunucu görünümü: terminal renkleri, ok / Tab / Boşluk / rakam tuşları; klavyeniz oturumda çalışır\nYeni ikon"
+  },
+  "rel_1_1_0": {
+    "message": "Sunucu görünümü: sunucunuzdaki tmux oturumlarını görün, birini izleyin ve ona yazın\nSunucu kurulumu, bir şeyi değiştirmeden önce SSH, Claude Code, Node ve tmux’u kontrol eder"
+  },
+  "rel_1_0_0": {
+    "message": "İlk sürüm: yan panelde, kendi Claude Code’unuzla çalışan tarayıcı ajanı\nGörünür imleç, Agent sekme grubu, sayfada Durdur düğmesi\nSite başına izin\nSunucunuzdaki Claude Code, SSH tüneliyle tarayıcınıza görev verebilir\nTürkçe ve İngilizce"
+  },
+  "roadmap": {
+    "message": "Chrome Web Store’da yayın\nSayfada aynı adlı çok düğme olduğunda daha isabetli tıklama\nSayfaya gömülü çerçevelerin (iframe) içindeki öğeler\nAynı anda birden fazla sohbetin çalışması\nWindows desteği ve test edilmiş Linux desteği"
   }
 }
