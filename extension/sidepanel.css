@@ -47,6 +47,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .brand { display: flex; align-items: center; gap: 8px; font-weight: 600; background: none; border: 0; padding: 4px 6px; margin-left: -6px; border-radius: 8px; }
 .brand:hover, .brand.on { background: var(--surface-2); }
+.brand .chev { color: var(--muted); margin-left: -3px; transition: transform .15s; }
+.brand:hover .chev { color: var(--text); }
+.brand.on .chev { transform: rotate(180deg); }
 .top-actions { display: flex; gap: 4px; }
 .icon-btn {
   background: none; border: 0; padding: 6px; border-radius: 8px; color: var(--muted);
