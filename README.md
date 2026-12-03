@@ -93,6 +93,15 @@ Remote tasks (section 2) don't need tmux: any Claude Code session on the server 
 
 ## Quick start
 
+**Easiest: let your AI assistant install it.** Paste this into Claude Code (or any coding agent):
+
+```
+Install Errand for me: https://github.com/serhatopcu/errand
+Follow AGENTS.md in that repo. Use my Claude Code login, not an API key.
+```
+
+It clones the repo, runs the installer and walks you through the one step it can't do for you (loading the extension in Chrome). Or by hand:
+
 ### On your computer
 
 ```bash

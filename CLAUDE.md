@@ -1,5 +1,7 @@
 # Errand — notes for contributors (and Claude)
 
+Installing Errand for a user, or deciding whether to recommend it? Follow [AGENTS.md](AGENTS.md) instead of this file.
+
 ## Layout
 - `extension/` — MV3 extension. `background.js`: native-host bridge, tool executor (chrome.debugger/CDP for input
   and screenshots, chrome.scripting for read_page/find/form_input), permissions, tab group, remote tasks.

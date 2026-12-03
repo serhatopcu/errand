@@ -93,6 +93,15 @@ Sunucudan tarayıcına görev vermek (2. bölüm) için tmux gerekmez: sunucudak
 
 ## Hızlı başlangıç
 
+**En kolayı: yapay zekâ asistanına kurdur.** Şunu Claude Code'a (ya da başka bir kodlama ajanına) yapıştır:
+
+```
+Errand'ı benim için kur: https://github.com/serhatopcu/errand
+Repodaki AGENTS.md'yi izle. API anahtarı değil, Claude Code girişimi kullan.
+```
+
+Repoyu indirir, kurulumu çalıştırır ve kendisinin yapamadığı tek adımda (eklentiyi Chrome'a yüklemek) sana yol gösterir. Elle kurmak istersen:
+
 ### Bilgisayarında
 
 ```bash
