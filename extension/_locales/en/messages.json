@@ -3,7 +3,7 @@
     "message": "Errand"
   },
   "extDescription": {
-    "message": "Claude Code in your side panel, working in your real tabs. Claude Code on your server can hand it tasks too."
+    "message": "Claude Code in your real Chrome tabs, from the side panel or your server. Uses your Claude subscription, no API key."
   },
   "commandOpen": {
     "message": "Open the side panel"
@@ -430,5 +430,8 @@
   },
   "rel_1_4_0": {
     "message": "Claude in the chat can use your server sessions: list them, read one, send it a message\nIt asks before reading a session and shows every message for you to approve; can be turned off in Settings"
+  },
+  "rel_1_4_1": {
+    "message": "Store listing: Errand runs on your Claude subscription, no API key needed"
   }
 }

@@ -6,6 +6,8 @@
 
 ![Claude en ucuz meşe sandalyeyi sepete ekliyor; Errand yan paneli her adımı gösteriyor](docs/hero.png)
 
+> **API anahtarı gerekmez.** Errand, zaten sahip olduğun Claude aboneliğiyle (Pro, Max, Team), kendi bilgisayarındaki Claude Code üzerinden çalışır. Kullanım başına ücret yok.
+
 Errand bir Chrome eklentisi ve küçük bir yerel köprüden oluşur. Tarayıcının yan panelinden Claude'a bir iş verirsin; sayfayı okur, tıklar, yazar ve sonucu söyler. Bunu yaparken sayfada görünür bir imleç ve bir Durdur düğmesi vardır. Arka planda kendi bilgisayarındaki resmi `claude` komutunu çalıştırır, yani orada Claude Code hangi hesapla giriş yapmışsa onunla çalışır.
 
 Farkı, **sunucundan da** çalışması. Uzaktaki bir makinedeki Claude Code, her yere giriş yapmış olduğun dizüstündeki tarayıcına iş verebilir ve sonucu geri alır. Aynı panelden o sunucuda çalışan Claude Code oturumlarını izleyip onlara yazabilirsin.

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.4.1 · 2026-12-03
+- Store listing and README say it plainly: Errand runs on your Claude subscription through Claude Code; no API key needed.
+
 ## 1.4.0 · 2026-12-03
 - Claude in the panel can work with your server sessions: list them, read a session's screen and send it a message. It asks before reading a session (once per chat) and shows the exact text of every message for you to approve. Off during tasks from the server; can be turned off in Settings.
 

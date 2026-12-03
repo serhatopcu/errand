@@ -6,6 +6,8 @@
 
 ![Claude adding the cheapest oak chair to the cart, with the Errand side panel showing each step](docs/hero.png)
 
+> **No API key.** Errand runs on the Claude subscription you already have (Pro, Max, Team), through Claude Code on your own computer. No per-use billing.
+
 Errand is a Chrome extension plus a small local bridge. You give Claude a task in the browser's side panel; it reads the page, clicks, types and reports back, with a visible pointer on the page and a Stop button. Under the hood it runs the official `claude` CLI on your own computer, so it uses whatever Claude Code is already logged in to there.
 
 What sets it apart is that it also works **from your server**. Claude Code on a remote machine can hand a task to the browser on your laptop, where you're already logged in to everything, and get the answer back. And from the same panel you can watch and message the Claude Code sessions running on that server.

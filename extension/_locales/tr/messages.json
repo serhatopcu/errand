@@ -3,7 +3,7 @@
     "message": "Errand"
   },
   "extDescription": {
-    "message": "Yan panelde Claude Code gerçek sekmelerinde çalışır. Sunucundaki Claude Code da ona görev verebilir."
+    "message": "Claude Code gerçek Chrome sekmelerinde, yan panelden ya da sunucundan. Claude aboneliğinle çalışır, API anahtarı gerekmez."
   },
   "commandOpen": {
     "message": "Yan paneli aç"
@@ -430,5 +430,8 @@
   },
   "rel_1_4_0": {
     "message": "Sohbetteki Claude sunucu oturumlarını kullanabilir: listeler, okur, mesaj gönderir\nBir oturumu okumadan önce sorar, her mesajı onayınıza sunar; ayarlardan kapatılabilir"
+  },
+  "rel_1_4_1": {
+    "message": "Mağaza metni: Errand Claude aboneliğinizle çalışır, API anahtarı gerekmez"
   }
 }
