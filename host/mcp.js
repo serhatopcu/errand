@@ -133,6 +133,11 @@ const TOOLS = [
     inputSchema: { type: 'object', properties: { ref: { type: 'string' }, path: { type: 'string' }, tabId }, required: ['ref', 'path'] },
   },
   {
+    name: 'skill_save',
+    description: 'Saves a reusable skill (a SKILL.md with instructions) that you will be able to use in later chats, e.g. how to do a task the user just walked you through on a site. Only when the user asks for it. The user sees the full text and must approve. name: lower-case-with-hyphens; description: when to use it; instructions: the steps, in Markdown.',
+    inputSchema: { type: 'object', properties: { name: { type: 'string' }, description: { type: 'string' }, instructions: { type: 'string' } }, required: ['name', 'description', 'instructions'] },
+  },
+  {
     name: 'server_sessions',
     description: 'Lists the tmux sessions on the user\'s server (if they connected one), e.g. long-running Claude Code sessions. Read-only.',
     inputSchema: { type: 'object', properties: {} },

@@ -12,7 +12,7 @@ const net = require('net');
 const os = require('os');
 const path = require('path');
 
-const VERSION = '1.5.0';
+const VERSION = '1.6.0';
 const DATA_DIR = path.join(os.homedir(), '.errand');
 const WORK_DIR = path.join(DATA_DIR, 'work');
 const LOG_FILE = path.join(DATA_DIR, 'host.log');
@@ -272,6 +272,71 @@ function onFs(msg) {
   }
 }
 
+// --- skills: SKILL.md folders in Errand's plugin folder, loaded by the spawned Claude Code (as errand:<name>) ---
+const PLUGIN_DIR = path.join(DATA_DIR, 'plugin');
+const SKILLS_DIR = path.join(PLUGIN_DIR, 'skills');
+fs.mkdirSync(path.join(PLUGIN_DIR, '.claude-plugin'), { recursive: true });
+fs.mkdirSync(SKILLS_DIR, { recursive: true });
+fs.writeFileSync(path.join(PLUGIN_DIR, '.claude-plugin', 'plugin.json'),
+  JSON.stringify({ name: 'errand', description: 'Skills saved in Errand', version: VERSION }, null, 2) + '\n');
+const CLAUDE_SKILLS_DIR = path.join(os.homedir(), '.claude', 'skills'); // the user's own Claude Code skills, to import from
+const SKILL_NAME = /^[a-z0-9][a-z0-9-]{0,63}$/;
+let skillsChanged = false;
+
+function skillMeta(dir) {
+  try {
+    const src = fs.readFileSync(path.join(dir, 'SKILL.md'), 'utf8');
+    const fm = src.match(/^---\n([\s\S]*?)\n---/);
+    const get = (k) => fm?.[1].match(new RegExp(`^${k}:\\s*(.*)$`, 'm'))?.[1].replace(/^["']|["']$/g, '').trim() || '';
+    return { name: get('name') || path.basename(dir), description: get('description'), body: src.replace(/^---\n[\s\S]*?\n---\n?/, '') };
+  } catch { return null; }
+}
+function listSkills(dir) {
+  let names = [];
+  try { names = fs.readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory() || d.isSymbolicLink()).map((d) => d.name); } catch {}
+  return names.map((n) => ({ dir: n, ...skillMeta(path.join(dir, n)) })).filter((s) => s.name);
+}
+function onSkills(msg) {
+  const reply = (o) => send({ type: 'skills_result', reqId: msg.reqId, ...o });
+  try {
+    fs.mkdirSync(SKILLS_DIR, { recursive: true });
+    if (msg.op === 'list') {
+      return reply({ ok: true, skills: listSkills(SKILLS_DIR).map(({ dir, name, description }) => ({ dir, name, description })) });
+    }
+    if (msg.op === 'list_claude') {
+      return reply({ ok: true, skills: listSkills(CLAUDE_SKILLS_DIR).map(({ dir, name, description }) => ({ dir, name, description })) });
+    }
+    const name = String(msg.name || '');
+    if (!SKILL_NAME.test(name)) return reply({ ok: false, error: 'Skill names use lower-case letters, digits and hyphens (e.g. order-check).' });
+    const target = path.join(SKILLS_DIR, name);
+    if (msg.op === 'save') {
+      const desc = String(msg.description || '').replace(/\s+/g, ' ').trim();
+      if (!desc) return reply({ ok: false, error: 'A skill needs a description: when should Claude use it?' });
+      fs.mkdirSync(target, { recursive: true });
+      fs.writeFileSync(path.join(target, 'SKILL.md'), `---\nname: ${name}\ndescription: ${desc}\n---\n\n${String(msg.body || '').trim()}\n`);
+      skillsChanged = true;
+      log('skill saved', name);
+      return reply({ ok: true });
+    }
+    if (msg.op === 'delete') {
+      fs.rmSync(target, { recursive: true, force: true });
+      skillsChanged = true;
+      return reply({ ok: true });
+    }
+    if (msg.op === 'import') {
+      const from = path.join(CLAUDE_SKILLS_DIR, name);
+      if (!fs.existsSync(path.join(from, 'SKILL.md'))) return reply({ ok: false, error: 'No such skill in ~/.claude/skills.' });
+      if (fs.existsSync(target)) return reply({ ok: false, error: 'A skill with this name already exists in Errand.' });
+      fs.cpSync(from, target, { recursive: true, dereference: true });
+      skillsChanged = true;
+      return reply({ ok: true });
+    }
+    reply({ ok: false, error: `unknown op ${msg.op}` });
+  } catch (e) {
+    reply({ ok: false, error: e.message });
+  }
+}
+
 // --- Claude Code process ---
 const SYSTEM_PROMPT = fs.readFileSync(path.join(__dirname, 'system-prompt.md'), 'utf8');
 let proc = null;
@@ -292,11 +357,15 @@ function startClaude(model, resumeId) {
     '--output-format', 'stream-json',
     '--verbose',
     '--include-partial-messages',
-    '--tools', '',
+    // The only built-in tool is Skill. Skills come from Errand's own plugin folder; no user/project settings,
+    // CLAUDE.md files or auto memory are loaded (the user's notes must not reach a browser agent).
+    '--tools', 'Skill',
     '--setting-sources', '',
+    '--settings', JSON.stringify({ autoMemoryEnabled: false }),
+    '--plugin-dir', PLUGIN_DIR,
     '--strict-mcp-config',
     '--mcp-config', JSON.stringify(mcpConfig),
-    '--allowedTools', 'mcp__browser',
+    '--allowedTools', 'mcp__browser,Skill',
     '--permission-mode', 'dontAsk',
     '--system-prompt', SYSTEM_PROMPT,
   ];
@@ -305,7 +374,7 @@ function startClaude(model, resumeId) {
 
   // With an API key in the environment Claude Code bills the API instead of the user's
   // Claude Code login; drop it unless the user opted in (install.sh --use-api-key).
-  const env = { ...process.env, PATH: CONFIG.path };
+  const env = { ...process.env, PATH: CONFIG.path, CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1', CLAUDE_CODE_DISABLE_CLAUDE_MDS: '1' };
   if (!CONFIG.useApiKey) {
     delete env.ANTHROPIC_API_KEY;
     delete env.ANTHROPIC_AUTH_TOKEN;
@@ -400,7 +469,8 @@ function onExtension(msg) {
         proc = null;
         sessionId = msg.sessionId;
       }
-      if (proc && procModel !== (msg.model || null)) { stopClaude(); proc = null; }
+      if (proc && (procModel !== (msg.model || null) || skillsChanged)) { stopClaude(); proc = null; } // resumes with the new skills
+      skillsChanged = false;
       if (!proc) startClaude(msg.model || null, sessionId);
       busy = true;
       const content = [];
@@ -435,6 +505,9 @@ function onExtension(msg) {
       break;
     case 'fs':
       onFs(msg);
+      break;
+    case 'skills':
+      onSkills(msg);
       break;
     case 'tool_result': {
       const entry = toolSockets.get(msg.callId);

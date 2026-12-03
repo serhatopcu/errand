@@ -69,6 +69,21 @@
       <span><span data-i18n="serverAccess"></span><span class="hint block" data-i18n="serverAccessHint"></span></span>
       <input type="checkbox" id="set-server">
     </label>
+    <div class="skills-set">
+      <div class="sites-head" data-i18n="skillsHead"></div>
+      <ul id="skill-list"></ul>
+      <div class="skill-actions">
+        <button type="button" id="skill-new" data-i18n="skillNew"></button>
+        <select id="skill-import"><option value="" data-i18n="skillImport"></option></select>
+      </div>
+      <form id="skill-form" class="skill-form" hidden>
+        <input id="skill-name" data-i18n-placeholder="skillNamePh" autocomplete="off">
+        <input id="skill-desc" data-i18n-placeholder="skillDescPh" autocomplete="off">
+        <textarea id="skill-body" rows="6" data-i18n-placeholder="skillBodyPh"></textarea>
+        <div class="skill-actions"><button type="submit" class="primary" data-i18n="skillSave"></button><button type="button" id="skill-cancel" data-i18n="cancel"></button></div>
+      </form>
+      <p class="hint" data-i18n="skillsHint"></p>
+    </div>
     <div class="sites">
       <div class="sites-head" data-i18n="allowedSites"></div>
       <ul id="site-list"></ul>

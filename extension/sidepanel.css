@@ -123,6 +123,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .settings .row.check input { margin-top: 3px; accent-color: var(--accent); }
 .hint.block { display: block; }
 .files-set { display: grid; gap: 6px; }
+.skills-set { display: grid; gap: 6px; }
+#skill-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+#skill-list li { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; font-size: 13px; }
+#skill-list li b { font-family: ui-monospace, Menlo, monospace; font-weight: 500; }
+#skill-list li span.d { display: block; color: var(--muted); font-size: 12px; }
+#skill-list li button { background: none; border: 0; color: var(--danger); font-size: 12px; flex: none; }
+#skill-list .none { color: var(--muted); font-size: 12px; }
+.skill-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.skill-actions button, .skill-actions select { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; font-size: 13px; }
+.skill-actions select { flex: 1; min-width: 0; }
+.skill-actions .primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.skill-form { display: grid; gap: 6px; }
+.skill-form input, .skill-form textarea { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font: 13px/1.45 inherit; font-family: inherit; resize: vertical; }
 #folder-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 #folder-list li { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-family: ui-monospace, Menlo, monospace; }
 #folder-list li button { background: none; border: 0; color: var(--danger); font-size: 12px; font-family: inherit; }

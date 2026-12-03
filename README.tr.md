@@ -28,6 +28,7 @@ Paneli aç (**⌘⇧E** / **Ctrl+Shift+E**), işi yaz, olmasını izle.
 - Varsayılan olarak **her sekmede ayrı sohbet**; istersen tüm sekmelerde tek sohbet (Ayarlar → Sohbetler). Ajanın görev sırasında açtığı sekme o görevin sohbetinde kalır.
 - **Sohbet geçmişi**: eski bir sohbeti açıp kaldığın yerden devam edersin; Claude öncesini hatırlar. Geçmiş yalnızca senin bilgisayarında saklanır.
 - **Bilgisayardaki dosyalar**: bir tabloyu ya da özeti dosyaya kaydeder, bir belgedeki bilgilerle form doldurur, bir dosyayı web formuna yükler. Varsayılan olarak yalnızca `~/Documents/Errand` içinde ve her seferinde onayınla; ayarlardan klasörleri ve sorup sormayacağını seçersin. Bu klasörlerin dışı ve bir siteye dosya yüklemek her zaman onay ister. Komut çalıştırma yetkisi yok.
+- **Beceriler (skills)**: istek uyduğunda Claude'un izlediği kayıtlı talimatlar; örneğin satıcı panelinde siparişler nasıl kontrol edilir, neye asla basılmaz. Ayarlardan yazarsın, kendi Claude Code becerilerini içe aktarırsın ya da bir işi Claude'a gösterdikten sonra *"bunu beceri olarak kaydet"* dersin (metni sen onaylarsın). Kabuk gerektiren beceriler burada çalışmaz.
 - Model seçimi (Sonnet / Opus / Haiku), görsel yapıştırma, Türkçe ve İngilizce arayüz.
 
 ### 2. Sunucun tarayıcına iş verir
@@ -85,7 +86,7 @@ Sunucudan tarayıcına görev vermek (2. bölüm) için tmux gerekmez: sunucudak
 
 ![Mimari: bilgisayarında Chrome + Errand, yerel köprü ve claude; sunucunda Claude Code, remote-mcp.js ve tmux oturumları](docs/how-it-works.png)
 
-- Köprü (`host/host.js`) Claude Code'u **yalnızca** tarayıcı araçlarıyla çalıştırır. Kabuk, dosya düzenleme gibi araçlar kapalıdır; kendi MCP sunucuların ve ayarların yüklenmez. Ajan bilgisayarında tarayıcı dışında hiçbir şeye dokunamaz.
+- Köprü (`host/host.js`) Claude Code'u **yalnızca** Errand'ın araçlarıyla (tarayıcı; onaylı dosya ve sunucu araçları) ve becerilerle çalıştırır. Kabuk, dosya düzenleme gibi yerleşik araçlar kapalıdır. Kendi MCP sunucuların, ayarların, `CLAUDE.md` dosyaların ve Claude Code otomatik hafızan yüklenmez: notların tarayıcı ajanına hiç gitmez.
 - Her panel sohbeti normal bir Claude Code oturumudur ve `~/.claude/projects/` altında durur.
 - Sunucudan gelen görevler, sunucuda yalnızca `127.0.0.1`'i dinleyen bir SSH tüneliyle ve 256 bitlik ortak bir şifreyle gelir.
 - Sunucu görünümü aynı SSH bağlantısını kullanır.

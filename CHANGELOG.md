@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.0 · 2026-12-03
+- Skills: saved instructions Claude follows when a request matches. Settings → Skills: write one, import from your Claude Code skills, or say "save this as a skill" in a chat (you approve the text).
+- Privacy fix: the browser agent no longer loads your Claude Code auto memory (`MEMORY.md`). Earlier versions did when your home folder is a git repository. `CLAUDE.md` files are never loaded either.
+
 ## 1.5.0 · 2026-12-03
 - Files on your computer: Claude can list, read and save files and upload a file to a web form.
 - By default only in `~/Documents/Errand` and with your approval each time. Settings → Files: choose the folders, and "Ask every time", "Don't ask in these folders" or "Off". Outside the folders and before any upload it always asks. No shell access.

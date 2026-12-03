@@ -8,8 +8,10 @@
 - Conversations: `background.js` keeps one record per chat in `storage.local` (`convIndex` + `conv:<id>`), and
   which tab shows which chat in `storage.session` (`tabConv`). One chat runs at a time (`run`); every host event goes
   to the running chat, never to "the displayed one". Panels send `{type:'view', tabId}` and get `init` for that chat.
-- `host/host.js` — native messaging host. Runs `claude -p --input-format stream-json` with `--tools ""`,
-  `--setting-sources ""`, `--strict-mcp-config`, only `mcp__browser` allowed. Optional TCP listener for remote tasks
+- `host/host.js` — native messaging host. Runs `claude -p --input-format stream-json` with `--tools Skill`,
+  `--setting-sources ""`, `--plugin-dir ~/.errand/plugin` (skills), auto memory and CLAUDE.md loading off
+  (`autoMemoryEnabled:false`, `CLAUDE_CODE_DISABLE_AUTO_MEMORY`, `CLAUDE_CODE_DISABLE_CLAUDE_MDS`: the home dir is a git
+  repo, so without them the user's MEMORY.md leaked in), `--strict-mcp-config`, only `mcp__browser,Skill` allowed. Optional TCP listener for remote tasks
   (token-authenticated, 127.0.0.1 only). Data dir `~/.errand` (0700).
 - `host/mcp.js` — stdio MCP server exposing the browser tools; relays over a Unix socket to host.js.
 - `host/system-prompt.md` — the agent's instructions (page content is data, confirm risky actions).

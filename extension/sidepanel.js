@@ -69,9 +69,12 @@ function onMessage(m) {
     case 'settings':
       settings = m.settings; renderSettings();
       break;
-    case 'tmux':
+    case 'tmux': case 'skills':
       tmuxPending.get(m.id)?.(m);
       tmuxPending.delete(m.id);
+      break;
+    case 'skills_changed':
+      if (!$('settings').hidden) loadSkills();
       break;
   }
 }
@@ -350,6 +353,58 @@ $('btn-settings').addEventListener('click', () => {
   if (!$('history').hidden) historyView(false);
   if (!$('server').hidden) serverView(false);
   $('settings').hidden = !$('settings').hidden;
+  if (!$('settings').hidden) loadSkills();
+});
+
+// ---------------------------------------------------------------- skills (settings)
+function skillsReq(req) {
+  return new Promise((resolve) => { const id = tmuxNext++; tmuxPending.set(id, resolve); post({ type: 'skills', id, ...req }); });
+}
+async function loadSkills() {
+  const [mine, theirs] = await Promise.all([skillsReq({ op: 'list' }), skillsReq({ op: 'list_claude' })]);
+  const ul = $('skill-list');
+  ul.innerHTML = '';
+  if (!mine.ok) { ul.innerHTML = '<li class="none"></li>'; ul.firstChild.textContent = mine.error || ''; return; }
+  if (!mine.skills.length) { ul.innerHTML = '<li class="none"></li>'; ul.firstChild.textContent = t('noneYet'); }
+  for (const s of mine.skills) {
+    const li = document.createElement('li');
+    li.innerHTML = '<div><b></b><span class="d"></span></div><button type="button"></button>';
+    li.querySelector('b').textContent = s.name;
+    li.querySelector('.d').textContent = s.description;
+    const del = li.querySelector('button');
+    del.textContent = t('remove');
+    del.addEventListener('click', async () => { const r = await skillsReq({ op: 'delete', name: s.dir }); if (!r.ok) showNotice(r.error); });
+    ul.appendChild(li);
+  }
+  const sel = $('skill-import');
+  sel.length = 1;
+  const have = new Set((mine.skills || []).map((s) => s.dir));
+  for (const s of theirs.ok ? theirs.skills : []) {
+    if (have.has(s.dir)) continue;
+    const o = document.createElement('option');
+    o.value = s.dir;
+    o.textContent = s.name;
+    o.title = s.description;
+    sel.appendChild(o);
+  }
+  sel.hidden = sel.length < 2;
+}
+$('skill-import').addEventListener('change', async (e) => {
+  const name = e.target.value;
+  e.target.value = '';
+  if (!name) return;
+  const r = await skillsReq({ op: 'import', name });
+  if (!r.ok) showNotice(r.error);
+});
+$('skill-new').addEventListener('click', () => { $('skill-form').hidden = false; $('skill-name').focus(); });
+$('skill-cancel').addEventListener('click', () => { $('skill-form').hidden = true; });
+$('skill-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const name = $('skill-name').value.trim().toLowerCase().replace(/\s+/g, '-');
+  const r = await skillsReq({ op: 'save', name, description: $('skill-desc').value, body: $('skill-body').value });
+  if (!r.ok) { showNotice(r.error); return; }
+  $('skill-form').reset();
+  $('skill-form').hidden = true;
 });
 $('set-model').addEventListener('change', (e) => post({ type: 'settings', patch: { model: e.target.value } }));
 $('set-mode').addEventListener('change', (e) => post({ type: 'settings', patch: { mode: e.target.value } }));
@@ -408,7 +463,7 @@ function renderHistory() {
 $('btn-history').addEventListener('click', () => historyView($('history').hidden));
 
 // ---------------------------------------------------------------- about: who made it, what's new, what's next
-const RELEASES = [['1.5.0', '2026-12-03'], ['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
+const RELEASES = [['1.6.0', '2026-12-03'], ['1.5.0', '2026-12-03'], ['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
 const LINKS = {
   aientegre: 'https://aientegre.com/?utm_source=errand&utm_medium=extension',
   updates: chrome.i18n.getUILanguage().startsWith('tr') ? 'https://aientegre.com/errand#guncellemeler' : 'https://aientegre.com/en/errand#updates',

@@ -219,6 +219,12 @@ async function onPanel(m, port) {
     case 'retry_host':
       host = null; connectHost();
       return;
+    case 'skills': { // settings: list / save / delete / import skills; answered to this panel only
+      const r = await hostRequest('skills', { op: m.op, name: m.name, description: m.description, body: m.body });
+      port.postMessage({ op: 'skills', id: m.id, ...r });
+      if (r.ok && m.op !== 'list' && m.op !== 'list_claude') broadcast({ op: 'skills_changed' });
+      return;
+    }
     case 'tmux': {
       // Server view: the host runs the tmux command over SSH and answers this panel only.
       const reqId = nextTmuxReq++;
@@ -319,6 +325,7 @@ async function onHost(m) {
     case 'remote_task':
       await startRemoteTask(m);
       break;
+    case 'skills_result':
     case 'fs_result': {
       const w = hostWaiters.get(m.reqId);
       if (w) { hostWaiters.delete(m.reqId); w(m); }
@@ -566,6 +573,21 @@ async function serverTool(name, a) {
   return txt(`Sent to "${session}". The session may take a while to answer; use server_read to check.`);
 }
 
+// ---------------------------------------------------------------- skills (saved by the agent only with the user's OK)
+async function saveSkill(a) {
+  if (remoteTask) throw new Error('Skills cannot be saved during tasks sent from the server.');
+  const conv = runConv();
+  if (!conv || ![...panels].some((p) => p.convId === conv.id)) throw new Error('The user is not looking at this chat, so they cannot approve this. Ask them to open it.');
+  const name = String(a.name || '').toLowerCase().trim();
+  const body = `---\nname: ${name}\ndescription: ${String(a.description || '').trim()}\n---\n\n${String(a.instructions || '').trim()}`;
+  const d = await askApproval({ title: t('skillPermTitle', name), label: t('skillPermBody'), body, buttons: ['once', 'deny'], labels: { once: 'skillPermSave' } });
+  if (d === 'deny') throw new Error('The user did not want this skill saved. Ask them what to change.');
+  const r = await hostRequest('skills', { op: 'save', name, description: a.description, body: a.instructions });
+  if (!r.ok) throw new Error(r.error);
+  broadcast({ op: 'skills_changed' });
+  return txt(`Saved the skill "${name}". It is available from the next message on.`);
+}
+
 // ---------------------------------------------------------------- files on this computer (through the host)
 // Settings decide: 'off', 'ask' (default: a card for every access) or 'auto' (no card inside the chosen folders).
 // Outside the chosen folders every access asks, whatever the setting; during tasks from the server it's refused.
@@ -771,6 +793,7 @@ function toolSummary(name, a) {
     case 'resize_window': return `${a.width}×${a.height}`;
     case 'server_read': case 'server_send': return a.session || '';
     case 'files_list': case 'file_read': case 'file_write': case 'upload_file': return a.path || '';
+    case 'skill_save': return a.name || '';
     default: return '';
   }
 }
@@ -782,7 +805,7 @@ function toolLabel(name, a) {
     get_page_text: t('toolPageText'), javascript_tool: t('toolJavascript'), read_console_messages: t('toolConsole'),
     read_network_requests: t('toolNetwork'), resize_window: t('toolResize'),
     server_sessions: t('toolServerList'), server_read: t('toolServerRead'), server_send: t('toolServerSend'),
-    files_list: t('toolFilesList'), file_read: t('toolFileRead'), file_write: t('toolFileWrite'), upload_file: t('toolUpload'),
+    skill_save: t('toolSkillSave'), files_list: t('toolFilesList'), file_read: t('toolFileRead'), file_write: t('toolFileWrite'), upload_file: t('toolUpload'),
   }[name] || name;
   return summary ? `${base}: ${summary}` : base;
 }
@@ -853,6 +876,7 @@ async function execTool(name, a) {
     case 'server_sessions': case 'server_read': case 'server_send': return serverTool(name, a);
 
     case 'files_list': case 'file_read': case 'file_write': return fileTool(name, a);
+    case 'skill_save': return saveSkill(a);
     case 'upload_file': return uploadFile(a);
 
     case 'read_page': {

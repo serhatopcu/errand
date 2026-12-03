@@ -499,5 +499,47 @@
   },
   "rel_1_5_0": {
     "message": "Files on your computer: Claude can list, read and save files and upload them to web forms\nBy default only in ~/Documents/Errand and with your approval each time; you choose the folders and whether it asks"
+  },
+  "skillsHead": {
+    "message": "Skills"
+  },
+  "skillNew": {
+    "message": "New skill"
+  },
+  "skillImport": {
+    "message": "Add from my Claude Code skills…"
+  },
+  "skillNamePh": {
+    "message": "Name, e.g. order-check"
+  },
+  "skillDescPh": {
+    "message": "When to use it, e.g. When I ask to check orders in my seller panel"
+  },
+  "skillBodyPh": {
+    "message": "Steps: which page, what to read, what never to press…"
+  },
+  "skillSave": {
+    "message": "Save"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "skillsHint": {
+    "message": "Saved instructions Claude follows when a request matches. Skills that need a shell or scripts won’t run here. You can also say \"save this as a skill\" in a chat."
+  },
+  "skillPermTitle": {
+    "message": "Save the skill \"$1\"?"
+  },
+  "skillPermBody": {
+    "message": "Claude will follow these instructions in later chats when a request matches:"
+  },
+  "skillPermSave": {
+    "message": "Save skill"
+  },
+  "toolSkillSave": {
+    "message": "Saving skill"
+  },
+  "rel_1_6_0": {
+    "message": "Skills: saved instructions Claude follows when a request matches. Write them in Settings, import your Claude Code skills, or say \"save this as a skill\"\nPrivacy fix: the browser agent no longer loads your Claude Code memory notes"
   }
 }

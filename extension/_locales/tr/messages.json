@@ -499,5 +499,47 @@
   },
   "rel_1_5_0": {
     "message": "Bilgisayardaki dosyalar: Claude dosyaları listeler, okur, kaydeder ve web formlarına yükler\nVarsayılan olarak yalnızca ~/Documents/Errand içinde ve her seferinde onayınızla; klasörleri ve sorup sormayacağını siz seçersiniz"
+  },
+  "skillsHead": {
+    "message": "Beceriler (skills)"
+  },
+  "skillNew": {
+    "message": "Yeni beceri"
+  },
+  "skillImport": {
+    "message": "Claude Code becerilerimden ekle…"
+  },
+  "skillNamePh": {
+    "message": "Ad, ör. siparis-kontrol"
+  },
+  "skillDescPh": {
+    "message": "Ne zaman kullanılır, ör. Satıcı panelinde siparişleri kontrol etmemi istediğimde"
+  },
+  "skillBodyPh": {
+    "message": "Adımlar: hangi sayfa, neye bakılacak, neye asla basılmayacak…"
+  },
+  "skillSave": {
+    "message": "Kaydet"
+  },
+  "cancel": {
+    "message": "Vazgeç"
+  },
+  "skillsHint": {
+    "message": "İstek uyduğunda Claude’un izlediği kayıtlı talimatlar. Kabuk ya da betik gerektiren beceriler burada çalışmaz. Sohbette \"bunu beceri olarak kaydet\" de diyebilirsiniz."
+  },
+  "skillPermTitle": {
+    "message": "\"$1\" becerisi kaydedilsin mi?"
+  },
+  "skillPermBody": {
+    "message": "Claude, istek uyduğunda sonraki sohbetlerde bu talimatları izleyecek:"
+  },
+  "skillPermSave": {
+    "message": "Beceriyi kaydet"
+  },
+  "toolSkillSave": {
+    "message": "Beceri kaydediliyor"
+  },
+  "rel_1_6_0": {
+    "message": "Beceriler (skills): istek uyduğunda Claude’un izlediği kayıtlı talimatlar. Ayarlardan yazın, Claude Code becerilerinizi içe aktarın ya da sohbette \"bunu beceri olarak kaydet\" deyin\nGizlilik düzeltmesi: tarayıcı ajanı artık Claude Code hafıza notlarınızı yüklemiyor"
   }
 }

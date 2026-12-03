@@ -28,6 +28,7 @@ Open the panel (**⌘⇧E** / **Ctrl+Shift+E**), type a task, watch it happen.
 - **A separate chat for each tab** by default, or one chat for all tabs (Settings → Conversations). A tab the agent opens during a task stays in that task's chat.
 - **Chat history**: reopen any past conversation and carry on; Claude remembers it (each chat is a resumable Claude Code session). Stored only on your computer.
 - **Files on your computer**: save a table or a summary to a file, fill a form from a document, upload a file to a web form. By default only in `~/Documents/Errand` and with your approval every time; in Settings you choose the folders and whether it asks. Outside those folders, and before any upload to a website, it always asks. No shell access.
+- **Skills**: saved instructions Claude follows when a request matches, e.g. how to check orders in your seller panel and what never to press. Write them in Settings, import your own Claude Code skills, or say *"save this as a skill"* after walking Claude through a task (you approve the text). Skills that need a shell won't run here.
 - Model picker (Sonnet / Opus / Haiku), image paste, English and Turkish UI.
 
 ### 2. Your server hands tasks to your browser
@@ -85,7 +86,7 @@ Remote tasks (section 2) don't need tmux: any Claude Code session on the server 
 
 ![Architecture: Chrome + Errand, the local bridge and claude on your computer; Claude Code, remote-mcp.js and tmux sessions on your server](docs/how-it-works.png)
 
-- The bridge (`host/host.js`) runs Claude Code with **only** the browser tools. Built-in tools (shell, file editing, web fetch) are off, and your own MCP servers and settings are not loaded. The agent can use the browser and nothing else on your machine.
+- The bridge (`host/host.js`) runs Claude Code with **only** Errand's tools (browser, and the approval-gated file and server tools) plus skills. Built-in tools (shell, file editing, web fetch) are off. Your own MCP servers, settings, `CLAUDE.md` files and Claude Code auto memory are not loaded: your notes never reach the browser agent.
 - Each panel conversation is a normal Claude Code session, stored under `~/.claude/projects/`.
 - Remote tasks come in through an SSH reverse tunnel that listens on `127.0.0.1` on the server only, authenticated with a 256-bit shared secret.
 - The server view reuses the same SSH target, over one shared connection.
