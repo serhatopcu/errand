@@ -35,6 +35,22 @@ Claude Code on your server gets an `errand` tool. It describes the job in plain 
 
 Useful when the server-side agent needs something only your browser can reach: a site you're logged in to, a dashboard behind SSO, a page that blocks datacenter IPs.
 
+#### Example: while you're away
+
+You run an online shop. Your server has the system that processes orders; your marketplace seller panel is open in Chrome at home. You're out, phone in hand.
+
+1. From the Claude app you message the Claude Code session on your server (Anthropic's [Remote Control](https://code.claude.com/docs/en/remote-control): run `/rc` in the session once): *"Check today's new orders on the marketplace, compare them with our system and process the missing ones."*
+2. Claude on the server does its part: your order system, database, sync.
+3. For the part only your browser can do, it calls `errand`. Chrome at home, already logged in to the seller panel, opens the orders page, reads it and sends back the list and a screenshot.
+4. The result lands on your phone: *"12 new orders, 11 were in the system, 1 was missing and is now added."*
+
+One conversation, two machines. Things to set up for this:
+- **Allow the site in advance** ("Always on this site"). Otherwise the permission request appears on the computer at home and the task waits.
+- **Risky steps come back to you.** The browser agent asks before confirming, cancelling, paying or sending messages. That question is the task's answer, so Claude on the server relays it to you.
+- **Keep the computer awake** (it can lock the screen, not sleep) with Chrome open.
+- **Logins expire.** If the site asks you to log in again or for a code, the agent stops and says so; it never types passwords.
+- **Prefer the marketplace API where there is one.** The browser is for what the API doesn't cover: panel messages, campaign pages, reports, screenshots as proof.
+
 Anthropic's Chrome integration needs Claude Code and Chrome on the same machine; the request for remote support was closed as not planned ([anthropics/claude-code#15450](https://github.com/anthropics/claude-code/issues/15450)).
 
 ### 3. Talk to your server sessions from the panel
@@ -116,6 +132,10 @@ The server gets two tools:
 |---|---|
 | `browser_task` | Runs a task in your browser and returns the agent's answer, the steps it took and (by default) a final screenshot. `new_session: true` starts a fresh conversation. |
 | `browser_status` | Checks that the browser is reachable and idle. |
+
+#### Scheduled tasks
+
+A cron job on the server can hand your browser a task with nobody at either keyboard, for example a read-only check of your seller panel every weekday morning. See [`examples/scheduled-task.sh`](examples/scheduled-task.sh): it runs `claude -p` with only the `errand` tools allowed and saves the report to a file you can forward to email or chat.
 
 Your computer must be awake with Chrome open; the panel doesn't need to be open. Tasks from the server run in their own conversation: while one runs, the panel shows a bar with **Show** and **Stop**, and afterwards it's in the chat history marked "from the server". If a permission is needed while nobody is looking at that conversation, it arrives as a Chrome notification.
 

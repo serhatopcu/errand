@@ -35,6 +35,22 @@ Sunucundaki Claude Code'a `errand` aracı eklenir. İşi düz cümleyle anlatır
 
 Sunucudaki ajanın yalnızca senin tarayıcının ulaşabildiği bir şeye ihtiyacı olduğunda işe yarar: giriş yaptığın bir site, şirket girişi arkasındaki bir panel, sunucu IP'lerini engelleyen bir sayfa.
 
+#### Örnek: bilgisayar başında değilken
+
+Bir e-ticaret işin var. Siparişleri işleyen sistem sunucunda; pazaryeri satıcı panelin evdeki Chrome'da açık. Dışarıdasın, elinde telefon.
+
+1. Claude uygulamasından sunucundaki Claude Code oturumuna yazıyorsun (Anthropic'in [Remote Control](https://code.claude.com/docs/en/remote-control) özelliği; oturumda bir kez `/rc` demek yeterli): *"Pazaryerindeki bugünkü yeni siparişleri kontrol et, sistemdekilerle karşılaştır, eksikleri işle."*
+2. Sunucudaki Claude kendi kısmını yapar: sipariş sistemi, veritabanı, senkronizasyon.
+3. Yalnızca tarayıcının yapabileceği kısım için `errand`'ı çağırır. Evdeki, satıcı paneline zaten giriş yapmış Chrome sipariş sayfasını açar, okur, listeyi ve ekran görüntüsünü geri yollar.
+4. Sonuç telefonuna gelir: *"12 yeni sipariş; 11'i sistemde vardı, 1'i eksikti, ekledim."*
+
+Tek sohbet, iki makine. Bunun için hazırlanması gerekenler:
+- **Siteye önceden izin ver** ("Bu sitede her zaman"). Yoksa izin sorusu evdeki bilgisayarda çıkar ve görev bekler.
+- **Riskli adımlar sana döner.** Tarayıcı ajanı onaylama, iptal, ödeme ya da mesaj göndermeden önce sorar. Bu soru görevin cevabı olarak sunucuya döner, sunucudaki Claude da sana iletir.
+- **Bilgisayar uyumasın** (ekran kilitlenebilir, uyku olmasın), Chrome açık kalsın.
+- **Oturumlar düşebilir.** Site yeniden giriş ya da kod isterse ajan durur ve haber verir; şifre yazmaz.
+- **API varsa önce API.** Tarayıcı, API'nin vermediği yerler için: panel mesajları, kampanya ekranları, raporlar, kanıt olarak ekran görüntüsü.
+
 Anthropic'in Chrome entegrasyonu Claude Code ile Chrome'un aynı makinede olmasını gerektirir; uzaktan kullanım isteği "planlanmıyor" diye kapatıldı ([anthropics/claude-code#15450](https://github.com/anthropics/claude-code/issues/15450)).
 
 ### 3. Panelden sunucu oturumlarına yaz
@@ -109,6 +125,10 @@ Sunucuda açık olan Claude Code oturumlarını yeniden başlat ki aracı görs�
 > errand ile GitHub bildirimlerimi aç, okunmamışları özetle.
 >
 > Tarayıcımda hosting panelimize giriş yaptım. errand ile fatura sayfasını aç, bu ayın fatura toplamını söyle.
+
+#### Zamanlanmış görevler
+
+Sunucudaki bir cron işi, iki tarafta da kimse yokken tarayıcına görev verebilir; örneğin her hafta içi sabah satıcı panelinin salt okunur kontrolü. Örnek: [`examples/scheduled-task.sh`](examples/scheduled-task.sh). Betik `claude -p`'yi yalnızca `errand` araçlarına izin vererek çalıştırır, raporu bir dosyaya yazar; dosyayı e-postaya ya da sohbete iletebilirsin.
 
 Bilgisayarın uyanık ve Chrome açık olmalı; panelin açık olması gerekmez. Sunucudan gelen görevler ayrı bir sohbette yürür: o sırada panelde **Göster** ve **Durdur** düğmeli bir çubuk çıkar, iş bitince sohbet geçmişte "sunucudan" etiketiyle durur. O sohbete bakan yokken izin gerekirse Chrome bildirimi olarak gelir.
 
