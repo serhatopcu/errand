@@ -50,6 +50,7 @@ Açık kaynak (AGPL-3.0). aientegre tarafından geliştirildi. Anthropic ile ba�
 - `scripting`: read the page structure and text, fill form fields and draw the on-page pointer and Stop button.
 - `storage`: settings, allowed sites and chat history, stored locally.
 - `notifications`: ask for a site permission when the side panel is closed (e.g. a task sent from the user's server).
+- `alarms`: wake the background once a minute to reconnect to the local bridge if the connection dropped, so tasks from the user's server keep arriving.
 - Host permission `<all_urls>`: the user decides which site Claude works on; every new site needs the user's permission in the default mode. Browser-internal pages and the Web Store are blocked.
 
 **Remote code:** No. All code is in the package.

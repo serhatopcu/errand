@@ -118,8 +118,10 @@ function adoptTab(tabId) {
 chrome.tabs.onRemoved.addListener((tabId) => { if (state.tabConv[tabId]) { delete state.tabConv[tabId]; saveState(); } });
 function agentKnows(tabId) { return tabId != null && (tabId === state.agentTabId || (!!run && state.tabConv[tabId] === run.convId)); }
 // A tab opened from the agent's tab while it works (a link with target=_blank) belongs to the task.
-// Not the opener alone: Chrome also sets it for tabs the user opens with Ctrl+T.
-chrome.tabs.onCreated.addListener((tab) => { if (run && agentKnows(tab.openerTabId)) adoptTab(tab.id); });
+// Chrome also sets the opener for a new tab the user opens with Ctrl+T; that one starts on chrome:// and isn't adopted.
+chrome.tabs.onCreated.addListener((tab) => {
+  if (run && agentKnows(tab.openerTabId) && /^(https?|file):/.test(tab.pendingUrl || tab.url || '')) adoptTab(tab.id);
+});
 
 async function getSettings() {
   const { settings } = await chrome.storage.local.get('settings');
@@ -292,7 +294,7 @@ function connectHost() {
     if (hostStatus !== 'not_installed') {
       clearTimeout(reconnectTimer);
       reconnectTimer = setTimeout(() => { if (!host) connectHost(); }, reconnectDelay);
-      reconnectDelay = Math.min(reconnectDelay * 2, 60_000);
+      reconnectDelay = Math.min(reconnectDelay * 2, 20_000); // the worker may be stopped after ~30 s idle
     }
   });
   port.postMessage({ type: 'hello' });
@@ -1168,4 +1170,7 @@ async function blobToBase64(blob) {
 }
 
 // Keep the bridge connected while the browser is open so tasks from the server can arrive.
+// The alarm wakes a stopped worker, whose start-up then reconnects.
 stateReady.then(connectHost);
+chrome.alarms.create('errand-reconnect', { periodInMinutes: 1 });
+chrome.alarms.onAlarm.addListener((a) => { if (a.name === 'errand-reconnect' && !host) stateReady.then(connectHost); });

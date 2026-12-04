@@ -152,11 +152,12 @@ Bilgisayarın uyanık ve Chrome açık olmalı; panelin açık olması gerekmez.
 - Kurulu ve giriş yapılmış [Claude Code](https://code.claude.com) (terminalde `claude` çalışıyor olmalı)
 - Sunucu için: şifresiz SSH anahtarıyla giriş, sunucuda Claude Code + Node 18+, SSH port yönlendirmenin açık olması (varsayılan). Sunucu görünümü için sunucuda tmux.
 
-Varsayılan olarak köprü, Claude Code'un mevcut girişini kullanır ve ortamdaki `ANTHROPIC_API_KEY`'i yok sayar. API anahtarı kullanmak için: `./install.sh --use-api-key`. Errand hiçbir giriş bilgisini okumaz, kopyalamaz ya da başka yere iletmez. Kullanımının, kullandığın plan için [Anthropic koşullarına](https://www.anthropic.com/legal) uygun olduğundan emin ol. `claude -p` kullanımının abonelik limitlerine nasıl sayıldığı Anthropic'in politikasıdır ve 2026 içinde değişti; güncel yardım sayfalarına bak.
+Varsayılan olarak köprü, Claude Code'un mevcut girişini kullanır ve ortamdaki `ANTHROPIC_API_KEY`'i yok sayar. API anahtarı kullanmak için: `./install.sh --use-api-key`. Errand hiçbir giriş bilgisini okumaz, kopyalamaz ya da başka yere iletmez. Kullanımının, kullandığın plan için [Anthropic koşullarına](https://www.anthropic.com/legal) uygun olduğundan emin ol. `claude -p` kullanımının abonelik limitlerine nasıl sayıldığı Anthropic'in politikasıdır ve değişebilir; güncel yardım sayfalarına bak.
 
 ## Güvenlik
 
 - **Ajanın yetkisi:** Ajan, giriş yapılmış hesaplarının olduğu bir tarayıcıyı kullanır. Sayfadaki metinleri talimat değil veri sayar. Ödeme, silme, mesaj gönderme gibi işlerden önce sorar. Bu riski azaltır ama sıfırlamaz; **Sor** kipini kullan ve siteleri tek tek onayla.
+- **İzin verdiğin site tamamen erişilebilirdir:** İzinli bir sitede ajan sayfada JavaScript çalıştırabilir; bu betik sayfadaki veriyi başka bir adrese gönderebilir. Site izni ajanın nerede çalışacağını sınırlar, verinin nereye gideceğini değil.
 - **Sunucu erişimi:** Sunucuda senin kullanıcın ya da root olarak komut çalıştırabilen herkes tarayıcına görev verebilir. Yalnızca kendi kontrolündeki sunucuları bağla.
 - **Sunucu oturumları gelen mesajı yürütür:** Bir Claude Code oturumuna giden mesaj (senin yazdığın ya da onayınla Claude'un gönderdiği) o oturumun izinleriyle yürütülür. Gönder'e basmadan önce onay kartındaki metni oku; bir web sayfası Claude'a bir şey gönderttirmeye çalışabilir.
 - **Dosyalar:** Claude'un okuduğu dosya içerikleri, sayfa içeriği gibi senin Claude Code'una gider. İzinli klasörleri dar tut; bir yüklemeye izin vermeden önce kartı oku, bir web sayfası Claude'a bir şey yükletmeye çalışabilir.

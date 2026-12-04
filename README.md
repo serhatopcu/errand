@@ -163,12 +163,13 @@ Your computer must be awake with Chrome open; the panel doesn't need to be open.
 
 By default the bridge runs Claude Code with whatever login it has and removes `ANTHROPIC_API_KEY` from its environment, so a stray key doesn't silently switch billing. To use an API key instead, run `./install.sh --use-api-key`.
 
-Errand does not read, copy or proxy any credentials. It starts the official `claude` binary on your machine, the same as you would in a terminal. Make sure your use complies with [Anthropic's terms](https://www.anthropic.com/legal) for the plan you use. How `claude -p` usage counts against a subscription is Anthropic's policy and has changed during 2026; check their current help pages.
+Errand does not read, copy or proxy any credentials. It starts the official `claude` binary on your machine, the same as you would in a terminal. Make sure your use complies with [Anthropic's terms](https://www.anthropic.com/legal) for the plan you use. How `claude -p` usage counts against a subscription is Anthropic's policy and may change; check their current help pages.
 
 ## Security model: read this
 
 Errand gives an AI agent control of a browser where you are logged in to things. Be deliberate about it.
 
+- **An allowed site is fully in reach.** On a site you allowed, the agent can run JavaScript in the page, and that script could send page data elsewhere. Site permission limits where the agent works, not where data can go.
 - **Prompt injection is real.** The agent is told that page content is data, not instructions, and it asks before purchases, deletions, sending messages and similar actions. That reduces risk; it does not remove it. Prefer **Ask** mode and allow sites one by one.
 - **Remote access = browser access.** Anyone who can run commands as your user (or root) on the server can read the secret and send tasks to your browser. Only connect servers you control.
 - **Server sessions run what they receive.** A message sent to a Claude Code session there, by you or by Claude after your approval, is acted on with whatever permissions that session has. Read the text on the approval card before you press Send; a web page could try to get Claude to send something.
