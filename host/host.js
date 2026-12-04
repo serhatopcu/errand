@@ -12,7 +12,7 @@ const net = require('net');
 const os = require('os');
 const path = require('path');
 
-const VERSION = '1.6.1';
+const VERSION = '1.7.0';
 const DATA_DIR = path.join(os.homedir(), '.errand');
 const WORK_DIR = path.join(DATA_DIR, 'work');
 const LOG_FILE = path.join(DATA_DIR, 'host.log');
@@ -361,11 +361,12 @@ function onSkills(msg) {
 const SYSTEM_PROMPT = fs.readFileSync(path.join(__dirname, 'system-prompt.md'), 'utf8');
 let proc = null;
 let procModel = null;
+let procEffort = null;
 let sessionId = null;
 let busy = false;
 let stderrTail = '';
 
-function startClaude(model, resumeId) {
+function startClaude(model, effort, resumeId) {
   const mcpConfig = {
     mcpServers: {
       browser: { command: CONFIG.node, args: [path.join(__dirname, 'mcp.js')], env: { CC_SOCK: SOCK_PATH } },
@@ -390,6 +391,7 @@ function startClaude(model, resumeId) {
     '--system-prompt', SYSTEM_PROMPT,
   ];
   if (model) args.push('--model', model);
+  if (effort) args.push('--effort', effort);
   if (resumeId) args.push('--resume', resumeId);
 
   // With an API key in the environment Claude Code bills the API instead of the user's
@@ -400,11 +402,12 @@ function startClaude(model, resumeId) {
     delete env.ANTHROPIC_AUTH_TOKEN;
   }
 
-  log('spawn claude', { model, resumeId });
+  log('spawn claude', { model, effort, resumeId });
   stderrTail = '';
   const p = spawn(CONFIG.claude, args, { cwd: WORK_DIR, env, stdio: ['pipe', 'pipe', 'pipe'] });
   proc = p;
   procModel = model;
+  procEffort = effort;
 
   let outBuf = '';
   p.stdout.setEncoding('utf8');
@@ -489,9 +492,11 @@ function onExtension(msg) {
         proc = null;
         sessionId = msg.sessionId;
       }
-      if (proc && (procModel !== (msg.model || null) || skillsChanged)) { stopClaude(); proc = null; } // resumes with the new skills
+      const effort = ['low', 'medium', 'high', 'xhigh', 'max'].includes(msg.effort) ? msg.effort : null;
+      // a new model, effort or skill set: restart, resuming the same session
+      if (proc && (procModel !== (msg.model || null) || procEffort !== effort || skillsChanged)) { stopClaude(); proc = null; }
       skillsChanged = false;
-      if (!proc) startClaude(msg.model || null, sessionId);
+      if (!proc) startClaude(msg.model || null, effort, sessionId);
       busy = true;
       const content = [];
       for (const img of msg.images || []) {

@@ -29,7 +29,7 @@ Open the panel (**⌘⇧E** / **Ctrl+Shift+E**), type a task, watch it happen.
 - **Chat history**: reopen any past conversation and carry on; Claude remembers it (each chat is a resumable Claude Code session). Stored only on your computer.
 - **Files on your computer**: save a table or a summary to a file, fill a form from a document, upload a file to a web form. By default only in `~/Documents/Errand` and with your approval every time; in Settings you choose the folders and whether it asks. Outside those folders, and before any upload to a website, it always asks. No shell access.
 - **Skills**: saved instructions Claude follows when a request matches, e.g. how to check orders in your seller panel and what never to press. Write them in Settings, import your own Claude Code skills, or say *"save this as a skill"* after walking Claude through a task (you approve the text). Skills that need a shell won't run here.
-- Model picker (Sonnet / Opus / Haiku), image paste, English and Turkish UI.
+- Model and effort picker in the message box (Fable / Opus / Sonnet / Haiku; Low to Max), image paste, and a UI in 12 languages (English, Türkçe, Deutsch, Français, 한국어, 日本語, Español, Italiano, हिन्दी, Português, Bahasa Indonesia).
 
 ### 2. Your server hands tasks to your browser
 

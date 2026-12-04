@@ -1,0 +1,596 @@
+{
+  "extName": {
+    "message": "Errand – KI-Browser-Agent für Claude Code"
+  },
+  "extShortName": {
+    "message": "Errand"
+  },
+  "extDescription": {
+    "message": "Claude Code in deinen echten Chrome-Tabs, per Seitenleiste oder vom Server. Nutzt dein Claude-Abo, kein API-Schlüssel nötig."
+  },
+  "commandOpen": {
+    "message": "Seitenleiste öffnen"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "newChat": {
+    "message": "Neuer Chat"
+  },
+  "model": {
+    "message": "Modell"
+  },
+  "permMode": {
+    "message": "Berechtigungen"
+  },
+  "modeAsk": {
+    "message": "Bei jeder neuen Website fragen"
+  },
+  "modeAuto": {
+    "message": "Ohne Nachfrage handeln"
+  },
+  "modeAskHint": {
+    "message": "Claude fragt, bevor es eine Website zum ersten Mal liest oder dort etwas tut."
+  },
+  "modeAutoHint": {
+    "message": "Claude arbeitet auf jeder Website ohne Nachfrage. Nur für Aufgaben nutzen, denen du vertraust."
+  },
+  "allowedSites": {
+    "message": "Immer erlaubte Websites"
+  },
+  "noneYet": {
+    "message": "Noch keine"
+  },
+  "remove": {
+    "message": "Entfernen"
+  },
+  "emptyTitle": {
+    "message": "Was sollen wir in diesem Tab tun?"
+  },
+  "emptyBody": {
+    "message": "Claude sieht, liest, klickt und tippt im geöffneten Tab. Sag einfach, was du brauchst."
+  },
+  "chip1": {
+    "message": "Fasse diese Seite zusammen"
+  },
+  "chip2": {
+    "message": "Hilf mir, das Formular auf dieser Seite auszufüllen"
+  },
+  "chip3": {
+    "message": "Mach aus den Preisen auf dieser Seite eine Tabelle"
+  },
+  "inputPlaceholder": {
+    "message": "Gib Claude eine Aufgabe …"
+  },
+  "send": {
+    "message": "Senden (Enter)"
+  },
+  "stop": {
+    "message": "Stopp"
+  },
+  "activityWorking": {
+    "message": "Arbeitet …"
+  },
+  "activityThinking": {
+    "message": "Denkt nach …"
+  },
+  "imagesAttached": {
+    "message": "$1 Bild(er) angehängt"
+  },
+  "fromServer": {
+    "message": "Von Claude auf deinem Server"
+  },
+  "permTitle": {
+    "message": "Berechtigung für $1"
+  },
+  "permAllowedSuffix": {
+    "message": " – erlaubt"
+  },
+  "permDeniedSuffix": {
+    "message": " – abgelehnt"
+  },
+  "permOnce": {
+    "message": "Dieses Mal erlauben"
+  },
+  "permAlways": {
+    "message": "Auf dieser Website immer erlauben"
+  },
+  "permDeny": {
+    "message": "Ablehnen"
+  },
+  "hostNotInstalledTitle": {
+    "message": "Die Bridge ist nicht installiert."
+  },
+  "hostNotInstalledBody": {
+    "message": "Führe das einmal im Projektordner in einem Terminal aus und klicke dann auf „Erneut versuchen“:"
+  },
+  "hostErrorTitle": {
+    "message": "Keine Verbindung zur Bridge."
+  },
+  "retry": {
+    "message": "Erneut versuchen"
+  },
+  "errRemoteRunning": {
+    "message": "Eine Aufgabe von deinem Server läuft. Warte, bis sie fertig ist, oder stoppe sie."
+  },
+  "errHostLost": {
+    "message": "Verbindung zur Bridge verloren: $1"
+  },
+  "errClaudeExited": {
+    "message": "Claude Code wurde unerwartet beendet. $1"
+  },
+  "errSpawnFailed": {
+    "message": "Claude Code konnte nicht gestartet werden: $1"
+  },
+  "errBusy": {
+    "message": "Claude arbeitet noch an der vorherigen Aufgabe."
+  },
+  "errNotInstalled": {
+    "message": "Die Bridge ist nicht installiert. Sieh dir die Einrichtungsschritte an."
+  },
+  "infoStopped": {
+    "message": "Gestoppt."
+  },
+  "infoRemoteTask": {
+    "message": "Claude auf deinem Server hat eine Aufgabe geschickt."
+  },
+  "notifPermTitle": {
+    "message": "Errand bittet um Erlaubnis für $1"
+  },
+  "notifPermBody": {
+    "message": "$1. Ein Klick auf diese Benachrichtigung erlaubt es einmal."
+  },
+  "tabGroupTitle": {
+    "message": "Agent"
+  },
+  "actScreenshot": {
+    "message": "Screenshot"
+  },
+  "actClick": {
+    "message": "Klick"
+  },
+  "actRightClick": {
+    "message": "Rechtsklick"
+  },
+  "actDoubleClick": {
+    "message": "Doppelklick"
+  },
+  "actTripleClick": {
+    "message": "Dreifachklick"
+  },
+  "actHover": {
+    "message": "Darüberfahren"
+  },
+  "actType": {
+    "message": "Tippen"
+  },
+  "actKey": {
+    "message": "Taste"
+  },
+  "actScroll": {
+    "message": "Scrollen"
+  },
+  "actScrollTo": {
+    "message": "Zum Element scrollen"
+  },
+  "actDrag": {
+    "message": "Ziehen"
+  },
+  "actWait": {
+    "message": "Warten"
+  },
+  "actZoom": {
+    "message": "Zoomen"
+  },
+  "toolNavigate": {
+    "message": "Öffnet Seite"
+  },
+  "toolNewTab": {
+    "message": "Neuer Tab"
+  },
+  "toolTabs": {
+    "message": "Prüft Tabs"
+  },
+  "toolReadPage": {
+    "message": "Liest Seite"
+  },
+  "toolFind": {
+    "message": "Sucht"
+  },
+  "toolFormInput": {
+    "message": "Füllt Formular aus"
+  },
+  "toolPageText": {
+    "message": "Liest Text"
+  },
+  "toolJavascript": {
+    "message": "Führt JavaScript aus"
+  },
+  "toolConsole": {
+    "message": "Liest Konsole"
+  },
+  "toolNetwork": {
+    "message": "Liest Netzwerkanfragen"
+  },
+  "toolResize": {
+    "message": "Ändert Fenstergröße"
+  },
+  "permOpenTab": {
+    "message": "Eine Seite in einem neuen Tab öffnen"
+  },
+  "permBack": {
+    "message": "Zurück"
+  },
+  "permForward": {
+    "message": "Vorwärts"
+  },
+  "permNavigate": {
+    "message": "Eine Seite aufrufen"
+  },
+  "permReadPage": {
+    "message": "Die Seite lesen"
+  },
+  "permFind": {
+    "message": "Die Seite durchsuchen"
+  },
+  "permFormInput": {
+    "message": "Ein Formularfeld ausfüllen"
+  },
+  "permPageText": {
+    "message": "Den Seitentext lesen"
+  },
+  "permJavascript": {
+    "message": "JavaScript auf der Seite ausführen"
+  },
+  "permConsole": {
+    "message": "Die Konsole lesen"
+  },
+  "permNetwork": {
+    "message": "Netzwerkanfragen lesen"
+  },
+  "overlayWorking": {
+    "message": "Claude arbeitet in diesem Tab"
+  },
+  "overlayStop": {
+    "message": "Stopp"
+  },
+  "serverView": {
+    "message": "Server-Sitzungen"
+  },
+  "srvSession": {
+    "message": "tmux-Sitzung auf dem Server"
+  },
+  "srvRefresh": {
+    "message": "Sitzungsliste aktualisieren"
+  },
+  "srvPlaceholder": {
+    "message": "Nachricht an $1 …"
+  },
+  "srvSent": {
+    "message": "An $1 gesendet."
+  },
+  "srvEscHint": {
+    "message": "Esc in der Sitzung drücken (stoppt Claude Code mitten in der Aufgabe)"
+  },
+  "srvEnterHint": {
+    "message": "Enter in der Sitzung drücken (bestätigt die markierte Option)"
+  },
+  "srvNoServer": {
+    "message": "Kein Server eingerichtet. Führe ./remote-setup.sh you@your-server aus und lade die Erweiterung dann neu."
+  },
+  "srvNoSessions": {
+    "message": "Auf dem Server laufen keine tmux-Sitzungen."
+  },
+  "srvError": {
+    "message": "Server nicht erreichbar: $1"
+  },
+  "srvSpaceHint": {
+    "message": "Leertaste drücken (hakt bei Mehrfachauswahl eine Option an)"
+  },
+  "srvDigitHint": {
+    "message": "Gib eine einzelne Zahl (1–9) ein, um diese Option in einem Claude Code-Menü zu wählen."
+  },
+  "srvScreenHint": {
+    "message": "Hier klicken, um die Tastatur in der Sitzung zu nutzen: Pfeiltasten, Enter, Esc, Tab, Leertaste, 1–9. Bei leerem Nachrichtenfeld funktionieren Pfeiltasten, Esc, Tab und Enter auch dort."
+  },
+  "historyTitle": {
+    "message": "Chatverlauf"
+  },
+  "historyEmpty": {
+    "message": "Noch keine Unterhaltungen."
+  },
+  "historyClear": {
+    "message": "Alle löschen"
+  },
+  "historyClearConfirm": {
+    "message": "Zum Löschen aller noch einmal klicken"
+  },
+  "historyDelete": {
+    "message": "Löschen"
+  },
+  "historyRemote": {
+    "message": "vom Server"
+  },
+  "historyRunning": {
+    "message": "läuft"
+  },
+  "historyNote": {
+    "message": "Nur auf diesem Computer in diesem Browserprofil gespeichert. Löschen hier entfernt nicht die eigenen Sitzungsdateien von Claude Code."
+  },
+  "untitled": {
+    "message": "Ohne Titel"
+  },
+  "chatScope": {
+    "message": "Unterhaltungen"
+  },
+  "scopeTab": {
+    "message": "Ein eigener Chat pro Tab"
+  },
+  "scopeShared": {
+    "message": "Ein Chat für alle Tabs"
+  },
+  "elsewhereLocal": {
+    "message": "Claude arbeitet in einem anderen Chat."
+  },
+  "elsewhereRemote": {
+    "message": "Claude auf deinem Server hat eine Aufgabe geschickt, sie läuft gerade."
+  },
+  "show": {
+    "message": "Anzeigen"
+  },
+  "errBusyElsewhere": {
+    "message": "Claude ist in einem anderen Chat beschäftigt. Warte, bis Claude fertig ist, oder stoppe es."
+  },
+  "aboutTitle": {
+    "message": "Über Errand"
+  },
+  "aboutLink": {
+    "message": "Über Errand"
+  },
+  "madeBy": {
+    "message": "Von aientegre"
+  },
+  "aboutVersion": {
+    "message": "Version $1"
+  },
+  "aboutBody": {
+    "message": "Errand ist Open Source und stammt von aientegre. aientegre hilft Unternehmen, KI sinnvoll einzusetzen: maßgeschneiderte KI-Agenten für Support, Vertrieb, Social Media, Reporting und mehr, dazu praxisnahe KI-Schulungen."
+  },
+  "aboutUpdates": {
+    "message": "Updates erhalten"
+  },
+  "aboutFeedback": {
+    "message": "Feedback senden"
+  },
+  "aboutNew": {
+    "message": "Neuigkeiten"
+  },
+  "aboutPlanned": {
+    "message": "Geplant"
+  },
+  "aboutPlannedNote": {
+    "message": "Ohne feste Termine; die Reihenfolge kann sich ändern. Sag uns über „Feedback senden“, was dir am wichtigsten ist."
+  },
+  "rel_1_3_0": {
+    "message": "Diese Info-Seite: Versionsverlauf und Geplantes\nEine Zeile „Von aientegre“ im leeren Chat"
+  },
+  "rel_1_2_0": {
+    "message": "Chatverlauf: frühere Unterhaltungen wieder öffnen und dort weitermachen, wo du aufgehört hast\nEin eigener Chat pro Tab oder ein Chat für alle Tabs (Einstellungen)\nEine Leiste zeigt, wenn Claude in einem anderen Chat oder an einer Aufgabe von deinem Server arbeitet\nServer-Ansicht: Terminalfarben, Pfeil-, Tab-, Leer- und Zahlentasten, und deine Tastatur funktioniert in der Sitzung\nNeues Symbol"
+  },
+  "rel_1_1_0": {
+    "message": "Server-Ansicht: tmux-Sitzungen auf deinem Server sehen, eine beobachten und hineintippen\nDie Server-Einrichtung prüft SSH, Claude Code, Node und tmux, bevor sie etwas ändert"
+  },
+  "rel_1_0_0": {
+    "message": "Erste Version: ein Browser-Agent in der Seitenleiste, der mit deinem eigenen Claude Code läuft\nSichtbarer Mauszeiger, Tab-Gruppe „Agent“, Stopp-Taste auf der Seite\nBerechtigungen pro Website\nClaude Code auf deinem Server kann über einen SSH-Tunnel Aufgaben an deinen Browser übergeben\nEnglisch und Türkisch"
+  },
+  "roadmap": {
+    "message": "Veröffentlichung im Chrome Web Store\nGenauere Klicks, wenn eine Seite viele gleiche Schaltflächen hat\nElemente in eingebetteten Frames (iframes)\nMehrere Chats gleichzeitig\nUnterstützung für Windows und getestete Linux-Unterstützung"
+  },
+  "rel_1_3_1": {
+    "message": "Der Link „Updates erhalten“ öffnet jetzt die Anmeldeseite auf aientegre.com\nNach der Deinstallation öffnet sich eine kurze, optionale Seite „Warum bist du gegangen?“"
+  },
+  "srvPermReadTitle": {
+    "message": "Server-Sitzung „$1“ lesen?"
+  },
+  "srvPermReadBody": {
+    "message": "Claude möchte den Bildschirm dieser Sitzung sehen. In einem neuen Chat wirst du erneut gefragt."
+  },
+  "srvPermAllowChat": {
+    "message": "In diesem Chat erlauben"
+  },
+  "srvPermSendTitle": {
+    "message": "An die Server-Sitzung „$1“ senden?"
+  },
+  "srvPermSendBody": {
+    "message": "Dieser Text wird in die Sitzung getippt und mit Enter abgeschickt:"
+  },
+  "srvPermSend": {
+    "message": "Senden"
+  },
+  "toolServerList": {
+    "message": "Listet Server-Sitzungen auf"
+  },
+  "toolServerRead": {
+    "message": "Liest Server-Sitzung"
+  },
+  "toolServerSend": {
+    "message": "Sendet an Server-Sitzung"
+  },
+  "serverAccess": {
+    "message": "Claude darf Server-Sitzungen nutzen"
+  },
+  "serverAccessHint": {
+    "message": "tmux-Sitzungen auf deinem Server auflisten, lesen und ihnen Nachrichten senden. Fragt vor dem Lesen einer Sitzung und vor jeder Nachricht."
+  },
+  "rel_1_4_0": {
+    "message": "Claude im Chat kann deine Server-Sitzungen nutzen: auflisten, eine lesen, ihr eine Nachricht senden\nEs fragt vor dem Lesen einer Sitzung und zeigt dir jede Nachricht zur Freigabe; in den Einstellungen abschaltbar"
+  },
+  "rel_1_4_1": {
+    "message": "Store-Eintrag: Errand läuft mit deinem Claude-Abo, kein API-Schlüssel nötig"
+  },
+  "filePermList": {
+    "message": "Ordner $1 auflisten?"
+  },
+  "filePermRead": {
+    "message": "Datei $1 lesen?"
+  },
+  "filePermWrite": {
+    "message": "Datei $1 speichern?"
+  },
+  "filePermUpload": {
+    "message": "$1 auf $2 hochladen?"
+  },
+  "filePermInside": {
+    "message": "In den Ordnern, die du in den Einstellungen erlaubt hast."
+  },
+  "filePermOutside": {
+    "message": "Außerhalb der Ordner, die du in den Einstellungen erlaubt hast."
+  },
+  "filePermAllow": {
+    "message": "Erlauben"
+  },
+  "filePermChat": {
+    "message": "In diesem Chat erlauben"
+  },
+  "permUpload": {
+    "message": "Eine Datei hochladen"
+  },
+  "toolFilesList": {
+    "message": "Listet Dateien auf"
+  },
+  "toolFileRead": {
+    "message": "Liest Datei"
+  },
+  "toolFileWrite": {
+    "message": "Speichert Datei"
+  },
+  "toolUpload": {
+    "message": "Lädt Datei hoch"
+  },
+  "fileAccess": {
+    "message": "Dateien auf diesem Computer"
+  },
+  "filesAsk": {
+    "message": "Jedes Mal fragen"
+  },
+  "filesAuto": {
+    "message": "In diesen Ordnern nicht fragen"
+  },
+  "filesOff": {
+    "message": "Aus"
+  },
+  "filesHint": {
+    "message": "Claude kann die Ordner unten nutzen. Außerhalb davon und vor jedem Hochladen einer Datei auf eine Website fragt es immer."
+  },
+  "folderPlaceholder": {
+    "message": "Ordner hinzufügen, z. B. ~/Desktop/Invoices"
+  },
+  "add": {
+    "message": "Hinzufügen"
+  },
+  "folderInvalid": {
+    "message": "Gib einen vollständigen Ordnerpfad ein, beginnend mit / oder ~"
+  },
+  "rel_1_5_0": {
+    "message": "Dateien auf deinem Computer: Claude kann Dateien auflisten, lesen, speichern und in Webformulare hochladen\nStandardmäßig nur in ~/Documents/Errand und jedes Mal mit deiner Zustimmung; du wählst die Ordner und ob es fragt"
+  },
+  "skillsHead": {
+    "message": "Skills"
+  },
+  "skillNew": {
+    "message": "Neuer Skill"
+  },
+  "skillImport": {
+    "message": "Aus meinen Claude Code-Skills hinzufügen …"
+  },
+  "skillNamePh": {
+    "message": "Name, z. B. order-check"
+  },
+  "skillDescPh": {
+    "message": "Wann er gilt, z. B. Wenn ich bitte, Bestellungen in meinem Verkäuferkonto zu prüfen"
+  },
+  "skillBodyPh": {
+    "message": "Schritte: welche Seite, was lesen, was nie anklicken …"
+  },
+  "skillSave": {
+    "message": "Speichern"
+  },
+  "cancel": {
+    "message": "Abbrechen"
+  },
+  "skillsHint": {
+    "message": "Gespeicherte Anweisungen, denen Claude folgt, wenn eine Anfrage passt. Skills, die eine Shell oder Skripte brauchen, laufen hier nicht. Du kannst im Chat auch „speichere das als Skill“ sagen."
+  },
+  "skillPermTitle": {
+    "message": "Skill „$1“ speichern?"
+  },
+  "skillPermBody": {
+    "message": "Claude folgt diesen Anweisungen in späteren Chats, wenn eine Anfrage passt:"
+  },
+  "skillPermSave": {
+    "message": "Skill speichern"
+  },
+  "toolSkillSave": {
+    "message": "Speichert Skill"
+  },
+  "rel_1_6_0": {
+    "message": "Skills: gespeicherte Anweisungen, denen Claude folgt, wenn eine Anfrage passt. Schreib sie in den Einstellungen, importiere deine Claude Code-Skills oder sag „speichere das als Skill“\nDatenschutz-Fix: Der Browser-Agent lädt deine Claude Code-Gedächtnisnotizen nicht mehr"
+  },
+  "infoRemoteCancelled": {
+    "message": "Der Server wartet nicht mehr, daher wurde die Aufgabe auch hier gestoppt."
+  },
+  "filePermOverwrite": {
+    "message": "Vorhandene Datei $1 ersetzen?"
+  },
+  "filePermMore": {
+    "message": "… und $1 weitere Zeichen, die hier nicht angezeigt werden."
+  },
+  "rel_1_6_1": {
+    "message": "Sicherheitskorrekturen nach einem Code-Review: Eine Aufgabe vom Server startet nicht mehr in deinem geöffneten Tab, und ihr letzter Screenshot stammt nur von einer Website, die dem Agenten erlaubt war\nLokale Dateiseiten (file://) fragen jedes Mal und sind aus, wenn der Dateizugriff aus ist\nDer Agent arbeitet nur in seinen eigenen Tabs; der Wert eines Passwortfelds erreicht Claude nie\nWer einen Chat löscht, löscht auch die Kopie in Claude Code\nZuverlässiger: verbindet sich selbst neu mit der Bridge, stoppt eine Aufgabe, die der Server aufgegeben hat, öffnet localhost-Adressen, findet „Sign In“ auf englischen Seiten"
+  },
+  "modelFableDesc": {
+    "message": "Am leistungsstärksten, für die schwierigsten Aufgaben"
+  },
+  "modelOpusDesc": {
+    "message": "Für komplexe Arbeit und alltägliche Aufgaben"
+  },
+  "modelSonnetDesc": {
+    "message": "Schnell und leistungsfähig, gut für die meisten Seiten"
+  },
+  "modelHaikuDesc": {
+    "message": "Am schnellsten, für kurze Aufgaben"
+  },
+  "effort": {
+    "message": "Aufwand"
+  },
+  "effortLow": {
+    "message": "Niedrig"
+  },
+  "effortMedium": {
+    "message": "Mittel"
+  },
+  "effortHigh": {
+    "message": "Hoch"
+  },
+  "effortXhigh": {
+    "message": "Extra"
+  },
+  "effortMax": {
+    "message": "Max"
+  },
+  "effortRecommended": {
+    "message": "Empfohlen"
+  },
+  "effortMaxWarn": {
+    "message": "Verbraucht dein Kontingent deutlich schneller"
+  },
+  "language": {
+    "message": "Sprache"
+  },
+  "languageAuto": {
+    "message": "Automatisch (Sprache von Chrome)"
+  },
+  "rel_1_7_0": {
+    "message": "Modell und Aufwand wählst du direkt im Nachrichtenfeld: Fable, Opus, Sonnet oder Haiku, und wie gründlich Claude nachdenkt (Niedrig bis Max)\nZwölf Sprachen: English, Türkçe, Deutsch, Français, 한국어, 日本語, Español (Latinoamérica und España), Italiano, हिन्दी, Português (Brasil), Bahasa Indonesia. Wähle eine in den Einstellungen oder folge der Sprache von Chrome"
+  }
+}

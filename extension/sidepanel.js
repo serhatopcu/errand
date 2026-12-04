@@ -1,14 +1,19 @@
 // Side panel: chat view. All state lives in the background; the panel only renders.
 const $ = (id) => document.getElementById(id);
-const t = (key, ...subs) => chrome.i18n.getMessage(key, subs.map(String)) || key;
+import { t, setLanguage, language, locale, LANGUAGES } from './i18n.js';
+
+const langPref = (await chrome.storage.local.get('settings')).settings?.language || 'auto';
+await setLanguage(langPref);
 
 for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
 for (const el of document.querySelectorAll('[data-i18n-title]')) { el.title = t(el.dataset.i18nTitle); el.setAttribute('aria-label', el.title); }
 for (const el of document.querySelectorAll('[data-i18n-placeholder]')) el.placeholder = t(el.dataset.i18nPlaceholder);
-document.documentElement.lang = chrome.i18n.getUILanguage();
+document.documentElement.lang = locale();
 const log = $('log');
 const input = $('input');
-const MODEL_NAMES = { sonnet: 'Sonnet', opus: 'Opus', haiku: 'Haiku' };
+// Claude Code aliases: each always means the latest model of that family.
+const MODELS = [['fable', 'Fable', 'modelFableDesc'], ['opus', 'Opus', 'modelOpusDesc'], ['sonnet', 'Sonnet', 'modelSonnetDesc'], ['haiku', 'Haiku', 'modelHaikuDesc']];
+const EFFORTS = [['low', 'effortLow'], ['medium', 'effortMedium'], ['high', 'effortHigh'], ['xhigh', 'effortXhigh'], ['max', 'effortMax']];
 
 let port;
 let events = [];
@@ -18,7 +23,7 @@ let busy = false; // Claude is working on *this* conversation
 let history = [];
 let myWindowId = null;
 let viewTabId = null;
-let settings = { model: 'sonnet', mode: 'ask', allowedSites: [], chatScope: 'tab' };
+let settings = { model: 'sonnet', effort: 'medium', mode: 'ask', allowedSites: [], chatScope: 'tab' };
 let hostState = { status: 'connecting', error: '' };
 let attachments = []; // { mediaType, data, url }
 const nodes = []; // events[i] -> DOM node
@@ -67,6 +72,7 @@ function onMessage(m) {
       hostState = m.host; renderHost();
       break;
     case 'settings':
+      if ((m.settings.language || 'auto') !== langPref) location.reload(); // re-render in the new language
       settings = m.settings; renderSettings();
       break;
     case 'tmux': case 'skills':
@@ -198,9 +204,9 @@ function renderHost() {
 }
 
 function renderSettings() {
-  $('set-model').value = settings.model;
   $('set-mode').value = settings.mode;
   $('set-scope').value = settings.chatScope || 'tab';
+  $('set-lang').value = settings.language || 'auto';
   $('set-server').checked = settings.serverAccess !== false;
   $('set-files').value = settings.files || 'ask';
   const fl = $('folder-list');
@@ -214,7 +220,7 @@ function renderSettings() {
       post({ type: 'settings', patch: { fileFolders: settings.fileFolders.filter((x) => x !== f) } }));
     fl.appendChild(li);
   }
-  $('model-tag').textContent = MODEL_NAMES[settings.model] || settings.model;
+  renderModelPick();
   $('mode-hint').textContent = settings.mode === 'ask' ? t('modeAskHint') : t('modeAutoHint');
   const ul = $('site-list');
   ul.innerHTML = '';
@@ -406,8 +412,52 @@ $('skill-form').addEventListener('submit', async (e) => {
   $('skill-form').reset();
   $('skill-form').hidden = true;
 });
-$('set-model').addEventListener('change', (e) => post({ type: 'settings', patch: { model: e.target.value } }));
+
+// ---------------------------------------------------------------- model and effort, in the composer
+function renderModelPick() {
+  $('model-name').textContent = MODELS.find(([id]) => id === settings.model)?.[1] || settings.model;
+  $('effort-name').textContent = t(EFFORTS.find(([id]) => id === (settings.effort || 'medium'))?.[1] || 'effortMedium');
+  const menu = $('model-menu');
+  menu.innerHTML = '';
+  const item = (label, desc, checked, onPick, badge) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('role', 'menuitemradio');
+    b.setAttribute('aria-checked', String(checked));
+    b.innerHTML = '<span><span class="name"></span></span><span class="check">✓</span>';
+    b.querySelector('.name').textContent = label;
+    if (badge) { const s = document.createElement('span'); s.className = `badge ${badge.cls || ''}`; s.textContent = badge.text; b.firstChild.appendChild(s); }
+    if (desc) { const d = document.createElement('span'); d.className = 'desc'; d.textContent = desc; b.appendChild(d); }
+    b.addEventListener('click', () => { onPick(); closeModelMenu(); });
+    menu.appendChild(b);
+  };
+  for (const [id, name, desc] of MODELS) item(name, t(desc), settings.model === id, () => post({ type: 'settings', patch: { model: id } }));
+  menu.appendChild(document.createElement('hr'));
+  const sec = document.createElement('div');
+  sec.className = 'sec';
+  sec.textContent = t('effort');
+  menu.appendChild(sec);
+  for (const [id, key] of EFFORTS) {
+    const badge = id === 'medium' ? { text: t('effortRecommended') } : id === 'max' ? { text: t('effortMaxWarn'), cls: 'warn' } : null;
+    item(t(key), '', (settings.effort || 'medium') === id, () => post({ type: 'settings', patch: { effort: id } }), badge);
+  }
+}
+function closeModelMenu() { $('model-menu').hidden = true; $('model-btn').setAttribute('aria-expanded', 'false'); }
+$('model-btn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  const open = $('model-menu').hidden;
+  $('model-menu').hidden = !open;
+  $('model-btn').setAttribute('aria-expanded', String(open));
+  if (open) $('model-menu').querySelector('[aria-checked="true"]')?.focus();
+});
+document.addEventListener('click', (e) => { if (!$('model-menu').hidden && !e.target.closest('.model-pick')) closeModelMenu(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('model-menu').hidden) { closeModelMenu(); $('model-btn').focus(); } });
 $('set-mode').addEventListener('change', (e) => post({ type: 'settings', patch: { mode: e.target.value } }));
+{
+  const sel = $('set-lang');
+  sel.append(new Option(t('languageAuto'), 'auto'), ...LANGUAGES.map(([code, name]) => new Option(name, code)));
+  sel.addEventListener('change', (e) => post({ type: 'settings', patch: { language: e.target.value } }));
+}
 $('set-scope').addEventListener('change', (e) => post({ type: 'settings', patch: { chatScope: e.target.value } }));
 $('set-server').addEventListener('change', (e) => post({ type: 'settings', patch: { serverAccess: e.target.checked } }));
 $('set-files').addEventListener('change', (e) => post({ type: 'settings', patch: { files: e.target.value } }));
@@ -430,7 +480,7 @@ function historyView(on) {
 function when(ts) {
   const d = new Date(ts);
   const today = new Date();
-  const lang = chrome.i18n.getUILanguage();
+  const lang = locale();
   if (d.toDateString() === today.toDateString()) return d.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit' });
   return d.toLocaleDateString(lang, { day: 'numeric', month: 'short' });
 }
@@ -463,10 +513,10 @@ function renderHistory() {
 $('btn-history').addEventListener('click', () => historyView($('history').hidden));
 
 // ---------------------------------------------------------------- about: who made it, what's new, what's next
-const RELEASES = [['1.6.1', '2026-12-04'], ['1.6.0', '2026-12-03'], ['1.5.0', '2026-12-03'], ['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
+const RELEASES = [['1.7.0', '2026-12-04'], ['1.6.1', '2026-12-04'], ['1.6.0', '2026-12-03'], ['1.5.0', '2026-12-03'], ['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
 const LINKS = {
   aientegre: 'https://aientegre.com/?utm_source=errand&utm_medium=extension',
-  updates: chrome.i18n.getUILanguage().startsWith('tr') ? 'https://aientegre.com/errand#guncellemeler' : 'https://aientegre.com/en/errand#updates',
+  updates: language() === 'tr' ? 'https://aientegre.com/errand#guncellemeler' : 'https://aientegre.com/en/errand#updates',
   feedback: 'https://github.com/serhatopcu/errand/issues',
   github: 'https://github.com/serhatopcu/errand',
 };
@@ -478,7 +528,7 @@ function fillAbout() {
   $('link-github').href = LINKS.github;
   $('link-updates').hidden = !LINKS.updates;
   if (LINKS.updates) $('link-updates').href = LINKS.updates;
-  const lang = chrome.i18n.getUILanguage();
+  const lang = locale();
   const box = $('changelog');
   box.innerHTML = '';
   for (const [ver, date] of RELEASES) {

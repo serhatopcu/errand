@@ -3,7 +3,7 @@ import { pageReadTree, pageRefRect, pageFormInput, pageText, pageViewport, pageO
 
 const HOST_NAME = 'dev.errand.host';
 const DEFAULT_SETTINGS = {
-  model: 'sonnet', mode: 'ask', allowedSites: [], chatScope: 'tab', serverAccess: true,
+  model: 'sonnet', effort: 'medium', mode: 'ask', allowedSites: [], chatScope: 'tab', serverAccess: true,
   files: 'ask', fileFolders: ['~/Documents/Errand'], // files: 'off' | 'ask' | 'auto' (auto only inside fileFolders)
 };
 const MAX_CONVS = 100; // conversations kept in history
@@ -11,7 +11,7 @@ const MAX_SAVED_EVENTS = 400; // per conversation, on disk
 const SHOT_MAX = 1456; // max long edge of screenshots sent to the model (px)
 
 // User-facing strings come from _locales; strings returned to the model stay in English.
-const t = (key, ...subs) => chrome.i18n.getMessage(key, subs.map(String)) || key;
+import { t, setLanguage } from './i18n.js';
 
 chrome.runtime.onInstalled.addListener(() => {
   chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
@@ -38,6 +38,7 @@ const stateReady = Promise.all([
     state = { ...state, tabConv: tabConv || {}, sharedConvId, remoteConvId, groupId, agentTabId };
   }),
   chrome.storage.local.get('convIndex').then((r) => { convIndex = r.convIndex || []; }),
+  chrome.storage.local.get('settings').then((r) => setLanguage(r.settings?.language)),
 ]);
 let saveTimer = null;
 function saveState() {
@@ -130,6 +131,7 @@ async function getSettings() {
 async function setSettings(patch) {
   const s = { ...(await getSettings()), ...patch };
   await chrome.storage.local.set({ settings: s });
+  if ('language' in patch) await setLanguage(s.language);
   broadcast({ op: 'settings', settings: s });
   return s;
 }
@@ -401,7 +403,7 @@ async function sendUserMessage(conv, text, tabId, images, remote = false) {
   setRun(conv.id);
   pushTo(conv, { kind: 'user', text, images: images.length, remote });
   // null (not undefined) makes the host start a fresh Claude Code session for a new conversation
-  hostPost({ type: 'user_message', text: `${ctx}\n\n${text}`, model: settings.model, sessionId: conv.sessionId ?? null, images });
+  hostPost({ type: 'user_message', text: `${ctx}\n\n${text}`, model: settings.model, effort: settings.effort, sessionId: conv.sessionId ?? null, images });
   return true;
 }
 
@@ -1151,7 +1153,7 @@ async function computer(a) {
 const overlayTabs = new Set();
 async function overlay(tabId, cmd, x = 0, y = 0) {
   try {
-    await chrome.scripting.executeScript({ target: { tabId }, func: pageOverlay, args: [cmd, x, y] });
+    await chrome.scripting.executeScript({ target: { tabId }, func: pageOverlay, args: [cmd, x, y, { working: t('overlayWorking'), stop: t('overlayStop') }] });
   } catch {} // protected pages (chrome:// etc.) — skip silently
 }
 function markActive(tabId) {

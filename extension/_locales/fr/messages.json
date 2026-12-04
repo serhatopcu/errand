@@ -1,0 +1,596 @@
+{
+  "extName": {
+    "message": "Errand – Agent de navigation IA pour Claude Code"
+  },
+  "extShortName": {
+    "message": "Errand"
+  },
+  "extDescription": {
+    "message": "Claude Code dans vos vrais onglets Chrome, via le panneau latéral ou votre serveur. Avec votre abonnement Claude, sans clé API."
+  },
+  "commandOpen": {
+    "message": "Ouvrir le panneau latéral"
+  },
+  "settings": {
+    "message": "Paramètres"
+  },
+  "newChat": {
+    "message": "Nouvelle discussion"
+  },
+  "model": {
+    "message": "Modèle"
+  },
+  "permMode": {
+    "message": "Autorisations"
+  },
+  "modeAsk": {
+    "message": "Demander pour chaque nouveau site"
+  },
+  "modeAuto": {
+    "message": "Agir sans demander"
+  },
+  "modeAskHint": {
+    "message": "Claude demande avant de lire un site ou d’y agir pour la première fois."
+  },
+  "modeAutoHint": {
+    "message": "Claude agit sur n’importe quel site sans demander. À réserver aux tâches de confiance."
+  },
+  "allowedSites": {
+    "message": "Sites toujours autorisés"
+  },
+  "noneYet": {
+    "message": "Aucun pour l’instant"
+  },
+  "remove": {
+    "message": "Supprimer"
+  },
+  "emptyTitle": {
+    "message": "Que faisons-nous dans cet onglet ?"
+  },
+  "emptyBody": {
+    "message": "Claude voit, lit, clique et tape dans l’onglet ouvert. Dites-lui ce dont vous avez besoin."
+  },
+  "chip1": {
+    "message": "Résume cette page"
+  },
+  "chip2": {
+    "message": "Aide-moi à remplir le formulaire de cette page"
+  },
+  "chip3": {
+    "message": "Mets les prix de cette page dans un tableau"
+  },
+  "inputPlaceholder": {
+    "message": "Confiez une tâche à Claude…"
+  },
+  "send": {
+    "message": "Envoyer (Entrée)"
+  },
+  "stop": {
+    "message": "Arrêter"
+  },
+  "activityWorking": {
+    "message": "En cours…"
+  },
+  "activityThinking": {
+    "message": "Réflexion…"
+  },
+  "imagesAttached": {
+    "message": "$1 image(s) jointe(s)"
+  },
+  "fromServer": {
+    "message": "De Claude sur votre serveur"
+  },
+  "permTitle": {
+    "message": "Autorisation d’agir sur $1"
+  },
+  "permAllowedSuffix": {
+    "message": " — autorisé"
+  },
+  "permDeniedSuffix": {
+    "message": " — refusé"
+  },
+  "permOnce": {
+    "message": "Autoriser cette fois"
+  },
+  "permAlways": {
+    "message": "Toujours autoriser sur ce site"
+  },
+  "permDeny": {
+    "message": "Refuser"
+  },
+  "hostNotInstalledTitle": {
+    "message": "Le pont n’est pas installé."
+  },
+  "hostNotInstalledBody": {
+    "message": "Exécutez ceci une fois dans un terminal depuis le dossier du projet, puis cliquez sur Réessayer :"
+  },
+  "hostErrorTitle": {
+    "message": "Impossible de se connecter au pont."
+  },
+  "retry": {
+    "message": "Réessayer"
+  },
+  "errRemoteRunning": {
+    "message": "Une tâche de votre serveur est en cours. Attendez qu’elle se termine ou arrêtez-la."
+  },
+  "errHostLost": {
+    "message": "Connexion au pont perdue : $1"
+  },
+  "errClaudeExited": {
+    "message": "Claude Code s’est arrêté de façon inattendue. $1"
+  },
+  "errSpawnFailed": {
+    "message": "Impossible de lancer Claude Code : $1"
+  },
+  "errBusy": {
+    "message": "Claude travaille encore sur la tâche précédente."
+  },
+  "errNotInstalled": {
+    "message": "Le pont n’est pas installé. Consultez les étapes d’installation."
+  },
+  "infoStopped": {
+    "message": "Arrêté."
+  },
+  "infoRemoteTask": {
+    "message": "Claude sur votre serveur a envoyé une tâche."
+  },
+  "notifPermTitle": {
+    "message": "Errand demande une autorisation sur $1"
+  },
+  "notifPermBody": {
+    "message": "$1. Cliquer sur cette notification l’autorise une fois."
+  },
+  "tabGroupTitle": {
+    "message": "Agent"
+  },
+  "actScreenshot": {
+    "message": "Capture d’écran"
+  },
+  "actClick": {
+    "message": "Clic"
+  },
+  "actRightClick": {
+    "message": "Clic droit"
+  },
+  "actDoubleClick": {
+    "message": "Double-clic"
+  },
+  "actTripleClick": {
+    "message": "Triple-clic"
+  },
+  "actHover": {
+    "message": "Survol"
+  },
+  "actType": {
+    "message": "Saisie"
+  },
+  "actKey": {
+    "message": "Touche"
+  },
+  "actScroll": {
+    "message": "Défilement"
+  },
+  "actScrollTo": {
+    "message": "Défiler jusqu’à l’élément"
+  },
+  "actDrag": {
+    "message": "Glisser"
+  },
+  "actWait": {
+    "message": "Attente"
+  },
+  "actZoom": {
+    "message": "Zoom"
+  },
+  "toolNavigate": {
+    "message": "Navigation"
+  },
+  "toolNewTab": {
+    "message": "Nouvel onglet"
+  },
+  "toolTabs": {
+    "message": "Vérification des onglets"
+  },
+  "toolReadPage": {
+    "message": "Lecture de la page"
+  },
+  "toolFind": {
+    "message": "Recherche"
+  },
+  "toolFormInput": {
+    "message": "Remplissage du formulaire"
+  },
+  "toolPageText": {
+    "message": "Lecture du texte"
+  },
+  "toolJavascript": {
+    "message": "Exécution de JavaScript"
+  },
+  "toolConsole": {
+    "message": "Lecture de la console"
+  },
+  "toolNetwork": {
+    "message": "Lecture des requêtes réseau"
+  },
+  "toolResize": {
+    "message": "Redimensionnement de la fenêtre"
+  },
+  "permOpenTab": {
+    "message": "Ouvrir une page dans un nouvel onglet"
+  },
+  "permBack": {
+    "message": "Revenir en arrière"
+  },
+  "permForward": {
+    "message": "Aller en avant"
+  },
+  "permNavigate": {
+    "message": "Accéder à une page"
+  },
+  "permReadPage": {
+    "message": "Lire la page"
+  },
+  "permFind": {
+    "message": "Rechercher dans la page"
+  },
+  "permFormInput": {
+    "message": "Remplir un champ de formulaire"
+  },
+  "permPageText": {
+    "message": "Lire le texte de la page"
+  },
+  "permJavascript": {
+    "message": "Exécuter du JavaScript sur la page"
+  },
+  "permConsole": {
+    "message": "Lire la console"
+  },
+  "permNetwork": {
+    "message": "Lire les requêtes réseau"
+  },
+  "overlayWorking": {
+    "message": "Claude travaille dans cet onglet"
+  },
+  "overlayStop": {
+    "message": "Arrêter"
+  },
+  "serverView": {
+    "message": "Sessions du serveur"
+  },
+  "srvSession": {
+    "message": "Session tmux sur le serveur"
+  },
+  "srvRefresh": {
+    "message": "Actualiser la liste des sessions"
+  },
+  "srvPlaceholder": {
+    "message": "Message pour $1…"
+  },
+  "srvSent": {
+    "message": "Envoyé à $1."
+  },
+  "srvEscHint": {
+    "message": "Appuyer sur Échap dans la session (interrompt Claude Code en pleine tâche)"
+  },
+  "srvEnterHint": {
+    "message": "Appuyer sur Entrée dans la session (valide l’option en surbrillance)"
+  },
+  "srvNoServer": {
+    "message": "Aucun serveur configuré. Exécutez ./remote-setup.sh you@your-server, puis rechargez l’extension."
+  },
+  "srvNoSessions": {
+    "message": "Aucune session tmux ne tourne sur le serveur."
+  },
+  "srvError": {
+    "message": "Impossible de joindre le serveur : $1"
+  },
+  "srvSpaceHint": {
+    "message": "Appuyer sur Espace (coche une option dans les questions à choix multiples)"
+  },
+  "srvDigitHint": {
+    "message": "Tapez un seul chiffre (1–9) pour choisir cette option dans un menu Claude Code."
+  },
+  "srvScreenHint": {
+    "message": "Cliquez ici pour utiliser le clavier dans la session : flèches, Entrée, Échap, Tab, Espace, 1–9. Quand la zone de message est vide, les flèches, Échap, Tab et Entrée y fonctionnent aussi."
+  },
+  "historyTitle": {
+    "message": "Historique des discussions"
+  },
+  "historyEmpty": {
+    "message": "Aucune discussion pour l’instant."
+  },
+  "historyClear": {
+    "message": "Tout effacer"
+  },
+  "historyClearConfirm": {
+    "message": "Cliquez à nouveau pour tout supprimer"
+  },
+  "historyDelete": {
+    "message": "Supprimer"
+  },
+  "historyRemote": {
+    "message": "depuis le serveur"
+  },
+  "historyRunning": {
+    "message": "en cours"
+  },
+  "historyNote": {
+    "message": "Stocké uniquement sur cet ordinateur, dans ce profil de navigateur. Supprimer ici ne supprime pas les fichiers de session de Claude Code."
+  },
+  "untitled": {
+    "message": "Sans titre"
+  },
+  "chatScope": {
+    "message": "Discussions"
+  },
+  "scopeTab": {
+    "message": "Une discussion distincte par onglet"
+  },
+  "scopeShared": {
+    "message": "Une seule discussion pour tous les onglets"
+  },
+  "elsewhereLocal": {
+    "message": "Claude travaille dans une autre discussion."
+  },
+  "elsewhereRemote": {
+    "message": "Claude sur votre serveur a envoyé une tâche, elle est en cours."
+  },
+  "show": {
+    "message": "Afficher"
+  },
+  "errBusyElsewhere": {
+    "message": "Claude est occupé dans une autre discussion. Attendez qu’il ait fini ou arrêtez-le."
+  },
+  "aboutTitle": {
+    "message": "À propos d’Errand"
+  },
+  "aboutLink": {
+    "message": "À propos d’Errand"
+  },
+  "madeBy": {
+    "message": "Créé par aientegre"
+  },
+  "aboutVersion": {
+    "message": "Version $1"
+  },
+  "aboutBody": {
+    "message": "Errand est open source et créé par aientegre. aientegre aide les entreprises à mettre l’IA au travail : agents IA sur mesure pour le support, la vente, les réseaux sociaux, le reporting et plus encore, ainsi que des formations pratiques à l’IA."
+  },
+  "aboutUpdates": {
+    "message": "Recevoir les mises à jour"
+  },
+  "aboutFeedback": {
+    "message": "Envoyer un avis"
+  },
+  "aboutNew": {
+    "message": "Nouveautés"
+  },
+  "aboutPlanned": {
+    "message": "Prévu"
+  },
+  "aboutPlannedNote": {
+    "message": "Aucune date promise ; l’ordre peut changer. Dites-nous ce dont vous avez le plus besoin via « Envoyer un avis »."
+  },
+  "rel_1_3_0": {
+    "message": "Cet écran À propos : historique des versions et fonctionnalités prévues\nUne ligne « Créé par aientegre » sur l’écran de discussion vide"
+  },
+  "rel_1_2_0": {
+    "message": "Historique des discussions : rouvrez une ancienne discussion et reprenez là où vous vous étiez arrêté\nUne discussion distincte par onglet, ou une seule pour tous les onglets (Paramètres)\nUne barre indique quand Claude travaille dans une autre discussion ou sur une tâche de votre serveur\nVue serveur : couleurs du terminal, touches fléchées / Tab / Espace / chiffres, et votre clavier fonctionne dans la session\nNouvelle icône"
+  },
+  "rel_1_1_0": {
+    "message": "Vue serveur : voyez les sessions tmux de votre serveur, suivez-en une et tapez dedans\nLa configuration du serveur vérifie SSH, Claude Code, Node et tmux avant de modifier quoi que ce soit"
+  },
+  "rel_1_0_0": {
+    "message": "Première version : un agent de navigation dans le panneau latéral, qui tourne sur votre propre Claude Code\nPointeur visible, groupe d’onglets Agent, bouton Arrêter sur la page\nAutorisations par site\nClaude Code sur votre serveur peut confier des tâches à votre navigateur via un tunnel SSH\nAnglais et turc"
+  },
+  "roadmap": {
+    "message": "Publication sur le Chrome Web Store\nClics plus précis quand une page contient beaucoup de boutons identiques\nÉléments dans les cadres intégrés (iframes)\nPlusieurs discussions en même temps\nPrise en charge de Windows, et prise en charge testée de Linux"
+  },
+  "rel_1_3_1": {
+    "message": "Le lien « Recevoir les mises à jour » ouvre désormais la page d’inscription sur aientegre.com\nAprès une désinstallation, une courte page facultative « Pourquoi êtes-vous parti ? » s’ouvre"
+  },
+  "srvPermReadTitle": {
+    "message": "Lire la session serveur « $1 » ?"
+  },
+  "srvPermReadBody": {
+    "message": "Claude veut voir l’écran de cette session. La question vous sera reposée dans une nouvelle discussion."
+  },
+  "srvPermAllowChat": {
+    "message": "Autoriser dans cette discussion"
+  },
+  "srvPermSendTitle": {
+    "message": "Envoyer à la session serveur « $1 » ?"
+  },
+  "srvPermSendBody": {
+    "message": "Ce texte sera tapé dans la session, puis Entrée sera pressée :"
+  },
+  "srvPermSend": {
+    "message": "Envoyer"
+  },
+  "toolServerList": {
+    "message": "Liste des sessions serveur"
+  },
+  "toolServerRead": {
+    "message": "Lecture de la session serveur"
+  },
+  "toolServerSend": {
+    "message": "Envoi à la session serveur"
+  },
+  "serverAccess": {
+    "message": "Claude peut utiliser les sessions serveur"
+  },
+  "serverAccessHint": {
+    "message": "Lister et lire les sessions tmux de votre serveur, et leur envoyer des messages. Demande avant de lire une session et avant chaque message."
+  },
+  "rel_1_4_0": {
+    "message": "Claude dans la discussion peut utiliser vos sessions serveur : les lister, en lire une, lui envoyer un message\nIl demande avant de lire une session et vous montre chaque message pour validation ; désactivable dans les Paramètres"
+  },
+  "rel_1_4_1": {
+    "message": "Fiche du Store : Errand fonctionne avec votre abonnement Claude, sans clé API"
+  },
+  "filePermList": {
+    "message": "Lister le dossier $1 ?"
+  },
+  "filePermRead": {
+    "message": "Lire le fichier $1 ?"
+  },
+  "filePermWrite": {
+    "message": "Enregistrer le fichier $1 ?"
+  },
+  "filePermUpload": {
+    "message": "Envoyer $1 vers $2 ?"
+  },
+  "filePermInside": {
+    "message": "Dans les dossiers autorisés dans les Paramètres."
+  },
+  "filePermOutside": {
+    "message": "En dehors des dossiers autorisés dans les Paramètres."
+  },
+  "filePermAllow": {
+    "message": "Autoriser"
+  },
+  "filePermChat": {
+    "message": "Autoriser dans cette discussion"
+  },
+  "permUpload": {
+    "message": "Envoyer un fichier"
+  },
+  "toolFilesList": {
+    "message": "Liste des fichiers"
+  },
+  "toolFileRead": {
+    "message": "Lecture du fichier"
+  },
+  "toolFileWrite": {
+    "message": "Enregistrement du fichier"
+  },
+  "toolUpload": {
+    "message": "Envoi du fichier"
+  },
+  "fileAccess": {
+    "message": "Fichiers de cet ordinateur"
+  },
+  "filesAsk": {
+    "message": "Demander à chaque fois"
+  },
+  "filesAuto": {
+    "message": "Ne pas demander dans ces dossiers"
+  },
+  "filesOff": {
+    "message": "Désactivé"
+  },
+  "filesHint": {
+    "message": "Claude peut utiliser les dossiers ci-dessous. En dehors, et avant d’envoyer un fichier sur un site web, il demande toujours."
+  },
+  "folderPlaceholder": {
+    "message": "Ajouter un dossier, ex. ~/Desktop/Invoices"
+  },
+  "add": {
+    "message": "Ajouter"
+  },
+  "folderInvalid": {
+    "message": "Saisissez un chemin de dossier complet, commençant par / ou ~"
+  },
+  "rel_1_5_0": {
+    "message": "Fichiers de votre ordinateur : Claude peut lister, lire et enregistrer des fichiers, et les envoyer dans des formulaires web\nPar défaut, uniquement dans ~/Documents/Errand et avec votre accord à chaque fois ; vous choisissez les dossiers et s’il doit demander"
+  },
+  "skillsHead": {
+    "message": "Skills"
+  },
+  "skillNew": {
+    "message": "Nouveau skill"
+  },
+  "skillImport": {
+    "message": "Ajouter depuis mes skills Claude Code…"
+  },
+  "skillNamePh": {
+    "message": "Nom, ex. order-check"
+  },
+  "skillDescPh": {
+    "message": "Quand l’utiliser, ex. Quand je demande de vérifier les commandes dans mon espace vendeur"
+  },
+  "skillBodyPh": {
+    "message": "Étapes : quelle page, quoi lire, sur quoi ne jamais cliquer…"
+  },
+  "skillSave": {
+    "message": "Enregistrer"
+  },
+  "cancel": {
+    "message": "Annuler"
+  },
+  "skillsHint": {
+    "message": "Des instructions enregistrées que Claude suit quand une demande correspond. Les skills qui ont besoin d’un shell ou de scripts ne fonctionnent pas ici. Vous pouvez aussi dire « enregistre ça comme skill » dans une discussion."
+  },
+  "skillPermTitle": {
+    "message": "Enregistrer le skill « $1 » ?"
+  },
+  "skillPermBody": {
+    "message": "Claude suivra ces instructions dans les prochaines discussions quand une demande correspond :"
+  },
+  "skillPermSave": {
+    "message": "Enregistrer le skill"
+  },
+  "toolSkillSave": {
+    "message": "Enregistrement du skill"
+  },
+  "rel_1_6_0": {
+    "message": "Skills : des instructions enregistrées que Claude suit quand une demande correspond. Rédigez-les dans les Paramètres, importez vos skills Claude Code ou dites « enregistre ça comme skill »\nCorrectif de confidentialité : l’agent de navigation ne charge plus vos notes de mémoire Claude Code"
+  },
+  "infoRemoteCancelled": {
+    "message": "Le serveur a cessé d’attendre, la tâche a donc aussi été arrêtée ici."
+  },
+  "filePermOverwrite": {
+    "message": "Remplacer le fichier existant $1 ?"
+  },
+  "filePermMore": {
+    "message": "… et $1 caractères de plus non affichés ici."
+  },
+  "rel_1_6_1": {
+    "message": "Correctifs de sécurité après une revue de code : une tâche du serveur ne démarre plus dans l’onglet que vous avez ouvert, et sa dernière capture d’écran ne montre qu’un site autorisé pour l’agent\nLes pages de fichiers locaux (file://) demandent à chaque fois et sont désactivées quand l’accès aux fichiers l’est\nL’agent ne travaille que dans ses propres onglets ; la valeur d’un champ de mot de passe n’atteint jamais Claude\nSupprimer une discussion supprime aussi sa copie dans Claude Code\nPlus fiable : se reconnecte seul au pont, arrête une tâche abandonnée par le serveur, ouvre les adresses localhost, trouve « Sign In » sur les pages en anglais"
+  },
+  "modelFableDesc": {
+    "message": "Le plus performant, pour les tâches les plus difficiles"
+  },
+  "modelOpusDesc": {
+    "message": "Pour le travail complexe et les tâches du quotidien"
+  },
+  "modelSonnetDesc": {
+    "message": "Rapide et performant, idéal pour la plupart des pages"
+  },
+  "modelHaikuDesc": {
+    "message": "Le plus rapide, pour les tâches simples"
+  },
+  "effort": {
+    "message": "Effort"
+  },
+  "effortLow": {
+    "message": "Faible"
+  },
+  "effortMedium": {
+    "message": "Moyen"
+  },
+  "effortHigh": {
+    "message": "Élevé"
+  },
+  "effortXhigh": {
+    "message": "Très élevé"
+  },
+  "effortMax": {
+    "message": "Max"
+  },
+  "effortRecommended": {
+    "message": "Recommandé"
+  },
+  "effortMaxWarn": {
+    "message": "Consomme votre forfait beaucoup plus vite"
+  },
+  "language": {
+    "message": "Langue"
+  },
+  "languageAuto": {
+    "message": "Automatique (langue de Chrome)"
+  },
+  "rel_1_7_0": {
+    "message": "Le modèle et l’effort se choisissent directement dans la zone de message : Fable, Opus, Sonnet ou Haiku, et l’intensité de la réflexion de Claude (de Faible à Max)\nDouze langues : English, Türkçe, Deutsch, Français, 한국어, 日本語, Español (Latinoamérica et España), Italiano, हिन्दी, Português (Brasil), Bahasa Indonesia. Choisissez-en une dans les Paramètres ou suivez la langue de Chrome"
+  }
+}

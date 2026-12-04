@@ -1,0 +1,596 @@
+{
+  "extName": {
+    "message": "Errand – agen browser AI untuk Claude Code"
+  },
+  "extShortName": {
+    "message": "Errand"
+  },
+  "extDescription": {
+    "message": "Claude Code di tab Chrome Anda yang asli, dari panel samping atau server Anda. Memakai langganan Claude Anda, tanpa API key."
+  },
+  "commandOpen": {
+    "message": "Buka panel samping"
+  },
+  "settings": {
+    "message": "Setelan"
+  },
+  "newChat": {
+    "message": "Chat baru"
+  },
+  "model": {
+    "message": "Model"
+  },
+  "permMode": {
+    "message": "Izin"
+  },
+  "modeAsk": {
+    "message": "Tanya di setiap situs baru"
+  },
+  "modeAuto": {
+    "message": "Bertindak tanpa bertanya"
+  },
+  "modeAskHint": {
+    "message": "Claude bertanya sebelum membaca atau bertindak di sebuah situs untuk pertama kalinya."
+  },
+  "modeAutoHint": {
+    "message": "Claude bekerja di situs mana pun tanpa bertanya. Gunakan hanya untuk tugas yang Anda percayai."
+  },
+  "allowedSites": {
+    "message": "Situs yang selalu diizinkan"
+  },
+  "noneYet": {
+    "message": "Belum ada"
+  },
+  "remove": {
+    "message": "Hapus"
+  },
+  "emptyTitle": {
+    "message": "Apa yang perlu dilakukan di tab ini?"
+  },
+  "emptyBody": {
+    "message": "Claude melihat, membaca, mengeklik, dan mengetik di tab yang terbuka. Katakan apa yang Anda perlukan."
+  },
+  "chip1": {
+    "message": "Ringkas halaman ini"
+  },
+  "chip2": {
+    "message": "Bantu saya mengisi formulir di halaman ini"
+  },
+  "chip3": {
+    "message": "Ubah harga di halaman ini menjadi tabel"
+  },
+  "inputPlaceholder": {
+    "message": "Beri Claude sebuah tugas…"
+  },
+  "send": {
+    "message": "Kirim (Enter)"
+  },
+  "stop": {
+    "message": "Hentikan"
+  },
+  "activityWorking": {
+    "message": "Sedang bekerja…"
+  },
+  "activityThinking": {
+    "message": "Sedang berpikir…"
+  },
+  "imagesAttached": {
+    "message": "$1 gambar dilampirkan"
+  },
+  "fromServer": {
+    "message": "Dari Claude di server Anda"
+  },
+  "permTitle": {
+    "message": "Izin untuk bertindak di $1"
+  },
+  "permAllowedSuffix": {
+    "message": " — diizinkan"
+  },
+  "permDeniedSuffix": {
+    "message": " — ditolak"
+  },
+  "permOnce": {
+    "message": "Izinkan kali ini"
+  },
+  "permAlways": {
+    "message": "Selalu izinkan di situs ini"
+  },
+  "permDeny": {
+    "message": "Tolak"
+  },
+  "hostNotInstalledTitle": {
+    "message": "Jembatan belum terpasang."
+  },
+  "hostNotInstalledBody": {
+    "message": "Jalankan ini sekali dari folder proyek di terminal, lalu tekan Coba lagi:"
+  },
+  "hostErrorTitle": {
+    "message": "Tidak dapat terhubung ke jembatan."
+  },
+  "retry": {
+    "message": "Coba lagi"
+  },
+  "errRemoteRunning": {
+    "message": "Tugas dari server Anda sedang berjalan. Tunggu hingga selesai atau hentikan."
+  },
+  "errHostLost": {
+    "message": "Koneksi ke jembatan terputus: $1"
+  },
+  "errClaudeExited": {
+    "message": "Claude Code berhenti secara tiba-tiba. $1"
+  },
+  "errSpawnFailed": {
+    "message": "Tidak dapat memulai Claude Code: $1"
+  },
+  "errBusy": {
+    "message": "Claude masih mengerjakan tugas sebelumnya."
+  },
+  "errNotInstalled": {
+    "message": "Jembatan belum terpasang. Lihat langkah penyiapan."
+  },
+  "infoStopped": {
+    "message": "Dihentikan."
+  },
+  "infoRemoteTask": {
+    "message": "Claude di server Anda mengirim tugas."
+  },
+  "notifPermTitle": {
+    "message": "Errand meminta izin di $1"
+  },
+  "notifPermBody": {
+    "message": "$1. Mengeklik notifikasi ini mengizinkannya sekali."
+  },
+  "tabGroupTitle": {
+    "message": "Agen"
+  },
+  "actScreenshot": {
+    "message": "Screenshot"
+  },
+  "actClick": {
+    "message": "Klik"
+  },
+  "actRightClick": {
+    "message": "Klik kanan"
+  },
+  "actDoubleClick": {
+    "message": "Klik dua kali"
+  },
+  "actTripleClick": {
+    "message": "Klik tiga kali"
+  },
+  "actHover": {
+    "message": "Arahkan kursor"
+  },
+  "actType": {
+    "message": "Ketik"
+  },
+  "actKey": {
+    "message": "Tombol"
+  },
+  "actScroll": {
+    "message": "Gulir"
+  },
+  "actScrollTo": {
+    "message": "Gulir ke elemen"
+  },
+  "actDrag": {
+    "message": "Seret"
+  },
+  "actWait": {
+    "message": "Tunggu"
+  },
+  "actZoom": {
+    "message": "Zoom"
+  },
+  "toolNavigate": {
+    "message": "Membuka halaman"
+  },
+  "toolNewTab": {
+    "message": "Tab baru"
+  },
+  "toolTabs": {
+    "message": "Memeriksa tab"
+  },
+  "toolReadPage": {
+    "message": "Membaca halaman"
+  },
+  "toolFind": {
+    "message": "Mencari"
+  },
+  "toolFormInput": {
+    "message": "Mengisi formulir"
+  },
+  "toolPageText": {
+    "message": "Membaca teks"
+  },
+  "toolJavascript": {
+    "message": "Menjalankan JavaScript"
+  },
+  "toolConsole": {
+    "message": "Membaca konsol"
+  },
+  "toolNetwork": {
+    "message": "Membaca permintaan jaringan"
+  },
+  "toolResize": {
+    "message": "Mengubah ukuran jendela"
+  },
+  "permOpenTab": {
+    "message": "Buka halaman di tab baru"
+  },
+  "permBack": {
+    "message": "Kembali"
+  },
+  "permForward": {
+    "message": "Maju"
+  },
+  "permNavigate": {
+    "message": "Buka sebuah halaman"
+  },
+  "permReadPage": {
+    "message": "Baca halaman"
+  },
+  "permFind": {
+    "message": "Cari di halaman"
+  },
+  "permFormInput": {
+    "message": "Isi kolom formulir"
+  },
+  "permPageText": {
+    "message": "Baca teks halaman"
+  },
+  "permJavascript": {
+    "message": "Jalankan JavaScript di halaman"
+  },
+  "permConsole": {
+    "message": "Baca konsol"
+  },
+  "permNetwork": {
+    "message": "Baca permintaan jaringan"
+  },
+  "overlayWorking": {
+    "message": "Claude sedang bekerja di tab ini"
+  },
+  "overlayStop": {
+    "message": "Hentikan"
+  },
+  "serverView": {
+    "message": "Sesi server"
+  },
+  "srvSession": {
+    "message": "Sesi tmux di server"
+  },
+  "srvRefresh": {
+    "message": "Muat ulang daftar sesi"
+  },
+  "srvPlaceholder": {
+    "message": "Pesan ke $1…"
+  },
+  "srvSent": {
+    "message": "Terkirim ke $1."
+  },
+  "srvEscHint": {
+    "message": "Tekan Esc di sesi (menghentikan Claude Code di tengah tugas)"
+  },
+  "srvEnterHint": {
+    "message": "Tekan Enter di sesi (mengonfirmasi opsi yang disorot)"
+  },
+  "srvNoServer": {
+    "message": "Belum ada server yang disiapkan. Jalankan ./remote-setup.sh you@your-server, lalu muat ulang ekstensi."
+  },
+  "srvNoSessions": {
+    "message": "Tidak ada sesi tmux yang berjalan di server."
+  },
+  "srvError": {
+    "message": "Tidak dapat menjangkau server: $1"
+  },
+  "srvSpaceHint": {
+    "message": "Tekan Spasi (mencentang opsi di pertanyaan pilihan ganda)"
+  },
+  "srvDigitHint": {
+    "message": "Ketik satu angka (1–9) untuk memilih opsi itu di menu Claude Code."
+  },
+  "srvScreenHint": {
+    "message": "Klik di sini untuk memakai keyboard di sesi: panah, Enter, Esc, Tab, Spasi, 1–9. Saat kotak pesan kosong, panah, Esc, Tab, dan Enter juga berfungsi di sana."
+  },
+  "historyTitle": {
+    "message": "Riwayat chat"
+  },
+  "historyEmpty": {
+    "message": "Belum ada percakapan."
+  },
+  "historyClear": {
+    "message": "Hapus semua"
+  },
+  "historyClearConfirm": {
+    "message": "Klik lagi untuk menghapus semua"
+  },
+  "historyDelete": {
+    "message": "Hapus"
+  },
+  "historyRemote": {
+    "message": "dari server"
+  },
+  "historyRunning": {
+    "message": "sedang bekerja"
+  },
+  "historyNote": {
+    "message": "Hanya disimpan di komputer ini, di profil browser ini. Menghapus di sini tidak menghapus file sesi milik Claude Code sendiri."
+  },
+  "untitled": {
+    "message": "Tanpa judul"
+  },
+  "chatScope": {
+    "message": "Percakapan"
+  },
+  "scopeTab": {
+    "message": "Chat terpisah untuk setiap tab"
+  },
+  "scopeShared": {
+    "message": "Satu chat untuk semua tab"
+  },
+  "elsewhereLocal": {
+    "message": "Claude sedang bekerja di chat lain."
+  },
+  "elsewhereRemote": {
+    "message": "Claude di server Anda mengirim tugas dan tugas itu sedang berjalan."
+  },
+  "show": {
+    "message": "Tampilkan"
+  },
+  "errBusyElsewhere": {
+    "message": "Claude sedang sibuk di chat lain. Tunggu hingga selesai atau hentikan."
+  },
+  "aboutTitle": {
+    "message": "Tentang Errand"
+  },
+  "aboutLink": {
+    "message": "Tentang Errand"
+  },
+  "madeBy": {
+    "message": "Dibuat oleh aientegre"
+  },
+  "aboutVersion": {
+    "message": "Versi $1"
+  },
+  "aboutBody": {
+    "message": "Errand adalah open source dan dibuat oleh aientegre. aientegre membantu bisnis memanfaatkan AI: agen AI khusus untuk layanan pelanggan, penjualan, media sosial, pelaporan, dan lainnya, serta pelatihan AI secara langsung."
+  },
+  "aboutUpdates": {
+    "message": "Dapatkan kabar terbaru"
+  },
+  "aboutFeedback": {
+    "message": "Kirim masukan"
+  },
+  "aboutNew": {
+    "message": "Yang baru"
+  },
+  "aboutPlanned": {
+    "message": "Direncanakan"
+  },
+  "aboutPlannedNote": {
+    "message": "Tidak ada tanggal yang dijanjikan; urutannya bisa berubah. Beri tahu kami apa yang paling Anda butuhkan lewat \"Kirim masukan\"."
+  },
+  "rel_1_3_0": {
+    "message": "Layar Tentang ini: riwayat versi dan yang direncanakan\nBaris \"Dibuat oleh aientegre\" di layar chat kosong"
+  },
+  "rel_1_2_0": {
+    "message": "Riwayat chat: buka lagi percakapan sebelumnya dan lanjutkan dari bagian terakhir\nChat terpisah untuk setiap tab, atau satu chat untuk semua tab (Setelan)\nSebuah bilah muncul saat Claude bekerja di chat lain atau pada tugas dari server Anda\nTampilan server: warna terminal, tombol panah / Tab / Spasi / angka, dan keyboard Anda berfungsi di sesi\nIkon baru"
+  },
+  "rel_1_1_0": {
+    "message": "Tampilan server: lihat sesi tmux di server Anda, pantau salah satunya, dan ketik di dalamnya\nPenyiapan server memeriksa SSH, Claude Code, Node, dan tmux sebelum mengubah apa pun"
+  },
+  "rel_1_0_0": {
+    "message": "Rilis pertama: agen browser di panel samping, berjalan di Claude Code Anda sendiri\nPenunjuk yang terlihat, grup tab Agen, tombol Hentikan di halaman\nIzin per situs\nClaude Code di server Anda dapat menyerahkan tugas ke browser Anda lewat tunnel SSH\nBahasa Inggris dan Turki"
+  },
+  "roadmap": {
+    "message": "Rilis di Chrome Web Store\nKlik yang lebih akurat saat halaman punya banyak tombol yang sama\nElemen di dalam frame tersemat (iframe)\nBeberapa chat bekerja bersamaan\nDukungan Windows, dan dukungan Linux yang sudah diuji"
+  },
+  "rel_1_3_1": {
+    "message": "Tautan \"Dapatkan kabar terbaru\" kini membuka halaman pendaftaran di aientegre.com\nSetelah uninstal, halaman singkat opsional \"kenapa Anda berhenti?\" akan terbuka"
+  },
+  "srvPermReadTitle": {
+    "message": "Baca sesi server \"$1\"?"
+  },
+  "srvPermReadBody": {
+    "message": "Claude ingin melihat layar sesi ini. Anda akan ditanya lagi di chat baru."
+  },
+  "srvPermAllowChat": {
+    "message": "Izinkan di chat ini"
+  },
+  "srvPermSendTitle": {
+    "message": "Kirim ke sesi server \"$1\"?"
+  },
+  "srvPermSendBody": {
+    "message": "Teks ini akan diketik ke sesi lalu Enter ditekan:"
+  },
+  "srvPermSend": {
+    "message": "Kirim"
+  },
+  "toolServerList": {
+    "message": "Menampilkan daftar sesi server"
+  },
+  "toolServerRead": {
+    "message": "Membaca sesi server"
+  },
+  "toolServerSend": {
+    "message": "Mengirim ke sesi server"
+  },
+  "serverAccess": {
+    "message": "Claude dapat memakai sesi server"
+  },
+  "serverAccessHint": {
+    "message": "Menampilkan daftar dan membaca sesi tmux di server Anda serta mengirim pesan ke sesi itu. Bertanya sebelum membaca sesi dan sebelum setiap pesan."
+  },
+  "rel_1_4_0": {
+    "message": "Claude di chat dapat memakai sesi server Anda: menampilkan daftarnya, membaca salah satunya, mengirim pesan\nClaude bertanya sebelum membaca sesi dan menampilkan setiap pesan untuk Anda setujui; bisa dimatikan di Setelan"
+  },
+  "rel_1_4_1": {
+    "message": "Halaman toko: Errand berjalan dengan langganan Claude Anda, tanpa perlu API key"
+  },
+  "filePermList": {
+    "message": "Tampilkan isi folder $1?"
+  },
+  "filePermRead": {
+    "message": "Baca file $1?"
+  },
+  "filePermWrite": {
+    "message": "Simpan file $1?"
+  },
+  "filePermUpload": {
+    "message": "Unggah $1 ke $2?"
+  },
+  "filePermInside": {
+    "message": "Di dalam folder yang Anda izinkan di Setelan."
+  },
+  "filePermOutside": {
+    "message": "Di luar folder yang Anda izinkan di Setelan."
+  },
+  "filePermAllow": {
+    "message": "Izinkan"
+  },
+  "filePermChat": {
+    "message": "Izinkan di chat ini"
+  },
+  "permUpload": {
+    "message": "Unggah file"
+  },
+  "toolFilesList": {
+    "message": "Menampilkan daftar file"
+  },
+  "toolFileRead": {
+    "message": "Membaca file"
+  },
+  "toolFileWrite": {
+    "message": "Menyimpan file"
+  },
+  "toolUpload": {
+    "message": "Mengunggah file"
+  },
+  "fileAccess": {
+    "message": "File di komputer ini"
+  },
+  "filesAsk": {
+    "message": "Selalu tanya"
+  },
+  "filesAuto": {
+    "message": "Jangan tanya di folder ini"
+  },
+  "filesOff": {
+    "message": "Nonaktif"
+  },
+  "filesHint": {
+    "message": "Claude dapat memakai folder di bawah ini. Di luar folder itu, dan sebelum mengunggah file apa pun ke situs web, Claude selalu bertanya."
+  },
+  "folderPlaceholder": {
+    "message": "Tambahkan folder, misalnya ~/Desktop/Invoices"
+  },
+  "add": {
+    "message": "Tambah"
+  },
+  "folderInvalid": {
+    "message": "Masukkan jalur folder lengkap, diawali / atau ~"
+  },
+  "rel_1_5_0": {
+    "message": "File di komputer Anda: Claude dapat menampilkan daftar, membaca, dan menyimpan file serta mengunggahnya ke formulir web\nSecara default hanya di ~/Documents/Errand dan dengan persetujuan Anda setiap kali; Anda yang memilih folder dan apakah Claude bertanya"
+  },
+  "skillsHead": {
+    "message": "Skill"
+  },
+  "skillNew": {
+    "message": "Skill baru"
+  },
+  "skillImport": {
+    "message": "Tambahkan dari skill Claude Code saya…"
+  },
+  "skillNamePh": {
+    "message": "Nama, misalnya order-check"
+  },
+  "skillDescPh": {
+    "message": "Kapan dipakai, misalnya Saat saya minta cek pesanan di panel penjual saya"
+  },
+  "skillBodyPh": {
+    "message": "Langkah: halaman mana, apa yang dibaca, apa yang tidak boleh ditekan…"
+  },
+  "skillSave": {
+    "message": "Simpan"
+  },
+  "cancel": {
+    "message": "Batal"
+  },
+  "skillsHint": {
+    "message": "Instruksi tersimpan yang diikuti Claude saat permintaan cocok. Skill yang butuh shell atau skrip tidak akan berjalan di sini. Anda juga bisa bilang \"simpan ini sebagai skill\" di chat."
+  },
+  "skillPermTitle": {
+    "message": "Simpan skill \"$1\"?"
+  },
+  "skillPermBody": {
+    "message": "Claude akan mengikuti instruksi ini di chat berikutnya saat permintaan cocok:"
+  },
+  "skillPermSave": {
+    "message": "Simpan skill"
+  },
+  "toolSkillSave": {
+    "message": "Menyimpan skill"
+  },
+  "rel_1_6_0": {
+    "message": "Skill: instruksi tersimpan yang diikuti Claude saat permintaan cocok. Tulis di Setelan, impor skill Claude Code Anda, atau bilang \"simpan ini sebagai skill\"\nPerbaikan privasi: agen browser tidak lagi memuat catatan memori Claude Code Anda"
+  },
+  "infoRemoteCancelled": {
+    "message": "Server berhenti menunggu, jadi tugas di sini juga dihentikan."
+  },
+  "filePermOverwrite": {
+    "message": "Ganti file yang sudah ada $1?"
+  },
+  "filePermMore": {
+    "message": "… dan $1 karakter lagi yang tidak ditampilkan di sini."
+  },
+  "rel_1_6_1": {
+    "message": "Perbaikan keamanan setelah tinjauan kode: tugas dari server tidak lagi dimulai di tab yang sedang Anda buka, dan screenshot terakhirnya hanya dari situs yang diizinkan untuk agen\nHalaman file lokal (file://) selalu bertanya dan nonaktif saat akses file dimatikan\nAgen hanya bekerja di tabnya sendiri; nilai kolom kata sandi tidak pernah sampai ke Claude\nMenghapus chat juga menghapus salinannya di Claude Code\nLebih andal: tersambung ulang ke jembatan dengan sendirinya, menghentikan tugas yang sudah ditinggalkan server, membuka alamat localhost, menemukan \"Sign In\" di halaman berbahasa Inggris"
+  },
+  "modelFableDesc": {
+    "message": "Paling mampu, untuk tugas tersulit"
+  },
+  "modelOpusDesc": {
+    "message": "Untuk pekerjaan kompleks dan tugas sehari-hari"
+  },
+  "modelSonnetDesc": {
+    "message": "Cepat dan mampu, cocok untuk sebagian besar halaman"
+  },
+  "modelHaikuDesc": {
+    "message": "Paling cepat, untuk tugas singkat"
+  },
+  "effort": {
+    "message": "Upaya"
+  },
+  "effortLow": {
+    "message": "Rendah"
+  },
+  "effortMedium": {
+    "message": "Sedang"
+  },
+  "effortHigh": {
+    "message": "Tinggi"
+  },
+  "effortXhigh": {
+    "message": "Ekstra"
+  },
+  "effortMax": {
+    "message": "Maksimal"
+  },
+  "effortRecommended": {
+    "message": "Disarankan"
+  },
+  "effortMaxWarn": {
+    "message": "Menghabiskan kuota paket Anda jauh lebih cepat"
+  },
+  "language": {
+    "message": "Bahasa"
+  },
+  "languageAuto": {
+    "message": "Otomatis (bahasa Chrome)"
+  },
+  "rel_1_7_0": {
+    "message": "Model dan upaya dipilih langsung di kotak pesan: Fable, Opus, Sonnet, atau Haiku, dan seberapa keras Claude berpikir (Rendah sampai Maksimal)\nDua belas bahasa: English, Türkçe, Deutsch, Français, 한국어, 日本語, Español (Latinoamérica dan España), Italiano, हिन्दी, Português (Brasil), Bahasa Indonesia. Pilih salah satu di Setelan, atau ikuti bahasa Chrome"
+  }
+}

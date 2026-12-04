@@ -1,0 +1,596 @@
+{
+  "extName": {
+    "message": "Errand – Claude Code के लिए AI ब्राउज़र एजेंट"
+  },
+  "extShortName": {
+    "message": "Errand"
+  },
+  "extDescription": {
+    "message": "साइड पैनल या अपने सर्वर से, आपके असली Chrome टैब में Claude Code। आपकी Claude सदस्यता से चलता है, API कुंजी की ज़रूरत नहीं।"
+  },
+  "commandOpen": {
+    "message": "साइड पैनल खोलें"
+  },
+  "settings": {
+    "message": "सेटिंग"
+  },
+  "newChat": {
+    "message": "नई चैट"
+  },
+  "model": {
+    "message": "मॉडल"
+  },
+  "permMode": {
+    "message": "अनुमतियां"
+  },
+  "modeAsk": {
+    "message": "हर नई साइट पर पूछें"
+  },
+  "modeAuto": {
+    "message": "बिना पूछे काम करें"
+  },
+  "modeAskHint": {
+    "message": "किसी साइट को पहली बार पढ़ने या उस पर कुछ करने से पहले Claude पूछता है।"
+  },
+  "modeAutoHint": {
+    "message": "Claude बिना पूछे किसी भी साइट पर काम करता है। इसे सिर्फ़ उन्हीं कामों के लिए इस्तेमाल करें जिन पर आपको भरोसा हो।"
+  },
+  "allowedSites": {
+    "message": "हमेशा अनुमति वाली साइटें"
+  },
+  "noneYet": {
+    "message": "अभी कोई नहीं"
+  },
+  "remove": {
+    "message": "हटाएं"
+  },
+  "emptyTitle": {
+    "message": "इस टैब में क्या करना है?"
+  },
+  "emptyBody": {
+    "message": "Claude खुले टैब को देखता है, पढ़ता है, क्लिक करता है और टाइप करता है। उसे बताएं कि आपको क्या चाहिए।"
+  },
+  "chip1": {
+    "message": "इस पेज का सारांश बनाएं"
+  },
+  "chip2": {
+    "message": "इस पेज का फ़ॉर्म भरने में मेरी मदद करें"
+  },
+  "chip3": {
+    "message": "इस पेज की कीमतों को एक टेबल में बदलें"
+  },
+  "inputPlaceholder": {
+    "message": "Claude को कोई काम दें…"
+  },
+  "send": {
+    "message": "भेजें (Enter)"
+  },
+  "stop": {
+    "message": "रोकें"
+  },
+  "activityWorking": {
+    "message": "काम कर रहा है…"
+  },
+  "activityThinking": {
+    "message": "सोच रहा है…"
+  },
+  "imagesAttached": {
+    "message": "$1 इमेज अटैच की गईं"
+  },
+  "fromServer": {
+    "message": "आपके सर्वर पर मौजूद Claude से"
+  },
+  "permTitle": {
+    "message": "$1 पर काम करने की अनुमति"
+  },
+  "permAllowedSuffix": {
+    "message": " — अनुमति दी गई"
+  },
+  "permDeniedSuffix": {
+    "message": " — अस्वीकार किया गया"
+  },
+  "permOnce": {
+    "message": "इस बार अनुमति दें"
+  },
+  "permAlways": {
+    "message": "इस साइट पर हमेशा अनुमति दें"
+  },
+  "permDeny": {
+    "message": "अस्वीकार करें"
+  },
+  "hostNotInstalledTitle": {
+    "message": "ब्रिज इंस्टॉल नहीं है।"
+  },
+  "hostNotInstalledBody": {
+    "message": "प्रोजेक्ट फ़ोल्डर से टर्मिनल में इसे एक बार चलाएं, फिर फिर से कोशिश करें दबाएं:"
+  },
+  "hostErrorTitle": {
+    "message": "ब्रिज से कनेक्ट नहीं हो सका।"
+  },
+  "retry": {
+    "message": "फिर से कोशिश करें"
+  },
+  "errRemoteRunning": {
+    "message": "आपके सर्वर से आया एक काम चल रहा है। उसके पूरा होने तक इंतज़ार करें या उसे रोकें।"
+  },
+  "errHostLost": {
+    "message": "ब्रिज से कनेक्शन टूट गया: $1"
+  },
+  "errClaudeExited": {
+    "message": "Claude Code अचानक बंद हो गया। $1"
+  },
+  "errSpawnFailed": {
+    "message": "Claude Code शुरू नहीं हो सका: $1"
+  },
+  "errBusy": {
+    "message": "Claude अभी पिछले काम पर लगा है।"
+  },
+  "errNotInstalled": {
+    "message": "ब्रिज इंस्टॉल नहीं है। सेटअप के चरण देखें।"
+  },
+  "infoStopped": {
+    "message": "रोक दिया गया।"
+  },
+  "infoRemoteTask": {
+    "message": "आपके सर्वर पर मौजूद Claude ने एक काम भेजा है।"
+  },
+  "notifPermTitle": {
+    "message": "Errand, $1 पर अनुमति मांग रहा है"
+  },
+  "notifPermBody": {
+    "message": "$1। इस सूचना पर क्लिक करने से एक बार की अनुमति मिल जाती है।"
+  },
+  "tabGroupTitle": {
+    "message": "एजेंट"
+  },
+  "actScreenshot": {
+    "message": "स्क्रीनशॉट"
+  },
+  "actClick": {
+    "message": "क्लिक"
+  },
+  "actRightClick": {
+    "message": "राइट क्लिक"
+  },
+  "actDoubleClick": {
+    "message": "डबल क्लिक"
+  },
+  "actTripleClick": {
+    "message": "ट्रिपल क्लिक"
+  },
+  "actHover": {
+    "message": "होवर"
+  },
+  "actType": {
+    "message": "टाइप"
+  },
+  "actKey": {
+    "message": "कुंजी"
+  },
+  "actScroll": {
+    "message": "स्क्रॉल"
+  },
+  "actScrollTo": {
+    "message": "एलिमेंट तक स्क्रॉल"
+  },
+  "actDrag": {
+    "message": "खींचें"
+  },
+  "actWait": {
+    "message": "इंतज़ार"
+  },
+  "actZoom": {
+    "message": "ज़ूम"
+  },
+  "toolNavigate": {
+    "message": "पेज खोल रहा है"
+  },
+  "toolNewTab": {
+    "message": "नया टैब"
+  },
+  "toolTabs": {
+    "message": "टैब देख रहा है"
+  },
+  "toolReadPage": {
+    "message": "पेज पढ़ रहा है"
+  },
+  "toolFind": {
+    "message": "ढूंढ रहा है"
+  },
+  "toolFormInput": {
+    "message": "फ़ॉर्म भर रहा है"
+  },
+  "toolPageText": {
+    "message": "टेक्स्ट पढ़ रहा है"
+  },
+  "toolJavascript": {
+    "message": "JavaScript चला रहा है"
+  },
+  "toolConsole": {
+    "message": "कंसोल पढ़ रहा है"
+  },
+  "toolNetwork": {
+    "message": "नेटवर्क अनुरोध पढ़ रहा है"
+  },
+  "toolResize": {
+    "message": "विंडो का आकार बदल रहा है"
+  },
+  "permOpenTab": {
+    "message": "नए टैब में पेज खोलना"
+  },
+  "permBack": {
+    "message": "पीछे जाना"
+  },
+  "permForward": {
+    "message": "आगे जाना"
+  },
+  "permNavigate": {
+    "message": "किसी पेज पर जाना"
+  },
+  "permReadPage": {
+    "message": "पेज पढ़ना"
+  },
+  "permFind": {
+    "message": "पेज में खोजना"
+  },
+  "permFormInput": {
+    "message": "फ़ॉर्म का फ़ील्ड भरना"
+  },
+  "permPageText": {
+    "message": "पेज का टेक्स्ट पढ़ना"
+  },
+  "permJavascript": {
+    "message": "पेज पर JavaScript चलाना"
+  },
+  "permConsole": {
+    "message": "कंसोल पढ़ना"
+  },
+  "permNetwork": {
+    "message": "नेटवर्क अनुरोध पढ़ना"
+  },
+  "overlayWorking": {
+    "message": "Claude इस टैब में काम कर रहा है"
+  },
+  "overlayStop": {
+    "message": "रोकें"
+  },
+  "serverView": {
+    "message": "सर्वर सेशन"
+  },
+  "srvSession": {
+    "message": "सर्वर पर tmux सेशन"
+  },
+  "srvRefresh": {
+    "message": "सेशन की सूची रीफ़्रेश करें"
+  },
+  "srvPlaceholder": {
+    "message": "$1 को मैसेज…"
+  },
+  "srvSent": {
+    "message": "$1 को भेजा गया।"
+  },
+  "srvEscHint": {
+    "message": "सेशन में Esc दबाएं (Claude Code को काम के बीच में रोकता है)"
+  },
+  "srvEnterHint": {
+    "message": "सेशन में Enter दबाएं (हाइलाइट किए गए विकल्प की पुष्टि करता है)"
+  },
+  "srvNoServer": {
+    "message": "कोई सर्वर सेट अप नहीं है। ./remote-setup.sh you@your-server चलाएं, फिर एक्सटेंशन को रीलोड करें।"
+  },
+  "srvNoSessions": {
+    "message": "सर्वर पर कोई tmux सेशन नहीं चल रहा है।"
+  },
+  "srvError": {
+    "message": "सर्वर तक नहीं पहुंच सका: $1"
+  },
+  "srvSpaceHint": {
+    "message": "Space दबाएं (एक से ज़्यादा जवाब वाले सवालों में विकल्प पर टिक लगाता है)"
+  },
+  "srvDigitHint": {
+    "message": "Claude Code मेन्यू में कोई विकल्प चुनने के लिए उसका एक अंक (1–9) टाइप करें।"
+  },
+  "srvScreenHint": {
+    "message": "सेशन में कीबोर्ड इस्तेमाल करने के लिए यहां क्लिक करें: ऐरो, Enter, Esc, Tab, Space, 1–9। मैसेज बॉक्स खाली होने पर वहां भी ऐरो, Esc, Tab और Enter काम करते हैं।"
+  },
+  "historyTitle": {
+    "message": "चैट इतिहास"
+  },
+  "historyEmpty": {
+    "message": "अभी कोई बातचीत नहीं।"
+  },
+  "historyClear": {
+    "message": "सब मिटाएं"
+  },
+  "historyClearConfirm": {
+    "message": "सब मिटाने के लिए फिर से क्लिक करें"
+  },
+  "historyDelete": {
+    "message": "मिटाएं"
+  },
+  "historyRemote": {
+    "message": "सर्वर से"
+  },
+  "historyRunning": {
+    "message": "चल रहा है"
+  },
+  "historyNote": {
+    "message": "सिर्फ़ इसी कंप्यूटर पर, इसी ब्राउज़र प्रोफ़ाइल में सेव है। यहां मिटाने से Claude Code की अपनी सेशन फ़ाइलें नहीं मिटतीं।"
+  },
+  "untitled": {
+    "message": "बिना शीर्षक"
+  },
+  "chatScope": {
+    "message": "बातचीत"
+  },
+  "scopeTab": {
+    "message": "हर टैब के लिए अलग चैट"
+  },
+  "scopeShared": {
+    "message": "सभी टैब के लिए एक चैट"
+  },
+  "elsewhereLocal": {
+    "message": "Claude किसी दूसरी चैट में काम कर रहा है।"
+  },
+  "elsewhereRemote": {
+    "message": "आपके सर्वर पर मौजूद Claude ने एक काम भेजा है और वह चल रहा है।"
+  },
+  "show": {
+    "message": "दिखाएं"
+  },
+  "errBusyElsewhere": {
+    "message": "Claude किसी दूसरी चैट में व्यस्त है। उसके पूरा होने तक इंतज़ार करें या उसे रोकें।"
+  },
+  "aboutTitle": {
+    "message": "Errand के बारे में"
+  },
+  "aboutLink": {
+    "message": "Errand के बारे में"
+  },
+  "madeBy": {
+    "message": "aientegre द्वारा बनाया गया"
+  },
+  "aboutVersion": {
+    "message": "वर्शन $1"
+  },
+  "aboutBody": {
+    "message": "Errand ओपन सोर्स है और इसे aientegre ने बनाया है। aientegre कारोबारों को AI से काम लेने में मदद करता है: सपोर्ट, सेल्स, सोशल मीडिया, रिपोर्टिंग वगैरह के लिए कस्टम AI एजेंट, साथ ही AI की व्यावहारिक ट्रेनिंग।"
+  },
+  "aboutUpdates": {
+    "message": "अपडेट पाएं"
+  },
+  "aboutFeedback": {
+    "message": "फ़ीडबैक भेजें"
+  },
+  "aboutNew": {
+    "message": "नया क्या है"
+  },
+  "aboutPlanned": {
+    "message": "आगे की योजना"
+  },
+  "aboutPlannedNote": {
+    "message": "कोई तारीख तय नहीं; क्रम बदल सकता है। आपको सबसे ज़्यादा क्या चाहिए, \"फ़ीडबैक भेजें\" से हमें बताएं।"
+  },
+  "rel_1_3_0": {
+    "message": "यह 'बारे में' स्क्रीन: वर्शन इतिहास और आगे की योजना\nखाली चैट स्क्रीन पर \"aientegre द्वारा बनाया गया\" लाइन"
+  },
+  "rel_1_2_0": {
+    "message": "चैट इतिहास: पुरानी बातचीत फिर से खोलें और वहीं से जारी रखें जहां छोड़ा था\nहर टैब के लिए अलग चैट, या सभी टैब के लिए एक चैट (सेटिंग)\nजब Claude किसी दूसरी चैट में या आपके सर्वर से आए काम पर लगा हो, तो एक पट्टी दिखती है\nसर्वर व्यू: टर्मिनल के रंग, ऐरो / Tab / Space / अंक कुंजियां, और आपका कीबोर्ड सेशन में काम करता है\nनया आइकन"
+  },
+  "rel_1_1_0": {
+    "message": "सर्वर व्यू: अपने सर्वर के tmux सेशन देखें, किसी एक को देखते रहें और उसमें टाइप करें\nसर्वर सेटअप कुछ भी बदलने से पहले SSH, Claude Code, Node और tmux की जांच करता है"
+  },
+  "rel_1_0_0": {
+    "message": "पहली रिलीज़: साइड पैनल में ब्राउज़र एजेंट, जो आपके अपने Claude Code पर चलता है\nदिखने वाला पॉइंटर, एजेंट टैब ग्रुप, पेज पर रोकें बटन\nहर साइट के लिए अलग अनुमति\nआपके सर्वर का Claude Code, SSH टनल के ज़रिए आपके ब्राउज़र को काम सौंप सकता है\nअंग्रेज़ी और तुर्की"
+  },
+  "roadmap": {
+    "message": "Chrome Web Store पर रिलीज़\nजब पेज पर कई एक जैसे बटन हों, तब ज़्यादा सटीक क्लिक\nएम्बेड किए गए फ़्रेम (iframe) के अंदर के एलिमेंट\nएक साथ कई चैट का काम करना\nWindows सपोर्ट, और टेस्ट किया हुआ Linux सपोर्ट"
+  },
+  "rel_1_3_1": {
+    "message": "\"अपडेट पाएं\" लिंक अब aientegre.com पर साइन-अप पेज खोलता है\nअनइंस्टॉल करने के बाद एक छोटा, वैकल्पिक \"आपने क्यों छोड़ा?\" पेज खुलता है"
+  },
+  "srvPermReadTitle": {
+    "message": "सर्वर सेशन \"$1\" पढ़ें?"
+  },
+  "srvPermReadBody": {
+    "message": "Claude इस सेशन की स्क्रीन देखना चाहता है। नई चैट में आपसे फिर पूछा जाएगा।"
+  },
+  "srvPermAllowChat": {
+    "message": "इस चैट में अनुमति दें"
+  },
+  "srvPermSendTitle": {
+    "message": "सर्वर सेशन \"$1\" को भेजें?"
+  },
+  "srvPermSendBody": {
+    "message": "यह टेक्स्ट सेशन में टाइप होगा और Enter दबाया जाएगा:"
+  },
+  "srvPermSend": {
+    "message": "भेजें"
+  },
+  "toolServerList": {
+    "message": "सर्वर सेशन की सूची बना रहा है"
+  },
+  "toolServerRead": {
+    "message": "सर्वर सेशन पढ़ रहा है"
+  },
+  "toolServerSend": {
+    "message": "सर्वर सेशन को भेज रहा है"
+  },
+  "serverAccess": {
+    "message": "Claude सर्वर सेशन इस्तेमाल कर सकता है"
+  },
+  "serverAccessHint": {
+    "message": "आपके सर्वर के tmux सेशन की सूची देखना, उन्हें पढ़ना और उन्हें मैसेज भेजना। किसी सेशन को पढ़ने से पहले और हर मैसेज से पहले पूछता है।"
+  },
+  "rel_1_4_0": {
+    "message": "चैट में Claude आपके सर्वर सेशन इस्तेमाल कर सकता है: उनकी सूची देखना, किसी एक को पढ़ना, उसे मैसेज भेजना\nयह किसी सेशन को पढ़ने से पहले पूछता है और हर मैसेज आपकी मंज़ूरी के लिए दिखाता है; सेटिंग में बंद किया जा सकता है"
+  },
+  "rel_1_4_1": {
+    "message": "स्टोर लिस्टिंग: Errand आपकी Claude सदस्यता पर चलता है, API कुंजी की ज़रूरत नहीं"
+  },
+  "filePermList": {
+    "message": "फ़ोल्डर $1 की सूची देखें?"
+  },
+  "filePermRead": {
+    "message": "फ़ाइल $1 पढ़ें?"
+  },
+  "filePermWrite": {
+    "message": "फ़ाइल $1 सेव करें?"
+  },
+  "filePermUpload": {
+    "message": "$1 को $2 पर अपलोड करें?"
+  },
+  "filePermInside": {
+    "message": "सेटिंग में आपके अनुमति दिए गए फ़ोल्डरों के अंदर।"
+  },
+  "filePermOutside": {
+    "message": "सेटिंग में आपके अनुमति दिए गए फ़ोल्डरों के बाहर।"
+  },
+  "filePermAllow": {
+    "message": "अनुमति दें"
+  },
+  "filePermChat": {
+    "message": "इस चैट में अनुमति दें"
+  },
+  "permUpload": {
+    "message": "फ़ाइल अपलोड करना"
+  },
+  "toolFilesList": {
+    "message": "फ़ाइलों की सूची बना रहा है"
+  },
+  "toolFileRead": {
+    "message": "फ़ाइल पढ़ रहा है"
+  },
+  "toolFileWrite": {
+    "message": "फ़ाइल सेव कर रहा है"
+  },
+  "toolUpload": {
+    "message": "फ़ाइल अपलोड कर रहा है"
+  },
+  "fileAccess": {
+    "message": "इस कंप्यूटर की फ़ाइलें"
+  },
+  "filesAsk": {
+    "message": "हर बार पूछें"
+  },
+  "filesAuto": {
+    "message": "इन फ़ोल्डरों में न पूछें"
+  },
+  "filesOff": {
+    "message": "बंद"
+  },
+  "filesHint": {
+    "message": "Claude नीचे दिए गए फ़ोल्डर इस्तेमाल कर सकता है। उनके बाहर, और किसी वेबसाइट पर कोई भी फ़ाइल अपलोड करने से पहले, यह हमेशा पूछता है।"
+  },
+  "folderPlaceholder": {
+    "message": "फ़ोल्डर जोड़ें, जैसे ~/Desktop/Invoices"
+  },
+  "add": {
+    "message": "जोड़ें"
+  },
+  "folderInvalid": {
+    "message": "/ या ~ से शुरू होने वाला फ़ोल्डर का पूरा पाथ डालें"
+  },
+  "rel_1_5_0": {
+    "message": "आपके कंप्यूटर की फ़ाइलें: Claude फ़ाइलों की सूची देख, उन्हें पढ़ और सेव कर सकता है, और उन्हें वेब फ़ॉर्म में अपलोड कर सकता है\nडिफ़ॉल्ट रूप से सिर्फ़ ~/Documents/Errand में और हर बार आपकी मंज़ूरी से; फ़ोल्डर और पूछना है या नहीं, यह आप तय करते हैं"
+  },
+  "skillsHead": {
+    "message": "स्किल"
+  },
+  "skillNew": {
+    "message": "नई स्किल"
+  },
+  "skillImport": {
+    "message": "मेरी Claude Code स्किल से जोड़ें…"
+  },
+  "skillNamePh": {
+    "message": "नाम, जैसे order-check"
+  },
+  "skillDescPh": {
+    "message": "इसे कब इस्तेमाल करना है, जैसे जब मैं अपने सेलर पैनल में ऑर्डर जांचने को कहूं"
+  },
+  "skillBodyPh": {
+    "message": "चरण: कौन-सा पेज, क्या पढ़ना है, क्या कभी नहीं दबाना है…"
+  },
+  "skillSave": {
+    "message": "सेव करें"
+  },
+  "cancel": {
+    "message": "रद्द करें"
+  },
+  "skillsHint": {
+    "message": "सेव किए गए निर्देश, जिन्हें Claude अनुरोध मेल खाने पर मानता है। जिन स्किल को शेल या स्क्रिप्ट चाहिए, वे यहां नहीं चलेंगी। आप चैट में \"इसे स्किल के रूप में सेव करो\" भी कह सकते हैं।"
+  },
+  "skillPermTitle": {
+    "message": "स्किल \"$1\" सेव करें?"
+  },
+  "skillPermBody": {
+    "message": "अनुरोध मेल खाने पर Claude आगे की चैट में इन निर्देशों को मानेगा:"
+  },
+  "skillPermSave": {
+    "message": "स्किल सेव करें"
+  },
+  "toolSkillSave": {
+    "message": "स्किल सेव कर रहा है"
+  },
+  "rel_1_6_0": {
+    "message": "स्किल: सेव किए गए निर्देश, जिन्हें Claude अनुरोध मेल खाने पर मानता है। इन्हें सेटिंग में लिखें, अपनी Claude Code स्किल इंपोर्ट करें, या कहें \"इसे स्किल के रूप में सेव करो\"\nनिजता सुधार: ब्राउज़र एजेंट अब आपके Claude Code के मेमोरी नोट लोड नहीं करता"
+  },
+  "infoRemoteCancelled": {
+    "message": "सर्वर ने इंतज़ार करना बंद कर दिया, इसलिए काम यहां भी रोक दिया गया।"
+  },
+  "filePermOverwrite": {
+    "message": "मौजूदा फ़ाइल $1 को बदलें?"
+  },
+  "filePermMore": {
+    "message": "… और $1 अक्षर जो यहां नहीं दिखाए गए।"
+  },
+  "rel_1_6_1": {
+    "message": "कोड समीक्षा के बाद सुरक्षा सुधार: सर्वर से आया काम अब आपके खुले टैब में शुरू नहीं होता, और उसका आखिरी स्क्रीनशॉट सिर्फ़ उसी साइट का होता है जिसकी एजेंट को अनुमति थी\nलोकल फ़ाइल पेज (file://) हर बार पूछते हैं और फ़ाइल एक्सेस बंद होने पर बंद रहते हैं\nएजेंट सिर्फ़ अपने टैब में काम करता है; पासवर्ड फ़ील्ड की वैल्यू कभी Claude तक नहीं पहुंचती\nचैट मिटाने से Claude Code में उसकी कॉपी भी मिट जाती है\nज़्यादा भरोसेमंद: ब्रिज से अपने-आप फिर कनेक्ट होता है, सर्वर ने जो काम छोड़ दिया उसे रोकता है, localhost पते खोलता है, अंग्रेज़ी पेजों पर \"Sign In\" ढूंढता है"
+  },
+  "modelFableDesc": {
+    "message": "सबसे सक्षम, सबसे मुश्किल कामों के लिए"
+  },
+  "modelOpusDesc": {
+    "message": "जटिल काम और रोज़मर्रा के कामों के लिए"
+  },
+  "modelSonnetDesc": {
+    "message": "तेज़ और सक्षम, ज़्यादातर पेजों के लिए अच्छा"
+  },
+  "modelHaikuDesc": {
+    "message": "सबसे तेज़, छोटे-मोटे कामों के लिए"
+  },
+  "effort": {
+    "message": "मेहनत"
+  },
+  "effortLow": {
+    "message": "कम"
+  },
+  "effortMedium": {
+    "message": "मध्यम"
+  },
+  "effortHigh": {
+    "message": "ज़्यादा"
+  },
+  "effortXhigh": {
+    "message": "बहुत ज़्यादा"
+  },
+  "effortMax": {
+    "message": "अधिकतम"
+  },
+  "effortRecommended": {
+    "message": "सुझाया गया"
+  },
+  "effortMaxWarn": {
+    "message": "आपका प्लान बहुत तेज़ी से खर्च होता है"
+  },
+  "language": {
+    "message": "भाषा"
+  },
+  "languageAuto": {
+    "message": "अपने-आप (Chrome की भाषा)"
+  },
+  "rel_1_7_0": {
+    "message": "मॉडल और मेहनत सीधे मैसेज बॉक्स में चुनें: Fable, Opus, Sonnet या Haiku, और Claude कितना सोचे (कम से अधिकतम तक)\nबारह भाषाएं: English, Türkçe, Deutsch, Français, 한국어, 日本語, Español (Latinoamérica और España), Italiano, हिन्दी, Português (Brasil), Bahasa Indonesia। सेटिंग में कोई एक चुनें, या Chrome की भाषा अपनाएं"
+  }
+}

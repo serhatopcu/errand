@@ -195,7 +195,7 @@ export function pageViewport() {
 
 // The agent's on-page layer: pointer, click ripple, glowing border and a "Stop" pill.
 // Lives in a closed shadow root; read_page skips it and screenshots hide it.
-export async function pageOverlay(cmd, x, y) {
+export async function pageOverlay(cmd, x, y, labels) {
   const ID = '__agent_overlay__';
   let host = document.getElementById(ID);
   if (cmd === 'remove') { host?.remove(); window.__agentOverlay = null; return; }
@@ -229,8 +229,8 @@ export async function pageOverlay(cmd, x, y) {
     <div class="border"></div>
     <svg class="cursor" viewBox="0 0 24 24"><path d="M4 2l16 9.5-7 1.6-3.6 7z" fill="#d97757" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
     <div class="pill"><span class="dot"></span><span class="msg"></span><button type="button"></button></div>`;
-    root.querySelector('.msg').textContent = chrome.i18n.getMessage('overlayWorking');
-    root.querySelector('button').textContent = chrome.i18n.getMessage('overlayStop');
+    root.querySelector('.msg').textContent = labels?.working || 'Claude is working';
+    root.querySelector('button').textContent = labels?.stop || 'Stop';
     root.querySelector('button').addEventListener('click', () => chrome.runtime.sendMessage({ type: 'agent_stop' }));
     document.documentElement.appendChild(host);
     O = window.__agentOverlay = {

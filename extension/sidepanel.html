@@ -8,7 +8,7 @@
 </head>
 <body>
   <header class="top">
-    <button id="btn-about" class="brand" data-i18n-title="aboutTitle"><img src="icons/32.png" alt="" width="18" height="18"> <span data-i18n="extName"></span><svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <button id="btn-about" class="brand" data-i18n-title="aboutTitle"><img src="icons/32.png" alt="" width="18" height="18"> <span data-i18n="extShortName"></span><svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="top-actions">
       <button id="btn-history" class="icon-btn" data-i18n-title="historyTitle">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
@@ -27,12 +27,8 @@
 
   <section id="settings" class="settings" hidden>
     <label class="row">
-      <span data-i18n="model"></span>
-      <select id="set-model">
-        <option value="sonnet" data-i18n="modelSonnet"></option>
-        <option value="opus" data-i18n="modelOpus"></option>
-        <option value="haiku" data-i18n="modelHaiku"></option>
-      </select>
+      <span data-i18n="language"></span>
+      <select id="set-lang"></select>
     </label>
     <label class="row">
       <span data-i18n="permMode"></span>
@@ -102,7 +98,7 @@
   <section id="about" class="about" hidden>
     <div class="about-head">
       <img src="icons/128.png" alt="" width="44" height="44">
-      <div><strong data-i18n="extName"></strong><span id="about-version"></span></div>
+      <div><strong data-i18n="extShortName"></strong><span id="about-version"></span></div>
     </div>
     <p data-i18n="aboutBody"></p>
     <div class="about-links">
@@ -144,7 +140,13 @@
     <div id="attachments" class="attachments" hidden></div>
     <textarea id="input" rows="1" data-i18n-placeholder="inputPlaceholder" autocomplete="off"></textarea>
     <div class="composer-bar">
-      <span class="model-tag" id="model-tag"></span>
+      <div class="model-pick">
+        <button type="button" id="model-btn" class="model-btn" aria-haspopup="menu" aria-expanded="false" data-i18n-title="model">
+          <span id="model-name"></span><span id="effort-name" class="effort-name"></span>
+          <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div id="model-menu" class="model-menu" role="menu" hidden></div>
+      </div>
       <button type="submit" id="send" class="send" data-i18n-title="send">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
       </button>

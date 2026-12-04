@@ -20,15 +20,6 @@
   "model": {
     "message": "Model"
   },
-  "modelSonnet": {
-    "message": "Sonnet (dengeli)"
-  },
-  "modelOpus": {
-    "message": "Opus (en güçlü)"
-  },
-  "modelHaiku": {
-    "message": "Haiku (hızlı)"
-  },
   "permMode": {
     "message": "İzin kipi"
   },
@@ -556,5 +547,50 @@
   },
   "rel_1_6_1": {
     "message": "Kod incelemesi sonrası güvenlik düzeltmeleri: sunucudan gelen görev artık açık olan sekmenizde başlamıyor, son ekran görüntüsü yalnızca ajana izin verilen bir siteden alınıyor\nYerel dosya sayfaları (file://) her seferinde soruyor, dosya erişimi kapalıyken açılmıyor\nAjan yalnızca kendi sekmelerinde çalışıyor; şifre alanının değeri Claude’a hiç gitmiyor\nBir sohbeti silmek Claude Code’daki kopyasını da siliyor\nDaha sağlam: köprüye kendiliğinden yeniden bağlanıyor, sunucunun vazgeçtiği görevi durduruyor, localhost adreslerini açıyor, İngilizce sayfalarda \"Sign In\" düğmesini buluyor"
+  },
+  "modelFableDesc": {
+    "message": "En güçlü, en zor işler için"
+  },
+  "modelOpusDesc": {
+    "message": "Karmaşık işler ve günlük görevler için"
+  },
+  "modelSonnetDesc": {
+    "message": "Hızlı ve yetenekli, çoğu sayfa için iyi"
+  },
+  "modelHaikuDesc": {
+    "message": "En hızlı, kısa işler için"
+  },
+  "effort": {
+    "message": "Düşünme düzeyi"
+  },
+  "effortLow": {
+    "message": "Düşük"
+  },
+  "effortMedium": {
+    "message": "Orta"
+  },
+  "effortHigh": {
+    "message": "Yüksek"
+  },
+  "effortXhigh": {
+    "message": "Çok yüksek"
+  },
+  "effortMax": {
+    "message": "En yüksek"
+  },
+  "effortRecommended": {
+    "message": "Önerilen"
+  },
+  "effortMaxWarn": {
+    "message": "Planını çok daha hızlı tüketir"
+  },
+  "language": {
+    "message": "Dil"
+  },
+  "languageAuto": {
+    "message": "Otomatik (Chrome’un dili)"
+  },
+  "rel_1_7_0": {
+    "message": "Model ve düşünme düzeyi doğrudan mesaj kutusundan seçiliyor: Fable, Opus, Sonnet ya da Haiku ve Claude'un ne kadar düşüneceği (Düşük'ten En yüksek'e)\nOn iki dil: English, Türkçe, Deutsch, Français, 한국어, 日本語, Español (Latinoamérica ve España), Italiano, हिन्दी, Português (Brasil), Bahasa Indonesia. Ayarlardan seçin ya da Chrome'un dilini izlesin"
   }
 }

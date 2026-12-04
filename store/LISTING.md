@@ -6,7 +6,7 @@ Package: `./store/build.sh` → `store/errand-<version>.zip` (the manifest `key`
 
 **Name** (from the manifest): Errand – AI browser agent for Claude Code (TR: Errand – Claude Code için yapay zekâ tarayıcı ajanı). Toolbar short name: Errand.
 **Summary** (from the manifest, ≤132 chars): Claude Code in your side panel, working in your real tabs. Claude Code on your server can hand it tasks too.
-**Category:** Developer Tools · **Language:** English (Turkish is included via `_locales`)
+**Category:** Developer Tools · **Language:** English. The extension also ships Türkçe, Deutsch, Français, 한국어, 日本語, Español (419 and ES), Italiano, हिन्दी, Português (Brasil) and Bahasa Indonesia via `_locales`; the store shows the localized name and summary automatically
 **Store icon:** `store/errand-store-icon-128x128.png` · **Screenshots:** `store/errand-screenshot-1..4-1280x800.png` · **Small promo tile:** `store/errand-promo-small-440x280.png` · **Marquee:** `store/errand-promo-marquee-1400x560.png` (designs: the "Errand — Chrome Web Store" canvas)
 **Homepage:** https://aientegre.com/en/errand · **Support:** https://github.com/serhatopcu/errand/issues
 

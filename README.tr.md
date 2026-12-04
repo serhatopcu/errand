@@ -29,7 +29,7 @@ Paneli aç (**⌘⇧E** / **Ctrl+Shift+E**), işi yaz, olmasını izle.
 - **Sohbet geçmişi**: eski bir sohbeti açıp kaldığın yerden devam edersin; Claude öncesini hatırlar. Geçmiş yalnızca senin bilgisayarında saklanır.
 - **Bilgisayardaki dosyalar**: bir tabloyu ya da özeti dosyaya kaydeder, bir belgedeki bilgilerle form doldurur, bir dosyayı web formuna yükler. Varsayılan olarak yalnızca `~/Documents/Errand` içinde ve her seferinde onayınla; ayarlardan klasörleri ve sorup sormayacağını seçersin. Bu klasörlerin dışı ve bir siteye dosya yüklemek her zaman onay ister. Komut çalıştırma yetkisi yok.
 - **Beceriler (skills)**: istek uyduğunda Claude'un izlediği kayıtlı talimatlar; örneğin satıcı panelinde siparişler nasıl kontrol edilir, neye asla basılmaz. Ayarlardan yazarsın, kendi Claude Code becerilerini içe aktarırsın ya da bir işi Claude'a gösterdikten sonra *"bunu beceri olarak kaydet"* dersin (metni sen onaylarsın). Kabuk gerektiren beceriler burada çalışmaz.
-- Model seçimi (Sonnet / Opus / Haiku), görsel yapıştırma, Türkçe ve İngilizce arayüz.
+- Mesaj kutusunda model ve düşünme düzeyi seçimi (Fable / Opus / Sonnet / Haiku; Düşük'ten En yüksek'e), görsel yapıştırma ve 12 dilde arayüz (Türkçe, English, Deutsch, Français, 한국어, 日本語, Español, Italiano, हिन्दी, Português, Bahasa Indonesia).
 
 ### 2. Sunucun tarayıcına iş verir
 

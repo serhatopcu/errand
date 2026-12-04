@@ -24,7 +24,9 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
 - `install.sh`, `remote-setup.sh`, `uninstall.sh` — macOS + Linux.
 
 ## Rules
-- User-facing text goes through `_locales` (add the key to both `en` and `tr`). Text returned to the model is English.
+- User-facing text goes through `_locales` and `t()` from `extension/i18n.js` (not `chrome.i18n`, so Settings → Language can
+  override Chrome's language). Add every new key to `en` and `tr` and translate it into the other 10 locales
+  (de, fr, ko, ja, es_419, es, it, hi, pt_BR, id); missing keys fall back to English. Text returned to the model is English.
 - Each release: bump `manifest.json` and `host.js` VERSION, add a `rel_x_y_z` key (en + tr) and a `RELEASES` entry in
   `sidepanel.js`, and a section in `CHANGELOG.md`. Keep the `roadmap` key and CHANGELOG's Planned list in sync.
 - Never let the agent operate on `chrome://` / Web Store pages; keep `requireSite` in front of every page tool. `file://` is never

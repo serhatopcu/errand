@@ -20,15 +20,6 @@
   "model": {
     "message": "Model"
   },
-  "modelSonnet": {
-    "message": "Sonnet (balanced)"
-  },
-  "modelOpus": {
-    "message": "Opus (most capable)"
-  },
-  "modelHaiku": {
-    "message": "Haiku (fastest)"
-  },
   "permMode": {
     "message": "Permissions"
   },
@@ -556,5 +547,50 @@
   },
   "rel_1_6_1": {
     "message": "Security fixes after a code review: a task from the server no longer starts on the tab you have open, and its final screenshot is only of a site the agent was allowed on\nLocal file pages (file://) ask every time and are off when file access is off\nThe agent only works in its own tabs; a password field's value never reaches Claude\nDeleting a chat also deletes Claude Code's copy of it\nMore reliable: reconnects to the bridge by itself, stops a task the server gave up on, opens localhost addresses, finds \"Sign In\" on English pages"
+  },
+  "modelFableDesc": {
+    "message": "Most capable, for the hardest tasks"
+  },
+  "modelOpusDesc": {
+    "message": "For complex work and everyday tasks"
+  },
+  "modelSonnetDesc": {
+    "message": "Fast and capable, good for most pages"
+  },
+  "modelHaikuDesc": {
+    "message": "Fastest, for quick tasks"
+  },
+  "effort": {
+    "message": "Effort"
+  },
+  "effortLow": {
+    "message": "Low"
+  },
+  "effortMedium": {
+    "message": "Medium"
+  },
+  "effortHigh": {
+    "message": "High"
+  },
+  "effortXhigh": {
+    "message": "Extra"
+  },
+  "effortMax": {
+    "message": "Max"
+  },
+  "effortRecommended": {
+    "message": "Recommended"
+  },
+  "effortMaxWarn": {
+    "message": "Uses your plan much faster"
+  },
+  "language": {
+    "message": "Language"
+  },
+  "languageAuto": {
+    "message": "Automatic (Chrome’s language)"
+  },
+  "rel_1_7_0": {
+    "message": "Model and effort are picked right in the message box: Fable, Opus, Sonnet or Haiku, and how hard Claude thinks (Low to Max)\nTwelve languages: English, Türkçe, Deutsch, Français, 한국어, 日本語, Español (Latinoamérica and España), Italiano, हिन्दी, Português (Brasil), Bahasa Indonesia. Choose one in Settings, or follow Chrome's language"
   }
 }

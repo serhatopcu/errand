@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.7.0 · 2026-12-04
+- Model and effort are picked in the message box, like in Claude's apps: Fable, Opus, Sonnet or Haiku (always the latest of each), and effort Low, Medium (recommended), High, Extra or Max. Changing either keeps the conversation (the session is resumed).
+- Twelve languages: English, Türkçe, Deutsch, Français, 한국어, 日本語, Español (Latinoamérica), Español (España), Italiano, हिन्दी, Português (Brasil), Bahasa Indonesia. Settings → Language, or "Automatic" to follow Chrome.
+- The panel header shows the short name "Errand"; the store name says what it does.
+
 ## 1.6.1 · 2026-12-04
 Fixes from an outside code review.
 

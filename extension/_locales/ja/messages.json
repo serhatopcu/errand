@@ -1,0 +1,596 @@
+{
+  "extName": {
+    "message": "Errand – Claude Code 用 AI ブラウザエージェント"
+  },
+  "extShortName": {
+    "message": "Errand"
+  },
+  "extDescription": {
+    "message": "サイドパネルやサーバーから、いつもの Chrome タブで Claude Code を使えます。Claude のサブスクリプションで動作し、API キーは不要です。"
+  },
+  "commandOpen": {
+    "message": "サイドパネルを開く"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "newChat": {
+    "message": "新しいチャット"
+  },
+  "model": {
+    "message": "モデル"
+  },
+  "permMode": {
+    "message": "権限"
+  },
+  "modeAsk": {
+    "message": "新しいサイトごとに確認"
+  },
+  "modeAuto": {
+    "message": "確認せずに実行"
+  },
+  "modeAskHint": {
+    "message": "Claude はサイトを初めて読み取ったり操作したりする前に確認します。"
+  },
+  "modeAutoHint": {
+    "message": "Claude は確認せずにどのサイトでも作業します。信頼できるタスクにのみ使用してください。"
+  },
+  "allowedSites": {
+    "message": "常に許可するサイト"
+  },
+  "noneYet": {
+    "message": "まだありません"
+  },
+  "remove": {
+    "message": "削除"
+  },
+  "emptyTitle": {
+    "message": "このタブで何をしますか？"
+  },
+  "emptyBody": {
+    "message": "Claude は開いているタブを見て、読み、クリックし、入力します。やりたいことを伝えてください。"
+  },
+  "chip1": {
+    "message": "このページを要約して"
+  },
+  "chip2": {
+    "message": "このページのフォーム入力を手伝って"
+  },
+  "chip3": {
+    "message": "このページの価格を表にまとめて"
+  },
+  "inputPlaceholder": {
+    "message": "Claude にタスクを依頼…"
+  },
+  "send": {
+    "message": "送信 (Enter)"
+  },
+  "stop": {
+    "message": "停止"
+  },
+  "activityWorking": {
+    "message": "作業中…"
+  },
+  "activityThinking": {
+    "message": "考え中…"
+  },
+  "imagesAttached": {
+    "message": "$1 枚の画像を添付しました"
+  },
+  "fromServer": {
+    "message": "サーバーの Claude から"
+  },
+  "permTitle": {
+    "message": "$1 での操作の許可"
+  },
+  "permAllowedSuffix": {
+    "message": " — 許可済み"
+  },
+  "permDeniedSuffix": {
+    "message": " — 拒否済み"
+  },
+  "permOnce": {
+    "message": "今回のみ許可"
+  },
+  "permAlways": {
+    "message": "このサイトで常に許可"
+  },
+  "permDeny": {
+    "message": "拒否"
+  },
+  "hostNotInstalledTitle": {
+    "message": "ブリッジがインストールされていません。"
+  },
+  "hostNotInstalledBody": {
+    "message": "ターミナルでプロジェクトフォルダからこのコマンドを一度実行し、［再試行］を押してください："
+  },
+  "hostErrorTitle": {
+    "message": "ブリッジに接続できませんでした。"
+  },
+  "retry": {
+    "message": "再試行"
+  },
+  "errRemoteRunning": {
+    "message": "サーバーからのタスクを実行中です。完了を待つか、停止してください。"
+  },
+  "errHostLost": {
+    "message": "ブリッジとの接続が切れました：$1"
+  },
+  "errClaudeExited": {
+    "message": "Claude Code が予期せず終了しました。$1"
+  },
+  "errSpawnFailed": {
+    "message": "Claude Code を起動できませんでした：$1"
+  },
+  "errBusy": {
+    "message": "Claude はまだ前のタスクを実行中です。"
+  },
+  "errNotInstalled": {
+    "message": "ブリッジがインストールされていません。セットアップ手順をご確認ください。"
+  },
+  "infoStopped": {
+    "message": "停止しました。"
+  },
+  "infoRemoteTask": {
+    "message": "サーバーの Claude がタスクを送信しました。"
+  },
+  "notifPermTitle": {
+    "message": "Errand が $1 での許可を求めています"
+  },
+  "notifPermBody": {
+    "message": "$1。この通知をクリックすると 1 回だけ許可されます。"
+  },
+  "tabGroupTitle": {
+    "message": "エージェント"
+  },
+  "actScreenshot": {
+    "message": "スクリーンショット"
+  },
+  "actClick": {
+    "message": "クリック"
+  },
+  "actRightClick": {
+    "message": "右クリック"
+  },
+  "actDoubleClick": {
+    "message": "ダブルクリック"
+  },
+  "actTripleClick": {
+    "message": "トリプルクリック"
+  },
+  "actHover": {
+    "message": "ホバー"
+  },
+  "actType": {
+    "message": "入力"
+  },
+  "actKey": {
+    "message": "キー"
+  },
+  "actScroll": {
+    "message": "スクロール"
+  },
+  "actScrollTo": {
+    "message": "要素までスクロール"
+  },
+  "actDrag": {
+    "message": "ドラッグ"
+  },
+  "actWait": {
+    "message": "待機"
+  },
+  "actZoom": {
+    "message": "ズーム"
+  },
+  "toolNavigate": {
+    "message": "移動中"
+  },
+  "toolNewTab": {
+    "message": "新しいタブ"
+  },
+  "toolTabs": {
+    "message": "タブを確認中"
+  },
+  "toolReadPage": {
+    "message": "ページを読み取り中"
+  },
+  "toolFind": {
+    "message": "検索中"
+  },
+  "toolFormInput": {
+    "message": "フォームに入力中"
+  },
+  "toolPageText": {
+    "message": "テキストを読み取り中"
+  },
+  "toolJavascript": {
+    "message": "JavaScript を実行中"
+  },
+  "toolConsole": {
+    "message": "コンソールを読み取り中"
+  },
+  "toolNetwork": {
+    "message": "ネットワークリクエストを読み取り中"
+  },
+  "toolResize": {
+    "message": "ウィンドウのサイズを変更中"
+  },
+  "permOpenTab": {
+    "message": "新しいタブでページを開く"
+  },
+  "permBack": {
+    "message": "戻る"
+  },
+  "permForward": {
+    "message": "進む"
+  },
+  "permNavigate": {
+    "message": "ページに移動"
+  },
+  "permReadPage": {
+    "message": "ページを読み取る"
+  },
+  "permFind": {
+    "message": "ページ内を検索"
+  },
+  "permFormInput": {
+    "message": "フォームの項目に入力"
+  },
+  "permPageText": {
+    "message": "ページのテキストを読み取る"
+  },
+  "permJavascript": {
+    "message": "ページで JavaScript を実行"
+  },
+  "permConsole": {
+    "message": "コンソールを読み取る"
+  },
+  "permNetwork": {
+    "message": "ネットワークリクエストを読み取る"
+  },
+  "overlayWorking": {
+    "message": "Claude がこのタブで作業中です"
+  },
+  "overlayStop": {
+    "message": "停止"
+  },
+  "serverView": {
+    "message": "サーバーセッション"
+  },
+  "srvSession": {
+    "message": "サーバー上の tmux セッション"
+  },
+  "srvRefresh": {
+    "message": "セッション一覧を更新"
+  },
+  "srvPlaceholder": {
+    "message": "$1 へのメッセージ…"
+  },
+  "srvSent": {
+    "message": "$1 に送信しました。"
+  },
+  "srvEscHint": {
+    "message": "セッションで Esc を押す（実行中の Claude Code を中断します）"
+  },
+  "srvEnterHint": {
+    "message": "セッションで Enter を押す（選択中のオプションを確定します）"
+  },
+  "srvNoServer": {
+    "message": "サーバーが設定されていません。./remote-setup.sh you@your-server を実行してから、拡張機能を再読み込みしてください。"
+  },
+  "srvNoSessions": {
+    "message": "サーバーで実行中の tmux セッションはありません。"
+  },
+  "srvError": {
+    "message": "サーバーに接続できませんでした：$1"
+  },
+  "srvSpaceHint": {
+    "message": "Space を押す（複数選択の質問でオプションにチェックを入れます）"
+  },
+  "srvDigitHint": {
+    "message": "数字を 1 つ（1–9）入力すると、Claude Code のメニューでそのオプションを選択します。"
+  },
+  "srvScreenHint": {
+    "message": "ここをクリックすると、セッションでキーボードを使えます：矢印キー、Enter、Esc、Tab、Space、1–9。メッセージ欄が空のときは、そこでも矢印キー、Esc、Tab、Enter が使えます。"
+  },
+  "historyTitle": {
+    "message": "チャット履歴"
+  },
+  "historyEmpty": {
+    "message": "まだ会話はありません。"
+  },
+  "historyClear": {
+    "message": "すべて消去"
+  },
+  "historyClearConfirm": {
+    "message": "もう一度クリックするとすべて削除します"
+  },
+  "historyDelete": {
+    "message": "削除"
+  },
+  "historyRemote": {
+    "message": "サーバーから"
+  },
+  "historyRunning": {
+    "message": "作業中"
+  },
+  "historyNote": {
+    "message": "このコンピュータのこのブラウザプロファイルにのみ保存されます。ここで削除しても、Claude Code 自体のセッションファイルは削除されません。"
+  },
+  "untitled": {
+    "message": "無題"
+  },
+  "chatScope": {
+    "message": "会話"
+  },
+  "scopeTab": {
+    "message": "タブごとに別のチャット"
+  },
+  "scopeShared": {
+    "message": "すべてのタブで 1 つのチャット"
+  },
+  "elsewhereLocal": {
+    "message": "Claude は別のチャットで作業中です。"
+  },
+  "elsewhereRemote": {
+    "message": "サーバーの Claude から送られたタスクを実行中です。"
+  },
+  "show": {
+    "message": "表示"
+  },
+  "errBusyElsewhere": {
+    "message": "Claude は別のチャットで作業中です。完了を待つか、停止してください。"
+  },
+  "aboutTitle": {
+    "message": "Errand について"
+  },
+  "aboutLink": {
+    "message": "Errand について"
+  },
+  "madeBy": {
+    "message": "制作：aientegre"
+  },
+  "aboutVersion": {
+    "message": "バージョン $1"
+  },
+  "aboutBody": {
+    "message": "Errand はオープンソースで、aientegre が制作しています。aientegre は企業の AI 活用を支援しています。サポート、営業、ソーシャルメディア、レポート作成などに向けたカスタム AI エージェントや、実践的な AI トレーニングを提供しています。"
+  },
+  "aboutUpdates": {
+    "message": "最新情報を受け取る"
+  },
+  "aboutFeedback": {
+    "message": "フィードバックを送信"
+  },
+  "aboutNew": {
+    "message": "新機能"
+  },
+  "aboutPlanned": {
+    "message": "予定"
+  },
+  "aboutPlannedNote": {
+    "message": "日程はお約束できず、順序は変わる場合があります。特に必要な機能は「フィードバックを送信」からお知らせください。"
+  },
+  "rel_1_3_0": {
+    "message": "この「Errand について」画面：バージョン履歴と今後の予定\n空のチャット画面に「制作：aientegre」の表示"
+  },
+  "rel_1_2_0": {
+    "message": "チャット履歴：過去の会話を開いて続きから再開\nタブごとに別のチャット、またはすべてのタブで 1 つのチャット（設定）\nClaude が別のチャットやサーバーからのタスクで作業中のときにバーを表示\nサーバービュー：ターミナルの色、矢印 / Tab / Space / 数字キーに対応し、セッションでキーボードが使用可能に\n新しいアイコン"
+  },
+  "rel_1_1_0": {
+    "message": "サーバービュー：サーバー上の tmux セッションを表示し、1 つを見ながら入力\nサーバーのセットアップで、変更前に SSH、Claude Code、Node、tmux を確認"
+  },
+  "rel_1_0_0": {
+    "message": "最初のリリース：サイドパネルのブラウザエージェント、自分の Claude Code で動作\n見えるポインタ、Agent タブグループ、ページ上の停止ボタン\nサイトごとの権限\nサーバーの Claude Code が SSH トンネル経由でブラウザにタスクを渡せる\n英語とトルコ語"
+  },
+  "roadmap": {
+    "message": "Chrome ウェブストアでの公開\n同じボタンが多いページでのより正確なクリック\n埋め込みフレーム（iframe）内の要素\n複数のチャットの同時実行\nWindows 対応と、検証済みの Linux 対応"
+  },
+  "rel_1_3_1": {
+    "message": "「最新情報を受け取る」リンクで aientegre.com の登録ページが開くように\nアンインストール後、任意回答の短い「やめた理由」ページが開くように"
+  },
+  "srvPermReadTitle": {
+    "message": "サーバーセッション「$1」を読み取りますか？"
+  },
+  "srvPermReadBody": {
+    "message": "Claude がこのセッションの画面を見ようとしています。新しいチャットでは再度確認されます。"
+  },
+  "srvPermAllowChat": {
+    "message": "このチャットで許可"
+  },
+  "srvPermSendTitle": {
+    "message": "サーバーセッション「$1」に送信しますか？"
+  },
+  "srvPermSendBody": {
+    "message": "このテキストがセッションに入力され、Enter が押されます："
+  },
+  "srvPermSend": {
+    "message": "送信"
+  },
+  "toolServerList": {
+    "message": "サーバーセッションを一覧表示中"
+  },
+  "toolServerRead": {
+    "message": "サーバーセッションを読み取り中"
+  },
+  "toolServerSend": {
+    "message": "サーバーセッションに送信中"
+  },
+  "serverAccess": {
+    "message": "Claude がサーバーセッションを使用できる"
+  },
+  "serverAccessHint": {
+    "message": "サーバー上の tmux セッションを一覧表示・読み取りし、メッセージを送信します。セッションを読み取る前と、メッセージを送るたびに確認します。"
+  },
+  "rel_1_4_0": {
+    "message": "チャット内の Claude がサーバーセッションを使用可能に：一覧表示、読み取り、メッセージ送信\nセッションを読み取る前に確認し、すべてのメッセージを表示して承認を求めます。設定でオフにできます"
+  },
+  "rel_1_4_1": {
+    "message": "ストアの掲載情報：Errand は Claude のサブスクリプションで動作し、API キーは不要"
+  },
+  "filePermList": {
+    "message": "フォルダ $1 の一覧を表示しますか？"
+  },
+  "filePermRead": {
+    "message": "ファイル $1 を読み取りますか？"
+  },
+  "filePermWrite": {
+    "message": "ファイル $1 を保存しますか？"
+  },
+  "filePermUpload": {
+    "message": "$1 を $2 にアップロードしますか？"
+  },
+  "filePermInside": {
+    "message": "設定で許可したフォルダ内です。"
+  },
+  "filePermOutside": {
+    "message": "設定で許可したフォルダ外です。"
+  },
+  "filePermAllow": {
+    "message": "許可"
+  },
+  "filePermChat": {
+    "message": "このチャットで許可"
+  },
+  "permUpload": {
+    "message": "ファイルをアップロード"
+  },
+  "toolFilesList": {
+    "message": "ファイルを一覧表示中"
+  },
+  "toolFileRead": {
+    "message": "ファイルを読み取り中"
+  },
+  "toolFileWrite": {
+    "message": "ファイルを保存中"
+  },
+  "toolUpload": {
+    "message": "ファイルをアップロード中"
+  },
+  "fileAccess": {
+    "message": "このコンピュータ上のファイル"
+  },
+  "filesAsk": {
+    "message": "毎回確認"
+  },
+  "filesAuto": {
+    "message": "これらのフォルダでは確認しない"
+  },
+  "filesOff": {
+    "message": "オフ"
+  },
+  "filesHint": {
+    "message": "Claude は下のフォルダを使用できます。それ以外の場所や、ウェブサイトにファイルをアップロードする前は、必ず確認します。"
+  },
+  "folderPlaceholder": {
+    "message": "フォルダを追加（例：~/Desktop/Invoices）"
+  },
+  "add": {
+    "message": "追加"
+  },
+  "folderInvalid": {
+    "message": "/ または ~ で始まるフォルダのフルパスを入力してください"
+  },
+  "rel_1_5_0": {
+    "message": "コンピュータ上のファイル：Claude がファイルを一覧表示・読み取り・保存し、ウェブフォームにアップロード可能に\n初期設定では ~/Documents/Errand のみで、毎回承認が必要。フォルダと確認の有無は自分で選べます"
+  },
+  "skillsHead": {
+    "message": "スキル"
+  },
+  "skillNew": {
+    "message": "新しいスキル"
+  },
+  "skillImport": {
+    "message": "自分の Claude Code スキルから追加…"
+  },
+  "skillNamePh": {
+    "message": "名前（例：order-check）"
+  },
+  "skillDescPh": {
+    "message": "使うタイミング（例：販売者パネルで注文の確認を頼んだとき）"
+  },
+  "skillBodyPh": {
+    "message": "手順：どのページで、何を読み、何を絶対に押さないか…"
+  },
+  "skillSave": {
+    "message": "保存"
+  },
+  "cancel": {
+    "message": "キャンセル"
+  },
+  "skillsHint": {
+    "message": "依頼内容が一致したときに Claude が従う保存済みの指示です。シェルやスクリプトが必要なスキルはここでは実行されません。チャットで「これをスキルとして保存して」と伝えることもできます。"
+  },
+  "skillPermTitle": {
+    "message": "スキル「$1」を保存しますか？"
+  },
+  "skillPermBody": {
+    "message": "今後のチャットで依頼内容が一致すると、Claude はこの指示に従います："
+  },
+  "skillPermSave": {
+    "message": "スキルを保存"
+  },
+  "toolSkillSave": {
+    "message": "スキルを保存中"
+  },
+  "rel_1_6_0": {
+    "message": "スキル：依頼内容が一致したときに Claude が従う保存済みの指示。設定で作成するか、Claude Code のスキルを取り込むか、「これをスキルとして保存して」と伝えます\nプライバシーの修正：ブラウザエージェントが Claude Code のメモリノートを読み込まなくなりました"
+  },
+  "infoRemoteCancelled": {
+    "message": "サーバーが待機をやめたため、こちらでもタスクを停止しました。"
+  },
+  "filePermOverwrite": {
+    "message": "既存のファイル $1 を置き換えますか？"
+  },
+  "filePermMore": {
+    "message": "…ほかに、ここに表示されていない $1 文字があります。"
+  },
+  "rel_1_6_1": {
+    "message": "コードレビュー後のセキュリティ修正：サーバーからのタスクが開いているタブで始まらなくなり、最後のスクリーンショットはエージェントが許可されたサイトのみに\nローカルファイルのページ（file://）は毎回確認し、ファイルアクセスがオフのときは使用不可\nエージェントは自分のタブでのみ作業し、パスワード欄の値が Claude に渡ることはありません\nチャットを削除すると Claude Code 側のコピーも削除\n安定性の向上：ブリッジへの自動再接続、サーバーが中断したタスクの停止、localhost アドレスを開く、英語ページで「Sign In」を見つける"
+  },
+  "modelFableDesc": {
+    "message": "最も高性能、最も難しいタスク向け"
+  },
+  "modelOpusDesc": {
+    "message": "複雑な作業から日常のタスクまで"
+  },
+  "modelSonnetDesc": {
+    "message": "高速かつ高性能、ほとんどのページに最適"
+  },
+  "modelHaikuDesc": {
+    "message": "最速、簡単なタスク向け"
+  },
+  "effort": {
+    "message": "思考の深さ"
+  },
+  "effortLow": {
+    "message": "低"
+  },
+  "effortMedium": {
+    "message": "中"
+  },
+  "effortHigh": {
+    "message": "高"
+  },
+  "effortXhigh": {
+    "message": "特高"
+  },
+  "effortMax": {
+    "message": "最大"
+  },
+  "effortRecommended": {
+    "message": "推奨"
+  },
+  "effortMaxWarn": {
+    "message": "プランの使用量をかなり早く消費します"
+  },
+  "language": {
+    "message": "言語"
+  },
+  "languageAuto": {
+    "message": "自動（Chrome の言語）"
+  },
+  "rel_1_7_0": {
+    "message": "モデルと思考の深さをメッセージ欄で直接選べるように：Fable、Opus、Sonnet、Haiku と、Claude がどれだけ深く考えるか（低〜最大）\n12 言語に対応：English、Türkçe、Deutsch、Français、한국어、日本語、Español（Latinoamérica と España）、Italiano、हिन्दी、Português (Brasil)、Bahasa Indonesia。設定で選ぶか、Chrome の言語に合わせます"
+  }
+}
