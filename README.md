@@ -163,7 +163,7 @@ Your computer must be awake with Chrome open; the panel doesn't need to be open.
 
 By default the bridge runs Claude Code with whatever login it has and removes `ANTHROPIC_API_KEY` from its environment, so a stray key doesn't silently switch billing. To use an API key instead, run `./install.sh --use-api-key`.
 
-Errand does not read, copy or proxy any credentials. It starts the official `claude` binary on your machine, the same as you would in a terminal. Make sure your use complies with [Anthropic's terms](https://www.anthropic.com/legal) for the plan you use.
+Errand does not read, copy or proxy any credentials. It starts the official `claude` binary on your machine, the same as you would in a terminal. Make sure your use complies with [Anthropic's terms](https://www.anthropic.com/legal) for the plan you use. How `claude -p` usage counts against a subscription is Anthropic's policy and has changed during 2026; check their current help pages.
 
 ## Security model: read this
 
@@ -173,7 +173,7 @@ Errand gives an AI agent control of a browser where you are logged in to things.
 - **Remote access = browser access.** Anyone who can run commands as your user (or root) on the server can read the secret and send tasks to your browser. Only connect servers you control.
 - **Server sessions run what they receive.** A message sent to a Claude Code session there, by you or by Claude after your approval, is acted on with whatever permissions that session has. Read the text on the approval card before you press Send; a web page could try to get Claude to send something.
 - **Files.** File contents Claude reads go to your Claude Code, like page content. Keep the allowed folders narrow, and read the approval card before you allow an upload: a web page could try to get Claude to upload something.
-- **Chat history stays on your computer.** Past conversations (including page text the agent read) are kept in the extension's local storage, up to 100 conversations. Delete one, or all, from the history view. Claude Code also keeps its own session files under `~/.claude/projects/`.
+- **Chat history stays on your computer.** Past conversations (including page text the agent read) are kept in the extension's local storage, up to 100 conversations. Delete one, or all, from the history view; that also deletes Claude Code's own session file for it (under `~/.claude/projects/`).
 - The bridge's data directory (`~/.errand`) is `0700`; the tool socket and the secret live there.
 - Chrome shows a "started debugging this browser" bar while the agent is attached to a tab. That's expected; it's how real clicks and screenshots work.
 - Browser-internal pages (`chrome://`, the Web Store) are off-limits.

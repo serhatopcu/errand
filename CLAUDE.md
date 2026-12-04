@@ -27,7 +27,10 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
 - User-facing text goes through `_locales` (add the key to both `en` and `tr`). Text returned to the model is English.
 - Each release: bump `manifest.json` and `host.js` VERSION, add a `rel_x_y_z` key (en + tr) and a `RELEASES` entry in
   `sidepanel.js`, and a section in `CHANGELOG.md`. Keep the `roadmap` key and CHANGELOG's Planned list in sync.
-- Never let the agent operate on `chrome://` / Web Store pages; keep `requireSite` in front of every page tool.
+- Never let the agent operate on `chrome://` / Web Store pages; keep `requireSite` in front of every page tool. `file://` is never
+  allowed once for all (each file asks; refused in remote tasks and with files off). `resolveTab` only accepts the agent's own
+  tabs (current, group, the running chat's; tabs opened from those during a run are adopted in `tabs.onCreated`). Remote tasks start with no tab; their final screenshot needs an allowed site.
+- Messages from the host to the extension must stay under 1 MB (Chrome's limit); `send()` replaces larger ones with an error.
 - Don't widen the agent's tool set beyond the browser (no Bash/file tools in the spawned Claude Code). The one
   exception is the server-session tools (`server_sessions/read/send`): reading needs the user's OK per session per chat,
   every send shows the exact text and needs its own OK (auto mode doesn't skip it), and they refuse during remote tasks.

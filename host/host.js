@@ -12,7 +12,7 @@ const net = require('net');
 const os = require('os');
 const path = require('path');
 
-const VERSION = '1.6.0';
+const VERSION = '1.6.1';
 const DATA_DIR = path.join(os.homedir(), '.errand');
 const WORK_DIR = path.join(DATA_DIR, 'work');
 const LOG_FILE = path.join(DATA_DIR, 'host.log');
@@ -22,6 +22,7 @@ const REMOTE_FILE = path.join(DATA_DIR, 'remote.json'); // { port, token, ssh },
 
 fs.mkdirSync(WORK_DIR, { recursive: true });
 fs.chmodSync(DATA_DIR, 0o700); // holds the tool socket and the remote token
+try { if (fs.statSync(LOG_FILE).size > 2_000_000) fs.renameSync(LOG_FILE, LOG_FILE + '.1'); } catch {}
 
 function log(...args) {
   try {
@@ -44,8 +45,14 @@ process.stdin.on('data', (chunk) => {
 });
 process.stdin.on('end', shutdown);
 
+// Chrome drops the connection when a message to the extension is over 1 MB.
+const MAX_TO_EXTENSION = 1_000_000;
 function send(msg) {
-  const body = Buffer.from(JSON.stringify(msg), 'utf8');
+  let body = Buffer.from(JSON.stringify(msg), 'utf8');
+  if (body.length > MAX_TO_EXTENSION) {
+    log('message too large', { type: msg.type, bytes: body.length });
+    body = Buffer.from(JSON.stringify({ type: msg.type, reqId: msg.reqId, ok: false, error: 'The result is too large to pass to the browser.' }), 'utf8');
+  }
   const head = Buffer.alloc(4);
   head.writeUInt32LE(body.length, 0);
   process.stdout.write(Buffer.concat([head, body]));
@@ -66,7 +73,13 @@ const server = net.createServer((socket) => {
       const line = buf.slice(0, i);
       buf = buf.slice(i + 1);
       if (!line) continue;
-      const { id, name, args } = JSON.parse(line);
+      let call;
+      try { call = JSON.parse(line); } catch { log('bad tool line'); continue; }
+      const { id, name, args } = call;
+      if (Buffer.byteLength(line) > MAX_TO_EXTENSION - 1000) {
+        socket.write(JSON.stringify({ id, content: [{ type: 'text', text: 'The arguments are too large (over 1 MB). Split the content into smaller parts.' }], isError: true }) + '\n');
+        continue;
+      }
       const callId = nextCallId++;
       toolSockets.set(callId, { socket, mcpId: id });
       send({ type: 'tool_call', callId, name, args });
@@ -115,7 +128,13 @@ function startRemoteServer() {
     });
     socket.on('error', () => {});
     socket.on('close', () => {
-      for (const [taskId, t] of remoteTasks) if (t.socket === socket) remoteTasks.delete(taskId);
+      // The server gave up (timeout, Ctrl+C, lost tunnel): stop the task in the browser too.
+      for (const [taskId, t] of remoteTasks) {
+        if (t.socket !== socket) continue;
+        remoteTasks.delete(taskId);
+        log('remote task abandoned', taskId);
+        send({ type: 'remote_task_cancel', taskId });
+      }
     });
   });
   remoteServer.on('error', (e) => { log('remote server error', e.message); remoteServer = null; });
@@ -186,7 +205,8 @@ async function onTmux(msg) {
       return reply({ ok: true, text: out.replace(/\s+$/, '') });
     }
     if (msg.op === 'send') {
-      const text = String(msg.text || '');
+      // Control characters (escape sequences) could end the bracketed paste early and act as key presses.
+      const text = String(msg.text || '').replace(/\r\n?/g, '\n').replace(/[\x00-\x08\x0b-\x1f\x7f-\x9f]/g, '');
       if (!text.trim()) return reply({ ok: false, error: 'empty message' });
       // Bracketed paste keeps a multi-line message in one piece; Enter then submits it.
       const buf = `errand-${process.pid}-${Date.now()}`;
@@ -208,7 +228,7 @@ async function onTmux(msg) {
 // --- files on this computer: the extension decides (settings + the user's approval), the host does the work ---
 const IMAGE_TYPES = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.gif': 'image/gif', '.webp': 'image/webp' };
 const MAX_TEXT = 300_000;
-const MAX_IMAGE = 5_000_000;
+const MAX_IMAGE = 700_000; // base64 makes it ~930 KB; the message to the extension must stay under 1 MB
 
 function expandHome(p) { return p === '~' ? os.homedir() : p.startsWith('~/') ? path.join(os.homedir(), p.slice(2)) : p; }
 // Real path of p, following symlinks; for a path that doesn't exist yet, of its nearest existing parent.
@@ -252,7 +272,7 @@ function onFs(msg) {
     if (msg.op === 'read') {
       const type = IMAGE_TYPES[path.extname(real).toLowerCase()];
       if (type) {
-        if (st.size > MAX_IMAGE) return reply({ ok: false, error: 'The image is larger than 5 MB.' });
+        if (st.size > MAX_IMAGE) return reply({ ok: false, error: 'The image is larger than 700 KB; it cannot be read. It can still be uploaded to a page with upload_file.' });
         return reply({ ok: true, real, image: { data: fs.readFileSync(real).toString('base64'), mimeType: type } });
       }
       if (st.size > MAX_TEXT) return reply({ ok: false, error: `The file is ${st.size} bytes; only text files up to ${MAX_TEXT} bytes can be read.` });
@@ -503,6 +523,9 @@ function onExtension(msg) {
     case 'tmux':
       onTmux(msg);
       break;
+    case 'sessions_delete':
+      deleteSessions(msg.ids);
+      break;
     case 'fs':
       onFs(msg);
       break;
@@ -521,6 +544,19 @@ function onExtension(msg) {
   }
 }
 
+// Deleting a chat in the panel also deletes Claude Code's own record of it (page text, screenshots).
+const SESSIONS_DIR = path.join(os.homedir(), '.claude', 'projects', WORK_DIR.replace(/[^A-Za-z0-9]/g, '-'));
+function deleteSessions(ids) {
+  let n = 0;
+  for (const id of Array.isArray(ids) ? ids : []) {
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/.test(String(id))) continue;
+    for (const p of [path.join(SESSIONS_DIR, `${id}.jsonl`), path.join(SESSIONS_DIR, id)]) {
+      try { fs.rmSync(p, { recursive: true, force: true }); n++; } catch {}
+    }
+  }
+  log('sessions deleted', n);
+}
+
 function shutdown() {
   stopClaude();
   try { server.close(); } catch {}
@@ -530,6 +566,8 @@ function shutdown() {
 }
 process.on('SIGTERM', shutdown);
 process.on('SIGINT', shutdown);
+process.on('uncaughtException', (e) => log('uncaught', e.stack || e.message));
+process.on('unhandledRejection', (e) => log('unhandled rejection', e?.stack || String(e)));
 
 startRemoteServer();
 log('host started', { pid: process.pid });

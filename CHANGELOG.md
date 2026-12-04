@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.6.1 · 2026-12-04
+Fixes from an outside code review.
+
+Security and privacy:
+- A task from the server no longer starts on the tab you happen to have open. Its final screenshot is only taken of a site the agent was allowed on.
+- Local file pages (`file://`) are no longer one "site" that can be allowed once for all: every file asks, they are refused during server tasks and when file access is off.
+- The agent can only use its own tabs: its current tab, its group, the chat's tabs and tabs it opens while working. Not any open tab by ID.
+- A password field without a label could reach Claude as the field's "name". It no longer does.
+- The page title in the context Claude gets is quoted and marked as page data.
+- Saving files: hidden files and folders (`.zshrc`, `.ssh`, `.env`…) always ask; the card says when a file will be replaced and how much of the content it doesn't show.
+- Messages to server sessions lose control characters before the approval card, so what you approve is what is typed.
+- Only the side panel can use the panel's channel to the background.
+- Deleting a chat (or all history) also deletes Claude Code's own session file for it. `host.log` is rotated at 2 MB.
+- The agent lets go of tabs (the "debugging this browser" bar) when a task ends; pressing Cancel on that bar stops the task.
+
+Reliability:
+- The extension reconnects to the bridge by itself, so tasks from the server keep arriving.
+- When the server stops waiting (timeout, Ctrl+C, lost tunnel), the task in the browser stops too.
+- Images over 700 KB are refused instead of breaking the connection (Chrome's 1 MB message limit); a tool call over 1 MB gets an error.
+- The bridge no longer exits on a malformed message.
+- `localhost:3000`, `192.168.1.5:8080` and other addresses without `http://` open.
+- `find` matches "Sign In" on English pages (Turkish lower-casing turned the I into ı).
+- `navigate` waits for the new page instead of sometimes reporting the old one.
+
 ## 1.6.0 · 2026-12-03
 - Skills: saved instructions Claude follows when a request matches. Settings → Skills: write one, import from your Claude Code skills, or say "save this as a skill" in a chat (you approve the text).
 - Privacy fix: the browser agent no longer loads your Claude Code auto memory (`MEMORY.md`). Earlier versions did when your home folder is a git repository. `CLAUDE.md` files are never loaded either.

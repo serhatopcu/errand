@@ -49,7 +49,8 @@ export function pageReadTree(filter, rootRef, maxDepth, query) {
     const lb = el.getAttribute('aria-labelledby');
     if (lb) { const t = lb.split(/\s+/).map((id) => document.getElementById(id)?.innerText || '').join(' '); if (t.trim()) return t; }
     if (el.labels && el.labels.length) return el.labels[0].innerText;
-    return el.getAttribute('alt') || el.getAttribute('title') || el.getAttribute('placeholder') || el.innerText || el.value || '';
+    // never a password field's value as its name
+    return el.getAttribute('alt') || el.getAttribute('title') || el.getAttribute('placeholder') || el.innerText || (el.type === 'password' ? '' : el.value) || '';
   };
   const describe = (el, role) => {
     let s = `${role} "${clip(nameOf(el), 100)}"`;
@@ -67,15 +68,18 @@ export function pageReadTree(filter, rootRef, maxDepth, query) {
 
   // find: keyword scoring
   if (query) {
-    const words = query.toLocaleLowerCase('tr').split(/\s+/).filter((w) => w.length > 1);
+    // Turkish and English pages alike: "Sign In" must match "sign in", "GİRİŞ" must match "giriş"
+    const norm = (x) => x.toLocaleLowerCase('tr').replace(/ı/g, 'i');
+    const words = norm(query).split(/\s+/).filter((w) => w.length > 1);
     const hits = [];
     for (const el of document.querySelectorAll('*')) {
       const role = el.getAttribute('role') || implicitRole(el);
       if (!isInteractive(el, role) && !['heading', 'img', 'label'].includes(role)) continue;
       if (!visible(el)) continue;
-      const hay = `${role || ''} ${nameOf(el)} ${el.getAttribute('placeholder') || ''} ${el.getAttribute('name') || ''} ${el.id} ${el.className && typeof el.className === 'string' ? el.className : ''}`.toLocaleLowerCase('tr');
+      const hay = `${role || ''} ${nameOf(el)} ${el.getAttribute('placeholder') || ''} ${el.getAttribute('name') || ''} ${el.id} ${el.className && typeof el.className === 'string' ? el.className : ''}`;
+      const hayN = norm(hay);
       let score = 0;
-      for (const w of words) if (hay.includes(w)) score += w.length;
+      for (const w of words) if (hayN.includes(w)) score += w.length;
       if (score) hits.push([score, el, role || 'generic']);
     }
     hits.sort((a, b) => b[0] - a[0]);

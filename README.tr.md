@@ -152,7 +152,7 @@ Bilgisayarın uyanık ve Chrome açık olmalı; panelin açık olması gerekmez.
 - Kurulu ve giriş yapılmış [Claude Code](https://code.claude.com) (terminalde `claude` çalışıyor olmalı)
 - Sunucu için: şifresiz SSH anahtarıyla giriş, sunucuda Claude Code + Node 18+, SSH port yönlendirmenin açık olması (varsayılan). Sunucu görünümü için sunucuda tmux.
 
-Varsayılan olarak köprü, Claude Code'un mevcut girişini kullanır ve ortamdaki `ANTHROPIC_API_KEY`'i yok sayar. API anahtarı kullanmak için: `./install.sh --use-api-key`. Errand hiçbir giriş bilgisini okumaz, kopyalamaz ya da başka yere iletmez. Kullanımının, kullandığın plan için [Anthropic koşullarına](https://www.anthropic.com/legal) uygun olduğundan emin ol.
+Varsayılan olarak köprü, Claude Code'un mevcut girişini kullanır ve ortamdaki `ANTHROPIC_API_KEY`'i yok sayar. API anahtarı kullanmak için: `./install.sh --use-api-key`. Errand hiçbir giriş bilgisini okumaz, kopyalamaz ya da başka yere iletmez. Kullanımının, kullandığın plan için [Anthropic koşullarına](https://www.anthropic.com/legal) uygun olduğundan emin ol. `claude -p` kullanımının abonelik limitlerine nasıl sayıldığı Anthropic'in politikasıdır ve 2026 içinde değişti; güncel yardım sayfalarına bak.
 
 ## Güvenlik
 
@@ -160,7 +160,7 @@ Varsayılan olarak köprü, Claude Code'un mevcut girişini kullanır ve ortamda
 - **Sunucu erişimi:** Sunucuda senin kullanıcın ya da root olarak komut çalıştırabilen herkes tarayıcına görev verebilir. Yalnızca kendi kontrolündeki sunucuları bağla.
 - **Sunucu oturumları gelen mesajı yürütür:** Bir Claude Code oturumuna giden mesaj (senin yazdığın ya da onayınla Claude'un gönderdiği) o oturumun izinleriyle yürütülür. Gönder'e basmadan önce onay kartındaki metni oku; bir web sayfası Claude'a bir şey gönderttirmeye çalışabilir.
 - **Dosyalar:** Claude'un okuduğu dosya içerikleri, sayfa içeriği gibi senin Claude Code'una gider. İzinli klasörleri dar tut; bir yüklemeye izin vermeden önce kartı oku, bir web sayfası Claude'a bir şey yükletmeye çalışabilir.
-- **Sohbet geçmişi bilgisayarında kalır:** Eski sohbetler (ajanın okuduğu sayfa metinleri dahil) eklentinin yerel deposunda, en fazla 100 sohbet olarak saklanır. Geçmiş ekranından tek tek ya da hepsini silebilirsin.
+- **Sohbet geçmişi bilgisayarında kalır:** Eski sohbetler (ajanın okuduğu sayfa metinleri dahil) eklentinin yerel deposunda, en fazla 100 sohbet olarak saklanır. Geçmiş ekranından tek tek ya da hepsini silebilirsin; silince Claude Code'un o sohbet için tuttuğu oturum dosyası da (`~/.claude/projects/` altında) silinir.
 - **Hata ayıklama çubuğu:** Ajan bir sekmeye bağlıyken Chrome üstte "hata ayıklama" çubuğu gösterir. Bu normaldir; gerçek tıklama ve ekran görüntüsü bu yolla yapılır.
 - `chrome://` sayfaları ve eklenti mağazası ajana kapalıdır.
 - Eklentinin kendisi hiçbir yere veri göndermez. Kendiliğinden açtığı tek sayfa, kaldırıldığında aientegre.com'daki kısa ve isteğe bağlı "neden bıraktınız?" anketidir. Gizlilik politikası: [aientegre.com/errand/gizlilik](https://aientegre.com/errand/gizlilik).

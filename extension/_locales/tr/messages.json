@@ -544,5 +544,17 @@
   },
   "rel_1_6_0": {
     "message": "Beceriler (skills): istek uyduğunda Claude’un izlediği kayıtlı talimatlar. Ayarlardan yazın, Claude Code becerilerinizi içe aktarın ya da sohbette \"bunu beceri olarak kaydet\" deyin\nGizlilik düzeltmesi: tarayıcı ajanı artık Claude Code hafıza notlarınızı yüklemiyor"
+  },
+  "infoRemoteCancelled": {
+    "message": "Sunucu beklemeyi bıraktı, görev burada da durduruldu."
+  },
+  "filePermOverwrite": {
+    "message": "Var olan $1 dosyasının üzerine yazılsın mı?"
+  },
+  "filePermMore": {
+    "message": "… ve burada gösterilmeyen $1 karakter daha."
+  },
+  "rel_1_6_1": {
+    "message": "Kod incelemesi sonrası güvenlik düzeltmeleri: sunucudan gelen görev artık açık olan sekmenizde başlamıyor, son ekran görüntüsü yalnızca ajana izin verilen bir siteden alınıyor\nYerel dosya sayfaları (file://) her seferinde soruyor, dosya erişimi kapalıyken açılmıyor\nAjan yalnızca kendi sekmelerinde çalışıyor; şifre alanının değeri Claude’a hiç gitmiyor\nBir sohbeti silmek Claude Code’daki kopyasını da siliyor\nDaha sağlam: köprüye kendiliğinden yeniden bağlanıyor, sunucunun vazgeçtiği görevi durduruyor, localhost adreslerini açıyor, İngilizce sayfalarda \"Sign In\" düğmesini buluyor"
   }
 }

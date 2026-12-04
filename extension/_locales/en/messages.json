@@ -544,5 +544,17 @@
   },
   "rel_1_6_0": {
     "message": "Skills: saved instructions Claude follows when a request matches. Write them in Settings, import your Claude Code skills, or say \"save this as a skill\"\nPrivacy fix: the browser agent no longer loads your Claude Code memory notes"
+  },
+  "infoRemoteCancelled": {
+    "message": "The server stopped waiting, so the task was stopped here too."
+  },
+  "filePermOverwrite": {
+    "message": "Replace the existing file $1?"
+  },
+  "filePermMore": {
+    "message": "… and $1 more characters not shown here."
+  },
+  "rel_1_6_1": {
+    "message": "Security fixes after a code review: a task from the server no longer starts on the tab you have open, and its final screenshot is only of a site the agent was allowed on\nLocal file pages (file://) ask every time and are off when file access is off\nThe agent only works in its own tabs; a password field's value never reaches Claude\nDeleting a chat also deletes Claude Code's copy of it\nMore reliable: reconnects to the bridge by itself, stops a task the server gave up on, opens localhost addresses, finds \"Sign In\" on English pages"
   }
 }
