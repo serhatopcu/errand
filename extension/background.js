@@ -321,6 +321,12 @@ async function onHost(m) {
     case 'session': {
       const conv = runConv();
       if (conv) { conv.sessionId = m.sessionId; saveConv(conv); }
+      // Remember which version each alias runs (claude-fable-5-1 -> fable: 5.1) so the picker can show it.
+      const v = /^claude-(fable|opus|sonnet|haiku)-(\d+)-(\d+)/.exec(m.model || '');
+      if (v) {
+        const s = await getSettings();
+        if (s.modelVersions?.[v[1]] !== `${v[2]}.${v[3]}`) await setSettings({ modelVersions: { ...s.modelVersions, [v[1]]: `${v[2]}.${v[3]}` } });
+      }
       break;
     }
     case 'thinking':

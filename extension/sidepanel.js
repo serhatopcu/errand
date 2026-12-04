@@ -415,7 +415,8 @@ $('skill-form').addEventListener('submit', async (e) => {
 
 // ---------------------------------------------------------------- model and effort, in the composer
 function renderModelPick() {
-  $('model-name').textContent = MODELS.find(([id]) => id === settings.model)?.[1] || settings.model;
+  const named = (id, name) => [name, settings.modelVersions?.[id]].filter(Boolean).join(' '); // e.g. "Fable 5.1", once seen
+  $('model-name').textContent = named(settings.model, MODELS.find(([id]) => id === settings.model)?.[1] || settings.model);
   $('effort-name').textContent = t(EFFORTS.find(([id]) => id === (settings.effort || 'medium'))?.[1] || 'effortMedium');
   const menu = $('model-menu');
   menu.innerHTML = '';
@@ -431,7 +432,7 @@ function renderModelPick() {
     b.addEventListener('click', () => { onPick(); closeModelMenu(); });
     menu.appendChild(b);
   };
-  for (const [id, name, desc] of MODELS) item(name, t(desc), settings.model === id, () => post({ type: 'settings', patch: { model: id } }));
+  for (const [id, name, desc] of MODELS) item(named(id, name), t(desc), settings.model === id, () => post({ type: 'settings', patch: { model: id } }));
   menu.appendChild(document.createElement('hr'));
   const sec = document.createElement('div');
   sec.className = 'sec';
