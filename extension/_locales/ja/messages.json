@@ -590,6 +590,51 @@
   "languageAuto": {
     "message": "自動（Chrome の言語）"
   },
+  "licenseHead": {
+    "message": "ライセンス"
+  },
+  "licenseFree": {
+    "message": "無料プラン: サイドパネルでのチャットとファイル操作を無制限で利用できます。サーバーからのタスクとサーバーセッションには Errand Pro が必要です。"
+  },
+  "licensePro": {
+    "message": "Errand Pro · $1 · $2 まで有効"
+  },
+  "licenseProNoExp": {
+    "message": "Errand Pro · $1"
+  },
+  "licenseExpired": {
+    "message": "Errand Pro ライセンスは $1 に期限切れになりました。更新するまでサーバー機能はオフです。"
+  },
+  "licensePlaceholder": {
+    "message": "ライセンスキーを貼り付け"
+  },
+  "licenseActivate": {
+    "message": "有効にする"
+  },
+  "licenseRemove": {
+    "message": "ライセンスを削除"
+  },
+  "licenseBuy": {
+    "message": "Errand Pro を入手"
+  },
+  "licenseOk": {
+    "message": "Errand Pro が有効になりました。"
+  },
+  "licenseInvalid": {
+    "message": "このキーは無効です。全体を貼り付けたか確認してください。"
+  },
+  "licenseExpiredKey": {
+    "message": "このキーは期限切れです。"
+  },
+  "licenseNoHost": {
+    "message": "ブリッジに接続されていないため、キーを確認できません。"
+  },
+  "srvNeedsPro": {
+    "message": "サーバーセッションは Errand Pro の機能です。設定でライセンスキーを入力するか、aientegre.com/errand で入手してください。"
+  },
+  "rel_1_8_0": {
+    "message": "Errand Pro: サーバーからのタスクとサーバーセッションにライセンスキーが必要になりました（設定 → ライセンス）。サイドパネルのチャットとファイルは引き続き無料・無制限です"
+  },
   "rel_1_7_1": {
     "message": "Errand は aientegre の商用製品になりました。フィードバックとサポート: aientegre.com/errand"
   },

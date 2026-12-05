@@ -590,6 +590,51 @@
   "languageAuto": {
     "message": "Otomatis (bahasa Chrome)"
   },
+  "licenseHead": {
+    "message": "Lisensi"
+  },
+  "licenseFree": {
+    "message": "Paket gratis: chat di panel samping dan file, tanpa batas. Tugas dari server Anda dan sesi server memerlukan Errand Pro."
+  },
+  "licensePro": {
+    "message": "Errand Pro · $1 · berlaku sampai $2"
+  },
+  "licenseProNoExp": {
+    "message": "Errand Pro · $1"
+  },
+  "licenseExpired": {
+    "message": "Lisensi Errand Pro Anda kedaluwarsa pada $1. Fitur server nonaktif sampai Anda memperpanjangnya."
+  },
+  "licensePlaceholder": {
+    "message": "Tempel kunci lisensi Anda"
+  },
+  "licenseActivate": {
+    "message": "Aktifkan"
+  },
+  "licenseRemove": {
+    "message": "Hapus lisensi"
+  },
+  "licenseBuy": {
+    "message": "Dapatkan Errand Pro"
+  },
+  "licenseOk": {
+    "message": "Errand Pro aktif."
+  },
+  "licenseInvalid": {
+    "message": "Kunci ini tidak valid. Pastikan Anda menempelkannya secara lengkap."
+  },
+  "licenseExpiredKey": {
+    "message": "Kunci ini sudah kedaluwarsa."
+  },
+  "licenseNoHost": {
+    "message": "Bridge tidak terhubung, jadi kunci tidak bisa diperiksa."
+  },
+  "srvNeedsPro": {
+    "message": "Sesi server adalah bagian dari Errand Pro. Masukkan kunci lisensi di Pengaturan, atau dapatkan di aientegre.com/errand."
+  },
+  "rel_1_8_0": {
+    "message": "Errand Pro: tugas dari server Anda dan sesi server sekarang memerlukan kunci lisensi (Pengaturan → Lisensi). Chat di panel samping dan file tetap gratis dan tanpa batas"
+  },
   "rel_1_7_1": {
     "message": "Errand sekarang menjadi produk komersial dari aientegre. Masukan dan dukungan: aientegre.com/errand"
   },

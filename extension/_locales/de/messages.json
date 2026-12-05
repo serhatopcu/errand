@@ -590,6 +590,51 @@
   "languageAuto": {
     "message": "Automatisch (Sprache von Chrome)"
   },
+  "licenseHead": {
+    "message": "Lizenz"
+  },
+  "licenseFree": {
+    "message": "Kostenloser Plan: Chat in der Seitenleiste und Dateien, ohne Limits. Aufgaben von deinem Server und Server-Sitzungen brauchen Errand Pro."
+  },
+  "licensePro": {
+    "message": "Errand Pro · $1 · gültig bis $2"
+  },
+  "licenseProNoExp": {
+    "message": "Errand Pro · $1"
+  },
+  "licenseExpired": {
+    "message": "Deine Errand-Pro-Lizenz ist am $1 abgelaufen. Die Server-Funktionen sind aus, bis du sie verlängerst."
+  },
+  "licensePlaceholder": {
+    "message": "Lizenzschlüssel einfügen"
+  },
+  "licenseActivate": {
+    "message": "Aktivieren"
+  },
+  "licenseRemove": {
+    "message": "Lizenz entfernen"
+  },
+  "licenseBuy": {
+    "message": "Errand Pro holen"
+  },
+  "licenseOk": {
+    "message": "Errand Pro ist aktiv."
+  },
+  "licenseInvalid": {
+    "message": "Dieser Schlüssel ist ungültig. Prüfe, ob du ihn vollständig eingefügt hast."
+  },
+  "licenseExpiredKey": {
+    "message": "Dieser Schlüssel ist abgelaufen."
+  },
+  "licenseNoHost": {
+    "message": "Die Brücke ist nicht verbunden, der Schlüssel kann nicht geprüft werden."
+  },
+  "srvNeedsPro": {
+    "message": "Server-Sitzungen gehören zu Errand Pro. Gib deinen Lizenzschlüssel in den Einstellungen ein oder hol dir einen auf aientegre.com/errand."
+  },
+  "rel_1_8_0": {
+    "message": "Errand Pro: Aufgaben von deinem Server und Server-Sitzungen brauchen jetzt einen Lizenzschlüssel (Einstellungen → Lizenz). Chat in der Seitenleiste und Dateien bleiben kostenlos und ohne Limits"
+  },
   "rel_1_7_1": {
     "message": "Errand ist jetzt ein kommerzielles Produkt von aientegre. Feedback und Support: aientegre.com/errand"
   },

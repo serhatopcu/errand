@@ -590,6 +590,51 @@
   "languageAuto": {
     "message": "Otomatik (Chrome’un dili)"
   },
+  "licenseHead": {
+    "message": "Lisans"
+  },
+  "licenseFree": {
+    "message": "Ücretsiz plan: yan panelde sohbet ve dosyalar, sınırsız. Sunucudan görev ve sunucu oturumları için Errand Pro gerekir."
+  },
+  "licensePro": {
+    "message": "Errand Pro · $1 · $2 tarihine kadar geçerli"
+  },
+  "licenseProNoExp": {
+    "message": "Errand Pro · $1"
+  },
+  "licenseExpired": {
+    "message": "Errand Pro lisansının süresi $1 tarihinde doldu. Yenileyene kadar sunucu özellikleri kapalı."
+  },
+  "licensePlaceholder": {
+    "message": "Lisans anahtarını yapıştır"
+  },
+  "licenseActivate": {
+    "message": "Etkinleştir"
+  },
+  "licenseRemove": {
+    "message": "Lisansı kaldır"
+  },
+  "licenseBuy": {
+    "message": "Errand Pro al"
+  },
+  "licenseOk": {
+    "message": "Errand Pro etkin."
+  },
+  "licenseInvalid": {
+    "message": "Bu anahtar geçerli değil. Tamamını yapıştırdığından emin ol."
+  },
+  "licenseExpiredKey": {
+    "message": "Bu anahtarın süresi dolmuş."
+  },
+  "licenseNoHost": {
+    "message": "Köprü bağlı değil, anahtar kontrol edilemiyor."
+  },
+  "srvNeedsPro": {
+    "message": "Sunucu oturumları Errand Pro özelliğidir. Lisans anahtarını Ayarlar'a gir ya da aientegre.com/errand adresinden edin."
+  },
+  "rel_1_8_0": {
+    "message": "Errand Pro: sunucudan görev ve sunucu oturumları artık lisans anahtarı istiyor (Ayarlar → Lisans). Yan panelde sohbet ve dosyalar ücretsiz ve sınırsız kalıyor"
+  },
   "rel_1_7_1": {
     "message": "Errand artık aientegre'nin ticari bir ürünü. Geri bildirim ve destek: aientegre.com/errand"
   },

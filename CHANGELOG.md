@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.0 · 2026-12-06
+- Errand Pro. The side panel agent and file tools stay free, with no limits. Tasks from your server (`browser_task`) and server sessions (the panel's server view and the agent's `server_*` tools) need a license key: Settings → License.
+- Keys are signed by aientegre and checked by the bridge on every use, offline; nothing is sent anywhere. An expired key turns the server features off until it's renewed.
+- Without a key, the server still reaches the bridge and gets a clear "needs Errand Pro" answer instead of a connection error.
+
 ## 1.7.1 · 2026-12-06
 - Errand is now a commercial product from aientegre (proprietary license; 1.7.0 and earlier were AGPL-3.0). The About screen no longer links to GitHub; feedback and support go to aientegre.com/errand.
 - New store name: "Errand – AI agent for your browser and your server" (it no longer names a single AI tool).

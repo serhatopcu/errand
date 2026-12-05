@@ -49,7 +49,7 @@ function onMessage(m) {
   switch (m.op) {
     case 'init':
       convId = m.convId; events = m.events; run = m.run; settings = m.settings; hostState = m.host; history = m.history;
-      renderAll(); renderSettings(); renderHost(); renderBusy(); renderHistory();
+      renderAll(); renderSettings(); renderHost(); renderLicense(); renderBusy(); renderHistory();
       break;
     case 'push': case 'update':
       if (m.convId !== convId) break;
@@ -69,8 +69,15 @@ function onMessage(m) {
       $('activity-text').textContent = m.text;
       break;
     case 'host':
-      hostState = m.host; renderHost();
+      hostState = m.host; renderHost(); renderLicense();
       break;
+    case 'license_result': {
+      const n = $('license-note');
+      n.hidden = false;
+      n.textContent = m.ok ? t('licenseOk') : t({ expired: 'licenseExpiredKey', no_host: 'licenseNoHost' }[m.error] || 'licenseInvalid');
+      if (m.ok) $('license-input').value = '';
+      break;
+    }
     case 'settings':
       if ((m.settings.language || 'auto') !== langPref) location.reload(); // re-render in the new language
       settings = m.settings; renderSettings();
@@ -202,6 +209,25 @@ function renderHost() {
   b.querySelector('#retry').textContent = t('retry');
   b.querySelector('#retry').addEventListener('click', () => post({ type: 'retry_host' }));
 }
+
+// Errand Pro: the host checks the key; the panel only shows the result and passes a new key on.
+function renderLicense() {
+  const l = hostState?.license;
+  const st = $('license-status');
+  st.classList.toggle('pro', l?.plan === 'pro');
+  if (l?.plan === 'pro') st.textContent = l.exp ? t('licensePro', l.name, new Date(l.exp + 'T12:00:00Z').toLocaleDateString(locale())) : t('licenseProNoExp', l.name);
+  else if (l?.error === 'expired') st.textContent = t('licenseExpired', l.exp ? new Date(l.exp + 'T12:00:00Z').toLocaleDateString(locale()) : '');
+  else st.textContent = t('licenseFree');
+  $('license-remove').hidden = l?.plan !== 'pro' && l?.error !== 'expired';
+  $('license-buy').hidden = l?.plan === 'pro';
+  $('license-buy').href = language() === 'tr' ? 'https://aientegre.com/errand#pro' : 'https://aientegre.com/en/errand#pro';
+}
+$('license-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const key = $('license-input').value.trim();
+  if (key) post({ type: 'license_set', key });
+});
+$('license-remove').addEventListener('click', () => { $('license-note').hidden = true; post({ type: 'license_set', key: '' }); });
 
 function renderSettings() {
   $('set-mode').value = settings.mode;
@@ -514,7 +540,7 @@ function renderHistory() {
 $('btn-history').addEventListener('click', () => historyView($('history').hidden));
 
 // ---------------------------------------------------------------- about: who made it, what's new, what's next
-const RELEASES = [['1.7.1', '2026-12-06'], ['1.7.0', '2026-12-04'], ['1.6.1', '2026-12-04'], ['1.6.0', '2026-12-03'], ['1.5.0', '2026-12-03'], ['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
+const RELEASES = [['1.8.0', '2026-12-06'], ['1.7.1', '2026-12-06'], ['1.7.0', '2026-12-04'], ['1.6.1', '2026-12-04'], ['1.6.0', '2026-12-03'], ['1.5.0', '2026-12-03'], ['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
 const LINKS = {
   aientegre: 'https://aientegre.com/?utm_source=errand&utm_medium=extension',
   updates: language() === 'tr' ? 'https://aientegre.com/errand#guncellemeler' : 'https://aientegre.com/en/errand#updates',
@@ -588,7 +614,10 @@ function srvNote(text, isError) {
   n.textContent = text || '';
   n.classList.toggle('err', !!isError);
 }
-function srvError(r) { return r.code === 'no_server' ? t('srvNoServer') : t('srvError', r.error || ''); }
+function srvError(r) {
+  if (r.code === 'license') return t('srvNeedsPro');
+  return r.code === 'no_server' ? t('srvNoServer') : t('srvError', r.error || '');
+}
 
 async function srvList() {
   const r = await tmux({ op: 'list' });

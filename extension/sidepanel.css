@@ -124,6 +124,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hint.block { display: block; }
 .files-set { display: grid; gap: 6px; }
 .skills-set { display: grid; gap: 6px; }
+.license-set { display: grid; gap: 6px; }
+.license-set .pro { color: var(--text); font-weight: 600; }
+.license-links { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; }
+.license-links a { color: var(--accent, inherit); }
 #skill-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
 #skill-list li { display: flex; justify-content: space-between; gap: 8px; align-items: flex-start; font-size: 13px; }
 #skill-list li b { font-family: ui-monospace, Menlo, monospace; font-weight: 500; }

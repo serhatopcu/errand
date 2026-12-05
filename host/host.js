@@ -12,13 +12,18 @@ const net = require('net');
 const os = require('os');
 const path = require('path');
 
-const VERSION = '1.7.1';
+const VERSION = '1.8.0';
 const DATA_DIR = path.join(os.homedir(), '.errand');
 const WORK_DIR = path.join(DATA_DIR, 'work');
 const LOG_FILE = path.join(DATA_DIR, 'host.log');
 const SOCK_PATH = path.join(DATA_DIR, `bridge-${process.pid}.sock`);
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
 const REMOTE_FILE = path.join(DATA_DIR, 'remote.json'); // { port, token, ssh }, written by remote-setup.sh
+const LICENSE_FILE = path.join(DATA_DIR, 'license.key'); // Errand Pro key, entered in the panel's settings
+const license = require('./license');
+// Read on every use (not cached): the host runs for days and a key can expire or be added meanwhile.
+const pro = () => license.load(LICENSE_FILE);
+const PRO_ERROR = 'Server features need an Errand Pro license. The user can enter a key in the Errand panel: Settings > License.';
 
 fs.mkdirSync(WORK_DIR, { recursive: true });
 fs.chmodSync(DATA_DIR, 0o700); // holds the tool socket and the remote token
@@ -143,6 +148,7 @@ function startRemoteServer() {
 
 function onRemote(socket, msg) {
   const reply = (o) => { try { socket.write(JSON.stringify({ id: msg.id, ...o }) + '\n'); } catch {} };
+  if (!pro().ok) return reply({ isError: true, text: PRO_ERROR });
   if (msg.type === 'status') return reply({ text: busy ? 'The browser agent is busy.' : 'The browser agent is ready.' });
   if (msg.type !== 'task') return reply({ isError: true, text: `Unknown request: ${msg.type}` });
   if (busy || remoteTasks.size) return reply({ isError: true, text: 'The browser agent is busy with another task. Try again shortly.' });
@@ -188,6 +194,7 @@ function ssh(cmd, input) {
 
 async function onTmux(msg) {
   const reply = (o) => send({ type: 'tmux_result', reqId: msg.reqId, ...o });
+  if (!pro().ok) return reply({ ok: false, code: 'license', error: PRO_ERROR });
   try {
     if (msg.op === 'list') {
       const out = await ssh("command -v tmux >/dev/null || { echo 'tmux is not installed on the server' >&2; exit 3; }; "
@@ -482,7 +489,10 @@ function onClaudeEvent(ev) {
 function onExtension(msg) {
   switch (msg.type) {
     case 'hello':
-      send({ type: 'ready', version: VERSION, busy, sessionId });
+      send({ type: 'ready', version: VERSION, busy, sessionId, license: licenseStatus() });
+      break;
+    case 'license_set':
+      setLicense(msg.key);
       break;
     case 'user_message': {
       if (busy) { send({ type: 'error', code: 'busy' }); return; }
@@ -547,6 +557,25 @@ function onExtension(msg) {
     default:
       log('unknown message', msg.type);
   }
+}
+
+function licenseStatus() {
+  const l = pro();
+  return l.ok ? { plan: l.plan, name: l.name, exp: l.exp } : { plan: 'free', error: l.error, exp: l.exp || null };
+}
+// An empty key removes the license. A key is saved only if it verifies.
+function setLicense(key) {
+  key = String(key || '').trim();
+  if (!key) {
+    try { fs.rmSync(LICENSE_FILE, { force: true }); } catch {}
+    log('license removed');
+    return send({ type: 'license', ok: true, license: licenseStatus() });
+  }
+  const l = license.verify(key);
+  if (!l.ok) return send({ type: 'license', ok: false, error: l.error, license: licenseStatus() });
+  fs.writeFileSync(LICENSE_FILE, key + '\n', { mode: 0o600 });
+  log('license set', l.id);
+  send({ type: 'license', ok: true, license: licenseStatus() });
 }
 
 // Deleting a chat in the panel also deletes Claude Code's own record of it (page text, screenshots).

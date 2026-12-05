@@ -15,27 +15,31 @@ Package: `./store/build.sh` → `store/errand-<version>.zip` (the manifest `key`
 Errand lets Claude Code use your real Chrome: the tabs you are already logged in to.
 
 • Side panel agent. Give Claude a task; it reads the page, clicks, types and reports back. A visible pointer shows every action and an on-page Stop button ends the task.
-• Tasks from your server. Claude Code running on your own server can hand a task to your browser over an SSH tunnel and get back the answer, the steps and a screenshot. Useful when it needs a site only your browser can reach.
-• Your server sessions in the panel. Watch the Claude Code sessions running in tmux on your server and message them, or ask Claude to do it; every message is shown to you for approval first.
+• Tasks from your server (Errand Pro). Claude Code running on your own server can hand a task to your browser over an SSH tunnel and get back the answer, the steps and a screenshot. Useful when it needs a site only your browser can reach.
+• Your server sessions in the panel (Errand Pro). Watch the Claude Code sessions running in tmux on your server and message them, or ask Claude to do it; every message is shown to you for approval first.
 • Files on your computer: save results to a folder, fill forms from documents, upload files to web forms. Only the folders you allow, with your approval.
 • A separate chat for each tab, chat history, per-site permissions, English and Turkish.
 
-IMPORTANT: Errand needs a small local bridge and Claude Code installed and logged in on your computer. Setup (macOS, Linux) is done with your license: https://aientegre.com/en/errand. Errand runs the official claude command on your computer; it does not read or store any credentials. It sends nothing to us.
+FREE AND PRO: The side panel agent and files are free, with no limits. Tasks from your server and server sessions need a paid Errand Pro license key (Settings → License).
 
-Requires an Errand license. Made by aientegre. Not affiliated with or endorsed by Anthropic; Claude is a trademark of Anthropic.
+IMPORTANT: Errand needs a small local bridge and Claude Code installed and logged in on your computer. Setup (macOS, Linux): https://aientegre.com/en/errand. Errand runs the official claude command on your computer; it does not read or store any credentials. It sends nothing to us.
+
+Made by aientegre. Not affiliated with or endorsed by Anthropic; Claude is a trademark of Anthropic.
 
 **Açıklama (Türkçe, Türkçe listeleme eklenirse):**
 
 Errand, Claude Code'un gerçek Chrome'unuzu, yani zaten giriş yaptığınız sekmeleri kullanmasını sağlar.
 
 • Yan panelde ajan. Claude'a bir iş verin; sayfayı okur, tıklar, yazar ve sonucu söyler. Görünür imleç her adımı gösterir, sayfadaki Durdur düğmesi işi bitirir.
-• Sunucunuzdan görev. Kendi sunucunuzda çalışan Claude Code, SSH tüneliyle tarayıcınıza görev verip cevabı, adımları ve ekran görüntüsünü geri alır.
-• Sunucu oturumlarınız panelde. Sunucuda tmux içinde çalışan Claude Code oturumlarını izleyin ve onlara yazın ya da bunu Claude'a yaptırın; her mesaj önce onayınıza sunulur.
+• Sunucunuzdan görev (Errand Pro). Kendi sunucunuzda çalışan Claude Code, SSH tüneliyle tarayıcınıza görev verip cevabı, adımları ve ekran görüntüsünü geri alır.
+• Sunucu oturumlarınız panelde (Errand Pro). Sunucuda tmux içinde çalışan Claude Code oturumlarını izleyin ve onlara yazın ya da bunu Claude'a yaptırın; her mesaj önce onayınıza sunulur.
 • Her sekmede ayrı sohbet, sohbet geçmişi, site başına izin, Türkçe ve İngilizce.
 
-ÖNEMLİ: Errand bilgisayarınızda küçük bir yerel köprü ve kurulu, giriş yapılmış Claude Code gerektirir. Kurulum lisansla birlikte yapılır: https://aientegre.com/errand. Bize hiçbir veri göndermez.
+ÜCRETSİZ VE PRO: Yan paneldeki ajan ve dosya işleri ücretsiz ve sınırsızdır. Sunucudan görev ve sunucu oturumları ücretli Errand Pro lisans anahtarı gerektirir (Ayarlar → Lisans).
 
-Errand lisansı gerektirir. aientegre tarafından geliştirildi. Anthropic ile bağlantılı değildir.
+ÖNEMLİ: Errand bilgisayarınızda küçük bir yerel köprü ve kurulu, giriş yapılmış Claude Code gerektirir. Kurulum: https://aientegre.com/errand. Bize hiçbir veri göndermez.
+
+aientegre tarafından geliştirildi. Anthropic ile bağlantılı değildir.
 
 ## Privacy practices tab
 

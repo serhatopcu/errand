@@ -590,6 +590,51 @@
   "languageAuto": {
     "message": "Automatic (Chrome’s language)"
   },
+  "licenseHead": {
+    "message": "License"
+  },
+  "licenseFree": {
+    "message": "Free plan: side panel chat and files, no limits. Tasks from your server and server sessions need Errand Pro."
+  },
+  "licensePro": {
+    "message": "Errand Pro · $1 · valid through $2"
+  },
+  "licenseProNoExp": {
+    "message": "Errand Pro · $1"
+  },
+  "licenseExpired": {
+    "message": "Your Errand Pro license expired on $1. Server features are off until you renew."
+  },
+  "licensePlaceholder": {
+    "message": "Paste your license key"
+  },
+  "licenseActivate": {
+    "message": "Activate"
+  },
+  "licenseRemove": {
+    "message": "Remove license"
+  },
+  "licenseBuy": {
+    "message": "Get Errand Pro"
+  },
+  "licenseOk": {
+    "message": "Errand Pro is active."
+  },
+  "licenseInvalid": {
+    "message": "This key isn't valid. Check that you pasted all of it."
+  },
+  "licenseExpiredKey": {
+    "message": "This key has expired."
+  },
+  "licenseNoHost": {
+    "message": "The bridge isn't connected, so the key can't be checked."
+  },
+  "srvNeedsPro": {
+    "message": "Server sessions are part of Errand Pro. Enter your license key in Settings, or get one at aientegre.com/errand."
+  },
+  "rel_1_8_0": {
+    "message": "Errand Pro: tasks from your server and server sessions now need a license key (Settings → License). Side panel chat and files stay free, with no limits"
+  },
   "rel_1_7_1": {
     "message": "Errand is now a commercial product from aientegre. Feedback and support: aientegre.com/errand"
   },

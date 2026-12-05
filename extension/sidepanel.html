@@ -61,6 +61,19 @@
         <button type="submit" data-i18n="add"></button>
       </form>
     </div>
+    <div class="license-set">
+      <div class="sites-head" data-i18n="licenseHead"></div>
+      <p class="hint" id="license-status"></p>
+      <form id="license-form" class="folder-add">
+        <input id="license-input" data-i18n-placeholder="licensePlaceholder" autocomplete="off" spellcheck="false">
+        <button type="submit" data-i18n="licenseActivate"></button>
+      </form>
+      <p class="hint" id="license-note" hidden></p>
+      <div class="license-links">
+        <a id="license-buy" target="_blank" rel="noopener" data-i18n="licenseBuy"></a>
+        <button type="button" id="license-remove" class="link-btn" data-i18n="licenseRemove" hidden></button>
+      </div>
+    </div>
     <label class="row check">
       <span><span data-i18n="serverAccess"></span><span class="hint block" data-i18n="serverAccessHint"></span></span>
       <input type="checkbox" id="set-server">

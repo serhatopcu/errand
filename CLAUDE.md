@@ -24,6 +24,10 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
 - `install.sh`, `remote-setup.sh`, `uninstall.sh` — macOS + Linux.
 
 ## Rules
+- Errand Pro (`host/license.js`): server features (remote tasks in `onRemote`, everything in `onTmux`) check the license on
+  every use, in the host only; the free tier (side panel, files) never does. Keys are Ed25519-signed; the signing key is in
+  the macOS Keychain (`errand-license-signing`), issue keys with `node store/license-issue.js "Name" <YYYY-MM-DD|never>`.
+  Never put the signing key in a file, the repo or the chat. Keys can't be revoked; the expiry date is the only kill switch.
 - User-facing text goes through `_locales` and `t()` from `extension/i18n.js` (not `chrome.i18n`, so Settings → Language can
   override Chrome's language). Add every new key to `en` and `tr` and translate it into the other 10 locales
   (de, fr, ko, ja, es_419, es, it, hi, pt_BR, id); missing keys fall back to English. Text returned to the model is English.

@@ -590,6 +590,51 @@
   "languageAuto": {
     "message": "Automatique (langue de Chrome)"
   },
+  "licenseHead": {
+    "message": "Licence"
+  },
+  "licenseFree": {
+    "message": "Offre gratuite : chat dans le panneau latéral et fichiers, sans limite. Les tâches envoyées depuis votre serveur et les sessions serveur nécessitent Errand Pro."
+  },
+  "licensePro": {
+    "message": "Errand Pro · $1 · valable jusqu'au $2"
+  },
+  "licenseProNoExp": {
+    "message": "Errand Pro · $1"
+  },
+  "licenseExpired": {
+    "message": "Votre licence Errand Pro a expiré le $1. Les fonctions serveur sont désactivées jusqu'au renouvellement."
+  },
+  "licensePlaceholder": {
+    "message": "Collez votre clé de licence"
+  },
+  "licenseActivate": {
+    "message": "Activer"
+  },
+  "licenseRemove": {
+    "message": "Retirer la licence"
+  },
+  "licenseBuy": {
+    "message": "Obtenir Errand Pro"
+  },
+  "licenseOk": {
+    "message": "Errand Pro est activé."
+  },
+  "licenseInvalid": {
+    "message": "Cette clé n'est pas valide. Vérifiez que vous l'avez collée en entier."
+  },
+  "licenseExpiredKey": {
+    "message": "Cette clé a expiré."
+  },
+  "licenseNoHost": {
+    "message": "Le pont n'est pas connecté : la clé ne peut pas être vérifiée."
+  },
+  "srvNeedsPro": {
+    "message": "Les sessions serveur font partie d'Errand Pro. Saisissez votre clé de licence dans les Réglages ou obtenez-en une sur aientegre.com/errand."
+  },
+  "rel_1_8_0": {
+    "message": "Errand Pro : les tâches envoyées depuis votre serveur et les sessions serveur nécessitent désormais une clé de licence (Réglages → Licence). Le chat dans le panneau latéral et les fichiers restent gratuits et sans limite"
+  },
   "rel_1_7_1": {
     "message": "Errand est désormais un produit commercial d'aientegre. Avis et assistance : aientegre.com/errand"
   },

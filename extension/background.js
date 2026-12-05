@@ -235,6 +235,10 @@ async function onPanel(m, port) {
     case 'retry_host':
       host = null; connectHost();
       return;
+    case 'license_set':
+      if (!host) { port.postMessage({ op: 'license_result', ok: false, error: 'no_host' }); return; }
+      hostPost({ type: 'license_set', key: String(m.key || '').slice(0, 4000) });
+      return;
     case 'skills': { // settings: list / save / delete / import skills; answered to this panel only
       const r = await hostRequest('skills', { op: m.op, name: m.name, description: m.description, body: m.body });
       port.postMessage({ op: 'skills', id: m.id, ...r });
@@ -271,7 +275,8 @@ let nextTmuxReq = 1;
 let host = null;
 let hostStatus = 'disconnected';
 let hostError = '';
-function hostInfo() { return { status: hostStatus, error: hostError }; }
+let hostLicense = null; // { plan: 'pro', name, exp } or { plan: 'free', error }, from the host
+function hostInfo() { return { status: hostStatus, error: hostError, license: hostLicense }; }
 function setHostStatus(s, err = '') { hostStatus = s; hostError = err; broadcast({ op: 'host', host: hostInfo() }); }
 
 function connectHost() {
@@ -316,7 +321,13 @@ async function onHost(m) {
   switch (m.type) {
     case 'ready':
       reconnectDelay = 2000;
+      hostLicense = m.license || null;
       setHostStatus('ready');
+      break;
+    case 'license': // answer to license_set
+      hostLicense = m.license || null;
+      broadcast({ op: 'host', host: hostInfo() });
+      broadcast({ op: 'license_result', ok: m.ok, error: m.error });
       break;
     case 'session': {
       const conv = runConv();
@@ -610,6 +621,7 @@ function withScheme(u) {
 // Reading a session needs the user's OK once per session per chat; every message sent needs its own OK,
 // showing the exact text. Auto mode doesn't skip these, and they're off during tasks from the server.
 function tmuxError(r) {
+  if (r.code === 'license') return r.error;
   return r.code === 'no_server' ? 'No server is connected. The user can set one up with ./remote-setup.sh.' : `Server error: ${r.error}`;
 }
 async function serverTool(name, a) {

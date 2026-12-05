@@ -590,6 +590,51 @@
   "languageAuto": {
     "message": "Automatica (lingua di Chrome)"
   },
+  "licenseHead": {
+    "message": "Licenza"
+  },
+  "licenseFree": {
+    "message": "Piano gratuito: chat nel pannello laterale e file, senza limiti. Le attività dal tuo server e le sessioni del server richiedono Errand Pro."
+  },
+  "licensePro": {
+    "message": "Errand Pro · $1 · valida fino al $2"
+  },
+  "licenseProNoExp": {
+    "message": "Errand Pro · $1"
+  },
+  "licenseExpired": {
+    "message": "La tua licenza Errand Pro è scaduta il $1. Le funzioni server sono disattivate finché non la rinnovi."
+  },
+  "licensePlaceholder": {
+    "message": "Incolla la chiave di licenza"
+  },
+  "licenseActivate": {
+    "message": "Attiva"
+  },
+  "licenseRemove": {
+    "message": "Rimuovi licenza"
+  },
+  "licenseBuy": {
+    "message": "Ottieni Errand Pro"
+  },
+  "licenseOk": {
+    "message": "Errand Pro è attivo."
+  },
+  "licenseInvalid": {
+    "message": "Questa chiave non è valida. Controlla di averla incollata per intero."
+  },
+  "licenseExpiredKey": {
+    "message": "Questa chiave è scaduta."
+  },
+  "licenseNoHost": {
+    "message": "Il bridge non è connesso, quindi la chiave non può essere verificata."
+  },
+  "srvNeedsPro": {
+    "message": "Le sessioni del server fanno parte di Errand Pro. Inserisci la chiave di licenza nelle Impostazioni o ottienine una su aientegre.com/errand."
+  },
+  "rel_1_8_0": {
+    "message": "Errand Pro: le attività dal tuo server e le sessioni del server ora richiedono una chiave di licenza (Impostazioni → Licenza). La chat nel pannello laterale e i file restano gratuiti e senza limiti"
+  },
   "rel_1_7_1": {
     "message": "Errand ora è un prodotto commerciale di aientegre. Feedback e assistenza: aientegre.com/errand"
   },

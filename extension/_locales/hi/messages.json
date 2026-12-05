@@ -590,6 +590,51 @@
   "languageAuto": {
     "message": "अपने-आप (Chrome की भाषा)"
   },
+  "licenseHead": {
+    "message": "लाइसेंस"
+  },
+  "licenseFree": {
+    "message": "फ़्री प्लान: साइड पैनल में चैट और फ़ाइलें, बिना किसी सीमा के। आपके सर्वर से आने वाले काम और सर्वर सेशन के लिए Errand Pro चाहिए।"
+  },
+  "licensePro": {
+    "message": "Errand Pro · $1 · $2 तक मान्य"
+  },
+  "licenseProNoExp": {
+    "message": "Errand Pro · $1"
+  },
+  "licenseExpired": {
+    "message": "आपका Errand Pro लाइसेंस $1 को ख़त्म हो गया। रिन्यू करने तक सर्वर फ़ीचर बंद रहेंगे।"
+  },
+  "licensePlaceholder": {
+    "message": "अपनी लाइसेंस कुंजी पेस्ट करें"
+  },
+  "licenseActivate": {
+    "message": "चालू करें"
+  },
+  "licenseRemove": {
+    "message": "लाइसेंस हटाएँ"
+  },
+  "licenseBuy": {
+    "message": "Errand Pro लें"
+  },
+  "licenseOk": {
+    "message": "Errand Pro चालू है।"
+  },
+  "licenseInvalid": {
+    "message": "यह कुंजी मान्य नहीं है। देखें कि पूरी कुंजी पेस्ट हुई है।"
+  },
+  "licenseExpiredKey": {
+    "message": "इस कुंजी की अवधि ख़त्म हो गई है।"
+  },
+  "licenseNoHost": {
+    "message": "ब्रिज कनेक्ट नहीं है, इसलिए कुंजी की जाँच नहीं हो सकती।"
+  },
+  "srvNeedsPro": {
+    "message": "सर्वर सेशन Errand Pro का हिस्सा हैं। सेटिंग्स में अपनी लाइसेंस कुंजी डालें या aientegre.com/errand से लें।"
+  },
+  "rel_1_8_0": {
+    "message": "Errand Pro: आपके सर्वर से आने वाले काम और सर्वर सेशन के लिए अब लाइसेंस कुंजी चाहिए (सेटिंग्स → लाइसेंस)। साइड पैनल चैट और फ़ाइलें मुफ़्त और बिना सीमा के रहेंगी"
+  },
   "rel_1_7_1": {
     "message": "Errand अब aientegre का एक कमर्शियल प्रोडक्ट है। फ़ीडबैक और सपोर्ट: aientegre.com/errand"
   },
