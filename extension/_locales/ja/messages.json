@@ -590,6 +590,9 @@
   "languageAuto": {
     "message": "自動（Chrome の言語）"
   },
+  "rel_1_7_1": {
+    "message": "Errand は aientegre の商用製品になりました。フィードバックとサポート: aientegre.com/errand"
+  },
   "rel_1_7_0": {
     "message": "モデルと思考の深さをメッセージ欄で直接選べるように：Fable、Opus、Sonnet、Haiku と、Claude がどれだけ深く考えるか（低〜最大）\n12 言語に対応：English、Türkçe、Deutsch、Français、한국어、日本語、Español（Latinoamérica と España）、Italiano、हिन्दी、Português (Brasil)、Bahasa Indonesia。設定で選ぶか、Chrome の言語に合わせます"
   }

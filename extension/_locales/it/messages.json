@@ -590,6 +590,9 @@
   "languageAuto": {
     "message": "Automatica (lingua di Chrome)"
   },
+  "rel_1_7_1": {
+    "message": "Errand ora è un prodotto commerciale di aientegre. Feedback e assistenza: aientegre.com/errand"
+  },
   "rel_1_7_0": {
     "message": "Modello e impegno si scelgono direttamente nella casella del messaggio: Fable, Opus, Sonnet o Haiku, e quanto ragiona Claude (da Basso a Massimo)\nDodici lingue: English, Türkçe, Deutsch, Français, 한국어, 日本語, Español (Latinoamérica e España), Italiano, हिन्दी, Português (Brasil), Bahasa Indonesia. Sceglila nelle Impostazioni o segui la lingua di Chrome"
   }

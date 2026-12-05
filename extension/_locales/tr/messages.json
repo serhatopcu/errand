@@ -590,6 +590,9 @@
   "languageAuto": {
     "message": "Otomatik (Chrome’un dili)"
   },
+  "rel_1_7_1": {
+    "message": "Errand artık aientegre'nin ticari bir ürünü. Geri bildirim ve destek: aientegre.com/errand"
+  },
   "rel_1_7_0": {
     "message": "Model ve düşünme düzeyi doğrudan mesaj kutusundan seçiliyor: Fable, Opus, Sonnet ya da Haiku ve Claude'un ne kadar düşüneceği (Düşük'ten En yüksek'e)\nOn iki dil: English, Türkçe, Deutsch, Français, 한국어, 日本語, Español (Latinoamérica ve España), Italiano, हिन्दी, Português (Brasil), Bahasa Indonesia. Ayarlardan seçin ya da Chrome'un dilini izlesin"
   }

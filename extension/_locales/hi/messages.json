@@ -590,6 +590,9 @@
   "languageAuto": {
     "message": "अपने-आप (Chrome की भाषा)"
   },
+  "rel_1_7_1": {
+    "message": "Errand अब aientegre का एक कमर्शियल प्रोडक्ट है। फ़ीडबैक और सपोर्ट: aientegre.com/errand"
+  },
   "rel_1_7_0": {
     "message": "मॉडल और मेहनत सीधे मैसेज बॉक्स में चुनें: Fable, Opus, Sonnet या Haiku, और Claude कितना सोचे (कम से अधिकतम तक)\nबारह भाषाएं: English, Türkçe, Deutsch, Français, 한국어, 日本語, Español (Latinoamérica और España), Italiano, हिन्दी, Português (Brasil), Bahasa Indonesia। सेटिंग में कोई एक चुनें, या Chrome की भाषा अपनाएं"
   }

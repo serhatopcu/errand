@@ -590,6 +590,9 @@
   "languageAuto": {
     "message": "자동 (Chrome 언어)"
   },
+  "rel_1_7_1": {
+    "message": "Errand는 이제 aientegre의 상용 제품이에요. 피드백 및 지원: aientegre.com/errand"
+  },
   "rel_1_7_0": {
     "message": "모델과 노력 수준을 메시지 입력란에서 바로 선택해요: Fable, Opus, Sonnet 또는 Haiku, 그리고 Claude가 얼마나 깊이 생각할지(낮음~최대)\n12개 언어: English, Türkçe, Deutsch, Français, 한국어, 日本語, Español (Latinoamérica 및 España), Italiano, हिन्दी, Português (Brasil), Bahasa Indonesia. 설정에서 선택하거나 Chrome 언어를 따르세요"
   }

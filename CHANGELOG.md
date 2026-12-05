@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.7.1 · 2026-12-06
+- Errand is now a commercial product from aientegre (proprietary license; 1.7.0 and earlier were AGPL-3.0). The About screen no longer links to GitHub; feedback and support go to aientegre.com/errand.
+
 ## 1.7.0 · 2026-12-04
 - Model and effort are picked in the message box, like in Claude's apps: Fable, Opus, Sonnet or Haiku (always the latest of each), and effort Low, Medium (recommended), High, Extra or Max. Changing either keeps the conversation (the session is resumed).
 - The picker shows the version each model runs (e.g. "Sonnet 5.5") once it has been used: Claude Code reports it, so it is always the one your Claude Code actually has.
@@ -73,7 +76,7 @@ Reliability:
 - English and Turkish UI.
 
 ## Planned
-No dates promised; the order may change. [Tell us](https://github.com/serhatopcu/errand/issues) what you need most.
+No dates promised; the order may change. [Tell us](https://aientegre.com/en/errand) what you need most.
 - Chrome Web Store release
 - More accurate clicks when a page has many identical buttons
 - Elements inside embedded frames (iframes)
