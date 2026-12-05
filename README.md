@@ -214,6 +214,6 @@ Found a bug or have an idea? [Open an issue](https://github.com/serhatopcu/erran
 
 ## License
 
-Proprietary; use requires a license from aientegre. See [LICENSE](LICENSE). Versions up to 1.7.0 were published under AGPL-3.0.
+Proprietary. Free to use (side panel agent, files); server features need an Errand Pro license key. See [LICENSE](LICENSE). Versions up to 1.7.0 were published under AGPL-3.0.
 
 Built by [aientegre](https://aientegre.com).

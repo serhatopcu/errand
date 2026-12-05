@@ -183,6 +183,6 @@ Hata buldun ya da bir fikrin mi var? [Issue aç](https://github.com/serhatopcu/e
 
 ## Lisans
 
-Ticari yazılım; kullanım için aientegre'den lisans gerekir. Bkz. [LICENSE](LICENSE). 1.7.0 ve önceki sürümler AGPL-3.0 ile yayımlanmıştı.
+Ticari yazılım. Yan panel ajanı ve dosyalar ücretsiz; sunucu özellikleri Errand Pro lisans anahtarı ister. Bkz. [LICENSE](LICENSE). 1.7.0 ve önceki sürümler AGPL-3.0 ile yayımlanmıştı.
 
 [aientegre](https://aientegre.com) tarafından geliştirildi.

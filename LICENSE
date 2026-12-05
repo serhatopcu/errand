@@ -1,9 +1,18 @@
 Errand
 Copyright (c) 2026 Serhat Topcu (aientegre). All rights reserved.
 
-This software is proprietary. You may use it only under a license purchased
-from aientegre, on the terms of that license. Without such a license you may
-not copy, modify, distribute, sublicense or sell it, in whole or in part.
+Errand is proprietary software. aientegre grants you a free, non-exclusive,
+non-transferable license to install and use Errand, including the side panel
+agent and the file features, without a license key.
+
+The server features (tasks sent from a server to your browser, and server
+sessions shown in or sent from the panel) may only be used with a valid
+Errand Pro license key purchased from aientegre, on the terms under which it
+was sold, and only until the key expires.
+
+You may not copy (other than to install and use it), modify, reverse engineer,
+remove or work around the license check of, distribute, sublicense, rent or
+sell Errand or any part of it, except as the law allows despite this clause.
 
 Versions 1.7.0 and earlier were published under the GNU Affero General Public
 License v3.0; copies obtained under that license remain under it. Later
