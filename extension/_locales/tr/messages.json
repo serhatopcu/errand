@@ -629,8 +629,14 @@
   "licenseNoHost": {
     "message": "Köprü bağlı değil, anahtar kontrol edilemiyor."
   },
+  "licenseWrongAccount": {
+    "message": "Bu anahtar başka bir Claude hesabı için. Errand Pro anahtarı, satın alındığı Claude hesabıyla çalışır: Claude Code'a o hesapla giriş yap ya da aientegre'ye yaz."
+  },
   "srvNeedsPro": {
     "message": "Sunucu oturumları Errand Pro özelliğidir. Lisans anahtarını Ayarlar'a gir ya da aientegre.com/errand adresinden edin."
+  },
+  "rel_1_8_1": {
+    "message": "Errand Pro anahtarları Claude hesabına (Claude Code'a giriş yaptığın e-posta) ya da firmanın Claude Team organizasyonuna bağlı; anahtar başkasına verilip kullanılamaz"
   },
   "rel_1_8_0": {
     "message": "Errand Pro: sunucudan görev ve sunucu oturumları artık lisans anahtarı istiyor (Ayarlar → Lisans). Yan panelde sohbet ve dosyalar ücretsiz ve sınırsız kalıyor"

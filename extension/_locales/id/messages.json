@@ -629,8 +629,14 @@
   "licenseNoHost": {
     "message": "Bridge tidak terhubung, jadi kunci tidak bisa diperiksa."
   },
+  "licenseWrongAccount": {
+    "message": "Kunci ini untuk akun Claude lain. Kunci Errand Pro berfungsi dengan akun Claude yang digunakan saat membelinya: masuk ke Claude Code dengan akun itu, atau hubungi aientegre."
+  },
   "srvNeedsPro": {
     "message": "Sesi server adalah bagian dari Errand Pro. Masukkan kunci lisensi di Pengaturan, atau dapatkan di aientegre.com/errand."
+  },
+  "rel_1_8_1": {
+    "message": "Kunci Errand Pro terikat ke akun Claude Anda (email yang Anda pakai untuk masuk ke Claude Code) atau ke organisasi Claude Team perusahaan Anda, jadi kunci tidak bisa dipindahtangankan"
   },
   "rel_1_8_0": {
     "message": "Errand Pro: tugas dari server Anda dan sesi server sekarang memerlukan kunci lisensi (Pengaturan → Lisensi). Chat di panel samping dan file tetap gratis dan tanpa batas"

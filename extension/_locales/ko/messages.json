@@ -629,8 +629,14 @@
   "licenseNoHost": {
     "message": "브리지가 연결되지 않아 키를 확인할 수 없어요."
   },
+  "licenseWrongAccount": {
+    "message": "이 키는 다른 Claude 계정용이에요. Errand Pro 키는 구매한 Claude 계정에서만 작동해요. 그 계정으로 Claude Code에 로그인하거나 aientegre에 문의하세요."
+  },
   "srvNeedsPro": {
     "message": "서버 세션은 Errand Pro 기능이에요. 설정에서 라이선스 키를 입력하거나 aientegre.com/errand에서 받으세요."
+  },
+  "rel_1_8_1": {
+    "message": "Errand Pro 키는 Claude 계정(Claude Code 로그인 이메일) 또는 회사의 Claude Team 조직에 연결돼 있어서 다른 사람에게 넘겨 쓸 수 없어요"
   },
   "rel_1_8_0": {
     "message": "Errand Pro: 서버에서 보내는 작업과 서버 세션에 이제 라이선스 키가 필요해요(설정 → 라이선스). 사이드 패널 채팅과 파일은 계속 무료이며 제한이 없어요"

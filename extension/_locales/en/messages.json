@@ -629,8 +629,14 @@
   "licenseNoHost": {
     "message": "The bridge isn't connected, so the key can't be checked."
   },
+  "licenseWrongAccount": {
+    "message": "This key is for a different Claude account. An Errand Pro key works with the Claude account it was bought for: log in to Claude Code with that account, or contact aientegre."
+  },
   "srvNeedsPro": {
     "message": "Server sessions are part of Errand Pro. Enter your license key in Settings, or get one at aientegre.com/errand."
+  },
+  "rel_1_8_1": {
+    "message": "Errand Pro keys are tied to your Claude account (the email you log in to Claude Code with), or to your company's Claude Team organization, so a key can't be passed on"
   },
   "rel_1_8_0": {
     "message": "Errand Pro: tasks from your server and server sessions now need a license key (Settings → License). Side panel chat and files stay free, with no limits"

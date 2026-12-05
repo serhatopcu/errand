@@ -629,8 +629,14 @@
   "licenseNoHost": {
     "message": "ブリッジに接続されていないため、キーを確認できません。"
   },
+  "licenseWrongAccount": {
+    "message": "このキーは別の Claude アカウント用です。Errand Pro キーは購入時の Claude アカウントで動作します。そのアカウントで Claude Code にログインするか、aientegre にお問い合わせください。"
+  },
   "srvNeedsPro": {
     "message": "サーバーセッションは Errand Pro の機能です。設定でライセンスキーを入力するか、aientegre.com/errand で入手してください。"
+  },
+  "rel_1_8_1": {
+    "message": "Errand Pro キーは Claude アカウント（Claude Code にログインするメールアドレス）または会社の Claude Team 組織に紐づくため、他の人に渡して使うことはできません"
   },
   "rel_1_8_0": {
     "message": "Errand Pro: サーバーからのタスクとサーバーセッションにライセンスキーが必要になりました（設定 → ライセンス）。サイドパネルのチャットとファイルは引き続き無料・無制限です"

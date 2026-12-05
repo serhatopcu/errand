@@ -629,8 +629,14 @@
   "licenseNoHost": {
     "message": "Le pont n'est pas connecté : la clé ne peut pas être vérifiée."
   },
+  "licenseWrongAccount": {
+    "message": "Cette clé correspond à un autre compte Claude. Une clé Errand Pro fonctionne avec le compte Claude pour lequel elle a été achetée : connectez-vous à Claude Code avec ce compte ou contactez aientegre."
+  },
   "srvNeedsPro": {
     "message": "Les sessions serveur font partie d'Errand Pro. Saisissez votre clé de licence dans les Réglages ou obtenez-en une sur aientegre.com/errand."
+  },
+  "rel_1_8_1": {
+    "message": "Les clés Errand Pro sont liées à votre compte Claude (l'adresse e-mail utilisée pour Claude Code) ou à l'organisation Claude Team de votre entreprise : une clé ne peut pas être transmise"
   },
   "rel_1_8_0": {
     "message": "Errand Pro : les tâches envoyées depuis votre serveur et les sessions serveur nécessitent désormais une clé de licence (Réglages → Licence). Le chat dans le panneau latéral et les fichiers restent gratuits et sans limite"

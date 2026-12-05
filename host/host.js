@@ -12,7 +12,7 @@ const net = require('net');
 const os = require('os');
 const path = require('path');
 
-const VERSION = '1.8.0';
+const VERSION = '1.8.1';
 const DATA_DIR = path.join(os.homedir(), '.errand');
 const WORK_DIR = path.join(DATA_DIR, 'work');
 const LOG_FILE = path.join(DATA_DIR, 'host.log');
@@ -22,7 +22,8 @@ const REMOTE_FILE = path.join(DATA_DIR, 'remote.json'); // { port, token, ssh },
 const LICENSE_FILE = path.join(DATA_DIR, 'license.key'); // Errand Pro key, entered in the panel's settings
 const license = require('./license');
 // Read on every use (not cached): the host runs for days and a key can expire or be added meanwhile.
-const pro = () => license.load(LICENSE_FILE);
+const authEnv = () => ({ ...process.env, PATH: CONFIG.path });
+const pro = () => license.load(LICENSE_FILE, CONFIG.claude, authEnv());
 const PRO_ERROR = 'Server features need an Errand Pro license. The user can enter a key in the Errand panel: Settings > License.';
 
 fs.mkdirSync(WORK_DIR, { recursive: true });
@@ -146,9 +147,9 @@ function startRemoteServer() {
   remoteServer.listen(cfg.port, '127.0.0.1', () => log('remote listening', cfg.port));
 }
 
-function onRemote(socket, msg) {
+async function onRemote(socket, msg) {
   const reply = (o) => { try { socket.write(JSON.stringify({ id: msg.id, ...o }) + '\n'); } catch {} };
-  if (!pro().ok) return reply({ isError: true, text: PRO_ERROR });
+  if (!(await pro()).ok) return reply({ isError: true, text: PRO_ERROR });
   if (msg.type === 'status') return reply({ text: busy ? 'The browser agent is busy.' : 'The browser agent is ready.' });
   if (msg.type !== 'task') return reply({ isError: true, text: `Unknown request: ${msg.type}` });
   if (busy || remoteTasks.size) return reply({ isError: true, text: 'The browser agent is busy with another task. Try again shortly.' });
@@ -194,7 +195,7 @@ function ssh(cmd, input) {
 
 async function onTmux(msg) {
   const reply = (o) => send({ type: 'tmux_result', reqId: msg.reqId, ...o });
-  if (!pro().ok) return reply({ ok: false, code: 'license', error: PRO_ERROR });
+  if (!(await pro()).ok) return reply({ ok: false, code: 'license', error: PRO_ERROR });
   try {
     if (msg.op === 'list') {
       const out = await ssh("command -v tmux >/dev/null || { echo 'tmux is not installed on the server' >&2; exit 3; }; "
@@ -489,7 +490,8 @@ function onClaudeEvent(ev) {
 function onExtension(msg) {
   switch (msg.type) {
     case 'hello':
-      send({ type: 'ready', version: VERSION, busy, sessionId, license: licenseStatus() });
+      send({ type: 'ready', version: VERSION, busy, sessionId });
+      licenseStatus().then((l) => send({ type: 'license_status', license: l }));
       break;
     case 'license_set':
       setLicense(msg.key);
@@ -559,23 +561,23 @@ function onExtension(msg) {
   }
 }
 
-function licenseStatus() {
-  const l = pro();
-  return l.ok ? { plan: l.plan, name: l.name, exp: l.exp } : { plan: 'free', error: l.error, exp: l.exp || null };
+async function licenseStatus() {
+  const l = await pro();
+  return l.ok ? { plan: l.plan, name: l.name, exp: l.exp, bind: l.bind } : { plan: 'free', error: l.error, exp: l.exp || null };
 }
 // An empty key removes the license. A key is saved only if it verifies.
-function setLicense(key) {
+async function setLicense(key) {
   key = String(key || '').trim();
   if (!key) {
     try { fs.rmSync(LICENSE_FILE, { force: true }); } catch {}
     log('license removed');
-    return send({ type: 'license', ok: true, license: licenseStatus() });
+    return send({ type: 'license', ok: true, license: await licenseStatus() });
   }
-  const l = license.verify(key);
-  if (!l.ok) return send({ type: 'license', ok: false, error: l.error, license: licenseStatus() });
+  const l = license.verify(key, await license.account(CONFIG.claude, authEnv()));
+  if (!l.ok) return send({ type: 'license', ok: false, error: l.error, license: await licenseStatus() });
   fs.writeFileSync(LICENSE_FILE, key + '\n', { mode: 0o600 });
   log('license set', l.id);
-  send({ type: 'license', ok: true, license: licenseStatus() });
+  send({ type: 'license', ok: true, license: await licenseStatus() });
 }
 
 // Deleting a chat in the panel also deletes Claude Code's own record of it (page text, screenshots).

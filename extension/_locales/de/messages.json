@@ -629,8 +629,14 @@
   "licenseNoHost": {
     "message": "Die Brücke ist nicht verbunden, der Schlüssel kann nicht geprüft werden."
   },
+  "licenseWrongAccount": {
+    "message": "Dieser Schlüssel gehört zu einem anderen Claude-Konto. Ein Errand-Pro-Schlüssel funktioniert mit dem Claude-Konto, für das er gekauft wurde: Melde dich in Claude Code mit diesem Konto an oder kontaktiere aientegre."
+  },
   "srvNeedsPro": {
     "message": "Server-Sitzungen gehören zu Errand Pro. Gib deinen Lizenzschlüssel in den Einstellungen ein oder hol dir einen auf aientegre.com/errand."
+  },
+  "rel_1_8_1": {
+    "message": "Errand-Pro-Schlüssel sind an dein Claude-Konto gebunden (die E-Mail, mit der du dich in Claude Code anmeldest) oder an die Claude-Team-Organisation deiner Firma; ein Schlüssel lässt sich nicht weitergeben"
   },
   "rel_1_8_0": {
     "message": "Errand Pro: Aufgaben von deinem Server und Server-Sitzungen brauchen jetzt einen Lizenzschlüssel (Einstellungen → Lizenz). Chat in der Seitenleiste und Dateien bleiben kostenlos und ohne Limits"

@@ -629,8 +629,14 @@
   "licenseNoHost": {
     "message": "Il bridge non è connesso, quindi la chiave non può essere verificata."
   },
+  "licenseWrongAccount": {
+    "message": "Questa chiave è per un altro account Claude. Una chiave Errand Pro funziona con l'account Claude per cui è stata acquistata: accedi a Claude Code con quell'account o contatta aientegre."
+  },
   "srvNeedsPro": {
     "message": "Le sessioni del server fanno parte di Errand Pro. Inserisci la chiave di licenza nelle Impostazioni o ottienine una su aientegre.com/errand."
+  },
+  "rel_1_8_1": {
+    "message": "Le chiavi Errand Pro sono legate al tuo account Claude (l'email con cui accedi a Claude Code) o all'organizzazione Claude Team della tua azienda, quindi non si possono cedere ad altri"
   },
   "rel_1_8_0": {
     "message": "Errand Pro: le attività dal tuo server e le sessioni del server ora richiedono una chiave di licenza (Impostazioni → Licenza). La chat nel pannello laterale e i file restano gratuiti e senza limiti"

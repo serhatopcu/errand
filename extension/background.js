@@ -321,8 +321,11 @@ async function onHost(m) {
   switch (m.type) {
     case 'ready':
       reconnectDelay = 2000;
-      hostLicense = m.license || null;
       setHostStatus('ready');
+      break;
+    case 'license_status': // sent after 'ready'; checking the Claude account takes a moment
+      hostLicense = m.license || null;
+      broadcast({ op: 'host', host: hostInfo() });
       break;
     case 'license': // answer to license_set
       hostLicense = m.license || null;

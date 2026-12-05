@@ -74,7 +74,7 @@ function onMessage(m) {
     case 'license_result': {
       const n = $('license-note');
       n.hidden = false;
-      n.textContent = m.ok ? t('licenseOk') : t({ expired: 'licenseExpiredKey', no_host: 'licenseNoHost' }[m.error] || 'licenseInvalid');
+      n.textContent = m.ok ? t('licenseOk') : t({ expired: 'licenseExpiredKey', no_host: 'licenseNoHost', account: 'licenseWrongAccount' }[m.error] || 'licenseInvalid');
       if (m.ok) $('license-input').value = '';
       break;
     }
@@ -216,9 +216,10 @@ function renderLicense() {
   const st = $('license-status');
   st.classList.toggle('pro', l?.plan === 'pro');
   if (l?.plan === 'pro') st.textContent = l.exp ? t('licensePro', l.name, new Date(l.exp + 'T12:00:00Z').toLocaleDateString(locale())) : t('licenseProNoExp', l.name);
+  else if (l?.error === 'account') st.textContent = t('licenseWrongAccount');
   else if (l?.error === 'expired') st.textContent = t('licenseExpired', l.exp ? new Date(l.exp + 'T12:00:00Z').toLocaleDateString(locale()) : '');
   else st.textContent = t('licenseFree');
-  $('license-remove').hidden = l?.plan !== 'pro' && l?.error !== 'expired';
+  $('license-remove').hidden = l?.plan !== 'pro' && !['expired', 'account'].includes(l?.error);
   $('license-buy').hidden = l?.plan === 'pro';
   $('license-buy').href = language() === 'tr' ? 'https://aientegre.com/errand#pro' : 'https://aientegre.com/en/errand#pro';
 }
@@ -540,7 +541,7 @@ function renderHistory() {
 $('btn-history').addEventListener('click', () => historyView($('history').hidden));
 
 // ---------------------------------------------------------------- about: who made it, what's new, what's next
-const RELEASES = [['1.8.0', '2026-12-06'], ['1.7.1', '2026-12-06'], ['1.7.0', '2026-12-04'], ['1.6.1', '2026-12-04'], ['1.6.0', '2026-12-03'], ['1.5.0', '2026-12-03'], ['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
+const RELEASES = [['1.8.1', '2026-12-06'], ['1.8.0', '2026-12-06'], ['1.7.1', '2026-12-06'], ['1.7.0', '2026-12-04'], ['1.6.1', '2026-12-04'], ['1.6.0', '2026-12-03'], ['1.5.0', '2026-12-03'], ['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
 const LINKS = {
   aientegre: 'https://aientegre.com/?utm_source=errand&utm_medium=extension',
   updates: language() === 'tr' ? 'https://aientegre.com/errand#guncellemeler' : 'https://aientegre.com/en/errand#updates',

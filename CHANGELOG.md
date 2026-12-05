@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.1 · 2026-12-06
+- Errand Pro keys are bound to a Claude account: one person (the email Claude Code is logged in with) or a whole Claude Team organization. The bridge reads the account with `claude auth status` on the user's computer and compares hashes; the email is never sent anywhere. A key for another account says so in Settings → License.
+- Keys from 1.8.0 (not bound to an account) no longer work; none were given to customers.
+
 ## 1.8.0 · 2026-12-06
 - Errand Pro. The side panel agent and file tools stay free, with no limits. Tasks from your server (`browser_task`) and server sessions (the panel's server view and the agent's `server_*` tools) need a license key: Settings → License.
 - Keys are signed by aientegre and checked by the bridge on every use, offline; nothing is sent anywhere. An expired key turns the server features off until it's renewed.
