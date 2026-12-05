@@ -98,11 +98,17 @@
   "permDeny": {
     "message": "Reddet"
   },
+  "copy": {
+    "message": "Kopyala"
+  },
+  "copied": {
+    "message": "Kopyalandı"
+  },
   "hostNotInstalledTitle": {
     "message": "Köprü kurulu değil."
   },
   "hostNotInstalledBody": {
-    "message": "Proje klasöründe terminalden bunu bir kez çalıştır, sonra Tekrar dene'ye bas:"
+    "message": "Errand'ın bilgisayarında küçük bir köprüye ve kurulu, giriş yapılmış Claude Code'a ihtiyacı var. Bunu Terminal'e yapıştır (macOS ya da Linux), sonra Tekrar dene'ye bas:"
   },
   "hostErrorTitle": {
     "message": "Köprüye bağlanılamadı."
@@ -126,7 +132,7 @@
     "message": "Claude hâlâ önceki işi yapıyor."
   },
   "errNotInstalled": {
-    "message": "Köprü kurulu değil. Kurulum adımlarına bak."
+    "message": "Köprü kurulu değil. Panelin üstündeki adımları izle."
   },
   "infoStopped": {
     "message": "Durduruldu."
@@ -634,6 +640,9 @@
   },
   "srvNeedsPro": {
     "message": "Sunucu oturumları Errand Pro özelliğidir. Lisans anahtarını Ayarlar'a gir ya da aientegre.com/errand adresinden edin."
+  },
+  "rel_1_8_2": {
+    "message": "Köprüyü kurmak tek komut: panel komutu Kopyala düğmesiyle gösteriyor (curl -fsSL https://aientegre.com/errand/install | bash)"
   },
   "rel_1_8_1": {
     "message": "Errand Pro anahtarları Claude hesabına (Claude Code'a giriş yaptığın e-posta) ya da firmanın Claude Team organizasyonuna bağlı; anahtar başkasına verilip kullanılamaz"

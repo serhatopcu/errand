@@ -98,11 +98,17 @@
   "permDeny": {
     "message": "拒否"
   },
+  "copy": {
+    "message": "コピー"
+  },
+  "copied": {
+    "message": "コピーしました"
+  },
   "hostNotInstalledTitle": {
     "message": "ブリッジがインストールされていません。"
   },
   "hostNotInstalledBody": {
-    "message": "ターミナルでプロジェクトフォルダからこのコマンドを一度実行し、［再試行］を押してください："
+    "message": "Errand には、パソコン上の小さなブリッジと、インストール済みでログインした Claude Code が必要です。これをターミナル（macOS または Linux）に貼り付けてから［再試行］を押してください："
   },
   "hostErrorTitle": {
     "message": "ブリッジに接続できませんでした。"
@@ -126,7 +132,7 @@
     "message": "Claude はまだ前のタスクを実行中です。"
   },
   "errNotInstalled": {
-    "message": "ブリッジがインストールされていません。セットアップ手順をご確認ください。"
+    "message": "ブリッジがインストールされていません。パネル上部の手順に従ってください。"
   },
   "infoStopped": {
     "message": "停止しました。"
@@ -634,6 +640,9 @@
   },
   "srvNeedsPro": {
     "message": "サーバーセッションは Errand Pro の機能です。設定でライセンスキーを入力するか、aientegre.com/errand で入手してください。"
+  },
+  "rel_1_8_2": {
+    "message": "ブリッジはコマンド 1 つでインストールできます。パネルにコピーボタン付きで表示されます（curl -fsSL https://aientegre.com/errand/install | bash）"
   },
   "rel_1_8_1": {
     "message": "Errand Pro キーは Claude アカウント（Claude Code にログインするメールアドレス）または会社の Claude Team 組織に紐づくため、他の人に渡して使うことはできません"

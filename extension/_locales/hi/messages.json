@@ -98,11 +98,17 @@
   "permDeny": {
     "message": "अस्वीकार करें"
   },
+  "copy": {
+    "message": "कॉपी करें"
+  },
+  "copied": {
+    "message": "कॉपी हो गया"
+  },
   "hostNotInstalledTitle": {
     "message": "ब्रिज इंस्टॉल नहीं है।"
   },
   "hostNotInstalledBody": {
-    "message": "प्रोजेक्ट फ़ोल्डर से टर्मिनल में इसे एक बार चलाएं, फिर फिर से कोशिश करें दबाएं:"
+    "message": "Errand को आपके कंप्यूटर पर एक छोटे ब्रिज और इंस्टॉल किए हुए, लॉग इन Claude Code की ज़रूरत है। इसे टर्मिनल (macOS या Linux) में पेस्ट करें, फिर फिर से कोशिश करें दबाएँ:"
   },
   "hostErrorTitle": {
     "message": "ब्रिज से कनेक्ट नहीं हो सका।"
@@ -126,7 +132,7 @@
     "message": "Claude अभी पिछले काम पर लगा है।"
   },
   "errNotInstalled": {
-    "message": "ब्रिज इंस्टॉल नहीं है। सेटअप के चरण देखें।"
+    "message": "ब्रिज इंस्टॉल नहीं है। पैनल के ऊपर दिए गए चरण अपनाएँ।"
   },
   "infoStopped": {
     "message": "रोक दिया गया।"
@@ -634,6 +640,9 @@
   },
   "srvNeedsPro": {
     "message": "सर्वर सेशन Errand Pro का हिस्सा हैं। सेटिंग्स में अपनी लाइसेंस कुंजी डालें या aientegre.com/errand से लें।"
+  },
+  "rel_1_8_2": {
+    "message": "ब्रिज एक ही कमांड से इंस्टॉल होता है: पैनल इसे कॉपी बटन के साथ दिखाता है (curl -fsSL https://aientegre.com/errand/install | bash)"
   },
   "rel_1_8_1": {
     "message": "Errand Pro कुंजियाँ आपके Claude खाते (जिस ईमेल से आप Claude Code में लॉग इन करते हैं) या आपकी कंपनी के Claude Team संगठन से जुड़ी हैं, इसलिए कुंजी किसी और को नहीं दी जा सकती"

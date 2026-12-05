@@ -98,11 +98,17 @@
   "permDeny": {
     "message": "Tolak"
   },
+  "copy": {
+    "message": "Salin"
+  },
+  "copied": {
+    "message": "Tersalin"
+  },
   "hostNotInstalledTitle": {
     "message": "Jembatan belum terpasang."
   },
   "hostNotInstalledBody": {
-    "message": "Jalankan ini sekali dari folder proyek di terminal, lalu tekan Coba lagi:"
+    "message": "Errand memerlukan bridge kecil di komputer Anda, serta Claude Code yang sudah terpasang dan login. Tempel ini di Terminal (macOS atau Linux), lalu tekan Coba lagi:"
   },
   "hostErrorTitle": {
     "message": "Tidak dapat terhubung ke jembatan."
@@ -126,7 +132,7 @@
     "message": "Claude masih mengerjakan tugas sebelumnya."
   },
   "errNotInstalled": {
-    "message": "Jembatan belum terpasang. Lihat langkah penyiapan."
+    "message": "Bridge belum terpasang. Ikuti langkah di bagian atas panel."
   },
   "infoStopped": {
     "message": "Dihentikan."
@@ -634,6 +640,9 @@
   },
   "srvNeedsPro": {
     "message": "Sesi server adalah bagian dari Errand Pro. Masukkan kunci lisensi di Pengaturan, atau dapatkan di aientegre.com/errand."
+  },
+  "rel_1_8_2": {
+    "message": "Bridge dipasang dengan satu perintah: panel menampilkannya dengan tombol Salin (curl -fsSL https://aientegre.com/errand/install | bash)"
   },
   "rel_1_8_1": {
     "message": "Kunci Errand Pro terikat ke akun Claude Anda (email yang Anda pakai untuk masuk ke Claude Code) atau ke organisasi Claude Team perusahaan Anda, jadi kunci tidak bisa dipindahtangankan"

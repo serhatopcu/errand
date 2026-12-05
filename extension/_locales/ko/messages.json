@@ -98,11 +98,17 @@
   "permDeny": {
     "message": "거부"
   },
+  "copy": {
+    "message": "복사"
+  },
+  "copied": {
+    "message": "복사됨"
+  },
   "hostNotInstalledTitle": {
     "message": "브리지가 설치되지 않았어요."
   },
   "hostNotInstalledBody": {
-    "message": "터미널에서 프로젝트 폴더로 이동해 이 명령을 한 번 실행한 다음 다시 시도를 누르세요:"
+    "message": "Errand를 쓰려면 컴퓨터에 작은 브리지와, 설치 후 로그인한 Claude Code가 필요해요. 이 명령을 터미널(macOS 또는 Linux)에 붙여넣은 다음 다시 시도를 누르세요:"
   },
   "hostErrorTitle": {
     "message": "브리지에 연결할 수 없어요."
@@ -126,7 +132,7 @@
     "message": "Claude가 아직 이전 작업을 하고 있어요."
   },
   "errNotInstalled": {
-    "message": "브리지가 설치되지 않았어요. 설정 방법을 확인하세요."
+    "message": "브리지가 설치되지 않았어요. 패널 상단의 안내를 따라 주세요."
   },
   "infoStopped": {
     "message": "중지됨."
@@ -634,6 +640,9 @@
   },
   "srvNeedsPro": {
     "message": "서버 세션은 Errand Pro 기능이에요. 설정에서 라이선스 키를 입력하거나 aientegre.com/errand에서 받으세요."
+  },
+  "rel_1_8_2": {
+    "message": "브리지는 명령 하나로 설치돼요. 패널에 복사 버튼과 함께 표시돼요 (curl -fsSL https://aientegre.com/errand/install | bash)"
   },
   "rel_1_8_1": {
     "message": "Errand Pro 키는 Claude 계정(Claude Code 로그인 이메일) 또는 회사의 Claude Team 조직에 연결돼 있어서 다른 사람에게 넘겨 쓸 수 없어요"

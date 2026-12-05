@@ -98,11 +98,17 @@
   "permDeny": {
     "message": "Refuser"
   },
+  "copy": {
+    "message": "Copier"
+  },
+  "copied": {
+    "message": "Copié"
+  },
   "hostNotInstalledTitle": {
     "message": "Le pont n’est pas installé."
   },
   "hostNotInstalledBody": {
-    "message": "Exécutez ceci une fois dans un terminal depuis le dossier du projet, puis cliquez sur Réessayer :"
+    "message": "Errand a besoin d'un petit pont sur votre ordinateur, ainsi que de Claude Code installé et connecté. Collez ceci dans le Terminal (macOS ou Linux), puis cliquez sur Réessayer :"
   },
   "hostErrorTitle": {
     "message": "Impossible de se connecter au pont."
@@ -126,7 +132,7 @@
     "message": "Claude travaille encore sur la tâche précédente."
   },
   "errNotInstalled": {
-    "message": "Le pont n’est pas installé. Consultez les étapes d’installation."
+    "message": "Le pont n'est pas installé. Suivez les étapes en haut du panneau."
   },
   "infoStopped": {
     "message": "Arrêté."
@@ -634,6 +640,9 @@
   },
   "srvNeedsPro": {
     "message": "Les sessions serveur font partie d'Errand Pro. Saisissez votre clé de licence dans les Réglages ou obtenez-en une sur aientegre.com/errand."
+  },
+  "rel_1_8_2": {
+    "message": "Le pont s'installe en une commande : le panneau l'affiche avec un bouton Copier (curl -fsSL https://aientegre.com/errand/install | bash)"
   },
   "rel_1_8_1": {
     "message": "Les clés Errand Pro sont liées à votre compte Claude (l'adresse e-mail utilisée pour Claude Code) ou à l'organisation Claude Team de votre entreprise : une clé ne peut pas être transmise"

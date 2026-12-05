@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.2 · 2026-12-06
+- One-line bridge install: `curl -fsSL https://aientegre.com/errand/install | bash`. The panel shows it with a Copy button when the bridge is missing. It installs to `~/.errand/app` and updates in place when re-run; a failed download changes nothing.
+- The public bridge download contains only the free-tier parts; the server-side setup goes to Errand Pro customers.
+
 ## 1.8.1 · 2026-12-06
 - Errand Pro keys are bound to a Claude account: one person (the email Claude Code is logged in with) or a whole Claude Team organization. The bridge reads the account with `claude auth status` on the user's computer and compares hashes; the email is never sent anywhere. A key for another account says so in Settings → License.
 - Keys from 1.8.0 (not bound to an account) no longer work; none were given to customers.

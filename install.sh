@@ -19,6 +19,7 @@ USE_API_KEY=false
 NODE="$(command -v node || true)"
 CLAUDE="$(command -v claude || true)"
 [ -n "$NODE" ] || { echo "ERROR: node not found (Node 18+ required)."; exit 1; }
+[ "$("$NODE" -p 'process.versions.node.split(".")[0]')" -ge 18 ] || { echo "ERROR: Node 18 or newer is required (found $("$NODE" --version))."; exit 1; }
 [ -n "$CLAUDE" ] || { echo "ERROR: claude not found. Install Claude Code and log in by running 'claude' once."; exit 1; }
 
 # Chrome starts the host with a minimal PATH, so pin the resolved paths.
@@ -76,5 +77,9 @@ echo "  node:   $NODE"
 echo "  claude: $CLAUDE ($("$CLAUDE" --version 2>/dev/null || echo '?'))"
 echo "  auth:   $([ "$USE_API_KEY" = true ] && echo 'ANTHROPIC_API_KEY from environment' || echo 'Claude Code login')"
 echo
-echo "Next: chrome://extensions → Developer mode → Load unpacked → $DIR/extension"
-echo "The extension ID must be one of: $EXT_IDS"
+if [ -d "$DIR/extension" ]; then
+  echo "Next: chrome://extensions → Developer mode → Load unpacked → $DIR/extension"
+  echo "The extension ID must be one of: $EXT_IDS"
+else
+  echo "Next: open the Errand panel in Chrome and press Retry (or reopen the panel)."
+fi

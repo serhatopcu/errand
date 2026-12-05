@@ -39,20 +39,12 @@ claude --version    # Claude Code installed
 The user must have logged in to Claude Code once (`claude` in a terminal). Don't try to log in for them.
 
 ```bash
-git clone https://github.com/serhatopcu/errand.git ~/errand
-cd ~/errand
-./install.sh        # writes the native messaging host for Chrome, Chromium, Brave, Edge, Arc; safe to re-run
+curl -fsSL https://aientegre.com/errand/install | bash   # bridge to ~/.errand/app, registered for Chrome, Chromium, Brave, Edge, Arc; safe to re-run
 ```
 
 Do **not** pass `--use-api-key` unless the user explicitly wants API billing; the default deliberately ignores `ANTHROPIC_API_KEY` so the subscription is used.
 
-Then the extension. You can't click inside `chrome://extensions` for the user (Chrome blocks automation there), so give them these exact steps:
-
-1. Open `chrome://extensions`, turn on **Developer mode** (top right).
-2. Click **Load unpacked** and choose the `extension` folder inside the cloned repo (e.g. `~/errand/extension`).
-3. Click the Errand icon in the toolbar, or press **⌘⇧E** (Ctrl+Shift+E on Linux).
-
-When it's available on the Chrome Web Store, installing from there works too; `install.sh` already accepts the store ID.
+Then the extension: the user installs **Errand** from the Chrome Web Store (you can't click there for them), then clicks the toolbar icon or presses **⌘⇧E** (Ctrl+Shift+E on Linux). To use `--use-api-key`, re-run `~/.errand/app/install.sh --use-api-key`.
 
 ### Verify
 

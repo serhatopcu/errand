@@ -104,15 +104,14 @@ Repoyu indirir, kurulumu çalıştırır ve kendisinin yapamadığı tek adımda
 
 ### Bilgisayarında
 
-```bash
-git clone https://github.com/serhatopcu/errand.git
-cd errand
-./install.sh
-```
-
-1. `chrome://extensions` adresini aç ve **Geliştirici modu**nu aç.
-2. **Paketlenmemiş öğe yükle**'ye bas ve `extension` klasörünü seç. Eklenti kimliği `hppflfijmbcajkpdjimalpcmnijhghhh` olmalı; köprü yalnızca bu kimlikle konuşur.
+1. **Errand**'ı Chrome Web Store'dan kur.
+2. Köprüyü kur (panel de bu komutu gösterir):
+   ```bash
+   curl -fsSL https://aientegre.com/errand/install | bash
+   ```
 3. Simgeye tıkla ya da **⌘⇧E** / **Ctrl+Shift+E** tuşlarına bas.
+
+Errand'ın kendisini geliştirmek için: bu repoda `./install.sh` çalıştır ve `extension/` klasörünü paketlenmemiş olarak yükle (kimlik `hppflfijmbcajkpdjimalpcmnijhghhh`).
 
 Şunları dene:
 

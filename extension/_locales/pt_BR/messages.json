@@ -98,11 +98,17 @@
   "permDeny": {
     "message": "Negar"
   },
+  "copy": {
+    "message": "Copiar"
+  },
+  "copied": {
+    "message": "Copiado"
+  },
   "hostNotInstalledTitle": {
     "message": "A ponte não está instalada."
   },
   "hostNotInstalledBody": {
-    "message": "Execute isto uma vez na pasta do projeto, em um terminal, e depois clique em Tentar de novo:"
+    "message": "O Errand precisa de uma pequena ponte no seu computador e do Claude Code instalado e com login feito. Cole isto no Terminal (macOS ou Linux) e depois clique em Tentar de novo:"
   },
   "hostErrorTitle": {
     "message": "Não foi possível conectar à ponte."
@@ -126,7 +132,7 @@
     "message": "O Claude ainda está trabalhando na tarefa anterior."
   },
   "errNotInstalled": {
-    "message": "A ponte não está instalada. Veja as etapas de configuração."
+    "message": "A ponte não está instalada. Siga os passos no topo do painel."
   },
   "infoStopped": {
     "message": "Parado."
@@ -634,6 +640,9 @@
   },
   "srvNeedsPro": {
     "message": "As sessões do servidor fazem parte do Errand Pro. Insira sua chave de licença em Configurações ou obtenha uma em aientegre.com/errand."
+  },
+  "rel_1_8_2": {
+    "message": "A ponte se instala com um único comando: o painel mostra ele com um botão Copiar (curl -fsSL https://aientegre.com/errand/install | bash)"
   },
   "rel_1_8_1": {
     "message": "As chaves do Errand Pro ficam vinculadas à sua conta do Claude (o e-mail com que você entra no Claude Code) ou à organização do Claude Team da sua empresa, então não dá para repassar uma chave"

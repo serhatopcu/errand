@@ -104,15 +104,14 @@ It clones the repo, runs the installer and walks you through the one step it can
 
 ### On your computer
 
-```bash
-git clone https://github.com/serhatopcu/errand.git
-cd errand
-./install.sh
-```
-
-1. Open `chrome://extensions` and turn on **Developer mode**.
-2. Click **Load unpacked** and pick the `extension` folder. The ID must be `hppflfijmbcajkpdjimalpcmnijhghhh`; the bridge only talks to this ID.
+1. Install **Errand** from the Chrome Web Store.
+2. Install the bridge (the panel shows this command too):
+   ```bash
+   curl -fsSL https://aientegre.com/errand/install | bash
+   ```
 3. Click the toolbar icon or press **⌘⇧E** / **Ctrl+Shift+E**.
+
+Developing Errand itself: run `./install.sh` in this repo and load `extension/` unpacked (ID `hppflfijmbcajkpdjimalpcmnijhghhh`).
 
 Try:
 

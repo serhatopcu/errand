@@ -70,6 +70,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 #site-list .none { color: var(--muted); font-size: 12px; }
 
 .banner { margin: 10px 12px 0; padding: 10px 12px; border-radius: 10px; background: var(--surface-2); font-size: 13px; }
+.banner .install-cmd { display: flex; gap: 6px; align-items: flex-start; margin: 8px 0 0; }
+.banner .install-cmd code { flex: 1; min-width: 0; padding: 6px 8px; font-size: 12px; user-select: all; }
+.banner .install-cmd .copy { margin-top: 0; background: var(--surface); color: var(--text); border: 1px solid var(--border); flex: none; }
 .banner code { background: var(--code-bg); padding: 1px 4px; border-radius: 4px; word-break: break-all; }
 .banner button { margin-top: 8px; background: var(--accent); color: var(--accent-text); border: 0; border-radius: 8px; padding: 4px 10px; }
 

@@ -98,11 +98,17 @@
   "permDeny": {
     "message": "Ablehnen"
   },
+  "copy": {
+    "message": "Kopieren"
+  },
+  "copied": {
+    "message": "Kopiert"
+  },
   "hostNotInstalledTitle": {
     "message": "Die Bridge ist nicht installiert."
   },
   "hostNotInstalledBody": {
-    "message": "Führe das einmal im Projektordner in einem Terminal aus und klicke dann auf „Erneut versuchen“:"
+    "message": "Errand braucht eine kleine Bridge auf deinem Computer sowie ein installiertes, angemeldetes Claude Code. Füge das ins Terminal ein (macOS oder Linux) und klicke dann auf „Erneut versuchen“:"
   },
   "hostErrorTitle": {
     "message": "Keine Verbindung zur Bridge."
@@ -126,7 +132,7 @@
     "message": "Claude arbeitet noch an der vorherigen Aufgabe."
   },
   "errNotInstalled": {
-    "message": "Die Bridge ist nicht installiert. Sieh dir die Einrichtungsschritte an."
+    "message": "Die Bridge ist nicht installiert. Folge den Schritten oben im Panel."
   },
   "infoStopped": {
     "message": "Gestoppt."
@@ -634,6 +640,9 @@
   },
   "srvNeedsPro": {
     "message": "Server-Sitzungen gehören zu Errand Pro. Gib deinen Lizenzschlüssel in den Einstellungen ein oder hol dir einen auf aientegre.com/errand."
+  },
+  "rel_1_8_2": {
+    "message": "Die Bridge lässt sich mit einem Befehl installieren: Das Panel zeigt ihn mit einer Kopieren-Schaltfläche (curl -fsSL https://aientegre.com/errand/install | bash)"
   },
   "rel_1_8_1": {
     "message": "Errand-Pro-Schlüssel sind an dein Claude-Konto gebunden (die E-Mail, mit der du dich in Claude Code anmeldest) oder an die Claude-Team-Organisation deiner Firma; ein Schlüssel lässt sich nicht weitergeben"

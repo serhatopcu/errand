@@ -193,14 +193,21 @@ function showNotice(text) {
   noticeTimer = setTimeout(() => { n.hidden = true; }, 5000);
 }
 
+const INSTALL_CMD = 'curl -fsSL https://aientegre.com/errand/install | bash';
 function renderHost() {
   const b = $('host-banner');
   if (hostState.status === 'ready' || hostState.status === 'connecting') { b.hidden = true; return; }
   b.hidden = false;
   if (hostState.status === 'not_installed') {
-    b.innerHTML = '<strong></strong><br><span class="body"></span><br><code>./install.sh</code><br><button id="retry"></button>';
+    b.innerHTML = '<strong></strong><br><span class="body"></span><div class="install-cmd"><code></code><button class="copy"></button></div><button id="retry"></button>';
     b.querySelector('strong').textContent = t('hostNotInstalledTitle');
     b.querySelector('.body').textContent = t('hostNotInstalledBody');
+    b.querySelector('code').textContent = INSTALL_CMD;
+    const copy = b.querySelector('.copy');
+    copy.textContent = t('copy');
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(INSTALL_CMD); copy.textContent = t('copied'); } catch {}
+    });
   } else {
     b.innerHTML = '<strong></strong><br><span class="err"></span><br><button id="retry"></button>';
     b.querySelector('strong').textContent = t('hostErrorTitle');
@@ -541,7 +548,7 @@ function renderHistory() {
 $('btn-history').addEventListener('click', () => historyView($('history').hidden));
 
 // ---------------------------------------------------------------- about: who made it, what's new, what's next
-const RELEASES = [['1.8.1', '2026-12-06'], ['1.8.0', '2026-12-06'], ['1.7.1', '2026-12-06'], ['1.7.0', '2026-12-04'], ['1.6.1', '2026-12-04'], ['1.6.0', '2026-12-03'], ['1.5.0', '2026-12-03'], ['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
+const RELEASES = [['1.8.2', '2026-12-06'], ['1.8.1', '2026-12-06'], ['1.8.0', '2026-12-06'], ['1.7.1', '2026-12-06'], ['1.7.0', '2026-12-04'], ['1.6.1', '2026-12-04'], ['1.6.0', '2026-12-03'], ['1.5.0', '2026-12-03'], ['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
 const LINKS = {
   aientegre: 'https://aientegre.com/?utm_source=errand&utm_medium=extension',
   updates: language() === 'tr' ? 'https://aientegre.com/errand#guncellemeler' : 'https://aientegre.com/en/errand#updates',
