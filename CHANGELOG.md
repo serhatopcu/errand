@@ -2,6 +2,7 @@
 
 ## 1.7.1 · 2026-12-06
 - Errand is now a commercial product from aientegre (proprietary license; 1.7.0 and earlier were AGPL-3.0). The About screen no longer links to GitHub; feedback and support go to aientegre.com/errand.
+- New store name: "Errand – AI agent for your browser and your server" (it no longer names a single AI tool).
 
 ## 1.7.0 · 2026-12-04
 - Model and effort are picked in the message box, like in Claude's apps: Fable, Opus, Sonnet or Haiku (always the latest of each), and effort Low, Medium (recommended), High, Extra or Max. Changing either keeps the conversation (the session is resumed).
