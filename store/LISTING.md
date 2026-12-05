@@ -8,7 +8,7 @@ Package: `./store/build.sh` → `store/errand-<version>.zip` (the manifest `key`
 **Summary** (from the manifest, ≤132 chars): Claude Code in your side panel, working in your real tabs. Claude Code on your server can hand it tasks too.
 **Category:** Developer Tools · **Language:** English. The extension also ships Türkçe, Deutsch, Français, 한국어, 日本語, Español (419 and ES), Italiano, हिन्दी, Português (Brasil) and Bahasa Indonesia via `_locales`; the store shows the localized name and summary automatically
 **Store icon:** `store/errand-store-icon-128x128.png` · **Screenshots:** `store/errand-screenshot-1..4-1280x800.png` · **Small promo tile:** `store/errand-promo-small-440x280.png` · **Marquee:** `store/errand-promo-marquee-1400x560.png` (designs: the "Errand — Chrome Web Store" canvas)
-**Homepage:** https://aientegre.com/en/errand · **Support:** https://github.com/serhatopcu/errand/issues
+**Homepage:** https://aientegre.com/en/errand · **Support:** https://aientegre.com/en/errand
 
 **Description (English):**
 
@@ -20,9 +20,9 @@ Errand lets Claude Code use your real Chrome: the tabs you are already logged in
 • Files on your computer: save results to a folder, fill forms from documents, upload files to web forms. Only the folders you allow, with your approval.
 • A separate chat for each tab, chat history, per-site permissions, English and Turkish.
 
-IMPORTANT: Errand needs a small local bridge and Claude Code installed and logged in on your computer. Setup (macOS, Linux): https://github.com/serhatopcu/errand. Errand runs the official claude command on your computer; it does not read or store any credentials. It sends nothing to us.
+IMPORTANT: Errand needs a small local bridge and Claude Code installed and logged in on your computer. Setup (macOS, Linux) is done with your license: https://aientegre.com/en/errand. Errand runs the official claude command on your computer; it does not read or store any credentials. It sends nothing to us.
 
-Open source (AGPL-3.0). Made by aientegre. Not affiliated with or endorsed by Anthropic; Claude is a trademark of Anthropic.
+Requires an Errand license. Made by aientegre. Not affiliated with or endorsed by Anthropic; Claude is a trademark of Anthropic.
 
 **Açıklama (Türkçe, Türkçe listeleme eklenirse):**
 
@@ -33,9 +33,9 @@ Errand, Claude Code'un gerçek Chrome'unuzu, yani zaten giriş yaptığınız se
 • Sunucu oturumlarınız panelde. Sunucuda tmux içinde çalışan Claude Code oturumlarını izleyin ve onlara yazın ya da bunu Claude'a yaptırın; her mesaj önce onayınıza sunulur.
 • Her sekmede ayrı sohbet, sohbet geçmişi, site başına izin, Türkçe ve İngilizce.
 
-ÖNEMLİ: Errand bilgisayarınızda küçük bir yerel köprü ve kurulu, giriş yapılmış Claude Code gerektirir. Kurulum: https://github.com/serhatopcu/errand. Bize hiçbir veri göndermez.
+ÖNEMLİ: Errand bilgisayarınızda küçük bir yerel köprü ve kurulu, giriş yapılmış Claude Code gerektirir. Kurulum lisansla birlikte yapılır: https://aientegre.com/errand. Bize hiçbir veri göndermez.
 
-Açık kaynak (AGPL-3.0). aientegre tarafından geliştirildi. Anthropic ile bağlantılı değildir.
+Errand lisansı gerektirir. aientegre tarafından geliştirildi. Anthropic ile bağlantılı değildir.
 
 ## Privacy practices tab
 

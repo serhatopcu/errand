@@ -354,7 +354,7 @@
     "message": "バージョン $1"
   },
   "aboutBody": {
-    "message": "Errand はオープンソースで、aientegre が制作しています。aientegre は企業の AI 活用を支援しています。サポート、営業、ソーシャルメディア、レポート作成などに向けたカスタム AI エージェントや、実践的な AI トレーニングを提供しています。"
+    "message": "Errand は aientegre が制作しています。aientegre は企業の AI 活用を支援しています。サポート、営業、ソーシャルメディア、レポート作成などに向けたカスタム AI エージェントや、実践的な AI トレーニングを提供しています。"
   },
   "aboutUpdates": {
     "message": "最新情報を受け取る"

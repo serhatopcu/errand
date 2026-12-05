@@ -354,7 +354,7 @@
     "message": "Sürüm $1"
   },
   "aboutBody": {
-    "message": "Errand açık kaynaktır ve aientegre tarafından geliştirildi. aientegre, işletmelerin yapay zekayı günlük işlerine katmasına yardım eder: müşteri hizmetleri, satış, sosyal medya, raporlama gibi işler için işletmeye özel yapay zeka ajanları ve birebir yapay zeka eğitimi."
+    "message": "Errand, aientegre tarafından geliştirildi. aientegre, işletmelerin yapay zekayı günlük işlerine katmasına yardım eder: müşteri hizmetleri, satış, sosyal medya, raporlama gibi işler için işletmeye özel yapay zeka ajanları ve birebir yapay zeka eğitimi."
   },
   "aboutUpdates": {
     "message": "Güncellemelerden haberdar ol"

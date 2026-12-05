@@ -518,15 +518,13 @@ const RELEASES = [['1.7.0', '2026-12-04'], ['1.6.1', '2026-12-04'], ['1.6.0', '2
 const LINKS = {
   aientegre: 'https://aientegre.com/?utm_source=errand&utm_medium=extension',
   updates: language() === 'tr' ? 'https://aientegre.com/errand#guncellemeler' : 'https://aientegre.com/en/errand#updates',
-  feedback: 'https://github.com/serhatopcu/errand/issues',
-  github: 'https://github.com/serhatopcu/errand',
+  feedback: language() === 'tr' ? 'https://aientegre.com/errand' : 'https://aientegre.com/en/errand',
 };
 function lines(key) { return t(key).split('\n').map((l) => l.trim()).filter(Boolean); }
 function fillAbout() {
   $('about-version').textContent = t('aboutVersion', chrome.runtime.getManifest().version);
   $('link-aientegre').href = LINKS.aientegre;
   $('link-feedback').href = LINKS.feedback;
-  $('link-github').href = LINKS.github;
   $('link-updates').hidden = !LINKS.updates;
   if (LINKS.updates) $('link-updates').href = LINKS.updates;
   const lang = locale();

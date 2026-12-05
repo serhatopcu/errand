@@ -183,6 +183,6 @@ Hata buldun ya da bir fikrin mi var? [Issue aç](https://github.com/serhatopcu/e
 
 ## Lisans
 
-[AGPL-3.0](LICENSE)
+Ticari yazılım; kullanım için aientegre'den lisans gerekir. Bkz. [LICENSE](LICENSE). 1.7.0 ve önceki sürümler AGPL-3.0 ile yayımlanmıştı.
 
 [aientegre](https://aientegre.com) tarafından geliştirildi.

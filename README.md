@@ -214,6 +214,6 @@ Found a bug or have an idea? [Open an issue](https://github.com/serhatopcu/erran
 
 ## License
 
-[AGPL-3.0](LICENSE). If you modify Errand and offer it to others over a network, you must share your changes under the same license.
+Proprietary; use requires a license from aientegre. See [LICENSE](LICENSE). Versions up to 1.7.0 were published under AGPL-3.0.
 
 Built by [aientegre](https://aientegre.com).
