@@ -6,7 +6,7 @@ Package: `./store/build.sh` → `store/errand-<version>.zip` (the manifest `key`
 
 **Name** (from the manifest): Errand – AI agent for your browser and your server (TR: Errand – tarayıcın ve sunucun için yapay zekâ ajanı). Toolbar short name: Errand.
 **Summary** (from the manifest, ≤132 chars): Claude Code in your side panel, working in your real tabs. Claude Code on your server can hand it tasks too.
-**Category:** Developer Tools · **Language:** English. The extension also ships Türkçe, Deutsch, Français, 한국어, 日本語, Español (419 and ES), Italiano, हिन्दी, Português (Brasil) and Bahasa Indonesia via `_locales`; the store shows the localized name and summary automatically
+**Category:** Developer Tools · **Language:** English. The extension also ships Türkçe, Deutsch, Français, 한국어, 日本語, Español (419 and ES), Italiano, हिन्दी, Português (Brasil) and Bahasa Indonesia via `_locales`; the store shows the localized name and summary automatically. The detailed description is pasted per language: see `LISTING-i18n.md`
 **Store icon:** `store/errand-store-icon-128x128.png` · **Screenshots:** `store/errand-screenshot-1..4-1280x800.png` · **Small promo tile:** `store/errand-promo-small-440x280.png` · **Marquee:** `store/errand-promo-marquee-1400x560.png` (designs: the "Errand — Chrome Web Store" canvas)
 **Homepage:** https://aientegre.com/en/errand · **Support:** https://aientegre.com/en/errand
 
@@ -18,7 +18,7 @@ Errand lets Claude Code use your real Chrome: the tabs you are already logged in
 • Tasks from your server (Errand Pro). Claude Code running on your own server can hand a task to your browser over an SSH tunnel and get back the answer, the steps and a screenshot. Useful when it needs a site only your browser can reach.
 • Your server sessions in the panel (Errand Pro). Watch the Claude Code sessions running in tmux on your server and message them, or ask Claude to do it; every message is shown to you for approval first.
 • Files on your computer: save results to a folder, fill forms from documents, upload files to web forms. Only the folders you allow, with your approval.
-• A separate chat for each tab, chat history, per-site permissions, English and Turkish.
+• A separate chat for each tab, chat history, per-site permissions, 12 languages.
 
 FREE AND PRO: The side panel agent and files are free, with no limits. Tasks from your server and server sessions need a paid Errand Pro license key (Settings → License).
 
@@ -26,20 +26,7 @@ IMPORTANT: Errand needs a small local bridge and Claude Code installed and logge
 
 Made by aientegre. Not affiliated with or endorsed by Anthropic; Claude is a trademark of Anthropic.
 
-**Açıklama (Türkçe, Türkçe listeleme eklenirse):**
-
-Errand, Claude Code'un gerçek Chrome'unuzu, yani zaten giriş yaptığınız sekmeleri kullanmasını sağlar.
-
-• Yan panelde ajan. Claude'a bir iş verin; sayfayı okur, tıklar, yazar ve sonucu söyler. Görünür imleç her adımı gösterir, sayfadaki Durdur düğmesi işi bitirir.
-• Sunucunuzdan görev (Errand Pro). Kendi sunucunuzda çalışan Claude Code, SSH tüneliyle tarayıcınıza görev verip cevabı, adımları ve ekran görüntüsünü geri alır.
-• Sunucu oturumlarınız panelde (Errand Pro). Sunucuda tmux içinde çalışan Claude Code oturumlarını izleyin ve onlara yazın ya da bunu Claude'a yaptırın; her mesaj önce onayınıza sunulur.
-• Her sekmede ayrı sohbet, sohbet geçmişi, site başına izin, Türkçe ve İngilizce.
-
-ÜCRETSİZ VE PRO: Yan paneldeki ajan ve dosya işleri ücretsiz ve sınırsızdır. Sunucudan görev ve sunucu oturumları ücretli Errand Pro lisans anahtarı gerektirir (Ayarlar → Lisans).
-
-ÖNEMLİ: Errand bilgisayarınızda küçük bir yerel köprü ve kurulu, giriş yapılmış Claude Code gerektirir. Kurulum: https://aientegre.com/errand. Bize hiçbir veri göndermez.
-
-aientegre tarafından geliştirildi. Anthropic ile bağlantılı değildir.
+**Other languages:** Türkçe and the 10 other store languages are in `LISTING-i18n.md`.
 
 ## Privacy practices tab
 
