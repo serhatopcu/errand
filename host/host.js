@@ -282,6 +282,10 @@ async function onCc(msg) {
       await new Promise((resolve, reject) => execFile('osascript', ['-e', script], { timeout: 15000 }, (e) => (e ? reject(e) : resolve())));
       return reply({ ok: true, command });
     }
+    if (msg.op === 'stop') {
+      log('cc stop', { where: msg.where || 'local', id: msg.id });
+      return reply(server ? await ccRemote('stop', { id: msg.id }) : await cc.stop({ id: msg.id, claude: CONFIG.claude, env: authEnv() }));
+    }
     reply({ ok: false, error: `unknown op ${msg.op}` });
   } catch (e) {
     reply({ ok: false, code: e.code, error: e.message });

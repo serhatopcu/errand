@@ -726,6 +726,24 @@
     "message": "The server's Claude Code sessions need Errand Pro. Enter a key in Settings > License."
   },
   "rel_1_9_0": {
-    "message": "Claude Code sessions: every session on this computer, and with Errand Pro on your server, in one list. Read any of them; reopen a closed one in Terminal, or on the server in a tmux session you can watch from the panel.\nLinks to your claude.ai chats and claude.ai/code."
+    "message": "Claude Code sessions: every session on this computer, and with Errand Pro on your server, in one list. Read any of them; reopen a closed one in Terminal, or on the server in a tmux session you can watch from the panel. End a session that's open.\nLinks to your claude.ai chats and claude.ai/code."
+  },
+  "ccStop": {
+    "message": "End session"
+  },
+  "ccStopConfirm": {
+    "message": "Yes, end it"
+  },
+  "ccStopAsk": {
+    "message": "The session will close, like closing its terminal. Its conversation stays saved and you can continue it later."
+  },
+  "ccStopAskBusy": {
+    "message": "This session is working right now: the task it is doing will stop halfway. Its conversation stays saved."
+  },
+  "ccStopped": {
+    "message": "The session has ended. You can continue it from where it stopped."
+  },
+  "ccStopFailed": {
+    "message": "The session didn't end. Close it from its own terminal."
   }
 }

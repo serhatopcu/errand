@@ -84,7 +84,7 @@ Remote tasks (section 2) don't need tmux: any Claude Code session on the server 
 
 ### 4. All your Claude Code sessions in one list
 
-The sessions button (next to the terminal button) lists every Claude Code session on your computer, newest first, with its project and whether it's open right now. Search, open one to read the conversation (older messages load as you go back), and reopen a closed one: **Continue in Terminal** opens Terminal in the session's folder with `claude --resume`. A session that's open right now is read-only here, since resuming it would start a second copy beside the one you have open.
+The sessions button (next to the terminal button) lists every Claude Code session on your computer, newest first, with its project and whether it's open right now. Search, open one to read the conversation (older messages load as you go back), and reopen a closed one: **Continue in Terminal** opens Terminal in the session's folder with `claude --resume`. A session that's open right now is read-only here, since resuming it would start a second copy beside the one you have open. **End session** closes it (click twice to confirm), as closing its terminal would; the conversation stays and you can continue it afterwards.
 
 With Errand Pro the **Server** tab lists the server's sessions too, including ones that have ended. **Continue on the server** reopens one in a new tmux session and switches to the server view, so you can watch and answer it from the panel.
 

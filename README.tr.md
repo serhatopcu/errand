@@ -84,7 +84,7 @@ Sunucudan tarayıcına görev vermek (2. bölüm) için tmux gerekmez: sunucudak
 
 ### 4. Bütün Claude Code oturumların tek listede
 
-Oturumlar düğmesi (terminal düğmesinin yanında) bilgisayarındaki bütün Claude Code oturumlarını en yeniden başlayarak, projesi ve şu an açık olup olmadığıyla listeler. Ara, birini açıp konuşmayı oku (geri gittikçe eski mesajlar yüklenir) ve kapanmış birini yeniden aç: **Terminal'de devam et**, Terminal'i oturumun klasöründe `claude --resume` ile açar. Şu an açık bir oturum burada sadece okunur; onu devam ettirmek açık olanın yanında ikinci bir kopya başlatırdı.
+Oturumlar düğmesi (terminal düğmesinin yanında) bilgisayarındaki bütün Claude Code oturumlarını en yeniden başlayarak, projesi ve şu an açık olup olmadığıyla listeler. Ara, birini açıp konuşmayı oku (geri gittikçe eski mesajlar yüklenir) ve kapanmış birini yeniden aç: **Terminal'de devam et**, Terminal'i oturumun klasöründe `claude --resume` ile açar. Şu an açık bir oturum burada sadece okunur; onu devam ettirmek açık olanın yanında ikinci bir kopya başlatırdı. **Oturumu sonlandır** onu kapatır (onaylamak için iki kez tıklanır), terminalini kapatmak gibi; konuşma kayıtlı kalır, sonra devam edebilirsin.
 
 Errand Pro ile **Sunucu** sekmesi, bitmiş olanlar dahil sunucudaki oturumları da listeler. **Sunucuda devam et** birini yeni bir tmux oturumunda açar ve sunucu ekranına geçer; oradan izleyip cevap verirsin.
 

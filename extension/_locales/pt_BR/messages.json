@@ -727,5 +727,23 @@
   },
   "rel_1_9_0": {
     "message": "Sessões do Claude Code: todas as sessões deste computador e, com o Errand Pro, as do seu servidor, em uma só lista. Leia qualquer uma; reabra uma sessão encerrada no Terminal ou no servidor, em uma sessão tmux que você acompanha pelo painel.\nLinks para seus chats do claude.ai e para o claude.ai/code."
+  },
+  "ccStop": {
+    "message": "Encerrar sessão"
+  },
+  "ccStopConfirm": {
+    "message": "Sim, encerrar"
+  },
+  "ccStopAsk": {
+    "message": "A sessão será fechada, como se você fechasse o terminal dela. A conversa fica salva e você pode continuá-la depois."
+  },
+  "ccStopAskBusy": {
+    "message": "Esta sessão está trabalhando agora: a tarefa em andamento vai parar no meio. A conversa fica salva."
+  },
+  "ccStopped": {
+    "message": "A sessão foi encerrada. Você pode continuar de onde ela parou."
+  },
+  "ccStopFailed": {
+    "message": "A sessão não foi encerrada. Feche-a no próprio terminal dela."
   }
 }

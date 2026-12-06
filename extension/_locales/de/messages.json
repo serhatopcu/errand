@@ -727,5 +727,23 @@
   },
   "rel_1_9_0": {
     "message": "Claude-Code-Sitzungen: alle Sitzungen auf diesem Computer und mit Errand Pro auch die auf deinem Server, in einer Liste. Lies jede davon; öffne eine beendete im Terminal wieder oder auf dem Server in einer tmux-Sitzung, die du in der Seitenleiste verfolgen kannst.\nLinks zu deinen claude.ai-Chats und claude.ai/code."
+  },
+  "ccStop": {
+    "message": "Sitzung beenden"
+  },
+  "ccStopConfirm": {
+    "message": "Ja, beenden"
+  },
+  "ccStopAsk": {
+    "message": "Die Sitzung wird geschlossen, als würdest du ihr Terminal schließen. Das Gespräch bleibt gespeichert und du kannst es später fortsetzen."
+  },
+  "ccStopAskBusy": {
+    "message": "Diese Sitzung arbeitet gerade: Die laufende Aufgabe bricht mittendrin ab. Das Gespräch bleibt gespeichert."
+  },
+  "ccStopped": {
+    "message": "Die Sitzung wurde beendet. Du kannst dort weitermachen, wo sie aufgehört hat."
+  },
+  "ccStopFailed": {
+    "message": "Die Sitzung wurde nicht beendet. Schließe sie in ihrem eigenen Terminal."
   }
 }

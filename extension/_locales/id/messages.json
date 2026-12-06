@@ -727,5 +727,23 @@
   },
   "rel_1_9_0": {
     "message": "Sesi Claude Code: semua sesi di komputer ini, dan dengan Errand Pro juga yang ada di server Anda, dalam satu daftar. Baca yang mana saja; buka kembali sesi yang sudah ditutup di Terminal, atau di server dalam sesi tmux yang bisa Anda pantau dari panel.\nTautan ke chat claude.ai dan claude.ai/code."
+  },
+  "ccStop": {
+    "message": "Akhiri sesi"
+  },
+  "ccStopConfirm": {
+    "message": "Ya, akhiri"
+  },
+  "ccStopAsk": {
+    "message": "Sesi akan ditutup, seperti menutup terminalnya. Percakapannya tetap tersimpan dan bisa kamu lanjutkan nanti."
+  },
+  "ccStopAskBusy": {
+    "message": "Sesi ini sedang bekerja: tugas yang sedang berjalan akan berhenti di tengah jalan. Percakapannya tetap tersimpan."
+  },
+  "ccStopped": {
+    "message": "Sesi sudah diakhiri. Kamu bisa melanjutkannya dari titik terakhir."
+  },
+  "ccStopFailed": {
+    "message": "Sesi tidak berakhir. Tutup dari terminalnya sendiri."
   }
 }

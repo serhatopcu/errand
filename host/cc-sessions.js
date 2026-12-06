@@ -138,13 +138,29 @@ async function isActive({ id, claude, env }) {
   return (await active(claude, env)).some((a) => a.sessionId === id);
 }
 
-module.exports = { list, read, isActive, ID_RE };
+// Ends an open session the way closing its terminal would (SIGTERM): Claude Code has already written the transcript,
+// so it can be resumed later. The process comes from `claude agents --json` for this id, never from the caller.
+async function stop({ id, claude, env }) {
+  if (!ID_RE.test(id || '')) return { ok: false, error: 'bad session id' };
+  const a = (await active(claude, env)).find((x) => x.sessionId === id);
+  if (!a) return { ok: true, stopped: true };
+  const pid = a.pid;
+  if (!Number.isInteger(pid) || pid <= 1 || pid === process.pid || pid === process.ppid) return { ok: false, error: 'no process for this session' };
+  try { process.kill(pid, 'SIGTERM'); } catch (e) { return e.code === 'ESRCH' ? { ok: true, stopped: true } : { ok: false, error: e.message }; }
+  for (let i = 0; i < 40; i++) {
+    await new Promise((r) => setTimeout(r, 250));
+    try { process.kill(pid, 0); } catch { return { ok: true, stopped: true }; }
+  }
+  return { ok: false, code: 'still_running', error: 'the session did not stop' };
+}
+
+module.exports = { list, read, isActive, stop, ID_RE };
 
 // On the server: `node - <op> <base64url JSON args>` with this file on stdin prints the result as JSON.
 if (require.main === module || process.argv[1] === '-') {
   const [op, args] = process.argv.slice(2);
   const a = args ? JSON.parse(Buffer.from(args, 'base64url').toString('utf8')) : {};
-  Promise.resolve(op === 'read' ? read(a) : op === 'active' ? isActive(a).then((on) => ({ ok: true, active: on })) : list(a))
+  Promise.resolve(op === 'read' ? read(a) : op === 'stop' ? stop(a) : op === 'active' ? isActive(a).then((on) => ({ ok: true, active: on })) : list(a))
     .then((r) => process.stdout.write(JSON.stringify(r)))
     .catch((e) => process.stdout.write(JSON.stringify({ ok: false, error: e.message })));
 }

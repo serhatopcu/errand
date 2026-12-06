@@ -726,6 +726,24 @@
     "message": "Sunucudaki Claude Code oturumları Errand Pro gerektirir. Ayarlar > Lisans'tan anahtarını gir."
   },
   "rel_1_9_0": {
-    "message": "Claude Code oturumları: bu bilgisayardaki bütün oturumlar, Errand Pro ile sunucundakiler de, tek listede. İstediğini oku; kapanmış birini Terminal'de ya da sunucuda, panelden izleyebileceğin bir tmux oturumunda yeniden aç.\nclaude.ai sohbetlerine ve claude.ai/code'a bağlantılar."
+    "message": "Claude Code oturumları: bu bilgisayardaki bütün oturumlar, Errand Pro ile sunucundakiler de, tek listede. İstediğini oku; kapanmış birini Terminal'de ya da sunucuda, panelden izleyebileceğin bir tmux oturumunda yeniden aç. Açık bir oturumu sonlandır.\nclaude.ai sohbetlerine ve claude.ai/code'a bağlantılar."
+  },
+  "ccStop": {
+    "message": "Oturumu sonlandır"
+  },
+  "ccStopConfirm": {
+    "message": "Evet, sonlandır"
+  },
+  "ccStopAsk": {
+    "message": "Oturum, terminalini kapatmışsın gibi kapanır. Konuşması kayıtlı kalır, sonra devam edebilirsin."
+  },
+  "ccStopAskBusy": {
+    "message": "Bu oturum şu an çalışıyor: yaptığı iş yarıda kalır. Konuşması kayıtlı kalır."
+  },
+  "ccStopped": {
+    "message": "Oturum sonlandırıldı. Kaldığı yerden devam edebilirsin."
+  },
+  "ccStopFailed": {
+    "message": "Oturum kapanmadı. Kendi terminalinden kapat."
   }
 }

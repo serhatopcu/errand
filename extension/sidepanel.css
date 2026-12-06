@@ -286,6 +286,10 @@ body.cc-on > .log, body.cc-on > #composer, body.cc-on > #activity, body.cc-on > 
 .cc-actions .srv-note { margin: 0; }
 .cc-resume { background: var(--accent); color: var(--accent-text); border: 0; border-radius: 8px; padding: 6px 12px; justify-self: start; }
 .cc-resume:disabled { opacity: .5; cursor: default; }
+.cc-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+.cc-stop { background: none; color: var(--danger, #c0392b); border: 1px solid currentColor; border-radius: 8px; padding: 6px 12px; }
+.cc-stop.confirm { background: var(--danger, #c0392b); color: #fff; border-color: transparent; }
+.cc-stop:disabled { opacity: .5; cursor: default; }
 .cc-actions .install-cmd { display: flex; gap: 6px; align-items: flex-start; }
 .cc-actions .install-cmd code { flex: 1; min-width: 0; padding: 6px 8px; font-size: 12px; user-select: all; background: var(--code-bg); border-radius: 4px; word-break: break-all; }
 .cc-actions .install-cmd .copy { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; font-size: 12px; flex: none; }

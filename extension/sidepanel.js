@@ -907,6 +907,7 @@ async function ccShow(s) {
   const resume = $('cc-resume');
   resume.textContent = t(where === 'server' ? 'ccResumeServer' : 'ccResumeLocal');
   resume.disabled = !!s.active;
+  ccStopButton(s);
   ccNote('cc-detail-note', s.active ? t('ccActiveNote') : '');
   $('cc-cmd').textContent = `cd '${s.cwd.replace(/'/g, "'\\''")}' && claude --resume ${s.id}`;
   $('cc-cmd-copy').textContent = t('copy');
@@ -952,6 +953,37 @@ async function ccResume() {
   if (r.code === 'no_terminal') { ccNote('cc-detail-note', t('ccNoTerminal')); return; }
   ccNote('cc-detail-note', ccError(r), true);
 }
+// Ending an open session takes two clicks: the first one says what will happen.
+let ccStopArmed = false;
+function ccStopButton(s) {
+  const b = $('cc-stop');
+  ccStopArmed = false;
+  b.hidden = !s.active;
+  b.disabled = false;
+  b.classList.remove('confirm');
+  b.textContent = t('ccStop');
+}
+async function ccStop() {
+  const s = ccOpen;
+  if (!s?.active) return;
+  const b = $('cc-stop');
+  if (!ccStopArmed) {
+    ccStopArmed = true;
+    b.classList.add('confirm');
+    b.textContent = t('ccStopConfirm');
+    ccNote('cc-detail-note', t(s.active.status === 'busy' ? 'ccStopAskBusy' : 'ccStopAsk'));
+    return;
+  }
+  b.disabled = true;
+  const r = await ccReq({ op: 'stop', where: ccWhere, sessionId: s.id });
+  if (ccOpen !== s) return;
+  if (!r.ok) { ccStopButton(s); ccNote('cc-detail-note', r.code === 'still_running' ? t('ccStopFailed') : ccError(r), true); return; }
+  delete s.active;
+  ccStopButton(s);
+  $('cc-resume').disabled = false;
+  ccNote('cc-detail-note', t('ccStopped'));
+  ccRender();
+}
 function ccBack() {
   ccOpen = null;
   $('cc-detail').hidden = true;
@@ -982,6 +1014,7 @@ $('cc-search').addEventListener('input', ccRender);
 $('cc-back').addEventListener('click', ccBack);
 $('cc-more').addEventListener('click', () => ccPage(false));
 $('cc-resume').addEventListener('click', ccResume);
+$('cc-stop').addEventListener('click', ccStop);
 $('cc-cmd-copy').addEventListener('click', async (e) => {
   try { await navigator.clipboard.writeText($('cc-cmd').textContent); e.target.textContent = t('copied'); } catch {}
 });

@@ -34,7 +34,7 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   `node store/license-issue.js "Name" --email <address> | --org <orgId> <YYYY-MM-DD|never>`.
   Never put the signing key in a file, the repo or the chat. Keys can't be revoked; the expiry date is the only kill switch.
 - Claude Code sessions: panel only, never the agent (transcripts hold the user's secrets). Never resume a session that's open
-  (`claude agents --json`): it forks a second copy. This computer's sessions are free; the server's are Errand Pro.
+  (`claude agents --json`): it forks a second copy. This computer's sessions are free; the server's are Errand Pro. Ending one (`op: 'stop'`) sends SIGTERM to the pid that `claude agents --json` gives for that id, never a pid from the panel.
 - User-facing text goes through `_locales` and `t()` from `extension/i18n.js` (not `chrome.i18n`, so Settings → Language can
   override Chrome's language). Add every new key to `en` and `tr` and translate it into the other 10 locales
   (de, fr, ko, ja, es_419, es, it, hi, pt_BR, id); missing keys fall back to English. Text returned to the model is English.
