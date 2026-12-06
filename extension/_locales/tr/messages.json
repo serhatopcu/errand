@@ -261,7 +261,7 @@
     "message": "Durdur"
   },
   "serverView": {
-    "message": "Sunucu oturumları"
+    "message": "Terminal oturumları (tmux)"
   },
   "srvSession": {
     "message": "Sunucudaki tmux oturumu"
@@ -726,7 +726,7 @@
     "message": "Sunucudaki Claude Code oturumları Errand Pro gerektirir. Ayarlar > Lisans'tan anahtarını gir."
   },
   "rel_1_9_0": {
-    "message": "Claude Code oturumları: bu bilgisayardaki bütün oturumlar, Errand Pro ile sunucundakiler de, tek listede. İstediğini oku; kapanmış birini Terminal'de ya da sunucuda, panelden izleyebileceğin bir tmux oturumunda yeniden aç. Açık bir oturumu sonlandır. Ya da Remote Control ile yeniden aç.\nclaude.ai sohbetlerine ve claude.ai/code'a bağlantılar."
+    "message": "Claude Code oturumları: bu bilgisayardaki bütün oturumlar, Errand Pro ile sunucundakiler de, tek listede. İstediğini oku; kapanmış birini Terminal'de ya da sunucuda, panelden izleyebileceğin bir tmux oturumunda yeniden aç. Açık bir oturumu sonlandır. Ya da Remote Control ile yeniden aç. tmux kuruluysa bu bilgisayardaki oturumlara terminal ekranından talimat gönder.\nclaude.ai sohbetlerine ve claude.ai/code'a bağlantılar."
   },
   "ccStop": {
     "message": "Oturumu sonlandır"
@@ -754,5 +754,14 @@
   },
   "ccResumedRc": {
     "message": "Terminal'de Remote Control ile açıldı: claude.ai/code'dan ya da Claude uygulamasından devam edebilirsin."
+  },
+  "srvLocalSession": {
+    "message": "Bu bilgisayardaki tmux oturumu"
+  },
+  "srvNoSessionsLocal": {
+    "message": "Bu bilgisayarda açık tmux oturumu yok. Oturumlar ekranındaki Terminal'de devam et, oturumu tmux içinde açar; o zaman burada görünür."
+  },
+  "srvNoTmuxLocal": {
+    "message": "Bu bilgisayarda tmux kurulu değil. Terminal'de brew install tmux ile kur; sonra Errand'dan devam ettirdiğin oturumlar burada görünür."
   }
 }

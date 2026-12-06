@@ -88,6 +88,8 @@ The sessions button (next to the terminal button) lists every Claude Code sessio
 
 With Errand Pro the **Server** tab lists the server's sessions too, including ones that have ended. **Continue on the server** reopens one in a new tmux session and switches to the server view, so you can watch and answer it from the panel.
 
+With tmux installed on your computer (`brew install tmux`), **Continue in Terminal** runs the session inside tmux. The terminal view (the button next to sessions) then shows it under **This computer**: read its screen and send it instructions from Chrome, as with the server's sessions. Sessions you started yourself in another terminal (VS Code, iTerm) can't be reached this way: use `/rc` in them and continue at claude.ai/code.
+
 **With Remote Control** does the same with Remote Control on (`claude --resume <id> --remote-control`): the session also shows in claude.ai/code and the Claude app, so you can continue it from your phone. (Errand's own chat runs Claude Code non-interactively, so `/rc` typed there is just a message; it works in sessions like these.)
 
 The panel shows these transcripts only to you: Errand's agent never sees them. Your claude.ai chats and claude.ai/code sessions aren't listed (Claude has no public way to read them); the view links to both.

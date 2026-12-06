@@ -261,7 +261,7 @@
     "message": "Hentikan"
   },
   "serverView": {
-    "message": "Sesi server"
+    "message": "Sesi terminal (tmux)"
   },
   "srvSession": {
     "message": "Sesi tmux di server"
@@ -754,5 +754,14 @@
   },
   "ccResumedRc": {
     "message": "Dibuka di Terminal dengan Remote Control: kamu bisa melanjutkannya di claude.ai/code atau aplikasi Claude."
+  },
+  "srvLocalSession": {
+    "message": "Sesi tmux di komputer ini"
+  },
+  "srvNoSessionsLocal": {
+    "message": "Tidak ada sesi tmux di komputer ini. Di tampilan sesi, Lanjutkan di Terminal membuka sesi di dalam tmux, lalu sesi itu muncul di sini."
+  },
+  "srvNoTmuxLocal": {
+    "message": "tmux belum terpasang di komputer ini. Pasang di Terminal dengan brew install tmux; sesi yang kemudian kamu lanjutkan dari Errand akan muncul di sini."
   }
 }

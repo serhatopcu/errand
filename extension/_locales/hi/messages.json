@@ -261,7 +261,7 @@
     "message": "रोकें"
   },
   "serverView": {
-    "message": "सर्वर सेशन"
+    "message": "टर्मिनल सत्र (tmux)"
   },
   "srvSession": {
     "message": "सर्वर पर tmux सेशन"
@@ -754,5 +754,14 @@
   },
   "ccResumedRc": {
     "message": "Remote Control के साथ टर्मिनल में खोला गया: आप इसे claude.ai/code या Claude ऐप से जारी रख सकते हैं।"
+  },
+  "srvLocalSession": {
+    "message": "इस कंप्यूटर का tmux सत्र"
+  },
+  "srvNoSessionsLocal": {
+    "message": "इस कंप्यूटर पर कोई tmux सत्र नहीं है। सत्र दृश्य में \"Terminal में जारी रखें\" सत्र को tmux में खोलता है, फिर वह यहाँ दिखता है।"
+  },
+  "srvNoTmuxLocal": {
+    "message": "इस कंप्यूटर पर tmux इंस्टॉल नहीं है। टर्मिनल में brew install tmux से इंस्टॉल करें; उसके बाद Errand से जारी रखे गए सत्र यहाँ दिखेंगे।"
   }
 }

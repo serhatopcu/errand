@@ -197,12 +197,35 @@ function ssh(cmd, input) {
   });
 }
 
+// The same tmux commands on this computer (free), for sessions Errand opened here or the user's own.
+function local(cmd, input) {
+  return new Promise((resolve, reject) => {
+    const p = spawn('bash', ['-c', cmd], { env: authEnv(), stdio: ['pipe', 'pipe', 'pipe'] });
+    let out = '';
+    let err = '';
+    const timer = setTimeout(() => p.kill('SIGKILL'), 20000);
+    p.stdout.on('data', (d) => { out += d; });
+    p.stderr.on('data', (d) => { err += d; });
+    p.on('error', (e) => { clearTimeout(timer); reject(e); });
+    p.on('close', (code) => {
+      clearTimeout(timer);
+      if (code === 0) resolve(out);
+      else reject(Object.assign(new Error(err.trim() || `exit ${code}`), code === 3 ? { code: 'no_tmux' } : {}));
+    });
+    p.stdin.end(input || '');
+  });
+}
+const hasLocalTmux = () => local('command -v tmux >/dev/null').then(() => true, () => false);
+
+// where: 'local' for this computer; anything else is the server (Errand Pro), as the agent's server tools always are.
 async function onTmux(msg) {
   const reply = (o) => send({ type: 'tmux_result', reqId: msg.reqId, ...o });
-  if (!(await pro()).ok) return reply({ ok: false, code: 'license', error: PRO_ERROR });
+  const here = msg.where === 'local';
+  const run = here ? local : ssh;
+  if (!here && !(await pro()).ok) return reply({ ok: false, code: 'license', error: PRO_ERROR });
   try {
     if (msg.op === 'list') {
-      const out = await ssh("command -v tmux >/dev/null || { echo 'tmux is not installed on the server' >&2; exit 3; }; "
+      const out = await run(`command -v tmux >/dev/null || { echo 'tmux is not installed${here ? '' : ' on the server'}' >&2; exit 3; }; `
         + "tmux list-sessions -F '#{session_name}|#{session_attached}|#{pane_current_command}' 2>/dev/null || true");
       const sessions = out.split('\n').filter(Boolean).map((l) => {
         const [name, attached, command] = l.split('|');
@@ -213,7 +236,7 @@ async function onTmux(msg) {
     if (!SESSION_RE.test(msg.session || '')) return reply({ ok: false, error: 'bad session name' });
     const target = `=${msg.session}:`; // exact session name, its active pane
     if (msg.op === 'read') {
-      const out = await ssh(`tmux capture-pane -p -e -J -t '${target}' -S -200`); // -e keeps the colours
+      const out = await run(`tmux capture-pane -p -e -J -t '${target}' -S -200`); // -e keeps the colours
       return reply({ ok: true, text: out.replace(/\s+$/, '') });
     }
     if (msg.op === 'send') {
@@ -222,13 +245,13 @@ async function onTmux(msg) {
       if (!text.trim()) return reply({ ok: false, error: 'empty message' });
       // Bracketed paste keeps a multi-line message in one piece; Enter then submits it.
       const buf = `errand-${process.pid}-${Date.now()}`;
-      log('tmux send', { session: msg.session, chars: text.length });
-      await ssh(`tmux load-buffer -b ${buf} - && tmux paste-buffer -p -d -b ${buf} -t '${target}' && sleep 0.4 && tmux send-keys -t '${target}' Enter`, text);
+      log('tmux send', { where: here ? 'local' : 'server', session: msg.session, chars: text.length });
+      await run(`tmux load-buffer -b ${buf} - && tmux paste-buffer -p -d -b ${buf} -t '${target}' && sleep 0.4 && tmux send-keys -t '${target}' Enter`, text);
       return reply({ ok: true });
     }
     if (msg.op === 'key') {
       if (!TMUX_KEYS.has(msg.key)) return reply({ ok: false, error: 'key not allowed' });
-      await ssh(`tmux send-keys -t '${target}' ${msg.key}`);
+      await run(`tmux send-keys -t '${target}' ${msg.key}`);
       return reply({ ok: true });
     }
     reply({ ok: false, error: `unknown op ${msg.op}` });
@@ -279,10 +302,25 @@ async function onCc(msg) {
         await ssh(`tmux has-session -t '=${name}' 2>/dev/null || tmux new-session -d -s '${name}' -c ${shq(r.cwd)} "bash -lc 'claude ${claudeArgs}'"`);
         return reply({ ok: true, tmux: name, command });
       }
-      if (process.platform !== 'darwin') return reply({ ok: false, code: 'no_terminal', command });
-      const script = `tell application "Terminal" to do script "${command.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"\ntell application "Terminal" to activate`;
-      await new Promise((resolve, reject) => execFile('osascript', ['-e', script], { timeout: 15000 }, (e) => (e ? reject(e) : resolve())));
-      return reply({ ok: true, command });
+      // With tmux here, the session runs inside it so the panel can show it and type into it too; Terminal attaches to it.
+      const name = `cc-${msg.id.slice(0, 8)}`;
+      const tmuxHere = await hasLocalTmux();
+      if (tmuxHere) {
+        // The tmux server may have been started elsewhere with another PATH: give claude its own.
+        const run = `PATH=${shq(CONFIG.path)} exec ${shq(CONFIG.claude)} ${claudeArgs}`;
+        await local(`tmux has-session -t '=${name}' 2>/dev/null || tmux new-session -d -s '${name}' -c ${shq(r.cwd)} -x 120 -y 40 ${shq(run)}`);
+      }
+      const inTmux = tmuxHere ? { tmux: name, where: 'local' } : {};
+      if (process.platform !== 'darwin') return reply(tmuxHere ? { ok: true, ...inTmux, command } : { ok: false, code: 'no_terminal', command });
+      const shown = tmuxHere ? `PATH=${shq(CONFIG.path)} tmux attach -t '=${name}'` : command;
+      const script = `tell application "Terminal" to do script "${shown.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"\ntell application "Terminal" to activate`;
+      try {
+        await new Promise((resolve, reject) => execFile('osascript', ['-e', script], { timeout: 15000 }, (e) => (e ? reject(e) : resolve())));
+      } catch (e) {
+        if (!tmuxHere) throw e; // in tmux the session runs anyway and the panel shows it
+        log('cc resume: Terminal did not open', { error: e.message });
+      }
+      return reply({ ok: true, ...inTmux, command });
     }
     if (msg.op === 'stop') {
       log('cc stop', { where: msg.where || 'local', id: msg.id });

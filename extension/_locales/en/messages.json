@@ -261,7 +261,7 @@
     "message": "Stop"
   },
   "serverView": {
-    "message": "Server sessions"
+    "message": "Terminal sessions (tmux)"
   },
   "srvSession": {
     "message": "tmux session on the server"
@@ -726,7 +726,7 @@
     "message": "The server's Claude Code sessions need Errand Pro. Enter a key in Settings > License."
   },
   "rel_1_9_0": {
-    "message": "Claude Code sessions: every session on this computer, and with Errand Pro on your server, in one list. Read any of them; reopen a closed one in Terminal, or on the server in a tmux session you can watch from the panel. End a session that's open. Or reopen it with Remote Control.\nLinks to your claude.ai chats and claude.ai/code."
+    "message": "Claude Code sessions: every session on this computer, and with Errand Pro on your server, in one list. Read any of them; reopen a closed one in Terminal, or on the server in a tmux session you can watch from the panel. End a session that's open. Or reopen it with Remote Control. With tmux, send instructions to sessions on this computer from the terminal view.\nLinks to your claude.ai chats and claude.ai/code."
   },
   "ccStop": {
     "message": "End session"
@@ -754,5 +754,14 @@
   },
   "ccResumedRc": {
     "message": "Opened in Terminal with Remote Control: you can continue it in claude.ai/code or the Claude app."
+  },
+  "srvLocalSession": {
+    "message": "tmux session on this computer"
+  },
+  "srvNoSessionsLocal": {
+    "message": "No tmux sessions on this computer. In the sessions view, Continue in Terminal opens a session in tmux, so it shows here."
+  },
+  "srvNoTmuxLocal": {
+    "message": "tmux isn't installed on this computer. Install it in Terminal with brew install tmux; sessions you then continue from Errand show here."
   }
 }

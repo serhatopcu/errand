@@ -261,7 +261,7 @@
     "message": "Interrompi"
   },
   "serverView": {
-    "message": "Sessioni del server"
+    "message": "Sessioni del terminale (tmux)"
   },
   "srvSession": {
     "message": "Sessione tmux sul server"
@@ -754,5 +754,14 @@
   },
   "ccResumedRc": {
     "message": "Aperta nel Terminale con Remote Control: puoi continuarla da claude.ai/code o dall’app Claude."
+  },
+  "srvLocalSession": {
+    "message": "Sessione tmux su questo computer"
+  },
+  "srvNoSessionsLocal": {
+    "message": "Nessuna sessione tmux su questo computer. Nella vista delle sessioni, «Continua nel Terminale» apre una sessione in tmux, che compare qui."
+  },
+  "srvNoTmuxLocal": {
+    "message": "tmux non è installato su questo computer. Installalo nel Terminale con brew install tmux; le sessioni che riprendi poi da Errand compaiono qui."
   }
 }

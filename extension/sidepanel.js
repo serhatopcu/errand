@@ -618,7 +618,7 @@ function tmux(req) {
   return new Promise((resolve) => {
     const id = tmuxNext++;
     tmuxPending.set(id, resolve);
-    post({ type: 'tmux', id, ...req });
+    post({ type: 'tmux', id, where: srvWhere, ...req });
   });
 }
 const srvInput = $('srv-input');
@@ -626,6 +626,17 @@ let srvSession = '';
 let srvTimer = null;
 let srvReading = false;
 const SRV_LAST = 'errand.srvSession';
+// Which computer's tmux the view shows: this one (free) or the server (Errand Pro).
+let srvWhere = 'local';
+const SRV_WHERE = 'errand.srvWhere';
+try { if (localStorage.getItem(SRV_WHERE) === 'server') srvWhere = 'server'; } catch {}
+const srvLastKey = () => (srvWhere === 'local' ? `${SRV_LAST}.local` : SRV_LAST);
+function srvSetWhere(where) {
+  srvWhere = where === 'server' ? 'server' : 'local';
+  try { localStorage.setItem(SRV_WHERE, srvWhere); } catch {}
+  document.querySelectorAll('.srv-tab').forEach((b) => b.classList.toggle('on', b.dataset.where === srvWhere));
+  $('srv-session').title = t(srvWhere === 'local' ? 'srvLocalSession' : 'srvSession');
+}
 
 function srvNote(text, isError) {
   const n = $('srv-note');
@@ -635,12 +646,16 @@ function srvNote(text, isError) {
 }
 function srvError(r) {
   if (r.code === 'license') return t('srvNeedsPro');
+  if (r.code === 'no_tmux' && srvWhere === 'local') return t('srvNoTmuxLocal');
   return r.code === 'no_server' ? t('srvNoServer') : t('srvError', r.error || '');
 }
 
 async function srvList() {
+  srvSetWhere(srvWhere);
+  const where = srvWhere;
   const r = await tmux({ op: 'list' });
-  if (!r.ok) { srvNote(srvError(r), true); return; }
+  if (where !== srvWhere) return;
+  if (!r.ok) { $('srv-session').innerHTML = ''; srvSession = ''; $('srv-screen').textContent = ''; srvNote(srvError(r), true); return; }
   const sel = $('srv-session');
   sel.innerHTML = '';
   for (const s of r.sessions) {
@@ -649,9 +664,9 @@ async function srvList() {
     o.textContent = s.command ? `${s.name} · ${s.command}` : s.name;
     sel.appendChild(o);
   }
-  if (!r.sessions.length) { srvNote(t('srvNoSessions')); srvSession = ''; $('srv-screen').textContent = ''; return; }
+  if (!r.sessions.length) { srvNote(t(where === 'local' ? 'srvNoSessionsLocal' : 'srvNoSessions')); srvSession = ''; $('srv-screen').textContent = ''; return; }
   let last = '';
-  try { last = localStorage.getItem(SRV_LAST) || ''; } catch {}
+  try { last = localStorage.getItem(srvLastKey()) || ''; } catch {}
   const pick = [srvSession, last].find((n) => r.sessions.some((s) => s.name === n)) || r.sessions[0].name;
   sel.value = pick;
   srvPick(pick);
@@ -659,7 +674,7 @@ async function srvList() {
 
 function srvPick(name) {
   srvSession = name;
-  try { localStorage.setItem(SRV_LAST, name); } catch {}
+  try { localStorage.setItem(srvLastKey(), name); } catch {}
   srvInput.placeholder = t('srvPlaceholder', name);
   srvInput.title = t('srvDigitHint');
   srvNote('');
@@ -790,6 +805,12 @@ async function srvSend() {
 $('btn-server').addEventListener('click', () => serverView($('server').hidden));
 $('srv-session').addEventListener('change', (e) => srvPick(e.target.value));
 $('srv-refresh').addEventListener('click', () => srvList());
+document.querySelectorAll('.srv-tab').forEach((b) => b.addEventListener('click', () => {
+  if (srvWhere === b.dataset.where) return;
+  srvSetWhere(b.dataset.where);
+  srvSession = '';
+  srvList();
+}));
 $('srv-composer').addEventListener('submit', (e) => { e.preventDefault(); srvSend(); });
 // Keyboard: with the message box empty, or with the screen focused, navigation keys go to the session.
 const NAV_KEYS = { ArrowUp: 'Up', ArrowDown: 'Down', ArrowLeft: 'Left', ArrowRight: 'Right', Escape: 'Escape', Tab: 'Tab' };
@@ -951,7 +972,7 @@ async function ccResume(rc) {
   buttons.forEach((b) => { b.disabled = true; });
   const r = await ccReq({ op: 'resume', where: ccWhere, sessionId: s.id, rc });
   buttons.forEach((b) => { b.disabled = false; });
-  if (r.ok && r.tmux) { srvSession = r.tmux; serverView(true); return; } // the server view shows the new tmux session
+  if (r.ok && r.tmux) { srvSetWhere(r.where || ccWhere); srvSession = r.tmux; serverView(true); return; } // the terminal view shows the new tmux session
   if (r.ok) { ccNote('cc-detail-note', t(rc ? 'ccResumedRc' : 'ccResumedLocal')); return; }
   if (r.code === 'active') { buttons.forEach((b) => { b.disabled = true; }); ccNote('cc-detail-note', t('ccActiveNote')); return; }
   if (r.code === 'no_terminal') { ccNote('cc-detail-note', t('ccNoTerminal')); return; }

@@ -18,9 +18,11 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
 - `host/mcp.js` — stdio MCP server exposing the browser tools; relays over a Unix socket to host.js.
 - `host/system-prompt.md` — the agent's instructions (page content is data, confirm risky actions).
 - `remote/remote-mcp.js` — runs on the server; `browser_task` / `browser_status` over the SSH tunnel.
-- Server view (panel → server): `host.js` `onTmux` runs `tmux` over SSH (target `ssh` in `~/.errand/remote.json`,
-  shared ControlMaster socket in `~/.errand`). Session names and keys are whitelisted; text goes in via stdin +
-  bracketed paste. Only the panel can trigger it, never the agent.
+- Terminal view (panel → tmux, tabs "This computer" / "Server"): `host.js` `onTmux` runs `tmux` locally (`where: 'local'`,
+  free) or over SSH (target `ssh` in `~/.errand/remote.json`, shared ControlMaster socket in `~/.errand`; Errand Pro).
+  Session names and keys are whitelisted; text goes in via stdin + bracketed paste. Only the panel can use the local
+  tab; the agent's server tools always mean the server. Local sessions come from "Continue in Terminal", which runs the
+  resumed session in a `cc-<id8>` tmux session when tmux is installed (Terminal attaches to it).
 - Claude Code sessions view (panel → `host.js` `onCc` → `host/cc-sessions.js`): lists `~/.claude/projects/*/*.jsonl` (head + tail
   only: transcripts reach hundreds of MB) plus `claude agents --json` for the open ones; reads a transcript in 3 MB pages; reopens a
   closed one in Terminal (osascript) or, on the server, in a `cc-<id8>` tmux session, optionally with `--remote-control` (`rc`). Server side: cc-sessions.js is piped to
@@ -28,7 +30,7 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
 - `install.sh`, `remote-setup.sh`, `uninstall.sh` — macOS + Linux. The public bridge tarball (`store/build-bridge.sh`) carries all three.
 
 ## Rules
-- Errand Pro (`host/license.js`): server features (remote tasks in `onRemote`, everything in `onTmux`) check the license on
+- Errand Pro (`host/license.js`): server features (remote tasks in `onRemote`, `onTmux` on the server) check the license on
   every use, in the host only; the free tier (side panel, files) never does. Keys are Ed25519-signed; the signing key is in
   the macOS Keychain (`errand-license-signing`), keys are bound to a Claude account (email or Team org, hashed; read with `claude auth status`). Issue with
   `node store/license-issue.js "Name" --email <address> | --org <orgId> <YYYY-MM-DD|never>`.

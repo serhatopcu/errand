@@ -261,7 +261,7 @@
     "message": "停止"
   },
   "serverView": {
-    "message": "サーバーセッション"
+    "message": "ターミナルのセッション (tmux)"
   },
   "srvSession": {
     "message": "サーバー上の tmux セッション"
@@ -754,5 +754,14 @@
   },
   "ccResumedRc": {
     "message": "Remote Control を有効にしてターミナルで開きました。claude.ai/code や Claude アプリから続けられます。"
+  },
+  "srvLocalSession": {
+    "message": "このコンピュータの tmux セッション"
+  },
+  "srvNoSessionsLocal": {
+    "message": "このコンピュータに tmux セッションはありません。セッション画面の「ターミナルで続ける」は tmux の中でセッションを開くので、ここに表示されます。"
+  },
+  "srvNoTmuxLocal": {
+    "message": "このコンピュータに tmux がインストールされていません。ターミナルで brew install tmux を実行してください。その後 Errand から続けたセッションがここに表示されます。"
   }
 }

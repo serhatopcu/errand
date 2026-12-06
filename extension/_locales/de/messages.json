@@ -261,7 +261,7 @@
     "message": "Stopp"
   },
   "serverView": {
-    "message": "Server-Sitzungen"
+    "message": "Terminal-Sitzungen (tmux)"
   },
   "srvSession": {
     "message": "tmux-Sitzung auf dem Server"
@@ -754,5 +754,14 @@
   },
   "ccResumedRc": {
     "message": "Im Terminal mit Remote Control geöffnet: Du kannst sie in claude.ai/code oder in der Claude-App fortsetzen."
+  },
+  "srvLocalSession": {
+    "message": "tmux-Sitzung auf diesem Computer"
+  },
+  "srvNoSessionsLocal": {
+    "message": "Auf diesem Computer läuft keine tmux-Sitzung. In der Sitzungsansicht öffnet „Im Terminal fortsetzen“ eine Sitzung in tmux, dann erscheint sie hier."
+  },
+  "srvNoTmuxLocal": {
+    "message": "tmux ist auf diesem Computer nicht installiert. Installiere es im Terminal mit brew install tmux; Sitzungen, die du danach aus Errand fortsetzt, erscheinen hier."
   }
 }

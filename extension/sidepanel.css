@@ -263,8 +263,8 @@ body.cc-on > .log, body.cc-on > #composer, body.cc-on > #activity, body.cc-on > 
 .cc-browse, .cc-detail { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .cc-browse[hidden], .cc-detail[hidden] { display: none; }
 .cc-tabs { display: flex; background: var(--surface-2); border-radius: 8px; padding: 2px; flex: none; }
-.cc-tab { background: none; border: 0; border-radius: 6px; padding: 4px 9px; font-size: 12.5px; color: var(--muted); }
-.cc-tab.on { background: var(--bg); color: var(--text); box-shadow: 0 0 0 1px var(--border); }
+.cc-tab, .srv-tab { background: none; border: 0; border-radius: 6px; padding: 4px 9px; font-size: 12.5px; color: var(--muted); }
+.cc-tab.on, .srv-tab.on { background: var(--bg); color: var(--text); box-shadow: 0 0 0 1px var(--border); }
 #cc-search { flex: 1; min-width: 0; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 5px 8px; font: inherit; font-size: 13px; }
 #cc-list { flex: 1; min-height: 0; overflow-y: auto; list-style: none; margin: 0; padding: 0 8px; display: flex; flex-direction: column; gap: 2px; }
 #cc-list li button { width: 100%; text-align: left; background: none; border: 0; border-radius: 10px; padding: 7px 10px; display: grid; gap: 1px; }
