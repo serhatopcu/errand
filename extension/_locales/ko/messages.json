@@ -282,7 +282,7 @@
     "message": "세션에서 Enter 누르기 (선택된 옵션을 확정)"
   },
   "srvNoServer": {
-    "message": "설정된 서버가 없어요. ./remote-setup.sh you@your-server를 실행한 다음 확장 프로그램을 다시 로드하세요."
+    "message": "연결된 서버가 없어요. Errand Pro가 있으면 터미널에서 ~/.errand/app/remote-setup.sh user@server를 실행한 다음 확장 프로그램을 다시 로드하세요."
   },
   "srvNoSessions": {
     "message": "서버에서 실행 중인 tmux 세션이 없어요."
@@ -655,5 +655,11 @@
   },
   "rel_1_7_0": {
     "message": "모델과 노력 수준을 메시지 입력란에서 바로 선택해요: Fable, Opus, Sonnet 또는 Haiku, 그리고 Claude가 얼마나 깊이 생각할지(낮음~최대)\n12개 언어: English, Türkçe, Deutsch, Français, 한국어, 日本語, Español (Latinoamérica 및 España), Italiano, हिन्दी, Português (Brasil), Bahasa Indonesia. 설정에서 선택하거나 Chrome 언어를 따르세요"
+  },
+  "licenseServerHint": {
+    "message": "서버 연결(한 번만): user@server 대신 서버의 SSH 로그인을 넣어 터미널에서 실행한 다음 chrome://extensions에서 Errand를 다시 로드하세요. 서버에는 Node.js 18+와 Claude Code가 필요하고, 컴퓨터가 SSH 키로 서버에 로그인할 수 있어야 해요."
+  },
+  "rel_1_8_3": {
+    "message": "Errand Pro 사용자는 설정 > 라이선스에 표시되는 명령 하나로 서버를 연결할 수 있어요. 서버 설정이 이제 브리지와 함께 제공되며 먼저 라이선스를 확인해요."
   }
 }

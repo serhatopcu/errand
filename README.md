@@ -124,10 +124,10 @@ Try:
 ### Connect your server (optional)
 
 ```bash
-./remote-setup.sh you@your-server        # optional second argument: port (default 47800)
+~/.errand/app/remote-setup.sh you@your-server   # from a clone: ./remote-setup.sh; optional 2nd argument: port (default 47800)
 ```
 
-This checks the server first (SSH key login, Claude Code, Node, tmux), then:
+Needs an Errand Pro license (Settings → License shows this command once the key is active). It checks the license and the server first (SSH key login, Claude Code, Node, tmux), then:
 1. generates a shared secret in `~/.errand/remote.json`,
 2. copies `remote/remote-mcp.js` and the secret to the server and registers it as the `errand` MCP server in the server's Claude Code (user scope),
 3. installs a persistent reverse tunnel on your computer (`launchd` on macOS, `systemd --user` on Linux).
@@ -195,7 +195,7 @@ Then remove the extension in `chrome://extensions`.
 | Panel says the bridge isn't installed | Run `./install.sh`, then **Retry**. Is the extension ID `hppflfijmbcajkpdjimalpcmnijhghhh`? |
 | Claude Code exits right away | `~/.errand/host.log`; run `claude` in a terminal once to make sure you're logged in. |
 | Server can't reach the browser | Is the computer awake and Chrome open? `~/.errand/tunnel.log`; on the server: `ss -ltn \| grep 47800`. |
-| Server view says no server is set up | Run `./remote-setup.sh you@your-server` again, then reload the extension. |
+| Server view says no server is set up | Run `~/.errand/app/remote-setup.sh you@your-server` again, then reload the extension. |
 | "Another debugger is attached" | Close DevTools on that tab. |
 
 ## Limitations

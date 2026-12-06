@@ -282,7 +282,7 @@
     "message": "Appuyer sur Entrée dans la session (valide l’option en surbrillance)"
   },
   "srvNoServer": {
-    "message": "Aucun serveur configuré. Exécutez ./remote-setup.sh you@your-server, puis rechargez l’extension."
+    "message": "Aucun serveur connecté. Avec Errand Pro, lancez ~/.errand/app/remote-setup.sh user@server dans le Terminal, puis rechargez l'extension."
   },
   "srvNoSessions": {
     "message": "Aucune session tmux ne tourne sur le serveur."
@@ -655,5 +655,11 @@
   },
   "rel_1_7_0": {
     "message": "Le modèle et l’effort se choisissent directement dans la zone de message : Fable, Opus, Sonnet ou Haiku, et l’intensité de la réflexion de Claude (de Faible à Max)\nDouze langues : English, Türkçe, Deutsch, Français, 한국어, 日本語, Español (Latinoamérica et España), Italiano, हिन्दी, Português (Brasil), Bahasa Indonesia. Choisissez-en une dans les Paramètres ou suivez la langue de Chrome"
+  },
+  "licenseServerHint": {
+    "message": "Connecter votre serveur (une fois) : lancez ceci dans le Terminal en remplaçant user@server par l'identifiant SSH de votre serveur, puis rechargez Errand dans chrome://extensions. Le serveur doit avoir Node.js 18+ et Claude Code, et votre ordinateur doit s'y connecter avec une clé SSH."
+  },
+  "rel_1_8_3": {
+    "message": "Les clients Errand Pro connectent leur serveur avec une seule commande affichée sous Paramètres > Licence ; la configuration serveur est désormais fournie avec le pont et vérifie d'abord la licence."
   }
 }

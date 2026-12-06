@@ -61,11 +61,10 @@ Ask the user to type a harmless task in the panel, e.g. *"Summarize this page in
 Only if the user has a server with Claude Code on it and SSH key login (no password prompt):
 
 ```bash
-cd ~/errand
-./remote-setup.sh user@server   # optional 2nd arg: port, default 47800
+~/.errand/app/remote-setup.sh user@server   # from a clone: ./remote-setup.sh; optional 2nd arg: port, default 47800
 ```
 
-It checks the server first (SSH, Claude Code, Node, tmux), registers the `errand` MCP server in the server's Claude Code (user scope) and installs a persistent reverse tunnel on this computer. Afterwards, Claude Code sessions already open on the server must be restarted to see the tool. Test from the server:
+Needs an Errand Pro license. It checks the license and the server first (SSH, Claude Code, Node, tmux), registers the `errand` MCP server in the server's Claude Code (user scope) and installs a persistent reverse tunnel on this computer. Afterwards, Claude Code sessions already open on the server must be restarted to see the tool. Test from the server:
 
 > Use errand to check that the browser is reachable.
 
@@ -87,7 +86,7 @@ For the server view in the panel, the user's Claude Code sessions on the server 
 | Panel says the bridge isn't installed | Run `./install.sh` again (also needed after switching Node versions with nvm), then **Retry** in the panel. The unpacked extension's ID must be `hppflfijmbcajkpdjimalpcmnijhghhh`. |
 | Claude Code exits right away | Read `~/.errand/host.log`; have the user run `claude` once in a terminal to log in. |
 | Server can't reach the browser | Computer awake, Chrome open? See `~/.errand/tunnel.log`; on the server `ss -ltn \| grep 47800`. |
-| Server view: no server set up | Run `./remote-setup.sh user@server` again, then reload the extension. |
+| Server view: no server set up | Run `~/.errand/app/remote-setup.sh user@server` again, then reload the extension. |
 
 Uninstall: `./uninstall.sh` (add `user@server` to clean the server too), then remove the extension in `chrome://extensions`.
 

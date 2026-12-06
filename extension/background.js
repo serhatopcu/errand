@@ -625,7 +625,7 @@ function withScheme(u) {
 // showing the exact text. Auto mode doesn't skip these, and they're off during tasks from the server.
 function tmuxError(r) {
   if (r.code === 'license') return r.error;
-  return r.code === 'no_server' ? 'No server is connected. The user can set one up with ./remote-setup.sh.' : `Server error: ${r.error}`;
+  return r.code === 'no_server' ? 'No server is connected. The user can connect one by running ~/.errand/app/remote-setup.sh user@server in Terminal (needs Errand Pro).' : `Server error: ${r.error}`;
 }
 async function serverTool(name, a) {
   if (!(await getSettings()).serverAccess) throw new Error('Server sessions are turned off in Errand settings. Tell the user they can turn them on there.');

@@ -282,7 +282,7 @@
     "message": "セッションで Enter を押す（選択中のオプションを確定します）"
   },
   "srvNoServer": {
-    "message": "サーバーが設定されていません。./remote-setup.sh you@your-server を実行してから、拡張機能を再読み込みしてください。"
+    "message": "接続されたサーバーがありません。Errand Pro をお持ちの場合、ターミナルで ~/.errand/app/remote-setup.sh user@server を実行してから、拡張機能を再読み込みしてください。"
   },
   "srvNoSessions": {
     "message": "サーバーで実行中の tmux セッションはありません。"
@@ -655,5 +655,11 @@
   },
   "rel_1_7_0": {
     "message": "モデルと思考の深さをメッセージ欄で直接選べるように：Fable、Opus、Sonnet、Haiku と、Claude がどれだけ深く考えるか（低〜最大）\n12 言語に対応：English、Türkçe、Deutsch、Français、한국어、日本語、Español（Latinoamérica と España）、Italiano、हिन्दी、Português (Brasil)、Bahasa Indonesia。設定で選ぶか、Chrome の言語に合わせます"
+  },
+  "licenseServerHint": {
+    "message": "サーバーを接続（初回のみ）：user@server をサーバーの SSH ログインに置き換えてターミナルで実行し、chrome://extensions で Errand を再読み込みしてください。サーバーには Node.js 18 以上と Claude Code が必要で、パソコンから SSH キーでログインできる必要があります。"
+  },
+  "rel_1_8_3": {
+    "message": "Errand Pro のお客様は、設定 > ライセンスに表示されるコマンド 1 つでサーバーを接続できます。サーバー設定はブリッジに同梱され、最初にライセンスを確認します。"
   }
 }

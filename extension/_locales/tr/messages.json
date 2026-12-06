@@ -282,7 +282,7 @@
     "message": "Oturumda Enter tuşuna bas (seçili seçeneği onaylar)"
   },
   "srvNoServer": {
-    "message": "Sunucu kurulmamış. ./remote-setup.sh sen@sunucun komutunu çalıştır, sonra eklentiyi yeniden yükle."
+    "message": "Bağlı sunucu yok. Errand Pro ile Terminal'de ~/.errand/app/remote-setup.sh user@server komutunu çalıştır, sonra eklentiyi yeniden yükle."
   },
   "srvNoSessions": {
     "message": "Sunucuda açık tmux oturumu yok."
@@ -655,5 +655,11 @@
   },
   "rel_1_7_0": {
     "message": "Model ve düşünme düzeyi doğrudan mesaj kutusundan seçiliyor: Fable, Opus, Sonnet ya da Haiku ve Claude'un ne kadar düşüneceği (Düşük'ten En yüksek'e)\nOn iki dil: English, Türkçe, Deutsch, Français, 한국어, 日本語, Español (Latinoamérica ve España), Italiano, हिन्दी, Português (Brasil), Bahasa Indonesia. Ayarlardan seçin ya da Chrome'un dilini izlesin"
+  },
+  "licenseServerHint": {
+    "message": "Sunucunu bağla (bir kez): bunu Terminal'de, user@server yerine sunucunun SSH girişini yazarak çalıştır, sonra chrome://extensions'ta Errand'ı yeniden yükle. Sunucuda Node.js 18+ ve Claude Code olmalı, bilgisayarın sunucuya SSH anahtarıyla girebilmeli."
+  },
+  "rel_1_8_3": {
+    "message": "Errand Pro müşterileri sunucularını Ayarlar > Lisans altında gösterilen tek komutla bağlayabilir; sunucu kurulumu artık köprüyle birlikte gelir ve önce lisansı kontrol eder."
   }
 }

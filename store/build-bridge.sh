@@ -1,15 +1,16 @@
 #!/usr/bin/env bash
-# Builds the public bridge download (free tier): host + install/uninstall, no server-side parts
-# (remote-setup.sh and remote/ go to Errand Pro customers only). Upload both files to aientegre.com:
+# Builds the public bridge download: host, install/uninstall and the server setup (remote-setup.sh + remote/).
+# Server features only work with an Errand Pro license; the bridge checks it. Upload both files to aientegre.com:
 #   store/errand-bridge.tar.gz  ->  https://aientegre.com/errand/errand-bridge.tar.gz
 #   store/get-errand.sh         ->  https://aientegre.com/errand/install
 set -euo pipefail
 cd "$(dirname "$0")/.."
 VER=$(node -p "require('./extension/manifest.json').version")
 TMP=$(mktemp -d)
-mkdir -p "$TMP/errand/host"
+mkdir -p "$TMP/errand/host" "$TMP/errand/remote"
+cp remote/remote-mcp.js "$TMP/errand/remote/"
 cp host/host.js host/mcp.js host/license.js host/system-prompt.md "$TMP/errand/host/"
-cp install.sh uninstall.sh LICENSE "$TMP/errand/"
+cp install.sh uninstall.sh remote-setup.sh LICENSE "$TMP/errand/"
 echo "$VER" > "$TMP/errand/VERSION"
 find "$TMP" -name .DS_Store -delete
 OUT="$PWD/store/errand-bridge.tar.gz"

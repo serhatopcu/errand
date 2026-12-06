@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.8.3 · 2026-12-06
+- Errand Pro customers connect their server with one command, shown with a Copy button under Settings → License once the key is active: `~/.errand/app/remote-setup.sh user@server`.
+- The bridge download now includes the server setup (`remote-setup.sh`, `remote/remote-mcp.js`). It checks the Errand Pro license before touching the server, accepts a new server's host key on first contact, and says how to create an SSH key when login fails. The bridge still checks the license on every use.
+
 ## 1.8.2 · 2026-12-06
 - One-line bridge install: `curl -fsSL https://aientegre.com/errand/install | bash`. The panel shows it with a Copy button when the bridge is missing. It installs to `~/.errand/app` and updates in place when re-run; a failed download changes nothing.
 - The public bridge download contains only the free-tier parts; the server-side setup goes to Errand Pro customers.

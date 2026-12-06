@@ -124,10 +124,10 @@ Errand'ın kendisini geliştirmek için: bu repoda `./install.sh` çalıştır v
 ### Sunucunu bağla (isteğe bağlı)
 
 ```bash
-./remote-setup.sh sen@sunucun        # isteğe bağlı ikinci değer: port (varsayılan 47800)
+~/.errand/app/remote-setup.sh sen@sunucun   # klondan: ./remote-setup.sh; isteğe bağlı ikinci değer: port (varsayılan 47800)
 ```
 
-Önce sunucuyu kontrol eder (şifresiz SSH girişi, Claude Code, Node, tmux), sonra:
+Errand Pro lisansı gerekir (anahtar etkinleşince Ayarlar → Lisans bu komutu gösterir). Önce lisansı ve sunucuyu kontrol eder (şifresiz SSH girişi, Claude Code, Node, tmux), sonra:
 1. `~/.errand/remote.json` içinde ortak bir şifre üretir,
 2. `remote/remote-mcp.js` dosyasını ve şifreyi sunucuya kopyalar, sunucudaki Claude Code'a `errand` aracı olarak ekler,
 3. bilgisayarına kalıcı bir SSH tüneli kurar (macOS'ta `launchd`, Linux'ta `systemd --user`).

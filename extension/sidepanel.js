@@ -228,12 +228,18 @@ function renderLicense() {
   else st.textContent = t('licenseFree');
   $('license-remove').hidden = l?.plan !== 'pro' && !['expired', 'account'].includes(l?.error);
   $('license-buy').hidden = l?.plan === 'pro';
+  $('license-server').hidden = l?.plan !== 'pro';
   $('license-buy').href = language() === 'tr' ? 'https://aientegre.com/errand#pro' : 'https://aientegre.com/en/errand#pro';
 }
 $('license-form').addEventListener('submit', (e) => {
   e.preventDefault();
   const key = $('license-input').value.trim();
   if (key) post({ type: 'license_set', key });
+});
+const SERVER_CMD = '~/.errand/app/remote-setup.sh user@server';
+$('server-cmd').textContent = SERVER_CMD;
+$('server-cmd-copy').addEventListener('click', async (e) => {
+  try { await navigator.clipboard.writeText(SERVER_CMD); e.target.textContent = t('copied'); } catch {}
 });
 $('license-remove').addEventListener('click', () => { $('license-note').hidden = true; post({ type: 'license_set', key: '' }); });
 

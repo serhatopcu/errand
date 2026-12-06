@@ -282,7 +282,7 @@
     "message": "सेशन में Enter दबाएं (हाइलाइट किए गए विकल्प की पुष्टि करता है)"
   },
   "srvNoServer": {
-    "message": "कोई सर्वर सेट अप नहीं है। ./remote-setup.sh you@your-server चलाएं, फिर एक्सटेंशन को रीलोड करें।"
+    "message": "कोई सर्वर जुड़ा नहीं है। Errand Pro के साथ Terminal में ~/.errand/app/remote-setup.sh user@server चलाएँ, फिर एक्सटेंशन रीलोड करें।"
   },
   "srvNoSessions": {
     "message": "सर्वर पर कोई tmux सेशन नहीं चल रहा है।"
@@ -655,5 +655,11 @@
   },
   "rel_1_7_0": {
     "message": "मॉडल और मेहनत सीधे मैसेज बॉक्स में चुनें: Fable, Opus, Sonnet या Haiku, और Claude कितना सोचे (कम से अधिकतम तक)\nबारह भाषाएं: English, Türkçe, Deutsch, Français, 한국어, 日本語, Español (Latinoamérica और España), Italiano, हिन्दी, Português (Brasil), Bahasa Indonesia। सेटिंग में कोई एक चुनें, या Chrome की भाषा अपनाएं"
+  },
+  "licenseServerHint": {
+    "message": "अपना सर्वर जोड़ें (एक बार): user@server की जगह अपने सर्वर का SSH लॉगिन लिखकर इसे Terminal में चलाएँ, फिर chrome://extensions में Errand को रीलोड करें। सर्वर पर Node.js 18+ और Claude Code होना चाहिए, और आपका कंप्यूटर SSH कुंजी से उसमें लॉग इन कर सके।"
+  },
+  "rel_1_8_3": {
+    "message": "Errand Pro ग्राहक सेटिंग > लाइसेंस में दिखने वाले एक कमांड से अपना सर्वर जोड़ सकते हैं; सर्वर सेटअप अब ब्रिज के साथ आता है और पहले लाइसेंस जाँचता है।"
   }
 }

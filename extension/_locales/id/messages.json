@@ -282,7 +282,7 @@
     "message": "Tekan Enter di sesi (mengonfirmasi opsi yang disorot)"
   },
   "srvNoServer": {
-    "message": "Belum ada server yang disiapkan. Jalankan ./remote-setup.sh you@your-server, lalu muat ulang ekstensi."
+    "message": "Belum ada server yang terhubung. Dengan Errand Pro, jalankan ~/.errand/app/remote-setup.sh user@server di Terminal, lalu muat ulang ekstensi."
   },
   "srvNoSessions": {
     "message": "Tidak ada sesi tmux yang berjalan di server."
@@ -655,5 +655,11 @@
   },
   "rel_1_7_0": {
     "message": "Model dan upaya dipilih langsung di kotak pesan: Fable, Opus, Sonnet, atau Haiku, dan seberapa keras Claude berpikir (Rendah sampai Maksimal)\nDua belas bahasa: English, Türkçe, Deutsch, Français, 한국어, 日本語, Español (Latinoamérica dan España), Italiano, हिन्दी, Português (Brasil), Bahasa Indonesia. Pilih salah satu di Setelan, atau ikuti bahasa Chrome"
+  },
+  "licenseServerHint": {
+    "message": "Hubungkan server Anda (sekali): jalankan ini di Terminal dengan login SSH server Anda sebagai ganti user@server, lalu muat ulang Errand di chrome://extensions. Server memerlukan Node.js 18+ dan Claude Code, dan komputer Anda harus bisa masuk dengan kunci SSH."
+  },
+  "rel_1_8_3": {
+    "message": "Pelanggan Errand Pro bisa menghubungkan server dengan satu perintah di Setelan > Lisensi; penyiapan server kini disertakan dalam jembatan dan memeriksa lisensi terlebih dahulu."
   }
 }
