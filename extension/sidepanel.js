@@ -82,7 +82,7 @@ function onMessage(m) {
       if ((m.settings.language || 'auto') !== langPref) location.reload(); // re-render in the new language
       settings = m.settings; renderSettings();
       break;
-    case 'tmux': case 'skills':
+    case 'tmux': case 'skills': case 'cc':
       tmuxPending.get(m.id)?.(m);
       tmuxPending.delete(m.id);
       break;
@@ -357,7 +357,7 @@ input.addEventListener('keydown', (e) => {
 function autosize() { input.style.height = 'auto'; input.style.height = `${Math.min(input.scrollHeight, 200)}px`; }
 input.addEventListener('input', autosize);
 $('stop').addEventListener('click', () => post({ type: 'stop' }));
-$('btn-new').addEventListener('click', () => { historyView(false); aboutView(false); if (convId) post({ type: 'new_chat' }); input.focus(); });
+$('btn-new').addEventListener('click', () => { historyView(false); aboutView(false); ccView(false); if (convId) post({ type: 'new_chat' }); input.focus(); });
 $('elsewhere-show').addEventListener('click', () => { if (run) post({ type: 'open', convId: run.convId }); });
 $('elsewhere-stop').addEventListener('click', () => post({ type: 'stop' }));
 document.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => send(c.textContent)));
@@ -398,6 +398,7 @@ $('btn-settings').addEventListener('click', () => {
   if (!$('about').hidden) aboutView(false);
   if (!$('history').hidden) historyView(false);
   if (!$('server').hidden) serverView(false);
+  if (!$('cc').hidden) ccView(false);
   $('settings').hidden = !$('settings').hidden;
   if (!$('settings').hidden) loadSkills();
 });
@@ -516,7 +517,7 @@ function historyView(on) {
   document.body.classList.toggle('history-on', on);
   $('history').hidden = !on;
   $('btn-history').classList.toggle('on', on);
-  if (on) { if (!$('server').hidden) serverView(false); if (!$('about').hidden) aboutView(false); renderHistory(); }
+  if (on) { if (!$('server').hidden) serverView(false); if (!$('about').hidden) aboutView(false); if (!$('cc').hidden) ccView(false); renderHistory(); }
 }
 function when(ts) {
   const d = new Date(ts);
@@ -554,7 +555,7 @@ function renderHistory() {
 $('btn-history').addEventListener('click', () => historyView($('history').hidden));
 
 // ---------------------------------------------------------------- about: who made it, what's new, what's next
-const RELEASES = [['1.8.2', '2026-12-06'], ['1.8.1', '2026-12-06'], ['1.8.0', '2026-12-06'], ['1.7.1', '2026-12-06'], ['1.7.0', '2026-12-04'], ['1.6.1', '2026-12-04'], ['1.6.0', '2026-12-03'], ['1.5.0', '2026-12-03'], ['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
+const RELEASES = [['1.9.0', '2026-12-06'], ['1.8.3', '2026-12-06'], ['1.8.2', '2026-12-06'], ['1.8.1', '2026-12-06'], ['1.8.0', '2026-12-06'], ['1.7.1', '2026-12-06'], ['1.7.0', '2026-12-04'], ['1.6.1', '2026-12-04'], ['1.6.0', '2026-12-03'], ['1.5.0', '2026-12-03'], ['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
 const LINKS = {
   aientegre: 'https://aientegre.com/?utm_source=errand&utm_medium=extension',
   updates: language() === 'tr' ? 'https://aientegre.com/errand#guncellemeler' : 'https://aientegre.com/en/errand#updates',
@@ -594,6 +595,7 @@ function aboutView(on) {
   if (on) {
     if (!$('history').hidden) historyView(false);
     if (!$('server').hidden) serverView(false);
+    if (!$('cc').hidden) ccView(false);
     $('settings').hidden = true;
     fillAbout();
   }
@@ -758,7 +760,7 @@ function serverView(on) {
   $('server').hidden = !on;
   $('btn-server').classList.toggle('on', on);
   srvPoll(on);
-  if (on) { if (!$('history').hidden) historyView(false); if (!$('about').hidden) aboutView(false); srvList(); srvInput.focus(); } else input.focus();
+  if (on) { if (!$('history').hidden) historyView(false); if (!$('about').hidden) aboutView(false); if (!$('cc').hidden) ccView(false); srvList(); srvInput.focus(); } else input.focus();
 }
 
 async function srvKey(key) {
@@ -812,6 +814,174 @@ $('srv-screen').addEventListener('keydown', (e) => {
   if (key) { e.preventDefault(); srvKey(key); }
 });
 document.querySelectorAll('.srv-key').forEach((b) => b.addEventListener('click', () => srvKey(b.dataset.key)));
+
+// ---------------------------------------------------------------- Claude Code sessions (this computer's and the server's)
+// Panel only: the host reads the transcripts; the agent never sees them (they hold the user's secrets).
+function ccReq(req) {
+  return new Promise((resolve) => {
+    const id = tmuxNext++;
+    tmuxPending.set(id, resolve);
+    post({ type: 'cc', id, ...req });
+  });
+}
+let ccWhere = 'local';
+let ccSessions = [];
+let ccOpen = null; // the session shown in the detail view
+let ccBefore = 0;
+const CC_WHERE = 'errand.ccWhere';
+try { if (localStorage.getItem(CC_WHERE) === 'server') ccWhere = 'server'; } catch {}
+
+function ccError(r) {
+  if (r.code === 'license') return t('ccServerNeedsPro');
+  if (r.code === 'no_server') return t('srvNoServer');
+  return t('srvError', r.error || '');
+}
+function ccNote(id, text, isError) {
+  const n = $(id);
+  n.hidden = !text;
+  n.textContent = text || '';
+  n.classList.toggle('err', !!isError);
+}
+function ago(ms) {
+  const sec = (ms - Date.now()) / 1000;
+  const rtf = new Intl.RelativeTimeFormat(locale(), { numeric: 'auto' });
+  for (const [unit, n] of [['year', 31536000], ['month', 2592000], ['week', 604800], ['day', 86400], ['hour', 3600], ['minute', 60]]) {
+    if (Math.abs(sec) >= n) return rtf.format(Math.round(sec / n), unit);
+  }
+  return rtf.format(0, 'minute');
+}
+const project = (cwd) => (cwd || '').split('/').filter(Boolean).pop() || cwd || '?';
+
+function ccTabs() {
+  document.querySelectorAll('.cc-tab').forEach((b) => b.classList.toggle('on', b.dataset.where === ccWhere));
+}
+async function ccList() {
+  ccTabs();
+  ccNote('cc-note', t('ccLoading'));
+  $('cc-list').innerHTML = '';
+  const where = ccWhere;
+  const r = await ccReq({ op: 'list', where });
+  if (where !== ccWhere) return;
+  if (!r.ok) { ccSessions = []; ccNote('cc-note', ccError(r), true); return; }
+  ccSessions = r.sessions || [];
+  ccNote('cc-note', ccSessions.length ? '' : t('ccEmpty'));
+  ccRender();
+}
+function ccRender() {
+  const q = $('cc-search').value.trim().toLocaleLowerCase(locale());
+  const ul = $('cc-list');
+  ul.innerHTML = '';
+  for (const s of ccSessions) {
+    if (q && !`${s.title} ${s.cwd}`.toLocaleLowerCase(locale()).includes(q)) continue;
+    const li = document.createElement('li');
+    li.innerHTML = '<button type="button"><span class="h-title"></span><span class="h-meta"></span></button>';
+    li.querySelector('.h-title').textContent = s.title || t('ccUntitled');
+    const meta = li.querySelector('.h-meta');
+    if (s.active) {
+      const b = document.createElement('span');
+      b.className = 'cc-badge';
+      b.textContent = t(s.active.status === 'busy' ? 'ccBusy' : 'ccOpenNow');
+      meta.appendChild(b);
+    }
+    meta.appendChild(document.createTextNode(`${project(s.cwd)} · ${ago(s.updated)}`));
+    meta.title = s.cwd;
+    li.querySelector('button').addEventListener('click', () => ccShow(s));
+    ul.appendChild(li);
+  }
+}
+
+async function ccShow(s) {
+  ccOpen = s;
+  ccBefore = 0;
+  $('cc-browse').hidden = true;
+  $('cc-detail').hidden = false;
+  $('cc-title').textContent = s.title || t('ccUntitled');
+  $('cc-meta').textContent = `${s.cwd} · ${ago(s.updated)}`;
+  $('cc-meta').title = s.cwd;
+  $('cc-msg-list').innerHTML = '';
+  $('cc-more').hidden = true;
+  const where = ccWhere;
+  const resume = $('cc-resume');
+  resume.textContent = t(where === 'server' ? 'ccResumeServer' : 'ccResumeLocal');
+  resume.disabled = !!s.active;
+  ccNote('cc-detail-note', s.active ? t('ccActiveNote') : '');
+  $('cc-cmd').textContent = `cd '${s.cwd.replace(/'/g, "'\\''")}' && claude --resume ${s.id}`;
+  $('cc-cmd-copy').textContent = t('copy');
+  await ccPage(true);
+}
+async function ccPage(first) {
+  const s = ccOpen;
+  if (!s) return;
+  $('cc-more').disabled = true;
+  if (first) ccNote('cc-detail-note', t('ccLoading'));
+  const r = await ccReq({ op: 'read', where: ccWhere, sessionId: s.id, before: first ? undefined : ccBefore });
+  $('cc-more').disabled = false;
+  if (ccOpen !== s) return;
+  if (!r.ok) { ccNote('cc-detail-note', ccError(r), true); return; }
+  if (first) ccNote('cc-detail-note', s.active ? t('ccActiveNote') : '');
+  ccBefore = r.more || 0;
+  $('cc-more').hidden = !ccBefore;
+  const box = $('cc-msgs');
+  const list = $('cc-msg-list');
+  const oldHeight = box.scrollHeight;
+  const frag = document.createDocumentFragment();
+  for (const m of r.messages) {
+    const d = document.createElement('div');
+    d.className = `cc-msg ${m.role}`;
+    d.textContent = m.text;
+    if (m.at) d.title = new Date(m.at).toLocaleString(locale());
+    frag.appendChild(d);
+  }
+  if (!r.messages.length && first && !ccBefore) { const p = document.createElement('p'); p.className = 'hint'; p.textContent = t('ccNoMessages'); frag.appendChild(p); }
+  list.prepend(frag);
+  if (first) box.scrollTop = box.scrollHeight;
+  else box.scrollTop = box.scrollHeight - oldHeight; // keep the reader where they were
+}
+async function ccResume() {
+  const s = ccOpen;
+  if (!s) return;
+  $('cc-resume').disabled = true;
+  const r = await ccReq({ op: 'resume', where: ccWhere, sessionId: s.id });
+  $('cc-resume').disabled = false;
+  if (r.ok && r.tmux) { srvSession = r.tmux; serverView(true); return; } // the server view shows the new tmux session
+  if (r.ok) { ccNote('cc-detail-note', t('ccResumedLocal')); return; }
+  if (r.code === 'active') { $('cc-resume').disabled = true; ccNote('cc-detail-note', t('ccActiveNote')); return; }
+  if (r.code === 'no_terminal') { ccNote('cc-detail-note', t('ccNoTerminal')); return; }
+  ccNote('cc-detail-note', ccError(r), true);
+}
+function ccBack() {
+  ccOpen = null;
+  $('cc-detail').hidden = true;
+  $('cc-browse').hidden = false;
+}
+function ccView(on) {
+  document.body.classList.toggle('cc-on', on);
+  $('cc').hidden = !on;
+  $('btn-cc').classList.toggle('on', on);
+  if (on) {
+    if (!$('history').hidden) historyView(false);
+    if (!$('server').hidden) serverView(false);
+    if (!$('about').hidden) aboutView(false);
+    $('settings').hidden = true;
+    ccBack();
+    ccList();
+  }
+}
+$('btn-cc').addEventListener('click', () => ccView($('cc').hidden));
+document.querySelectorAll('.cc-tab').forEach((b) => b.addEventListener('click', () => {
+  if (ccWhere === b.dataset.where) return;
+  ccWhere = b.dataset.where;
+  try { localStorage.setItem(CC_WHERE, ccWhere); } catch {}
+  ccList();
+}));
+$('cc-refresh').addEventListener('click', () => ccList());
+$('cc-search').addEventListener('input', ccRender);
+$('cc-back').addEventListener('click', ccBack);
+$('cc-more').addEventListener('click', () => ccPage(false));
+$('cc-resume').addEventListener('click', ccResume);
+$('cc-cmd-copy').addEventListener('click', async (e) => {
+  try { await navigator.clipboard.writeText($('cc-cmd').textContent); e.target.textContent = t('copied'); } catch {}
+});
 
 connect();
 input.focus();

@@ -6,13 +6,13 @@
 //  - optionally accepts tasks from Claude Code on a remote server (via an SSH tunnel),
 //  - lets the panel read and type into tmux sessions on that server.
 'use strict';
-const { spawn } = require('child_process');
+const { spawn, execFile } = require('child_process');
 const fs = require('fs');
 const net = require('net');
 const os = require('os');
 const path = require('path');
 
-const VERSION = '1.8.3';
+const VERSION = '1.9.0';
 const DATA_DIR = path.join(os.homedir(), '.errand');
 const WORK_DIR = path.join(DATA_DIR, 'work');
 const LOG_FILE = path.join(DATA_DIR, 'host.log');
@@ -21,6 +21,7 @@ const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), '
 const REMOTE_FILE = path.join(DATA_DIR, 'remote.json'); // { port, token, ssh }, written by remote-setup.sh
 const LICENSE_FILE = path.join(DATA_DIR, 'license.key'); // Errand Pro key, entered in the panel's settings
 const license = require('./license');
+const cc = require('./cc-sessions');
 // Read on every use (not cached): the host runs for days and a key can expire or be added meanwhile.
 const authEnv = () => ({ ...process.env, PATH: CONFIG.path });
 const pro = () => license.load(LICENSE_FILE, CONFIG.claude, authEnv());
@@ -226,6 +227,57 @@ async function onTmux(msg) {
       if (!TMUX_KEYS.has(msg.key)) return reply({ ok: false, error: 'key not allowed' });
       await ssh(`tmux send-keys -t '${target}' ${msg.key}`);
       return reply({ ok: true });
+    }
+    reply({ ok: false, error: `unknown op ${msg.op}` });
+  } catch (e) {
+    reply({ ok: false, code: e.code, error: e.message });
+  }
+}
+
+// --- Claude Code sessions: the panel lists them, reads one, or reopens a closed one (never the agent) ---
+// This computer's are free; the server's are Errand Pro like the rest of the server features.
+const CC_SKIP = [DATA_DIR, path.join(os.homedir(), '.claudechrome')]; // Errand's own agent sessions
+const shq = (s) => `'${String(s).replace(/'/g, "'\\''")}'`;
+// Runs cc-sessions.js on the server with the server's node (a login shell finds nvm and Homebrew installs).
+async function ccRemote(op, args) {
+  const b64 = Buffer.from(JSON.stringify(args)).toString('base64url');
+  const out = await ssh(`bash -lc 'node - ${op} ${b64}'`, fs.readFileSync(path.join(__dirname, 'cc-sessions.js')));
+  return JSON.parse(out);
+}
+
+async function onCc(msg) {
+  const reply = (o) => send({ type: 'cc_result', reqId: msg.reqId, ...o });
+  const server = msg.where === 'server';
+  try {
+    if (server && !(await pro()).ok) return reply({ ok: false, code: 'license', error: PRO_ERROR });
+    if (msg.op === 'list') {
+      return reply(server ? await ccRemote('list', {}) : await cc.list({ claude: CONFIG.claude, env: authEnv(), skip: CC_SKIP }));
+    }
+    if (!cc.ID_RE.test(msg.id || '')) return reply({ ok: false, error: 'bad session id' });
+    if (msg.op === 'read') {
+      const r = server ? await ccRemote('read', { id: msg.id, before: msg.before }) : cc.read({ id: msg.id, before: msg.before });
+      // Stay well under Chrome's 1 MB message limit: drop the oldest messages of the page.
+      while (r.ok && JSON.stringify(r).length > 700_000 && r.messages.length > 1) { r.messages.shift(); r.more = r.more || 1; }
+      return reply(r);
+    }
+    if (msg.op === 'resume') {
+      const r = server ? await ccRemote('read', { id: msg.id }) : cc.read({ id: msg.id });
+      if (!r.ok) return reply(r);
+      if (!r.cwd) return reply({ ok: false, error: 'the session has no working folder' });
+      const open = server ? (await ccRemote('active', { id: msg.id })).active : await cc.isActive({ id: msg.id, claude: CONFIG.claude, env: authEnv() });
+      if (open) return reply({ ok: false, code: 'active', error: 'the session is open right now' });
+      const command = `cd ${shq(r.cwd)} && claude --resume ${msg.id}`;
+      log('cc resume', { where: msg.where || 'local', id: msg.id });
+      if (server) {
+        // In a new tmux session, so the panel's server view can show it. Same name for the same session.
+        const name = `cc-${msg.id.slice(0, 8)}`;
+        await ssh(`tmux has-session -t '=${name}' 2>/dev/null || tmux new-session -d -s '${name}' -c ${shq(r.cwd)} "bash -lc 'claude --resume ${msg.id}'"`);
+        return reply({ ok: true, tmux: name, command });
+      }
+      if (process.platform !== 'darwin') return reply({ ok: false, code: 'no_terminal', command });
+      const script = `tell application "Terminal" to do script "${command.replace(/\\/g, '\\\\').replace(/"/g, '\\"')}"\ntell application "Terminal" to activate`;
+      await new Promise((resolve, reject) => execFile('osascript', ['-e', script], { timeout: 15000 }, (e) => (e ? reject(e) : resolve())));
+      return reply({ ok: true, command });
     }
     reply({ ok: false, error: `unknown op ${msg.op}` });
   } catch (e) {
@@ -495,6 +547,9 @@ function onExtension(msg) {
       break;
     case 'license_set':
       setLicense(msg.key);
+      break;
+    case 'cc':
+      onCc(msg);
       break;
     case 'user_message': {
       if (busy) { send({ type: 'error', code: 'busy' }); return; }

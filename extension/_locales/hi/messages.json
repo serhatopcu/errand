@@ -661,5 +661,71 @@
   },
   "rel_1_8_3": {
     "message": "Errand Pro ग्राहक सेटिंग > लाइसेंस में दिखने वाले एक कमांड से अपना सर्वर जोड़ सकते हैं; सर्वर सेटअप अब ब्रिज के साथ आता है और पहले लाइसेंस जाँचता है।"
+  },
+  "ccTitle": {
+    "message": "Claude Code सेशन"
+  },
+  "ccLocal": {
+    "message": "यह कंप्यूटर"
+  },
+  "ccServer": {
+    "message": "सर्वर"
+  },
+  "ccSearch": {
+    "message": "सेशन खोजें"
+  },
+  "ccLoading": {
+    "message": "लोड हो रहा है…"
+  },
+  "ccEmpty": {
+    "message": "कोई Claude Code सेशन नहीं मिला।"
+  },
+  "ccUntitled": {
+    "message": "बिना शीर्षक का सेशन"
+  },
+  "ccOpenNow": {
+    "message": "खुला"
+  },
+  "ccBusy": {
+    "message": "काम कर रहा"
+  },
+  "ccBack": {
+    "message": "वापस"
+  },
+  "ccMore": {
+    "message": "पुराने संदेश"
+  },
+  "ccNoMessages": {
+    "message": "इस पेज पर दिखाने के लिए कोई संदेश नहीं।"
+  },
+  "ccResumeLocal": {
+    "message": "Terminal में जारी रखें"
+  },
+  "ccResumeServer": {
+    "message": "सर्वर पर जारी रखें"
+  },
+  "ccActiveNote": {
+    "message": "यह सेशन अभी खुला है। जारी रखने के लिए उसके टर्मिनल पर जाएँ: यहाँ खोलने से उसकी दूसरी कॉपी शुरू होगी।"
+  },
+  "ccResumedLocal": {
+    "message": "Terminal में खुल गया।"
+  },
+  "ccNoTerminal": {
+    "message": "Errand इस सिस्टम पर टर्मिनल नहीं खोल सकता। नीचे दिया कमांड खुद चलाएँ।"
+  },
+  "ccLinks": {
+    "message": "Claude के दूसरे सेशन:"
+  },
+  "ccLinkChats": {
+    "message": "claude.ai चैट"
+  },
+  "ccPrivate": {
+    "message": "सिर्फ़ इस पैनल में दिखता है। Errand का एजेंट इन सेशन को कभी नहीं देखता।"
+  },
+  "ccServerNeedsPro": {
+    "message": "सर्वर के Claude Code सेशन के लिए Errand Pro चाहिए। सेटिंग > लाइसेंस में कुंजी डालें।"
+  },
+  "rel_1_9_0": {
+    "message": "Claude Code सेशन: इस कंप्यूटर के सभी सेशन, और Errand Pro के साथ आपके सर्वर के भी, एक ही सूची में। कोई भी पढ़ें; बंद सेशन को Terminal में या सर्वर पर tmux सेशन में फिर खोलें, जिसे पैनल से देख सकते हैं।\nआपकी claude.ai चैट और claude.ai/code के लिंक।"
   }
 }

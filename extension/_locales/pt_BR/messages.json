@@ -661,5 +661,71 @@
   },
   "rel_1_8_3": {
     "message": "Clientes do Errand Pro conectam o servidor com um único comando mostrado em Configurações > Licença; a configuração do servidor agora vem com a ponte e verifica a licença primeiro."
+  },
+  "ccTitle": {
+    "message": "Sessões do Claude Code"
+  },
+  "ccLocal": {
+    "message": "Este computador"
+  },
+  "ccServer": {
+    "message": "Servidor"
+  },
+  "ccSearch": {
+    "message": "Buscar sessões"
+  },
+  "ccLoading": {
+    "message": "Carregando…"
+  },
+  "ccEmpty": {
+    "message": "Nenhuma sessão do Claude Code encontrada."
+  },
+  "ccUntitled": {
+    "message": "Sessão sem título"
+  },
+  "ccOpenNow": {
+    "message": "aberta"
+  },
+  "ccBusy": {
+    "message": "trabalhando"
+  },
+  "ccBack": {
+    "message": "Voltar"
+  },
+  "ccMore": {
+    "message": "Mensagens anteriores"
+  },
+  "ccNoMessages": {
+    "message": "Nenhuma mensagem para mostrar nesta página."
+  },
+  "ccResumeLocal": {
+    "message": "Continuar no Terminal"
+  },
+  "ccResumeServer": {
+    "message": "Continuar no servidor"
+  },
+  "ccActiveNote": {
+    "message": "Esta sessão está aberta agora. Vá para o terminal dela para continuar: abrir aqui iniciaria uma segunda cópia."
+  },
+  "ccResumedLocal": {
+    "message": "Aberta no Terminal."
+  },
+  "ccNoTerminal": {
+    "message": "O Errand não consegue abrir um terminal neste sistema. Rode o comando abaixo você mesmo."
+  },
+  "ccLinks": {
+    "message": "Outras sessões do Claude:"
+  },
+  "ccLinkChats": {
+    "message": "chats do claude.ai"
+  },
+  "ccPrivate": {
+    "message": "Mostrado só neste painel. O agente do Errand nunca vê essas sessões."
+  },
+  "ccServerNeedsPro": {
+    "message": "As sessões do Claude Code do servidor exigem o Errand Pro. Insira uma chave em Configurações > Licença."
+  },
+  "rel_1_9_0": {
+    "message": "Sessões do Claude Code: todas as sessões deste computador e, com o Errand Pro, as do seu servidor, em uma só lista. Leia qualquer uma; reabra uma sessão encerrada no Terminal ou no servidor, em uma sessão tmux que você acompanha pelo painel.\nLinks para seus chats do claude.ai e para o claude.ai/code."
   }
 }

@@ -661,5 +661,71 @@
   },
   "rel_1_8_3": {
     "message": "I clienti Errand Pro collegano il server con un solo comando mostrato in Impostazioni > Licenza; la configurazione del server ora è inclusa nel bridge e controlla prima la licenza."
+  },
+  "ccTitle": {
+    "message": "Sessioni di Claude Code"
+  },
+  "ccLocal": {
+    "message": "Questo computer"
+  },
+  "ccServer": {
+    "message": "Server"
+  },
+  "ccSearch": {
+    "message": "Cerca sessioni"
+  },
+  "ccLoading": {
+    "message": "Caricamento…"
+  },
+  "ccEmpty": {
+    "message": "Nessuna sessione di Claude Code trovata."
+  },
+  "ccUntitled": {
+    "message": "Sessione senza titolo"
+  },
+  "ccOpenNow": {
+    "message": "aperta"
+  },
+  "ccBusy": {
+    "message": "al lavoro"
+  },
+  "ccBack": {
+    "message": "Indietro"
+  },
+  "ccMore": {
+    "message": "Messaggi meno recenti"
+  },
+  "ccNoMessages": {
+    "message": "Nessun messaggio da mostrare in questa pagina."
+  },
+  "ccResumeLocal": {
+    "message": "Continua nel Terminale"
+  },
+  "ccResumeServer": {
+    "message": "Continua sul server"
+  },
+  "ccActiveNote": {
+    "message": "Questa sessione è aperta ora. Passa al suo terminale per continuare: aprirla qui avvierebbe una seconda copia."
+  },
+  "ccResumedLocal": {
+    "message": "Aperta nel Terminale."
+  },
+  "ccNoTerminal": {
+    "message": "Errand non può aprire un terminale su questo sistema. Esegui tu il comando qui sotto."
+  },
+  "ccLinks": {
+    "message": "Le altre sessioni di Claude:"
+  },
+  "ccLinkChats": {
+    "message": "chat di claude.ai"
+  },
+  "ccPrivate": {
+    "message": "Mostrato solo in questo pannello. L'agente di Errand non vede mai queste sessioni."
+  },
+  "ccServerNeedsPro": {
+    "message": "Le sessioni di Claude Code del server richiedono Errand Pro. Inserisci una chiave in Impostazioni > Licenza."
+  },
+  "rel_1_9_0": {
+    "message": "Sessioni di Claude Code: tutte le sessioni di questo computer e, con Errand Pro, quelle del tuo server, in un'unica lista. Leggi quella che vuoi; riapri una sessione chiusa nel Terminale o sul server, in una sessione tmux che puoi seguire dal pannello.\nLink alle chat di claude.ai e a claude.ai/code."
   }
 }

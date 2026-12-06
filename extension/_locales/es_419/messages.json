@@ -661,5 +661,71 @@
   },
   "rel_1_8_3": {
     "message": "Los clientes de Errand Pro conectan su servidor con un solo comando que aparece en Configuración > Licencia; la configuración del servidor ahora viene con el puente y primero verifica la licencia."
+  },
+  "ccTitle": {
+    "message": "Sesiones de Claude Code"
+  },
+  "ccLocal": {
+    "message": "Esta computadora"
+  },
+  "ccServer": {
+    "message": "Servidor"
+  },
+  "ccSearch": {
+    "message": "Buscar sesiones"
+  },
+  "ccLoading": {
+    "message": "Cargando…"
+  },
+  "ccEmpty": {
+    "message": "No se encontraron sesiones de Claude Code."
+  },
+  "ccUntitled": {
+    "message": "Sesión sin título"
+  },
+  "ccOpenNow": {
+    "message": "abierta"
+  },
+  "ccBusy": {
+    "message": "trabajando"
+  },
+  "ccBack": {
+    "message": "Volver"
+  },
+  "ccMore": {
+    "message": "Mensajes anteriores"
+  },
+  "ccNoMessages": {
+    "message": "No hay mensajes para mostrar en esta página."
+  },
+  "ccResumeLocal": {
+    "message": "Continuar en la Terminal"
+  },
+  "ccResumeServer": {
+    "message": "Continuar en el servidor"
+  },
+  "ccActiveNote": {
+    "message": "Esta sesión está abierta ahora. Cambia a su terminal para continuar: abrirla aquí iniciaría una segunda copia."
+  },
+  "ccResumedLocal": {
+    "message": "Se abrió en la Terminal."
+  },
+  "ccNoTerminal": {
+    "message": "Errand no puede abrir una terminal en este sistema. Ejecuta tú el comando de abajo."
+  },
+  "ccLinks": {
+    "message": "Otras sesiones de Claude:"
+  },
+  "ccLinkChats": {
+    "message": "chats de claude.ai"
+  },
+  "ccPrivate": {
+    "message": "Solo se muestra en este panel. El agente de Errand nunca ve estas sesiones."
+  },
+  "ccServerNeedsPro": {
+    "message": "Las sesiones de Claude Code del servidor necesitan Errand Pro. Ingresa una clave en Configuración > Licencia."
+  },
+  "rel_1_9_0": {
+    "message": "Sesiones de Claude Code: todas las sesiones de esta computadora y, con Errand Pro, las de tu servidor, en una sola lista. Lee cualquiera; vuelve a abrir una cerrada en la Terminal o en el servidor, en una sesión de tmux que puedes ver desde el panel.\nEnlaces a tus chats de claude.ai y a claude.ai/code."
   }
 }

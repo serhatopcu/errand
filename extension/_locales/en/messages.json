@@ -661,5 +661,71 @@
   },
   "rel_1_8_3": {
     "message": "Errand Pro customers can connect their server with one command shown under Settings > License; the server setup now comes with the bridge and checks the license first."
+  },
+  "ccTitle": {
+    "message": "Claude Code sessions"
+  },
+  "ccLocal": {
+    "message": "This computer"
+  },
+  "ccServer": {
+    "message": "Server"
+  },
+  "ccSearch": {
+    "message": "Search sessions"
+  },
+  "ccLoading": {
+    "message": "Loading…"
+  },
+  "ccEmpty": {
+    "message": "No Claude Code sessions found."
+  },
+  "ccUntitled": {
+    "message": "Untitled session"
+  },
+  "ccOpenNow": {
+    "message": "open"
+  },
+  "ccBusy": {
+    "message": "working"
+  },
+  "ccBack": {
+    "message": "Back"
+  },
+  "ccMore": {
+    "message": "Older messages"
+  },
+  "ccNoMessages": {
+    "message": "No messages to show on this page."
+  },
+  "ccResumeLocal": {
+    "message": "Continue in Terminal"
+  },
+  "ccResumeServer": {
+    "message": "Continue on the server"
+  },
+  "ccActiveNote": {
+    "message": "This session is open right now. Switch to its terminal to continue: opening it here would start a second copy."
+  },
+  "ccResumedLocal": {
+    "message": "Opened in Terminal."
+  },
+  "ccNoTerminal": {
+    "message": "Errand can't open a terminal on this system. Run the command below yourself."
+  },
+  "ccLinks": {
+    "message": "Claude's other sessions:"
+  },
+  "ccLinkChats": {
+    "message": "claude.ai chats"
+  },
+  "ccPrivate": {
+    "message": "Shown only in this panel. Errand's agent never sees these sessions."
+  },
+  "ccServerNeedsPro": {
+    "message": "The server's Claude Code sessions need Errand Pro. Enter a key in Settings > License."
+  },
+  "rel_1_9_0": {
+    "message": "Claude Code sessions: every session on this computer, and with Errand Pro on your server, in one list. Read any of them; reopen a closed one in Terminal, or on the server in a tmux session you can watch from the panel.\nLinks to your claude.ai chats and claude.ai/code."
   }
 }

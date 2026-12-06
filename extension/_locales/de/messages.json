@@ -661,5 +661,71 @@
   },
   "rel_1_8_3": {
     "message": "Errand-Pro-Kunden verbinden ihren Server mit einem Befehl unter Einstellungen > Lizenz; die Server-Einrichtung kommt jetzt mit der Brücke und prüft zuerst die Lizenz."
+  },
+  "ccTitle": {
+    "message": "Claude-Code-Sitzungen"
+  },
+  "ccLocal": {
+    "message": "Dieser Computer"
+  },
+  "ccServer": {
+    "message": "Server"
+  },
+  "ccSearch": {
+    "message": "Sitzungen durchsuchen"
+  },
+  "ccLoading": {
+    "message": "Wird geladen…"
+  },
+  "ccEmpty": {
+    "message": "Keine Claude-Code-Sitzungen gefunden."
+  },
+  "ccUntitled": {
+    "message": "Sitzung ohne Titel"
+  },
+  "ccOpenNow": {
+    "message": "offen"
+  },
+  "ccBusy": {
+    "message": "arbeitet"
+  },
+  "ccBack": {
+    "message": "Zurück"
+  },
+  "ccMore": {
+    "message": "Ältere Nachrichten"
+  },
+  "ccNoMessages": {
+    "message": "Auf dieser Seite gibt es keine Nachrichten."
+  },
+  "ccResumeLocal": {
+    "message": "Im Terminal fortsetzen"
+  },
+  "ccResumeServer": {
+    "message": "Auf dem Server fortsetzen"
+  },
+  "ccActiveNote": {
+    "message": "Diese Sitzung ist gerade offen. Wechsle zu ihrem Terminal, um weiterzumachen: Hier geöffnet würde eine zweite Kopie starten."
+  },
+  "ccResumedLocal": {
+    "message": "Im Terminal geöffnet."
+  },
+  "ccNoTerminal": {
+    "message": "Errand kann auf diesem System kein Terminal öffnen. Führe den Befehl unten selbst aus."
+  },
+  "ccLinks": {
+    "message": "Claudes andere Sitzungen:"
+  },
+  "ccLinkChats": {
+    "message": "claude.ai-Chats"
+  },
+  "ccPrivate": {
+    "message": "Nur in dieser Seitenleiste sichtbar. Der Errand-Agent sieht diese Sitzungen nie."
+  },
+  "ccServerNeedsPro": {
+    "message": "Die Claude-Code-Sitzungen des Servers brauchen Errand Pro. Gib unter Einstellungen > Lizenz einen Schlüssel ein."
+  },
+  "rel_1_9_0": {
+    "message": "Claude-Code-Sitzungen: alle Sitzungen auf diesem Computer und mit Errand Pro auch die auf deinem Server, in einer Liste. Lies jede davon; öffne eine beendete im Terminal wieder oder auf dem Server in einer tmux-Sitzung, die du in der Seitenleiste verfolgen kannst.\nLinks zu deinen claude.ai-Chats und claude.ai/code."
   }
 }

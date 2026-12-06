@@ -82,6 +82,14 @@ A session already running outside tmux can't be moved into it. Exit it, then run
 
 Remote tasks (section 2) don't need tmux: any Claude Code session on the server can use `errand`.
 
+### 4. All your Claude Code sessions in one list
+
+The sessions button (next to the terminal button) lists every Claude Code session on your computer, newest first, with its project and whether it's open right now. Search, open one to read the conversation (older messages load as you go back), and reopen a closed one: **Continue in Terminal** opens Terminal in the session's folder with `claude --resume`. A session that's open right now is read-only here, since resuming it would start a second copy beside the one you have open.
+
+With Errand Pro the **Server** tab lists the server's sessions too, including ones that have ended. **Continue on the server** reopens one in a new tmux session and switches to the server view, so you can watch and answer it from the panel.
+
+The panel shows these transcripts only to you: Errand's agent never sees them. Your claude.ai chats and claude.ai/code sessions aren't listed (Claude has no public way to read them); the view links to both.
+
 ## How it works
 
 ![Architecture: Chrome + Errand, the local bridge and claude on your computer; Claude Code, remote-mcp.js and tmux sessions on your server](docs/how-it-works.png)

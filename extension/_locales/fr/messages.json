@@ -661,5 +661,71 @@
   },
   "rel_1_8_3": {
     "message": "Les clients Errand Pro connectent leur serveur avec une seule commande affichée sous Paramètres > Licence ; la configuration serveur est désormais fournie avec le pont et vérifie d'abord la licence."
+  },
+  "ccTitle": {
+    "message": "Sessions Claude Code"
+  },
+  "ccLocal": {
+    "message": "Cet ordinateur"
+  },
+  "ccServer": {
+    "message": "Serveur"
+  },
+  "ccSearch": {
+    "message": "Rechercher"
+  },
+  "ccLoading": {
+    "message": "Chargement…"
+  },
+  "ccEmpty": {
+    "message": "Aucune session Claude Code trouvée."
+  },
+  "ccUntitled": {
+    "message": "Session sans titre"
+  },
+  "ccOpenNow": {
+    "message": "ouverte"
+  },
+  "ccBusy": {
+    "message": "en cours"
+  },
+  "ccBack": {
+    "message": "Retour"
+  },
+  "ccMore": {
+    "message": "Messages plus anciens"
+  },
+  "ccNoMessages": {
+    "message": "Aucun message à afficher sur cette page."
+  },
+  "ccResumeLocal": {
+    "message": "Continuer dans le Terminal"
+  },
+  "ccResumeServer": {
+    "message": "Continuer sur le serveur"
+  },
+  "ccActiveNote": {
+    "message": "Cette session est ouverte en ce moment. Passez à son terminal pour continuer : l'ouvrir ici lancerait une seconde copie."
+  },
+  "ccResumedLocal": {
+    "message": "Ouverte dans le Terminal."
+  },
+  "ccNoTerminal": {
+    "message": "Errand ne peut pas ouvrir de terminal sur ce système. Lancez vous-même la commande ci-dessous."
+  },
+  "ccLinks": {
+    "message": "Les autres sessions de Claude :"
+  },
+  "ccLinkChats": {
+    "message": "conversations claude.ai"
+  },
+  "ccPrivate": {
+    "message": "Affiché uniquement dans ce panneau. L'agent d'Errand ne voit jamais ces sessions."
+  },
+  "ccServerNeedsPro": {
+    "message": "Les sessions Claude Code du serveur nécessitent Errand Pro. Saisissez une clé dans Paramètres > Licence."
+  },
+  "rel_1_9_0": {
+    "message": "Sessions Claude Code : toutes les sessions de cet ordinateur et, avec Errand Pro, celles de votre serveur, dans une seule liste. Lisez-les ; rouvrez une session fermée dans le Terminal, ou sur le serveur dans une session tmux visible depuis le panneau.\nLiens vers vos conversations claude.ai et claude.ai/code."
   }
 }

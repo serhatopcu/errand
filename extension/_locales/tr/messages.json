@@ -661,5 +661,71 @@
   },
   "rel_1_8_3": {
     "message": "Errand Pro müşterileri sunucularını Ayarlar > Lisans altında gösterilen tek komutla bağlayabilir; sunucu kurulumu artık köprüyle birlikte gelir ve önce lisansı kontrol eder."
+  },
+  "ccTitle": {
+    "message": "Claude Code oturumları"
+  },
+  "ccLocal": {
+    "message": "Bu bilgisayar"
+  },
+  "ccServer": {
+    "message": "Sunucu"
+  },
+  "ccSearch": {
+    "message": "Oturumlarda ara"
+  },
+  "ccLoading": {
+    "message": "Yükleniyor…"
+  },
+  "ccEmpty": {
+    "message": "Claude Code oturumu bulunamadı."
+  },
+  "ccUntitled": {
+    "message": "Başlıksız oturum"
+  },
+  "ccOpenNow": {
+    "message": "açık"
+  },
+  "ccBusy": {
+    "message": "çalışıyor"
+  },
+  "ccBack": {
+    "message": "Geri"
+  },
+  "ccMore": {
+    "message": "Daha eski mesajlar"
+  },
+  "ccNoMessages": {
+    "message": "Bu sayfada gösterilecek mesaj yok."
+  },
+  "ccResumeLocal": {
+    "message": "Terminal'de devam et"
+  },
+  "ccResumeServer": {
+    "message": "Sunucuda devam et"
+  },
+  "ccActiveNote": {
+    "message": "Bu oturum şu an açık. Devam etmek için onun terminaline geç: buradan açmak ikinci bir kopyasını başlatır."
+  },
+  "ccResumedLocal": {
+    "message": "Terminal'de açıldı."
+  },
+  "ccNoTerminal": {
+    "message": "Errand bu sistemde terminal açamıyor. Aşağıdaki komutu kendin çalıştır."
+  },
+  "ccLinks": {
+    "message": "Claude'un diğer oturumları:"
+  },
+  "ccLinkChats": {
+    "message": "claude.ai sohbetleri"
+  },
+  "ccPrivate": {
+    "message": "Yalnızca bu panelde gösterilir. Errand'ın ajanı bu oturumları hiç görmez."
+  },
+  "ccServerNeedsPro": {
+    "message": "Sunucudaki Claude Code oturumları Errand Pro gerektirir. Ayarlar > Lisans'tan anahtarını gir."
+  },
+  "rel_1_9_0": {
+    "message": "Claude Code oturumları: bu bilgisayardaki bütün oturumlar, Errand Pro ile sunucundakiler de, tek listede. İstediğini oku; kapanmış birini Terminal'de ya da sunucuda, panelden izleyebileceğin bir tmux oturumunda yeniden aç.\nclaude.ai sohbetlerine ve claude.ai/code'a bağlantılar."
   }
 }

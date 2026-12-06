@@ -82,6 +82,14 @@ tmux dışında açılmış bir oturum sonradan tmux'a taşınamaz. Onu kapat, a
 
 Sunucudan tarayıcına görev vermek (2. bölüm) için tmux gerekmez: sunucudaki her Claude Code oturumu `errand`'ı kullanabilir.
 
+### 4. Bütün Claude Code oturumların tek listede
+
+Oturumlar düğmesi (terminal düğmesinin yanında) bilgisayarındaki bütün Claude Code oturumlarını en yeniden başlayarak, projesi ve şu an açık olup olmadığıyla listeler. Ara, birini açıp konuşmayı oku (geri gittikçe eski mesajlar yüklenir) ve kapanmış birini yeniden aç: **Terminal'de devam et**, Terminal'i oturumun klasöründe `claude --resume` ile açar. Şu an açık bir oturum burada sadece okunur; onu devam ettirmek açık olanın yanında ikinci bir kopya başlatırdı.
+
+Errand Pro ile **Sunucu** sekmesi, bitmiş olanlar dahil sunucudaki oturumları da listeler. **Sunucuda devam et** birini yeni bir tmux oturumunda açar ve sunucu ekranına geçer; oradan izleyip cevap verirsin.
+
+Panel bu kayıtları yalnızca sana gösterir; Errand'ın ajanı onları hiç görmez. claude.ai sohbetlerin ve claude.ai/code oturumların listelenmez (Claude'un bunları okumanın herkese açık bir yolu yok); ekranda ikisine de bağlantı var.
+
 ## Nasıl çalışır
 
 ![Mimari: bilgisayarında Chrome + Errand, yerel köprü ve claude; sunucunda Claude Code, remote-mcp.js ve tmux oturumları](docs/how-it-works.png)

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.9.0 · 2026-12-06
+- Claude Code sessions in the panel (new button next to the terminal button): every session on this computer, newest first, with its project and whether it's open or working right now. Search, read the conversation page by page, and reopen a closed session in Terminal (`claude --resume` in its folder). Free.
+- With Errand Pro, the Server tab lists the server's sessions, including ended ones, and reopens one in a new tmux session shown in the server view.
+- Sessions that are open right now are read-only: resuming one would start a second copy beside it. The panel shows transcripts only to the user; the agent never gets them. Errand's own agent sessions aren't listed.
+- Links to claude.ai chats and claude.ai/code, which Errand doesn't list (no public way to read them).
+
 ## 1.8.3 · 2026-12-06
 - Errand Pro customers connect their server with one command, shown with a Copy button under Settings → License once the key is active: `~/.errand/app/remote-setup.sh user@server`.
 - The bridge download now includes the server setup (`remote-setup.sh`, `remote/remote-mcp.js`). It checks the Errand Pro license before touching the server, accepts a new server's host key on first contact, and says how to create an SSH key when login fails. The bridge still checks the license on every use.

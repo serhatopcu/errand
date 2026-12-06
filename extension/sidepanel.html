@@ -13,6 +13,9 @@
       <button id="btn-history" class="icon-btn" data-i18n-title="historyTitle">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
       </button>
+      <button id="btn-cc" class="icon-btn" data-i18n-title="ccTitle">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="5" rx="1.5"/><rect x="3" y="11" width="18" height="5" rx="1.5"/><path d="M6 20h12"/></svg>
+      </button>
       <button id="btn-server" class="icon-btn" data-i18n-title="serverView">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>
       </button>
@@ -171,6 +174,46 @@
       </button>
     </div>
   </form>
+
+  <section id="cc" class="cc" hidden>
+    <div id="cc-browse" class="cc-browse">
+      <div class="srv-bar">
+        <div class="cc-tabs" role="tablist">
+          <button type="button" class="cc-tab on" data-where="local" data-i18n="ccLocal"></button>
+          <button type="button" class="cc-tab" data-where="server" data-i18n="ccServer"></button>
+        </div>
+        <input id="cc-search" type="search" data-i18n-placeholder="ccSearch" autocomplete="off">
+        <button id="cc-refresh" class="icon-btn" data-i18n-title="srvRefresh">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
+        </button>
+      </div>
+      <div id="cc-note" class="srv-note" hidden></div>
+      <ul id="cc-list"></ul>
+      <div class="cc-links">
+        <span data-i18n="ccLinks"></span>
+        <a href="https://claude.ai/recents" target="_blank" rel="noopener" data-i18n="ccLinkChats"></a>
+        <a href="https://claude.ai/code" target="_blank" rel="noopener">claude.ai/code</a>
+      </div>
+      <p class="hint cc-private" data-i18n="ccPrivate"></p>
+    </div>
+    <div id="cc-detail" class="cc-detail" hidden>
+      <div class="cc-head">
+        <button type="button" id="cc-back" class="icon-btn" data-i18n-title="ccBack">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <div class="cc-head-text"><strong id="cc-title"></strong><span id="cc-meta" class="hint"></span></div>
+      </div>
+      <div id="cc-msgs" class="cc-msgs">
+        <button type="button" id="cc-more" class="cc-more" data-i18n="ccMore" hidden></button>
+        <div id="cc-msg-list"></div>
+      </div>
+      <div class="cc-actions">
+        <div id="cc-detail-note" class="srv-note" hidden></div>
+        <button type="button" id="cc-resume" class="cc-resume"></button>
+        <div class="install-cmd"><code id="cc-cmd"></code><button type="button" class="copy" id="cc-cmd-copy" data-i18n="copy"></button></div>
+      </div>
+    </div>
+  </section>
 
   <section id="server" class="server" hidden>
     <div class="srv-bar">

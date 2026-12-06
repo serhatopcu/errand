@@ -21,7 +21,11 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
 - Server view (panel → server): `host.js` `onTmux` runs `tmux` over SSH (target `ssh` in `~/.errand/remote.json`,
   shared ControlMaster socket in `~/.errand`). Session names and keys are whitelisted; text goes in via stdin +
   bracketed paste. Only the panel can trigger it, never the agent.
-- `install.sh`, `remote-setup.sh`, `uninstall.sh` — macOS + Linux.
+- Claude Code sessions view (panel → `host.js` `onCc` → `host/cc-sessions.js`): lists `~/.claude/projects/*/*.jsonl` (head + tail
+  only: transcripts reach hundreds of MB) plus `claude agents --json` for the open ones; reads a transcript in 3 MB pages; reopens a
+  closed one in Terminal (osascript) or, on the server, in a `cc-<id8>` tmux session. Server side: cc-sessions.js is piped to
+  `node -` over SSH (Errand Pro). The transcript format is Claude Code's internal one: parse defensively.
+- `install.sh`, `remote-setup.sh`, `uninstall.sh` — macOS + Linux. The public bridge tarball (`store/build-bridge.sh`) carries all three.
 
 ## Rules
 - Errand Pro (`host/license.js`): server features (remote tasks in `onRemote`, everything in `onTmux`) check the license on
@@ -29,6 +33,8 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   the macOS Keychain (`errand-license-signing`), keys are bound to a Claude account (email or Team org, hashed; read with `claude auth status`). Issue with
   `node store/license-issue.js "Name" --email <address> | --org <orgId> <YYYY-MM-DD|never>`.
   Never put the signing key in a file, the repo or the chat. Keys can't be revoked; the expiry date is the only kill switch.
+- Claude Code sessions: panel only, never the agent (transcripts hold the user's secrets). Never resume a session that's open
+  (`claude agents --json`): it forks a second copy. This computer's sessions are free; the server's are Errand Pro.
 - User-facing text goes through `_locales` and `t()` from `extension/i18n.js` (not `chrome.i18n`, so Settings → Language can
   override Chrome's language). Add every new key to `en` and `tr` and translate it into the other 10 locales
   (de, fr, ko, ja, es_419, es, it, hi, pt_BR, id); missing keys fall back to English. Text returned to the model is English.

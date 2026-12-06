@@ -661,5 +661,71 @@
   },
   "rel_1_8_3": {
     "message": "Errand Pro 사용자는 설정 > 라이선스에 표시되는 명령 하나로 서버를 연결할 수 있어요. 서버 설정이 이제 브리지와 함께 제공되며 먼저 라이선스를 확인해요."
+  },
+  "ccTitle": {
+    "message": "Claude Code 세션"
+  },
+  "ccLocal": {
+    "message": "이 컴퓨터"
+  },
+  "ccServer": {
+    "message": "서버"
+  },
+  "ccSearch": {
+    "message": "세션 검색"
+  },
+  "ccLoading": {
+    "message": "불러오는 중…"
+  },
+  "ccEmpty": {
+    "message": "Claude Code 세션이 없어요."
+  },
+  "ccUntitled": {
+    "message": "제목 없는 세션"
+  },
+  "ccOpenNow": {
+    "message": "열림"
+  },
+  "ccBusy": {
+    "message": "작업 중"
+  },
+  "ccBack": {
+    "message": "뒤로"
+  },
+  "ccMore": {
+    "message": "이전 메시지"
+  },
+  "ccNoMessages": {
+    "message": "이 페이지에 표시할 메시지가 없어요."
+  },
+  "ccResumeLocal": {
+    "message": "터미널에서 계속하기"
+  },
+  "ccResumeServer": {
+    "message": "서버에서 계속하기"
+  },
+  "ccActiveNote": {
+    "message": "이 세션은 지금 열려 있어요. 계속하려면 해당 터미널로 가세요. 여기서 열면 두 번째 복사본이 시작돼요."
+  },
+  "ccResumedLocal": {
+    "message": "터미널에서 열었어요."
+  },
+  "ccNoTerminal": {
+    "message": "이 시스템에서는 Errand가 터미널을 열 수 없어요. 아래 명령을 직접 실행하세요."
+  },
+  "ccLinks": {
+    "message": "Claude의 다른 세션:"
+  },
+  "ccLinkChats": {
+    "message": "claude.ai 채팅"
+  },
+  "ccPrivate": {
+    "message": "이 패널에만 표시돼요. Errand 에이전트는 이 세션을 절대 보지 않아요."
+  },
+  "ccServerNeedsPro": {
+    "message": "서버의 Claude Code 세션은 Errand Pro가 필요해요. 설정 > 라이선스에서 키를 입력하세요."
+  },
+  "rel_1_9_0": {
+    "message": "Claude Code 세션: 이 컴퓨터의 모든 세션과 Errand Pro로 서버의 세션까지 한 목록에서. 어떤 세션이든 읽고, 닫힌 세션은 터미널에서 또는 패널에서 볼 수 있는 서버의 tmux 세션에서 다시 열 수 있어요.\nclaude.ai 채팅과 claude.ai/code 링크."
   }
 }

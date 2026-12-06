@@ -661,5 +661,71 @@
   },
   "rel_1_8_3": {
     "message": "Errand Pro のお客様は、設定 > ライセンスに表示されるコマンド 1 つでサーバーを接続できます。サーバー設定はブリッジに同梱され、最初にライセンスを確認します。"
+  },
+  "ccTitle": {
+    "message": "Claude Code セッション"
+  },
+  "ccLocal": {
+    "message": "このパソコン"
+  },
+  "ccServer": {
+    "message": "サーバー"
+  },
+  "ccSearch": {
+    "message": "セッションを検索"
+  },
+  "ccLoading": {
+    "message": "読み込み中…"
+  },
+  "ccEmpty": {
+    "message": "Claude Code のセッションが見つかりません。"
+  },
+  "ccUntitled": {
+    "message": "無題のセッション"
+  },
+  "ccOpenNow": {
+    "message": "開いています"
+  },
+  "ccBusy": {
+    "message": "実行中"
+  },
+  "ccBack": {
+    "message": "戻る"
+  },
+  "ccMore": {
+    "message": "以前のメッセージ"
+  },
+  "ccNoMessages": {
+    "message": "このページに表示するメッセージはありません。"
+  },
+  "ccResumeLocal": {
+    "message": "ターミナルで続ける"
+  },
+  "ccResumeServer": {
+    "message": "サーバーで続ける"
+  },
+  "ccActiveNote": {
+    "message": "このセッションは現在開いています。続けるにはそのターミナルに切り替えてください。ここで開くと 2 つ目のコピーが起動します。"
+  },
+  "ccResumedLocal": {
+    "message": "ターミナルで開きました。"
+  },
+  "ccNoTerminal": {
+    "message": "このシステムでは Errand がターミナルを開けません。下のコマンドをご自身で実行してください。"
+  },
+  "ccLinks": {
+    "message": "Claude のほかのセッション："
+  },
+  "ccLinkChats": {
+    "message": "claude.ai のチャット"
+  },
+  "ccPrivate": {
+    "message": "このパネルにのみ表示されます。Errand のエージェントがこれらのセッションを見ることはありません。"
+  },
+  "ccServerNeedsPro": {
+    "message": "サーバーの Claude Code セッションには Errand Pro が必要です。設定 > ライセンスでキーを入力してください。"
+  },
+  "rel_1_9_0": {
+    "message": "Claude Code セッション：このパソコンのすべてのセッションと、Errand Pro ならサーバーのセッションも 1 つのリストに。どれでも読めます。終了したセッションはターミナルで、またはパネルから見られるサーバーの tmux セッションで再開できます。\nclaude.ai のチャットと claude.ai/code へのリンク。"
   }
 }

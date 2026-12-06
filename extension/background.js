@@ -253,6 +253,14 @@ async function onPanel(m, port) {
       else port.postMessage({ op: 'tmux', id: m.id, ok: false, error: hostError });
       return;
     }
+    case 'cc': {
+      // Claude Code sessions: panel only. The agent never gets these transcripts (they hold the user's secrets).
+      const reqId = nextTmuxReq++;
+      hostPost({ type: 'cc', reqId, op: m.op, where: m.where, id: m.sessionId, before: m.before });
+      if (host) tmuxRequests.set(reqId, { port, id: m.id, op: 'cc' });
+      else port.postMessage({ op: 'cc', id: m.id, ok: false, error: hostError });
+      return;
+    }
   }
 }
 const tmuxRequests = new Map(); // host reqId -> { port, id } of the asking panel
@@ -390,6 +398,13 @@ async function onHost(m) {
       const r = tmuxRequests.get(m.reqId);
       tmuxRequests.delete(m.reqId);
       try { r?.port.postMessage({ op: 'tmux', id: r.id, ok: m.ok, error: m.error, code: m.code, sessions: m.sessions, text: m.text }); } catch {}
+      break;
+    }
+    case 'cc_result': {
+      const r = tmuxRequests.get(m.reqId);
+      tmuxRequests.delete(m.reqId);
+      const { type, reqId, ...rest } = m;
+      try { r?.port.postMessage({ ...rest, op: 'cc', id: r.id }); } catch {}
       break;
     }
   }

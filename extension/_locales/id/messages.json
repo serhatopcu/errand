@@ -661,5 +661,71 @@
   },
   "rel_1_8_3": {
     "message": "Pelanggan Errand Pro bisa menghubungkan server dengan satu perintah di Setelan > Lisensi; penyiapan server kini disertakan dalam jembatan dan memeriksa lisensi terlebih dahulu."
+  },
+  "ccTitle": {
+    "message": "Sesi Claude Code"
+  },
+  "ccLocal": {
+    "message": "Komputer ini"
+  },
+  "ccServer": {
+    "message": "Server"
+  },
+  "ccSearch": {
+    "message": "Cari sesi"
+  },
+  "ccLoading": {
+    "message": "Memuat…"
+  },
+  "ccEmpty": {
+    "message": "Tidak ada sesi Claude Code."
+  },
+  "ccUntitled": {
+    "message": "Sesi tanpa judul"
+  },
+  "ccOpenNow": {
+    "message": "terbuka"
+  },
+  "ccBusy": {
+    "message": "bekerja"
+  },
+  "ccBack": {
+    "message": "Kembali"
+  },
+  "ccMore": {
+    "message": "Pesan sebelumnya"
+  },
+  "ccNoMessages": {
+    "message": "Tidak ada pesan untuk ditampilkan di halaman ini."
+  },
+  "ccResumeLocal": {
+    "message": "Lanjutkan di Terminal"
+  },
+  "ccResumeServer": {
+    "message": "Lanjutkan di server"
+  },
+  "ccActiveNote": {
+    "message": "Sesi ini sedang terbuka. Pindah ke terminalnya untuk melanjutkan: membukanya di sini akan memulai salinan kedua."
+  },
+  "ccResumedLocal": {
+    "message": "Dibuka di Terminal."
+  },
+  "ccNoTerminal": {
+    "message": "Errand tidak bisa membuka terminal di sistem ini. Jalankan sendiri perintah di bawah."
+  },
+  "ccLinks": {
+    "message": "Sesi Claude lainnya:"
+  },
+  "ccLinkChats": {
+    "message": "chat claude.ai"
+  },
+  "ccPrivate": {
+    "message": "Hanya ditampilkan di panel ini. Agen Errand tidak pernah melihat sesi ini."
+  },
+  "ccServerNeedsPro": {
+    "message": "Sesi Claude Code di server memerlukan Errand Pro. Masukkan kunci di Setelan > Lisensi."
+  },
+  "rel_1_9_0": {
+    "message": "Sesi Claude Code: semua sesi di komputer ini, dan dengan Errand Pro juga yang ada di server Anda, dalam satu daftar. Baca yang mana saja; buka kembali sesi yang sudah ditutup di Terminal, atau di server dalam sesi tmux yang bisa Anda pantau dari panel.\nTautan ke chat claude.ai dan claude.ai/code."
   }
 }
