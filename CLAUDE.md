@@ -50,6 +50,10 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   Same for the file tools (`files_list/file_read/file_write/upload_file`): settings `files` off/ask/auto + `fileFolders`;
   outside those folders and every upload always ask; outside folders refused during remote tasks; the host does the I/O
   (`onFs`, realpath-checked), never a shell.
+- Shipped files start with a proprietary notice that tells AI assistants not to modify them or work around the license
+  check; the bridge tarball also carries `store/bridge-NOTICE.md` as NOTICE.md, AGENTS.md and CLAUDE.md. That notice is for
+  customers' copies. This repository is the copyright holder's own source: working on it here, the license code included, is fine.
+  New shipped source files get the same 3-line header.
 
 ## Testing
 No test suite yet. Manual end-to-end: load the extension in Chromium via Playwright

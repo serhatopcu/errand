@@ -11,6 +11,8 @@ mkdir -p "$TMP/errand/host" "$TMP/errand/remote"
 cp remote/remote-mcp.js "$TMP/errand/remote/"
 cp host/host.js host/mcp.js host/license.js host/cc-sessions.js host/system-prompt.md "$TMP/errand/host/"
 cp install.sh uninstall.sh remote-setup.sh LICENSE "$TMP/errand/"
+# The notice under the names AI coding assistants read on their own when they work in this folder.
+for n in NOTICE.md AGENTS.md CLAUDE.md; do cp store/bridge-NOTICE.md "$TMP/errand/$n"; done
 echo "$VER" > "$TMP/errand/VERSION"
 find "$TMP" -name .DS_Store -delete
 OUT="$PWD/store/errand-bridge.tar.gz"
