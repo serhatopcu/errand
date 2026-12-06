@@ -907,6 +907,8 @@ async function ccShow(s) {
   const resume = $('cc-resume');
   resume.textContent = t(where === 'server' ? 'ccResumeServer' : 'ccResumeLocal');
   resume.disabled = !!s.active;
+  $('cc-resume-rc').disabled = !!s.active;
+  $('cc-resume-rc').title = t('ccResumeRcHint');
   ccStopButton(s);
   ccNote('cc-detail-note', s.active ? t('ccActiveNote') : '');
   $('cc-cmd').textContent = `cd '${s.cwd.replace(/'/g, "'\\''")}' && claude --resume ${s.id}`;
@@ -941,15 +943,17 @@ async function ccPage(first) {
   if (first) box.scrollTop = box.scrollHeight;
   else box.scrollTop = box.scrollHeight - oldHeight; // keep the reader where they were
 }
-async function ccResume() {
+// rc: with Remote Control, so it also shows in claude.ai/code and the Claude app.
+async function ccResume(rc) {
   const s = ccOpen;
   if (!s) return;
-  $('cc-resume').disabled = true;
-  const r = await ccReq({ op: 'resume', where: ccWhere, sessionId: s.id });
-  $('cc-resume').disabled = false;
+  const buttons = [$('cc-resume'), $('cc-resume-rc')];
+  buttons.forEach((b) => { b.disabled = true; });
+  const r = await ccReq({ op: 'resume', where: ccWhere, sessionId: s.id, rc });
+  buttons.forEach((b) => { b.disabled = false; });
   if (r.ok && r.tmux) { srvSession = r.tmux; serverView(true); return; } // the server view shows the new tmux session
-  if (r.ok) { ccNote('cc-detail-note', t('ccResumedLocal')); return; }
-  if (r.code === 'active') { $('cc-resume').disabled = true; ccNote('cc-detail-note', t('ccActiveNote')); return; }
+  if (r.ok) { ccNote('cc-detail-note', t(rc ? 'ccResumedRc' : 'ccResumedLocal')); return; }
+  if (r.code === 'active') { buttons.forEach((b) => { b.disabled = true; }); ccNote('cc-detail-note', t('ccActiveNote')); return; }
   if (r.code === 'no_terminal') { ccNote('cc-detail-note', t('ccNoTerminal')); return; }
   ccNote('cc-detail-note', ccError(r), true);
 }
@@ -981,6 +985,7 @@ async function ccStop() {
   delete s.active;
   ccStopButton(s);
   $('cc-resume').disabled = false;
+  $('cc-resume-rc').disabled = false;
   ccNote('cc-detail-note', t('ccStopped'));
   ccRender();
 }
@@ -1013,7 +1018,8 @@ $('cc-refresh').addEventListener('click', () => ccList());
 $('cc-search').addEventListener('input', ccRender);
 $('cc-back').addEventListener('click', ccBack);
 $('cc-more').addEventListener('click', () => ccPage(false));
-$('cc-resume').addEventListener('click', ccResume);
+$('cc-resume').addEventListener('click', () => ccResume(false));
+$('cc-resume-rc').addEventListener('click', () => ccResume(true));
 $('cc-stop').addEventListener('click', ccStop);
 $('cc-cmd-copy').addEventListener('click', async (e) => {
   try { await navigator.clipboard.writeText($('cc-cmd').textContent); e.target.textContent = t('copied'); } catch {}

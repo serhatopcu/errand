@@ -269,12 +269,14 @@ async function onCc(msg) {
       if (!r.cwd) return reply({ ok: false, error: 'the session has no working folder' });
       const open = server ? (await ccRemote('active', { id: msg.id })).active : await cc.isActive({ id: msg.id, claude: CONFIG.claude, env: authEnv() });
       if (open) return reply({ ok: false, code: 'active', error: 'the session is open right now' });
-      const command = `cd ${shq(r.cwd)} && claude --resume ${msg.id}`;
-      log('cc resume', { where: msg.where || 'local', id: msg.id });
+      // rc: with Remote Control on, so the session also shows in claude.ai/code and the Claude app.
+      const claudeArgs = `--resume ${msg.id}${msg.rc ? ' --remote-control' : ''}`;
+      const command = `cd ${shq(r.cwd)} && claude ${claudeArgs}`;
+      log('cc resume', { where: msg.where || 'local', id: msg.id, rc: !!msg.rc });
       if (server) {
         // In a new tmux session, so the panel's server view can show it. Same name for the same session.
         const name = `cc-${msg.id.slice(0, 8)}`;
-        await ssh(`tmux has-session -t '=${name}' 2>/dev/null || tmux new-session -d -s '${name}' -c ${shq(r.cwd)} "bash -lc 'claude --resume ${msg.id}'"`);
+        await ssh(`tmux has-session -t '=${name}' 2>/dev/null || tmux new-session -d -s '${name}' -c ${shq(r.cwd)} "bash -lc 'claude ${claudeArgs}'"`);
         return reply({ ok: true, tmux: name, command });
       }
       if (process.platform !== 'darwin') return reply({ ok: false, code: 'no_terminal', command });

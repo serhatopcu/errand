@@ -745,5 +745,14 @@
   },
   "ccStopFailed": {
     "message": "सत्र समाप्त नहीं हुआ। उसे उसके अपने टर्मिनल से बंद करें।"
+  },
+  "ccResumeRc": {
+    "message": "Remote Control के साथ"
+  },
+  "ccResumeRcHint": {
+    "message": "Remote Control चालू करके जारी रखें: सत्र claude.ai/code और Claude ऐप में भी दिखेगा।"
+  },
+  "ccResumedRc": {
+    "message": "Remote Control के साथ टर्मिनल में खोला गया: आप इसे claude.ai/code या Claude ऐप से जारी रख सकते हैं।"
   }
 }

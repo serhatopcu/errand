@@ -745,5 +745,14 @@
   },
   "ccStopFailed": {
     "message": "Sesi tidak berakhir. Tutup dari terminalnya sendiri."
+  },
+  "ccResumeRc": {
+    "message": "Dengan Remote Control"
+  },
+  "ccResumeRcHint": {
+    "message": "Lanjutkan dengan Remote Control aktif: sesi juga muncul di claude.ai/code dan aplikasi Claude."
+  },
+  "ccResumedRc": {
+    "message": "Dibuka di Terminal dengan Remote Control: kamu bisa melanjutkannya di claude.ai/code atau aplikasi Claude."
   }
 }

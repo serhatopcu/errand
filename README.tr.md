@@ -88,6 +88,8 @@ Oturumlar düğmesi (terminal düğmesinin yanında) bilgisayarındaki bütün C
 
 Errand Pro ile **Sunucu** sekmesi, bitmiş olanlar dahil sunucudaki oturumları da listeler. **Sunucuda devam et** birini yeni bir tmux oturumunda açar ve sunucu ekranına geçer; oradan izleyip cevap verirsin.
 
+**Remote Control ile** aynısını Remote Control açık olarak yapar (`claude --resume <id> --remote-control`): oturum claude.ai/code'da ve Claude uygulamasında da görünür, telefondan devam edebilirsin. (Errand'ın kendi sohbeti Claude Code'u etkileşimsiz çalıştırır; oraya yazılan `/rc` düz mesajdır. Bu oturumlarda ise çalışır.)
+
 Panel bu kayıtları yalnızca sana gösterir; Errand'ın ajanı onları hiç görmez. claude.ai sohbetlerin ve claude.ai/code oturumların listelenmez (Claude'un bunları okumanın herkese açık bir yolu yok); ekranda ikisine de bağlantı var.
 
 ## Nasıl çalışır

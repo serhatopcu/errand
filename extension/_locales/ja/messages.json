@@ -745,5 +745,14 @@
   },
   "ccStopFailed": {
     "message": "セッションを終了できませんでした。そのセッションのターミナルから閉じてください。"
+  },
+  "ccResumeRc": {
+    "message": "Remote Control で開く"
+  },
+  "ccResumeRcHint": {
+    "message": "Remote Control を有効にして再開します。claude.ai/code と Claude アプリにも表示されます。"
+  },
+  "ccResumedRc": {
+    "message": "Remote Control を有効にしてターミナルで開きました。claude.ai/code や Claude アプリから続けられます。"
   }
 }

@@ -745,5 +745,14 @@
   },
   "ccStopFailed": {
     "message": "Die Sitzung wurde nicht beendet. Schließe sie in ihrem eigenen Terminal."
+  },
+  "ccResumeRc": {
+    "message": "Mit Remote Control"
+  },
+  "ccResumeRcHint": {
+    "message": "Mit Remote Control fortsetzen: Die Sitzung erscheint dann auch in claude.ai/code und in der Claude-App."
+  },
+  "ccResumedRc": {
+    "message": "Im Terminal mit Remote Control geöffnet: Du kannst sie in claude.ai/code oder in der Claude-App fortsetzen."
   }
 }

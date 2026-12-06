@@ -23,7 +23,7 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   bracketed paste. Only the panel can trigger it, never the agent.
 - Claude Code sessions view (panel → `host.js` `onCc` → `host/cc-sessions.js`): lists `~/.claude/projects/*/*.jsonl` (head + tail
   only: transcripts reach hundreds of MB) plus `claude agents --json` for the open ones; reads a transcript in 3 MB pages; reopens a
-  closed one in Terminal (osascript) or, on the server, in a `cc-<id8>` tmux session. Server side: cc-sessions.js is piped to
+  closed one in Terminal (osascript) or, on the server, in a `cc-<id8>` tmux session, optionally with `--remote-control` (`rc`). Server side: cc-sessions.js is piped to
   `node -` over SSH (Errand Pro). The transcript format is Claude Code's internal one: parse defensively.
 - `install.sh`, `remote-setup.sh`, `uninstall.sh` — macOS + Linux. The public bridge tarball (`store/build-bridge.sh`) carries all three.
 

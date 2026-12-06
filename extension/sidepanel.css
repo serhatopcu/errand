@@ -286,6 +286,7 @@ body.cc-on > .log, body.cc-on > #composer, body.cc-on > #activity, body.cc-on > 
 .cc-actions .srv-note { margin: 0; }
 .cc-resume { background: var(--accent); color: var(--accent-text); border: 0; border-radius: 8px; padding: 6px 12px; justify-self: start; }
 .cc-resume:disabled { opacity: .5; cursor: default; }
+.cc-resume.alt { background: none; color: var(--accent); border: 1px solid currentColor; }
 .cc-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
 .cc-stop { background: none; color: var(--danger, #c0392b); border: 1px solid currentColor; border-radius: 8px; padding: 6px 12px; }
 .cc-stop.confirm { background: var(--danger, #c0392b); color: #fff; border-color: transparent; }

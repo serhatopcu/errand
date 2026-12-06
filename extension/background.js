@@ -259,7 +259,7 @@ async function onPanel(m, port) {
     case 'cc': {
       // Claude Code sessions: panel only. The agent never gets these transcripts (they hold the user's secrets).
       const reqId = nextTmuxReq++;
-      hostPost({ type: 'cc', reqId, op: m.op, where: m.where, id: m.sessionId, before: m.before });
+      hostPost({ type: 'cc', reqId, op: m.op, where: m.where, id: m.sessionId, before: m.before, rc: !!m.rc });
       if (host) tmuxRequests.set(reqId, { port, id: m.id, op: 'cc' });
       else port.postMessage({ op: 'cc', id: m.id, ok: false, error: hostError });
       return;
