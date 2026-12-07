@@ -919,5 +919,11 @@
   },
   "rel_1_10_0": {
     "message": "Tugas terjadwal: tulis tugas, pilih kapan berjalan dan situs mana yang boleh dipakai, lalu Errand mengerjakannya sendiri, misalnya membalas ulasan baru setiap jam. Errand meminta OK kamu dulu atau, jika kamu mengizinkan, langsung mengerjakannya tanpa bertanya."
+  },
+  "tasksNeedsPro": {
+    "message": "Tugas terjadwal adalah fitur Errand Pro. Masukkan kunci lisensimu di Setelan."
+  },
+  "taskStatus_license": {
+    "message": "Perlu Errand Pro"
   }
 }

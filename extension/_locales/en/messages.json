@@ -918,6 +918,12 @@
     "message": "$1 failed"
   },
   "rel_1_10_0": {
-    "message": "Scheduled tasks: write a task, choose when it runs and which sites it may use, and Errand does it by itself, for example answering new reviews every hour. It asks for your OK first, or, if you authorize it, does it without asking."
+    "message": "Scheduled tasks (Errand Pro): write a task, choose when it runs and which sites it may use, and Errand does it by itself, for example answering new reviews every hour. It asks for your OK first, or, if you authorize it, does it without asking."
+  },
+  "tasksNeedsPro": {
+    "message": "Scheduled tasks are an Errand Pro feature. Enter your license key in Settings."
+  },
+  "taskStatus_license": {
+    "message": "Needs Errand Pro"
   }
 }

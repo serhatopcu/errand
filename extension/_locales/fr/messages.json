@@ -919,5 +919,11 @@
   },
   "rel_1_10_0": {
     "message": "Tâches planifiées : écrivez une tâche, choisissez quand elle s'exécute et quels sites elle peut utiliser, et Errand s'en charge tout seul, par exemple répondre aux nouveaux avis toutes les heures. Elle demande d'abord votre accord ou, si vous l'autorisez, agit sans demander."
+  },
+  "tasksNeedsPro": {
+    "message": "Les tâches planifiées font partie d’Errand Pro. Saisissez votre clé de licence dans les Paramètres."
+  },
+  "taskStatus_license": {
+    "message": "Errand Pro requis"
   }
 }

@@ -35,7 +35,7 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
 - `install.sh`, `remote-setup.sh`, `uninstall.sh` — macOS + Linux. The public bridge tarball (`store/build-bridge.sh`) carries all three.
 
 ## Rules
-- Errand Pro (`host/license.js`): server features (remote tasks in `onRemote`, `onTmux` on the server) check the license on
+- Errand Pro (`host/license.js`): server features (remote tasks in `onRemote`, `onTmux` on the server) and scheduled tasks (`user_message` with `scheduled`) check the license on
   every use, in the host only; the free tier (side panel, files) never does. Keys are Ed25519-signed; the signing key is in
   the macOS Keychain (`errand-license-signing`), keys are bound to a Claude account (email or Team org, hashed; read with `claude auth status`). Issue with
   `node store/license-issue.js "Name" --email <address> | --org <orgId> <YYYY-MM-DD|never>`.

@@ -95,7 +95,7 @@ Bilgisayarında tmux kuruluysa (`brew install tmux`), **Terminal'de devam et** o
 Panel bu kayıtları yalnızca sana gösterir; Errand'ın ajanı onları hiç görmez. claude.ai sohbetlerin ve claude.ai/code oturumların listelenmez (Claude'un bunları okumanın herkese açık bir yolu yok); ekranda ikisine de bağlantı var.
 
 
-### 5. Planlı görevler
+### 5. Planlı görevler (Errand Pro)
 
 Takvim düğmesi planlı görevlerini açar. Ne yapılacağını yaz ("mağazamın değerlendirmeler sayfasını aç, cevapsız her yoruma cevap yaz"), ne zaman çalışacağını (10 dakikadan bir güne kadar bir aralık ya da seçtiğin günlerde bir saat) ve hangi siteleri kullanabileceğini seç. Her görev bilgisayarın uyanıkken ve Chrome açıkken kendi sohbetinde kendiliğinden çalışır; bu sırada kaçan bir çalışma sonradan bir kez yapılır.
 

@@ -918,6 +918,12 @@
     "message": "$1 başarısız oldu"
   },
   "rel_1_10_0": {
-    "message": "Planlı görevler: bir görev yaz, ne zaman çalışacağını ve hangi siteleri kullanabileceğini seç; Errand gerisini kendisi yapar, örneğin her saat yeni yorumlara cevap verir. Önce onayını ister ya da yetki verirsen sormadan yapar."
+    "message": "Planlı görevler (Errand Pro): bir görev yaz, ne zaman çalışacağını ve hangi siteleri kullanabileceğini seç; Errand gerisini kendisi yapar, örneğin her saat yeni yorumlara cevap verir. Önce onayını ister ya da yetki verirsen sormadan yapar."
+  },
+  "tasksNeedsPro": {
+    "message": "Planlı görevler Errand Pro özelliğidir. Lisans anahtarını Ayarlar'a gir."
+  },
+  "taskStatus_license": {
+    "message": "Errand Pro gerekli"
   }
 }

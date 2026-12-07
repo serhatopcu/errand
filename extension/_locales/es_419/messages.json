@@ -919,5 +919,11 @@
   },
   "rel_1_10_0": {
     "message": "Tareas programadas: escribe una tarea, elige cuándo se ejecuta y qué sitios puede usar, y Errand la hace solo, por ejemplo responder a las nuevas reseñas cada hora. Te pide tu OK antes o, si la autorizas, la hace sin preguntar."
+  },
+  "tasksNeedsPro": {
+    "message": "Las tareas programadas son una función de Errand Pro. Ingresa tu clave de licencia en Configuración."
+  },
+  "taskStatus_license": {
+    "message": "Requiere Errand Pro"
   }
 }

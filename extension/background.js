@@ -336,7 +336,7 @@ function hostPost(msg) {
 let reconnectTimer = null;
 let reconnectDelay = 2000;
 
-const HOST_ERRORS = { claude_exited: 'errClaudeExited', spawn_failed: 'errSpawnFailed', busy: 'errBusy' };
+const HOST_ERRORS = { claude_exited: 'errClaudeExited', spawn_failed: 'errSpawnFailed', busy: 'errBusy', license: 'tasksNeedsPro' };
 
 async function onHost(m) {
   await stateReady;
@@ -614,6 +614,11 @@ async function runSchedule(id, attempt = 0, now = false) {
   }
   // A draft is waiting for the user's answer in this chat: a new run would start over and lose it.
   if (!now && s.last?.status === 'approval') return;
+  // Errand Pro: the host checks the key on every run; without one, skip quietly instead of a failure every time.
+  if (hostLicense && hostLicense.plan !== 'pro') {
+    if (now || s.last?.status !== 'license') await setLast(id, { status: 'license', summary: t('tasksNeedsPro') });
+    return;
+  }
   if (run || unattended()) {
     if (now) return setLast(id, { status: 'busy' });
     if (attempt < SCHED_RETRIES) chrome.alarms.create(`sched-retry:${id}:${attempt + 1}`, { when: Date.now() + 120_000 });
@@ -654,12 +659,12 @@ async function finishSchedTask(stopped, lost = false) {
   }
   const errors = evs.filter((e) => e.kind === 'error').map((e) => e.text);
   if (lost) errors.push(t('schedLost'));
-  const status = lost ? 'error' : stopped ? 'stopped' : mark === 'NEEDS_APPROVAL' ? 'approval' : mark === 'NOTHING_TO_DO' ? 'nothing'
+  const status = lost ? 'error' : errors.includes(t('tasksNeedsPro')) ? 'license' : stopped ? 'stopped' : mark === 'NEEDS_APPROVAL' ? 'approval' : mark === 'NOTHING_TO_DO' ? 'nothing'
     : !answer.trim() && errors.length ? 'error' : 'ok';
   const final = texts.map((e) => e.text.trim()).filter(Boolean).pop() || ''; // the report, not the remarks made on the way
   const summary = (final.replace(/[*_`#>]+/g, '').replace(/\s+/g, ' ').trim() || errors[0] || '').slice(0, 200);
   await setLast(task.id, { status, summary });
-  if (status === 'nothing' || status === 'stopped') return;
+  if (['nothing', 'stopped', 'license'].includes(status)) return;
   chrome.notifications.create(`sched:${task.id}:${Date.now()}`, {
     type: 'basic', iconUrl: 'icons/128.png', priority: status === 'ok' ? 0 : 2, requireInteraction: status === 'approval',
     title: t({ ok: 'notifSchedDone', approval: 'notifSchedApproval', error: 'notifSchedError' }[status], task.name),

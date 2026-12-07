@@ -94,7 +94,7 @@ With tmux installed on your computer (`brew install tmux`), **Continue in Termin
 
 The panel shows these transcripts only to you: Errand's agent never sees them. Your claude.ai chats and claude.ai/code sessions aren't listed (Claude has no public way to read them); the view links to both.
 
-### 5. Scheduled tasks
+### 5. Scheduled tasks (Errand Pro)
 
 The calendar button opens your scheduled tasks. Write what to do ("open my store's reviews page and reply to every review without an answer"), choose when (an interval from 10 minutes to a day, or a time on chosen days) and which sites it may use. Each task runs by itself in its own chat while your computer is awake and Chrome is open; a run missed meanwhile happens once afterwards.
 

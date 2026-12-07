@@ -919,5 +919,11 @@
   },
   "rel_1_10_0": {
     "message": "Attività pianificate: scrivi un'attività, scegli quando va eseguita e quali siti può usare, e Errand la fa da solo, per esempio rispondere alle nuove recensioni ogni ora. Chiede prima il tuo OK oppure, se la autorizzi, procede senza chiedere."
+  },
+  "tasksNeedsPro": {
+    "message": "Le attività pianificate sono una funzione di Errand Pro. Inserisci la chiave di licenza nelle Impostazioni."
+  },
+  "taskStatus_license": {
+    "message": "Richiede Errand Pro"
   }
 }

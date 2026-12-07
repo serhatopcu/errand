@@ -28,6 +28,8 @@ const cc = require('./cc-sessions');
 // Read on every use (not cached): the host runs for days and a key can expire or be added meanwhile.
 const authEnv = () => ({ ...process.env, PATH: CONFIG.path });
 const pro = () => license.load(LICENSE_FILE, CONFIG.claude, authEnv());
+const licensedRuns = new WeakSet(); // scheduled messages whose license check passed (never a field the extension could set)
+const PRO_SCHED_ERROR = 'Scheduled tasks need an Errand Pro license (Settings > License).';
 const PRO_ERROR = 'Server features need an Errand Pro license. The user can enter a key in the Errand panel: Settings > License.';
 
 fs.mkdirSync(WORK_DIR, { recursive: true });
@@ -611,6 +613,17 @@ function onExtension(msg) {
       break;
     case 'user_message': {
       if (busy) { send({ type: 'error', code: 'busy' }); return; }
+      // Scheduled tasks are Errand Pro, checked here on every run like the server features.
+      if (msg.scheduled && !licensedRuns.has(msg)) {
+        busy = true; // nothing else starts while the key is checked
+        pro().then((l) => {
+          busy = false;
+          if (l.ok) { licensedRuns.add(msg); return onExtension(msg); }
+          send({ type: 'error', code: 'license', detail: PRO_SCHED_ERROR });
+          send({ type: 'turn_end' });
+        });
+        return;
+      }
       if (msg.sessionId !== undefined && msg.sessionId !== sessionId) {
         // The extension switched conversations (or the host restarted): resume that session.
         stopClaude();

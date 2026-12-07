@@ -919,5 +919,11 @@
   },
   "rel_1_10_0": {
     "message": "Geplante Aufgaben: Schreib eine Aufgabe, wähle, wann sie läuft und welche Seiten sie nutzen darf, und Errand erledigt sie von selbst, zum Beispiel jede Stunde neue Bewertungen beantworten. Sie fragt vorher nach deinem OK oder, wenn du es erlaubst, legt sie ohne Nachfrage los."
+  },
+  "tasksNeedsPro": {
+    "message": "Geplante Aufgaben sind eine Funktion von Errand Pro. Gib deinen Lizenzschlüssel in den Einstellungen ein."
+  },
+  "taskStatus_license": {
+    "message": "Errand Pro erforderlich"
   }
 }

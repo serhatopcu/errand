@@ -72,7 +72,7 @@ function onMessage(m) {
       $('activity-text').textContent = m.text;
       break;
     case 'host':
-      hostState = m.host; renderHost(); renderLicense();
+      hostState = m.host; renderHost(); renderLicense(); if (taskEditing === null) renderTasks();
       break;
     case 'license_result': {
       const n = $('license-note');
@@ -1072,6 +1072,12 @@ function taskWhenText(s) {
   return t('taskDailyAt', s.when.time, days);
 }
 function renderTasks() {
+  // Errand Pro: without a key the list stays (to pause or delete) but nothing new is set up; the host refuses runs anyway.
+  const pro = hostState?.license?.plan === 'pro';
+  const known = !!hostState?.license;
+  $('tasks-pro').hidden = pro || !known;
+  $('task-new').hidden = known && !pro;
+  $('tasks-buy').href = $('license-buy').href;
   const ul = $('tasks-list');
   ul.innerHTML = '';
   $('tasks-empty').hidden = schedules.length > 0;

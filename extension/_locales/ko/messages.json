@@ -919,5 +919,11 @@
   },
   "rel_1_10_0": {
     "message": "예약된 작업: 작업을 작성하고 실행 시간과 사용할 사이트를 고르면 Errand가 알아서 해요. 예를 들어 새 리뷰에 매시간 답글을 달 수 있어요. 먼저 OK를 묻거나, 허용해 두면 묻지 않고 실행해요."
+  },
+  "tasksNeedsPro": {
+    "message": "예약된 작업은 Errand Pro 기능입니다. 설정에서 라이선스 키를 입력하세요."
+  },
+  "taskStatus_license": {
+    "message": "Errand Pro 필요"
   }
 }
