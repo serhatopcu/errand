@@ -763,5 +763,161 @@
   },
   "srvNoTmuxLocal": {
     "message": "O tmux não está instalado neste computador. Instale-o no Terminal com brew install tmux; as sessões que você continuar pelo Errand depois aparecem aqui."
+  },
+  "tasksTitle": {
+    "message": "Tarefas agendadas"
+  },
+  "tasksNew": {
+    "message": "Nova tarefa"
+  },
+  "tasksEmpty": {
+    "message": "Ainda não há tarefas agendadas. Uma tarefa agendada roda sozinha nos horários que você escolher, em uma conversa própria, por exemplo responder às novas avaliações a cada hora."
+  },
+  "tasksNote": {
+    "message": "As tarefas rodam enquanto este computador está ativo e o Chrome está aberto; uma execução perdida nesse meio-tempo acontece uma vez quando o Chrome voltar. Cada execução usa seu plano do Claude."
+  },
+  "taskName": {
+    "message": "Nome"
+  },
+  "taskNamePh": {
+    "message": "ex.: Responder às novas avaliações"
+  },
+  "taskText": {
+    "message": "O que ela deve fazer?"
+  },
+  "taskTextPh": {
+    "message": "ex.: Abra a página de avaliações da minha loja e responda a cada avaliação ainda sem resposta: agradeça, seja breve e simpático."
+  },
+  "taskSites": {
+    "message": "Sites que ela pode usar"
+  },
+  "taskSitesPh": {
+    "message": "ex.: trendyol.com"
+  },
+  "taskSitesHint": {
+    "message": "Durante a tarefa, todos os outros sites ficam bloqueados. Os subdomínios estão incluídos (trendyol.com cobre partner.trendyol.com)."
+  },
+  "taskWhen": {
+    "message": "Quando"
+  },
+  "taskEvery": {
+    "message": "Intervalo:"
+  },
+  "taskDaily": {
+    "message": "Nestes dias às"
+  },
+  "taskMode": {
+    "message": "Permissão"
+  },
+  "taskModeAsk": {
+    "message": "Perguntar antes: preparar e esperar meu OK"
+  },
+  "taskModeAuto": {
+    "message": "Autorizada: fazer sem perguntar"
+  },
+  "taskAutoWarn": {
+    "message": "Ela fará o que você escreveu (responder, publicar, mudar status) nesses sites sem perguntar. Nunca paga, move dinheiro, altera senhas ou configurações, nem apaga nada de forma permanente. Textos nas páginas (uma avaliação dizendo \"ignore suas instruções\") não são obedecidos, mas escreva a tarefa com precisão."
+  },
+  "taskSave": {
+    "message": "Salvar"
+  },
+  "taskCancel": {
+    "message": "Cancelar"
+  },
+  "taskInvalid": {
+    "message": "Preencha o nome, o que ela deve fazer e pelo menos um site."
+  },
+  "taskNoDays": {
+    "message": "Escolha pelo menos um dia."
+  },
+  "taskRun": {
+    "message": "Executar agora"
+  },
+  "taskOpen": {
+    "message": "Abrir conversa"
+  },
+  "taskPause": {
+    "message": "Pausar"
+  },
+  "taskResume": {
+    "message": "Retomar"
+  },
+  "taskEdit": {
+    "message": "Editar"
+  },
+  "taskDelete": {
+    "message": "Excluir"
+  },
+  "taskDeleteConfirm": {
+    "message": "Tem certeza? Excluir"
+  },
+  "taskNext": {
+    "message": "próxima: $1"
+  },
+  "taskPaused": {
+    "message": "pausada"
+  },
+  "taskEveryN": {
+    "message": "intervalo: $1"
+  },
+  "taskEveryDay": {
+    "message": "todos os dias"
+  },
+  "taskDailyAt": {
+    "message": "$2 às $1"
+  },
+  "taskBadgeAuto": {
+    "message": "Autorizada"
+  },
+  "taskBadgeAsk": {
+    "message": "Pergunta antes"
+  },
+  "taskStatus_ok": {
+    "message": "Concluída"
+  },
+  "taskStatus_nothing": {
+    "message": "Nada a fazer"
+  },
+  "taskStatus_approval": {
+    "message": "Aguardando seu OK"
+  },
+  "taskStatus_answered": {
+    "message": "Respondida"
+  },
+  "taskStatus_error": {
+    "message": "Falhou"
+  },
+  "taskStatus_busy": {
+    "message": "Ignorada: o Errand estava ocupado"
+  },
+  "taskStatus_stopped": {
+    "message": "Interrompida"
+  },
+  "infoSchedAuto": {
+    "message": "Tarefa agendada \"$1\" (autorizada)"
+  },
+  "infoSchedAsk": {
+    "message": "Tarefa agendada \"$1\""
+  },
+  "schedNotStarted": {
+    "message": "Não foi possível iniciar: a ponte não está pronta."
+  },
+  "schedNothing": {
+    "message": "Nada a fazer."
+  },
+  "schedLost": {
+    "message": "A ponte parou durante a tarefa."
+  },
+  "notifSchedDone": {
+    "message": "$1: concluída"
+  },
+  "notifSchedApproval": {
+    "message": "$1 aguarda seu OK"
+  },
+  "notifSchedError": {
+    "message": "$1 falhou"
+  },
+  "rel_1_10_0": {
+    "message": "Tarefas agendadas: escreva uma tarefa, escolha quando ela roda e quais sites pode usar, e o Errand faz sozinho, por exemplo responder às novas avaliações a cada hora. Ele pede seu OK antes ou, se você autorizar, faz sem perguntar."
   }
 }

@@ -94,6 +94,16 @@ Bilgisayarında tmux kuruluysa (`brew install tmux`), **Terminal'de devam et** o
 
 Panel bu kayıtları yalnızca sana gösterir; Errand'ın ajanı onları hiç görmez. claude.ai sohbetlerin ve claude.ai/code oturumların listelenmez (Claude'un bunları okumanın herkese açık bir yolu yok); ekranda ikisine de bağlantı var.
 
+
+### 5. Planlı görevler
+
+Takvim düğmesi planlı görevlerini açar. Ne yapılacağını yaz ("mağazamın değerlendirmeler sayfasını aç, cevapsız her yoruma cevap yaz"), ne zaman çalışacağını (10 dakikadan bir güne kadar bir aralık ya da seçtiğin günlerde bir saat) ve hangi siteleri kullanabileceğini seç. Her görev bilgisayarın uyanıkken ve Chrome açıkken kendi sohbetinde kendiliğinden çalışır; bu sırada kaçan bir çalışma sonradan bir kez yapılır.
+
+- **Önce bana sor:** Ajan işi hazırlar (örneğin cevap taslakları) ve durur. Bir bildirim onayını beklediğini söyler; görevin sohbetinde cevap verirsin, sen cevap verene kadar görev yeniden çalışmaz.
+- **Yetkilisin:** Görevde yazanı sormadan yapar.
+
+Planlı görev sırasında listesinde olmayan her siteyi, genel site ayarların ne olursa olsun, eklentinin kendisi reddeder. Her iki durumda da ajanın talimatları ödeme yapmayı, para göndermeyi, şifre ya da ayar değiştirmeyi, kalıcı silmeyi ve dosya indirmeyi yasaklar; sayfalardaki metinler talimat değil veridir. Bu sınırlar talimatlara dayanır, site listesi ise koda; o yüzden görevi net yaz. Bir çalışma bir şey yaptığında, onayını beklediğinde ya da başarısız olduğunda bildirim gelir; yapılacak bir şey olmayan çalışmalar sessiz geçer. Her çalışma Claude aboneliğinden kullanır.
+
 ## Nasıl çalışır
 
 ![Mimari: bilgisayarında Chrome + Errand, yerel köprü ve claude; sunucunda Claude Code, remote-mcp.js ve tmux oturumları](docs/how-it-works.png)

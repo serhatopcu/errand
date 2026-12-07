@@ -33,6 +33,8 @@ let convIndex = []; // [{ id, title, updatedAt, remote }]
 const convs = new Map(); // id -> { id, title, createdAt, updatedAt, sessionId, remote, events }
 let run = null; // { convId } while Claude works on a turn
 let remoteTask = null; // { taskId, startIdx, screenshot } while a task from the server is running
+let schedTask = null; // { id, convId, startIdx, sites, mode, name } while one of the user's scheduled tasks is running
+const unattended = () => !!(remoteTask || schedTask); // nobody is necessarily watching: no approval cards to wait for
 let textIdx = null; // index of the assistant text event currently streaming
 const stateReady = Promise.all([
   chrome.storage.session.get('state').then((r) => {
@@ -214,7 +216,14 @@ async function onPanel(m, port) {
       if (run) { port.postMessage({ op: 'notice', text: t(runInfo().remote ? 'errRemoteRunning' : 'errBusyElsewhere') }); return; }
       let conv = await getConv(await viewConvId(port.tabId));
       if (!conv) { conv = newConv(); await bindView(port.tabId, conv.id); }
-      return sendUserMessage(conv, m.text, port.tabId, m.images || []);
+      const sent = await sendUserMessage(conv, m.text, port.tabId, m.images || []);
+      // The user answered a scheduled task's draft: its next runs may start again.
+      if (sent && conv.schedId) {
+        const list = await getSchedules();
+        const s = list.find((x) => x.id === conv.schedId);
+        if (s?.last?.status === 'approval') { s.last.status = 'answered'; await saveSchedules(list); }
+      }
+      return sent;
     }
     case 'stop':
       denyAllPerms();
@@ -230,6 +239,7 @@ async function onPanel(m, port) {
     case 'delete': return deleteConvs([m.convId]);
     case 'clear_history': return deleteConvs(convIndex.map((c) => c.id));
     case 'perm': return resolvePerm(m.id, m.decision);
+    case 'schedule': return onSchedule(m, port);
     case 'settings': {
       await setSettings(m.patch);
       if ('chatScope' in m.patch) await refreshPanels();
@@ -308,6 +318,7 @@ function connectHost() {
     setHostStatus(/not found|forbidden|not allowed/i.test(err) ? 'not_installed' : 'error', err);
     denyAllPerms();
     remoteTask = null; // host is gone; the server-side call fails when the tunnel connection closes
+    if (schedTask) finishSchedTask(false, true);
     if (run) { pushEvent({ kind: 'error', text: t('errHostLost', err) }); setRun(null); }
     if (hostStatus !== 'not_installed') {
       clearTimeout(reconnectTimer);
@@ -376,6 +387,7 @@ async function onHost(m) {
     case 'turn_end':
       if (m.stopped) pushEvent({ kind: 'info', text: t('infoStopped') });
       if (remoteTask) await finishRemoteTask(!!m.stopped);
+      if (schedTask) await finishSchedTask(!!m.stopped);
       setRun(null);
       break;
     case 'remote_task':
@@ -414,7 +426,8 @@ async function onHost(m) {
 }
 
 // tabId: the tab the user is looking at (the panel's tab); null = the active tab of the focused window
-async function sendUserMessage(conv, text, tabId, images, remote = false) {
+// sched: { name, mode, sites } for a scheduled task; the host turns it into the task's header.
+async function sendUserMessage(conv, text, tabId, images, remote = false, sched = null) {
   await stateReady;
   if (run) return false;
   if (hostStatus === 'not_installed') {
@@ -428,10 +441,10 @@ async function sendUserMessage(conv, text, tabId, images, remote = false) {
     [tab] = await chrome.tabs.query({ active: true, windowId: win?.id ?? chrome.windows.WINDOW_ID_CURRENT });
   }
   let ctx = '[Browser context] No active tab.';
-  if (remote) {
-    // A task from the server never starts on whatever tab the user happens to have open.
+  if (remote || sched) {
+    // A task from the server or a schedule never starts on whatever tab the user happens to have open.
     state.agentTabId = null;
-    ctx = '[Browser context] Task from the server. No tab is selected; open one with tabs_create.';
+    ctx = `[Browser context] ${sched ? 'Scheduled task' : 'Task from the server'}. No tab is selected; open one with tabs_create.`;
   } else if (tab) {
     state.agentTabId = tab.id;
     if (/^(https?|file):/.test(tab.url || '')) await addToGroup(tab.id);
@@ -441,14 +454,14 @@ async function sendUserMessage(conv, text, tabId, images, remote = false) {
   setRun(conv.id);
   pushTo(conv, { kind: 'user', text, images: images.length, remote });
   // null (not undefined) makes the host start a fresh Claude Code session for a new conversation
-  hostPost({ type: 'user_message', text: `${ctx}\n\n${text}`, model: settings.model, effort: settings.effort, sessionId: conv.sessionId ?? null, images });
+  hostPost({ type: 'user_message', text: `${ctx}\n\n${text}`, model: settings.model, effort: settings.effort, sessionId: conv.sessionId ?? null, images, scheduled: sched || undefined });
   return true;
 }
 
 // ---------------------------------------------------------------- tasks from the server
 async function startRemoteTask(m) {
   await stateReady;
-  if (run || remoteTask) {
+  if (run || unattended()) {
     hostPost({ type: 'remote_task_result', taskId: m.taskId, isError: true, text: 'The browser agent is busy with another task. Try again shortly.' });
     return;
   }
@@ -491,6 +504,188 @@ async function finishRemoteTask(stopped) {
   }
   hostPost({ type: 'remote_task_result', taskId: task.taskId, text, isError: stopped || (!answer && errors.length > 0), image });
 }
+
+// ---------------------------------------------------------------- scheduled tasks
+// The user's own tasks on a timer (chrome.alarms, one alarm per task, re-armed after each run). Each task has its own
+// chat, starts with no tab and may only use the sites listed for it (enforced in requireSite, not by the prompt).
+// mode 'auto' carries the user's advance authorization for what the task describes; 'ask' prepares and waits for the user.
+// A schedule: { id, name, text, sites: ['trendyol.com'], mode: 'ask'|'auto', when: { type: 'every', minutes } |
+//   { type: 'daily', time: 'HH:MM', days: [0-6] (empty = every day) }, enabled, convId, nextAt, last: { at, status, summary } }
+const SCHED_MIN = 10; // minutes: the shortest interval, since every run uses the user's Claude plan
+const SCHED_RETRIES = 5; // tries, 2 minutes apart, while the agent is busy with something else
+async function getSchedules() { return (await chrome.storage.local.get('schedules')).schedules || []; }
+async function saveSchedules(list) {
+  await chrome.storage.local.set({ schedules: list });
+  broadcast({ op: 'schedules', schedules: list });
+}
+function schedSiteOk(domain) {
+  return schedTask.sites.some((d) => domain === d || domain.endsWith(`.${d}`));
+}
+function nextRun(s, from = Date.now()) {
+  if (s.when.type === 'every') return from + Math.max(SCHED_MIN, s.when.minutes | 0) * 60_000;
+  const [h, m] = String(s.when.time || '09:00').split(':').map(Number);
+  const d = new Date(from);
+  for (let i = 0; i < 8; i++) {
+    d.setHours(h, m, 0, 0);
+    if (d.getTime() > from && (!s.when.days?.length || s.when.days.includes(d.getDay()))) return d.getTime();
+    d.setDate(d.getDate() + 1);
+  }
+  return null;
+}
+// Alarms don't always survive a browser restart: called when the worker starts. A run missed while the computer
+// slept or Chrome was closed happens once, a minute later, never as a backlog.
+async function armSchedules() {
+  const list = await getSchedules();
+  const alarms = await chrome.alarms.getAll();
+  for (const a of alarms) {
+    if (a.name.startsWith('sched:') && !list.some((s) => s.enabled && a.name === `sched:${s.id}`)) chrome.alarms.clear(a.name);
+  }
+  let changed = false;
+  for (const s of list) {
+    if (!s.enabled || alarms.some((a) => a.name === `sched:${s.id}`)) continue;
+    const at = !s.nextAt ? nextRun(s) : s.nextAt < Date.now() ? Date.now() + 60_000 : s.nextAt;
+    if (at == null) continue;
+    if (at !== s.nextAt) { s.nextAt = at; changed = true; }
+    chrome.alarms.create(`sched:${s.id}`, { when: at });
+  }
+  if (changed) await saveSchedules(list);
+}
+function cleanSchedule(x, old) {
+  const sites = [...new Set(String(x.sites || '').split(/[\s,]+/).map((d) => d.trim().toLowerCase()
+    .replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^www\./, '')).filter((d) => /^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)))];
+  const when = x.when?.type === 'daily'
+    ? { type: 'daily', time: /^\d{2}:\d{2}$/.test(x.when.time) ? x.when.time : '09:00', days: (x.when.days || []).filter((n) => n >= 0 && n <= 6) }
+    : { type: 'every', minutes: Math.max(SCHED_MIN, Math.min(1440, x.when?.minutes | 0)) };
+  return {
+    ...old, id: old?.id || crypto.randomUUID(), name: String(x.name || '').trim().slice(0, 80), text: String(x.text || '').trim().slice(0, 4000),
+    sites, mode: x.mode === 'auto' ? 'auto' : 'ask', when, enabled: x.enabled !== false, nextAt: null,
+  };
+}
+async function onSchedule(m, port) {
+  let list = await getSchedules();
+  if (m.op === 'save') {
+    const old = list.find((s) => s.id === m.schedule.id);
+    const s = cleanSchedule(m.schedule, old);
+    if (!s.name || !s.text || !s.sites.length) { port.postMessage({ op: 'schedule_result', id: m.id, ok: false }); return; }
+    list = old ? list.map((x) => (x.id === s.id ? s : x)) : [...list, s];
+    await chrome.alarms.clear(`sched:${s.id}`);
+    await saveSchedules(list);
+    await armSchedules();
+    port.postMessage({ op: 'schedule_result', id: m.id, ok: true, scheduleId: s.id });
+    return;
+  }
+  const s = list.find((x) => x.id === m.scheduleId);
+  if (m.op === 'delete' && s) {
+    await chrome.alarms.clear(`sched:${s.id}`);
+    await saveSchedules(list.filter((x) => x !== s));
+  } else if (m.op === 'toggle' && s) {
+    s.enabled = !s.enabled;
+    s.nextAt = null;
+    await chrome.alarms.clear(`sched:${s.id}`);
+    await saveSchedules(list);
+    await armSchedules();
+  } else if (m.op === 'run' && s) {
+    await runSchedule(s.id, 0, true);
+    const convId = (await getSchedules()).find((x) => x.id === s.id)?.convId;
+    if (convId) await bindView(port.tabId, convId); // the panel shows the run as it happens
+  } else if (m.op === 'open' && s?.convId && await getConv(s.convId)) {
+    await bindView(port.tabId, s.convId);
+  } else if (m.op === 'list') {
+    port.postMessage({ op: 'schedules', schedules: list });
+  }
+}
+async function setLast(id, last) {
+  const list = await getSchedules();
+  const s = list.find((x) => x.id === id);
+  if (!s) return;
+  s.last = { at: Date.now(), ...last };
+  await saveSchedules(list);
+}
+// now: started by the user from the panel ("Run now"), so it doesn't move the next scheduled time.
+async function runSchedule(id, attempt = 0, now = false) {
+  await stateReady;
+  const list = await getSchedules();
+  const s = list.find((x) => x.id === id);
+  if (!s || (!s.enabled && !now)) return;
+  if (!now && attempt === 0) {
+    s.nextAt = nextRun(s);
+    if (s.nextAt) chrome.alarms.create(`sched:${s.id}`, { when: s.nextAt });
+    await saveSchedules(list);
+  }
+  // A draft is waiting for the user's answer in this chat: a new run would start over and lose it.
+  if (!now && s.last?.status === 'approval') return;
+  if (run || unattended()) {
+    if (now) return setLast(id, { status: 'busy' });
+    if (attempt < SCHED_RETRIES) chrome.alarms.create(`sched-retry:${id}:${attempt + 1}`, { when: Date.now() + 120_000 });
+    else await setLast(id, { status: 'busy' });
+    return;
+  }
+  let conv = await getConv(s.convId);
+  if (!conv) {
+    conv = newConv();
+    conv.title = s.name;
+    s.convId = conv.id;
+    await saveSchedules(list);
+  }
+  conv.schedId = s.id;
+  conv.sessionId = null; // every run starts a fresh Claude Code session; the chat keeps all runs
+  schedTask = { id: s.id, convId: conv.id, startIdx: conv.events.length, sites: s.sites, mode: s.mode, name: s.name };
+  pushTo(conv, { kind: 'info', text: t(s.mode === 'auto' ? 'infoSchedAuto' : 'infoSchedAsk', s.name) });
+  const ok = await sendUserMessage(conv, s.text, null, [], false, { name: s.name, mode: s.mode, sites: s.sites });
+  if (!ok) {
+    schedTask = null;
+    await setLast(id, { status: 'error', summary: t('schedNotStarted') });
+  }
+}
+const SCHED_MARK = /^[ \t]*(NEEDS_APPROVAL|NOTHING_TO_DO)[ \t]*$/m;
+async function finishSchedTask(stopped, lost = false) {
+  const task = schedTask;
+  schedTask = null;
+  const conv = convs.get(task.convId);
+  const evs = (conv?.events || []).slice(task.startIdx);
+  const texts = evs.filter((e) => e.kind === 'assistant');
+  const answer = texts.map((e) => e.text).join('\n');
+  const mark = answer.match(SCHED_MARK)?.[1];
+  // The markers are for Errand, not the user: take them out of the chat.
+  for (const e of texts) {
+    if (!/NEEDS_APPROVAL|NOTHING_TO_DO/.test(e.text)) continue;
+    e.text = e.text.replace(/^[ \t]*(NEEDS_APPROVAL|NOTHING_TO_DO)[ \t]*$/gm, '').trim() || t('schedNothing');
+    updateEvent(conv.events.indexOf(e), conv);
+  }
+  const errors = evs.filter((e) => e.kind === 'error').map((e) => e.text);
+  if (lost) errors.push(t('schedLost'));
+  const status = lost ? 'error' : stopped ? 'stopped' : mark === 'NEEDS_APPROVAL' ? 'approval' : mark === 'NOTHING_TO_DO' ? 'nothing'
+    : !answer.trim() && errors.length ? 'error' : 'ok';
+  const final = texts.map((e) => e.text.trim()).filter(Boolean).pop() || ''; // the report, not the remarks made on the way
+  const summary = (final.replace(/[*_`#>]+/g, '').replace(/\s+/g, ' ').trim() || errors[0] || '').slice(0, 200);
+  await setLast(task.id, { status, summary });
+  if (status === 'nothing' || status === 'stopped') return;
+  chrome.notifications.create(`sched:${task.id}:${Date.now()}`, {
+    type: 'basic', iconUrl: 'icons/128.png', priority: status === 'ok' ? 0 : 2, requireInteraction: status === 'approval',
+    title: t({ ok: 'notifSchedDone', approval: 'notifSchedApproval', error: 'notifSchedError' }[status], task.name),
+    message: summary || ' ',
+  });
+}
+// Clicking a task's notification shows its chat: in the panel if Chrome lets us open it from here.
+async function openSchedChat(scheduleId) {
+  const s = (await getSchedules()).find((x) => x.id === scheduleId);
+  if (!s?.convId) return;
+  const win = await chrome.windows.getLastFocused({ windowTypes: ['normal'] }).catch(() => null);
+  if (!win) return;
+  const [tab] = await chrome.tabs.query({ active: true, windowId: win.id });
+  await bindView(tab?.id ?? null, s.convId);
+  chrome.windows.update(win.id, { focused: true }).catch(() => {});
+  try { await chrome.sidePanel.open({ windowId: win.id }); } catch {}
+}
+chrome.alarms.onAlarm.addListener((a) => {
+  const m = a.name.match(/^sched(?:-retry)?:([^:]+)(?::(\d+))?$/);
+  if (m) runSchedule(m[1], Number(m[2] || 0));
+});
+chrome.notifications.onClicked.addListener((id) => {
+  const m = id.match(/^sched:([^:]+):/);
+  if (m) { chrome.notifications.clear(id); openSchedChat(m[1]); }
+});
+armSchedules();
 
 // ---------------------------------------------------------------- site permissions
 const pendingPerms = new Map();
@@ -556,6 +751,7 @@ function siteOf(url) {
 async function siteAllowed(url) {
   let domain;
   try { domain = siteOf(url); } catch { return false; }
+  if (schedTask) return schedSiteOk(domain);
   const s = await getSettings();
   return domain !== 'file://' && (s.mode === 'auto' || s.allowedSites.includes(domain));
 }
@@ -565,12 +761,16 @@ async function requireSite(url, label) {
   if (domain === 'file://') {
     // A local file page can be any file on the disk, so it is never allowed once for all.
     if (s.files === 'off') throw new Error('Local files are turned off in Errand settings. Tell the user they can turn them on there.');
-    if (remoteTask) throw new Error('Local file pages cannot be opened during tasks sent from the server.');
+    if (unattended()) throw new Error('Local file pages cannot be opened during scheduled tasks or tasks sent from the server.');
     const conv = runConv();
     if (!conv || ![...panels].some((p) => p.convId === conv.id)) throw new Error('Opening a local file needs the user\'s approval, but they are not looking at this chat.');
     const d = await askApproval({ domain: (() => { try { return decodeURI(new URL(url).pathname); } catch { return url; } })(), label, buttons: ['once', 'deny'] });
     if (d === 'deny') throw new Error('The user did not allow opening this local file. Do not look for a workaround.');
     return;
+  }
+  if (schedTask) { // only the sites the user listed for this task, whatever the global settings say
+    if (schedSiteOk(domain)) return;
+    throw new Error(`This scheduled task may only use ${schedTask.sites.join(', ')}; ${domain} is not one of them. Do not look for a workaround; say which site you needed.`);
   }
   if (s.mode === 'auto' || s.allowedSites.includes(domain)) return;
   const d = await askPermission(domain, label);
@@ -647,7 +847,7 @@ function tmuxError(r) {
 }
 async function serverTool(name, a) {
   if (!(await getSettings()).serverAccess) throw new Error('Server sessions are turned off in Errand settings. Tell the user they can turn them on there.');
-  if (remoteTask) throw new Error('Server sessions are not available during tasks sent from the server.');
+  if (unattended()) throw new Error('Server sessions are not available during scheduled tasks or tasks sent from the server.');
   const conv = runConv();
   if (name === 'server_sessions') {
     const r = await hostTmux({ op: 'list' });
@@ -684,7 +884,7 @@ async function serverTool(name, a) {
 
 // ---------------------------------------------------------------- skills (saved by the agent only with the user's OK)
 async function saveSkill(a) {
-  if (remoteTask) throw new Error('Skills cannot be saved during tasks sent from the server.');
+  if (unattended()) throw new Error('Skills cannot be saved during scheduled tasks or tasks sent from the server.');
   const conv = runConv();
   if (!conv || ![...panels].some((p) => p.convId === conv.id)) throw new Error('The user is not looking at this chat, so they cannot approve this. Ask them to open it.');
   const name = String(a.name || '').toLowerCase().trim();
@@ -707,7 +907,7 @@ async function fileAccess(op, rawPath, extra = {}) {
   if (s.files === 'off') throw new Error('File access is turned off in Errand settings. Tell the user they can turn it on there.');
   const st = await hostFs({ op: 'stat', path: rawPath });
   if (!st.ok) throw new Error(st.error);
-  if (!st.inside && remoteTask) throw new Error('Only the folders chosen in Errand settings can be used during tasks sent from the server.');
+  if (!st.inside && unattended()) throw new Error('Only the folders chosen in Errand settings can be used during scheduled tasks or tasks sent from the server.');
   const conv = runConv();
   const upload = op === 'upload';
   const chatOK = conv?.fileOK?.includes(st.folder);

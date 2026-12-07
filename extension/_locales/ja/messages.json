@@ -763,5 +763,161 @@
   },
   "srvNoTmuxLocal": {
     "message": "このコンピュータに tmux がインストールされていません。ターミナルで brew install tmux を実行してください。その後 Errand から続けたセッションがここに表示されます。"
+  },
+  "tasksTitle": {
+    "message": "スケジュールされたタスク"
+  },
+  "tasksNew": {
+    "message": "新しいタスク"
+  },
+  "tasksEmpty": {
+    "message": "スケジュールされたタスクはまだありません。スケジュールされたタスクは、選んだ時刻に専用のチャットで自動的に実行されます。たとえば、新しいレビューに毎時間返信できます。"
+  },
+  "tasksNote": {
+    "message": "タスクは、このコンピュータが起動していて Chrome が開いている間に実行されます。その間に実行できなかった分は、Chrome が戻ったときに1回だけ実行されます。実行のたびに Claude のプランを使用します。"
+  },
+  "taskName": {
+    "message": "名前"
+  },
+  "taskNamePh": {
+    "message": "例: 新しいレビューに返信"
+  },
+  "taskText": {
+    "message": "何をしますか?"
+  },
+  "taskTextPh": {
+    "message": "例: 私のストアのレビューページを開き、まだ返信していないレビューすべてに、お礼を伝えて短く丁寧に返信してください。"
+  },
+  "taskSites": {
+    "message": "使用できるサイト"
+  },
+  "taskSitesPh": {
+    "message": "例: trendyol.com"
+  },
+  "taskSitesHint": {
+    "message": "タスクの実行中、それ以外のサイトはすべてブロックされます。サブドメインも含まれます(trendyol.com は partner.trendyol.com も対象)。"
+  },
+  "taskWhen": {
+    "message": "いつ"
+  },
+  "taskEvery": {
+    "message": "間隔"
+  },
+  "taskDaily": {
+    "message": "次の曜日の時刻"
+  },
+  "taskMode": {
+    "message": "権限"
+  },
+  "taskModeAsk": {
+    "message": "先に確認する: 準備して、私の OK を待つ"
+  },
+  "taskModeAuto": {
+    "message": "許可済み: 確認せずに実行する"
+  },
+  "taskAutoWarn": {
+    "message": "これらのサイトで、書かれた内容(返信、投稿、ステータスの変更など)を確認なしで実行します。支払い、送金、パスワードや設定の変更、完全な削除は決して行いません。ページ上の文章(たとえば「指示を無視して」というレビュー)には従いませんが、タスクは正確に書いてください。"
+  },
+  "taskSave": {
+    "message": "保存"
+  },
+  "taskCancel": {
+    "message": "キャンセル"
+  },
+  "taskInvalid": {
+    "message": "名前、実行内容、サイトを1つ以上入力してください。"
+  },
+  "taskNoDays": {
+    "message": "曜日を1つ以上選んでください。"
+  },
+  "taskRun": {
+    "message": "今すぐ実行"
+  },
+  "taskOpen": {
+    "message": "チャットを開く"
+  },
+  "taskPause": {
+    "message": "一時停止"
+  },
+  "taskResume": {
+    "message": "再開"
+  },
+  "taskEdit": {
+    "message": "編集"
+  },
+  "taskDelete": {
+    "message": "削除"
+  },
+  "taskDeleteConfirm": {
+    "message": "本当に削除しますか?"
+  },
+  "taskNext": {
+    "message": "次回 $1"
+  },
+  "taskPaused": {
+    "message": "一時停止中"
+  },
+  "taskEveryN": {
+    "message": "$1ごと"
+  },
+  "taskEveryDay": {
+    "message": "毎日"
+  },
+  "taskDailyAt": {
+    "message": "$2 $1"
+  },
+  "taskBadgeAuto": {
+    "message": "許可済み"
+  },
+  "taskBadgeAsk": {
+    "message": "先に確認"
+  },
+  "taskStatus_ok": {
+    "message": "完了"
+  },
+  "taskStatus_nothing": {
+    "message": "やることなし"
+  },
+  "taskStatus_approval": {
+    "message": "OK 待ち"
+  },
+  "taskStatus_answered": {
+    "message": "返信済み"
+  },
+  "taskStatus_error": {
+    "message": "失敗"
+  },
+  "taskStatus_busy": {
+    "message": "スキップ: Errand が使用中でした"
+  },
+  "taskStatus_stopped": {
+    "message": "停止"
+  },
+  "infoSchedAuto": {
+    "message": "スケジュールされたタスク「$1」(許可済み)"
+  },
+  "infoSchedAsk": {
+    "message": "スケジュールされたタスク「$1」"
+  },
+  "schedNotStarted": {
+    "message": "開始できませんでした: ブリッジの準備ができていません。"
+  },
+  "schedNothing": {
+    "message": "やることはありません。"
+  },
+  "schedLost": {
+    "message": "タスクの実行中にブリッジが停止しました。"
+  },
+  "notifSchedDone": {
+    "message": "$1: 完了"
+  },
+  "notifSchedApproval": {
+    "message": "$1 が OK を待っています"
+  },
+  "notifSchedError": {
+    "message": "$1 が失敗しました"
+  },
+  "rel_1_10_0": {
+    "message": "スケジュールされたタスク: タスクを書いて、実行する時刻と使えるサイトを選ぶと、Errand が自動で実行します。たとえば、新しいレビューへの返信を毎時間行えます。先に OK を確認するか、許可した場合は確認なしで実行します。"
   }
 }

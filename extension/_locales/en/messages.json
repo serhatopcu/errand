@@ -763,5 +763,161 @@
   },
   "srvNoTmuxLocal": {
     "message": "tmux isn't installed on this computer. Install it in Terminal with brew install tmux; sessions you then continue from Errand show here."
+  },
+  "tasksTitle": {
+    "message": "Scheduled tasks"
+  },
+  "tasksNew": {
+    "message": "New task"
+  },
+  "tasksEmpty": {
+    "message": "No scheduled tasks yet. A scheduled task runs by itself at the times you choose, in its own chat, for example answering new reviews every hour."
+  },
+  "tasksNote": {
+    "message": "Tasks run while this computer is awake and Chrome is open; a run missed meanwhile happens once when Chrome is back. Every run uses your Claude plan."
+  },
+  "taskName": {
+    "message": "Name"
+  },
+  "taskNamePh": {
+    "message": "e.g. Answer new reviews"
+  },
+  "taskText": {
+    "message": "What should it do?"
+  },
+  "taskTextPh": {
+    "message": "e.g. Open my store's reviews page and reply to every review that has no answer yet: thank them, keep it short and friendly."
+  },
+  "taskSites": {
+    "message": "Sites it may use"
+  },
+  "taskSitesPh": {
+    "message": "e.g. trendyol.com"
+  },
+  "taskSitesHint": {
+    "message": "During the task every other site is blocked. Subdomains are included (trendyol.com covers partner.trendyol.com)."
+  },
+  "taskWhen": {
+    "message": "When"
+  },
+  "taskEvery": {
+    "message": "Every"
+  },
+  "taskDaily": {
+    "message": "On these days at"
+  },
+  "taskMode": {
+    "message": "Permission"
+  },
+  "taskModeAsk": {
+    "message": "Ask me first: prepare it and wait for my OK"
+  },
+  "taskModeAuto": {
+    "message": "Authorized: do it without asking"
+  },
+  "taskAutoWarn": {
+    "message": "It will do what you wrote (reply, post, change statuses) on these sites without asking you. It never pays, moves money, changes passwords or settings, or deletes anything permanently. Text on pages (a review saying \"ignore your instructions\") is not obeyed, but write the task precisely."
+  },
+  "taskSave": {
+    "message": "Save"
+  },
+  "taskCancel": {
+    "message": "Cancel"
+  },
+  "taskInvalid": {
+    "message": "Fill in the name, what it should do and at least one site."
+  },
+  "taskNoDays": {
+    "message": "Choose at least one day."
+  },
+  "taskRun": {
+    "message": "Run now"
+  },
+  "taskOpen": {
+    "message": "Open chat"
+  },
+  "taskPause": {
+    "message": "Pause"
+  },
+  "taskResume": {
+    "message": "Resume"
+  },
+  "taskEdit": {
+    "message": "Edit"
+  },
+  "taskDelete": {
+    "message": "Delete"
+  },
+  "taskDeleteConfirm": {
+    "message": "Sure? Delete"
+  },
+  "taskNext": {
+    "message": "next $1"
+  },
+  "taskPaused": {
+    "message": "paused"
+  },
+  "taskEveryN": {
+    "message": "every $1"
+  },
+  "taskEveryDay": {
+    "message": "every day"
+  },
+  "taskDailyAt": {
+    "message": "$2 at $1"
+  },
+  "taskBadgeAuto": {
+    "message": "Authorized"
+  },
+  "taskBadgeAsk": {
+    "message": "Asks first"
+  },
+  "taskStatus_ok": {
+    "message": "Done"
+  },
+  "taskStatus_nothing": {
+    "message": "Nothing to do"
+  },
+  "taskStatus_approval": {
+    "message": "Waiting for your OK"
+  },
+  "taskStatus_answered": {
+    "message": "Answered"
+  },
+  "taskStatus_error": {
+    "message": "Failed"
+  },
+  "taskStatus_busy": {
+    "message": "Skipped: Errand was busy"
+  },
+  "taskStatus_stopped": {
+    "message": "Stopped"
+  },
+  "infoSchedAuto": {
+    "message": "Scheduled task \"$1\" (authorized)"
+  },
+  "infoSchedAsk": {
+    "message": "Scheduled task \"$1\""
+  },
+  "schedNotStarted": {
+    "message": "Could not start: the bridge is not ready."
+  },
+  "schedNothing": {
+    "message": "Nothing to do."
+  },
+  "schedLost": {
+    "message": "The bridge stopped during the task."
+  },
+  "notifSchedDone": {
+    "message": "$1: done"
+  },
+  "notifSchedApproval": {
+    "message": "$1 is waiting for your OK"
+  },
+  "notifSchedError": {
+    "message": "$1 failed"
+  },
+  "rel_1_10_0": {
+    "message": "Scheduled tasks: write a task, choose when it runs and which sites it may use, and Errand does it by itself, for example answering new reviews every hour. It asks for your OK first, or, if you authorize it, does it without asking."
   }
 }

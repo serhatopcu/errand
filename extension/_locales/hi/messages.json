@@ -763,5 +763,161 @@
   },
   "srvNoTmuxLocal": {
     "message": "इस कंप्यूटर पर tmux इंस्टॉल नहीं है। टर्मिनल में brew install tmux से इंस्टॉल करें; उसके बाद Errand से जारी रखे गए सत्र यहाँ दिखेंगे।"
+  },
+  "tasksTitle": {
+    "message": "शेड्यूल किए गए काम"
+  },
+  "tasksNew": {
+    "message": "नया काम"
+  },
+  "tasksEmpty": {
+    "message": "अभी कोई शेड्यूल किया हुआ काम नहीं है। शेड्यूल किया गया काम आपके चुने समय पर अपने आप, अपनी अलग चैट में चलता है, जैसे हर घंटे नए रिव्यू का जवाब देना।"
+  },
+  "tasksNote": {
+    "message": "काम तब चलते हैं जब यह कंप्यूटर चालू हो और Chrome खुला हो; इस बीच छूटा हुआ रन Chrome के लौटने पर एक बार चलता है। हर रन आपके Claude प्लान का उपयोग करता है।"
+  },
+  "taskName": {
+    "message": "नाम"
+  },
+  "taskNamePh": {
+    "message": "जैसे: नए रिव्यू का जवाब दें"
+  },
+  "taskText": {
+    "message": "इसे क्या करना है?"
+  },
+  "taskTextPh": {
+    "message": "जैसे: मेरे स्टोर का रिव्यू पेज खोलें और जिस भी रिव्यू का जवाब नहीं दिया गया है उसे धन्यवाद कहते हुए छोटा और दोस्ताना जवाब दें।"
+  },
+  "taskSites": {
+    "message": "वे साइटें जिनका यह उपयोग कर सकता है"
+  },
+  "taskSitesPh": {
+    "message": "जैसे: trendyol.com"
+  },
+  "taskSitesHint": {
+    "message": "काम के दौरान बाकी सभी साइटें ब्लॉक रहती हैं। सबडोमेन शामिल हैं (trendyol.com में partner.trendyol.com भी आता है)।"
+  },
+  "taskWhen": {
+    "message": "कब"
+  },
+  "taskEvery": {
+    "message": "हर"
+  },
+  "taskDaily": {
+    "message": "इन दिनों में, समय"
+  },
+  "taskMode": {
+    "message": "अनुमति"
+  },
+  "taskModeAsk": {
+    "message": "पहले मुझसे पूछें: तैयार करके मेरे OK का इंतज़ार करें"
+  },
+  "taskModeAuto": {
+    "message": "अधिकृत: बिना पूछे करें"
+  },
+  "taskAutoWarn": {
+    "message": "यह इन साइटों पर आपके लिखे अनुसार (जवाब देना, पोस्ट करना, स्टेटस बदलना) बिना आपसे पूछे करेगा। यह कभी भुगतान नहीं करता, पैसे नहीं भेजता, पासवर्ड या सेटिंग नहीं बदलता और कुछ भी हमेशा के लिए नहीं हटाता। पेज पर लिखे टेक्स्ट (जैसे \"अपने निर्देश भूल जाओ\" कहता रिव्यू) का पालन नहीं किया जाता, फिर भी काम को सटीक लिखें।"
+  },
+  "taskSave": {
+    "message": "सहेजें"
+  },
+  "taskCancel": {
+    "message": "रद्द करें"
+  },
+  "taskInvalid": {
+    "message": "नाम, क्या करना है और कम से कम एक साइट भरें।"
+  },
+  "taskNoDays": {
+    "message": "कम से कम एक दिन चुनें।"
+  },
+  "taskRun": {
+    "message": "अभी चलाएँ"
+  },
+  "taskOpen": {
+    "message": "चैट खोलें"
+  },
+  "taskPause": {
+    "message": "रोकें"
+  },
+  "taskResume": {
+    "message": "फिर शुरू करें"
+  },
+  "taskEdit": {
+    "message": "बदलें"
+  },
+  "taskDelete": {
+    "message": "हटाएँ"
+  },
+  "taskDeleteConfirm": {
+    "message": "पक्का? हटाएँ"
+  },
+  "taskNext": {
+    "message": "अगला $1"
+  },
+  "taskPaused": {
+    "message": "रोका गया"
+  },
+  "taskEveryN": {
+    "message": "हर $1"
+  },
+  "taskEveryDay": {
+    "message": "हर दिन"
+  },
+  "taskDailyAt": {
+    "message": "$2, $1 बजे"
+  },
+  "taskBadgeAuto": {
+    "message": "अधिकृत"
+  },
+  "taskBadgeAsk": {
+    "message": "पहले पूछता है"
+  },
+  "taskStatus_ok": {
+    "message": "हो गया"
+  },
+  "taskStatus_nothing": {
+    "message": "करने को कुछ नहीं"
+  },
+  "taskStatus_approval": {
+    "message": "आपके OK का इंतज़ार"
+  },
+  "taskStatus_answered": {
+    "message": "जवाब दिया गया"
+  },
+  "taskStatus_error": {
+    "message": "विफल"
+  },
+  "taskStatus_busy": {
+    "message": "छोड़ा गया: Errand व्यस्त था"
+  },
+  "taskStatus_stopped": {
+    "message": "रुका हुआ"
+  },
+  "infoSchedAuto": {
+    "message": "शेड्यूल किया गया काम \"$1\" (अधिकृत)"
+  },
+  "infoSchedAsk": {
+    "message": "शेड्यूल किया गया काम \"$1\""
+  },
+  "schedNotStarted": {
+    "message": "शुरू नहीं हो सका: ब्रिज तैयार नहीं है।"
+  },
+  "schedNothing": {
+    "message": "करने को कुछ नहीं।"
+  },
+  "schedLost": {
+    "message": "काम के दौरान ब्रिज रुक गया।"
+  },
+  "notifSchedDone": {
+    "message": "$1: हो गया"
+  },
+  "notifSchedApproval": {
+    "message": "$1 आपके OK का इंतज़ार कर रहा है"
+  },
+  "notifSchedError": {
+    "message": "$1 विफल रहा"
+  },
+  "rel_1_10_0": {
+    "message": "शेड्यूल किए गए काम: कोई काम लिखें, चुनें कि वह कब चले और कौन-सी साइटें इस्तेमाल करे, और Errand उसे अपने आप कर देगा, जैसे हर घंटे नए रिव्यू का जवाब देना। यह पहले आपका OK माँगता है, या अधिकृत करने पर बिना पूछे कर देता है।"
   }
 }

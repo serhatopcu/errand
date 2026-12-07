@@ -15,7 +15,7 @@ const net = require('net');
 const os = require('os');
 const path = require('path');
 
-const VERSION = '1.9.0';
+const VERSION = '1.10.0';
 const DATA_DIR = path.join(os.homedir(), '.errand');
 const WORK_DIR = path.join(DATA_DIR, 'work');
 const LOG_FILE = path.join(DATA_DIR, 'host.log');
@@ -160,6 +160,17 @@ async function onRemote(socket, msg) {
   const taskId = nextTaskId++;
   remoteTasks.set(taskId, { socket, id: msg.id });
   send({ type: 'remote_task', taskId, text: String(msg.text || ''), newSession: !!msg.newSession, screenshot: !!msg.screenshot });
+}
+
+// A scheduled task's header, built here from the extension's fields so its wording is always Errand's own.
+// The system prompt trusts this block only at the start of a user message.
+function scheduledHeader(s) {
+  if (!s || typeof s !== 'object') return '';
+  const sites = (Array.isArray(s.sites) ? s.sites : []).map(String).filter((d) => /^[a-z0-9.-]+$/i.test(d)).join(', ');
+  const name = JSON.stringify(String(s.name || '').slice(0, 80));
+  return `[Errand scheduled task] ${name}, set up by the user in Errand. Nobody is watching right now.\n`
+    + `Allowed sites (others are blocked): ${sites || 'none'}.\n`
+    + `Advance authorization: ${s.mode === 'auto' ? 'yes' : 'no'}.\n\n`;
 }
 
 // --- tmux sessions on the server: the panel reads them and types into them over SSH ---
@@ -616,7 +627,7 @@ function onExtension(msg) {
       for (const img of msg.images || []) {
         content.push({ type: 'image', source: { type: 'base64', media_type: img.mediaType, data: img.data } });
       }
-      content.push({ type: 'text', text: msg.text });
+      content.push({ type: 'text', text: scheduledHeader(msg.scheduled) + msg.text });
       proc.stdin.write(JSON.stringify({ type: 'user', message: { role: 'user', content } }) + '\n');
       break;
     }

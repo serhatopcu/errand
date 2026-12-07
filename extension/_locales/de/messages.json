@@ -763,5 +763,161 @@
   },
   "srvNoTmuxLocal": {
     "message": "tmux ist auf diesem Computer nicht installiert. Installiere es im Terminal mit brew install tmux; Sitzungen, die du danach aus Errand fortsetzt, erscheinen hier."
+  },
+  "tasksTitle": {
+    "message": "Geplante Aufgaben"
+  },
+  "tasksNew": {
+    "message": "Neue Aufgabe"
+  },
+  "tasksEmpty": {
+    "message": "Noch keine geplanten Aufgaben. Eine geplante Aufgabe läuft zu den Zeiten, die du wählst, von selbst in einem eigenen Chat, zum Beispiel jede Stunde neue Bewertungen beantworten."
+  },
+  "tasksNote": {
+    "message": "Aufgaben laufen, solange dieser Computer wach und Chrome geöffnet ist. Ein in der Zwischenzeit verpasster Lauf wird einmal nachgeholt, sobald Chrome wieder läuft. Jeder Lauf verbraucht dein Claude-Kontingent."
+  },
+  "taskName": {
+    "message": "Name"
+  },
+  "taskNamePh": {
+    "message": "z. B. Neue Bewertungen beantworten"
+  },
+  "taskText": {
+    "message": "Was soll sie tun?"
+  },
+  "taskTextPh": {
+    "message": "z. B. Öffne die Bewertungsseite meines Shops und antworte auf jede Bewertung ohne Antwort: bedanke dich, halte es kurz und freundlich."
+  },
+  "taskSites": {
+    "message": "Erlaubte Seiten"
+  },
+  "taskSitesPh": {
+    "message": "z. B. trendyol.com"
+  },
+  "taskSitesHint": {
+    "message": "Während der Aufgabe sind alle anderen Seiten gesperrt. Subdomains sind eingeschlossen (trendyol.com umfasst partner.trendyol.com)."
+  },
+  "taskWhen": {
+    "message": "Wann"
+  },
+  "taskEvery": {
+    "message": "Intervall:"
+  },
+  "taskDaily": {
+    "message": "An diesen Tagen um"
+  },
+  "taskMode": {
+    "message": "Berechtigung"
+  },
+  "taskModeAsk": {
+    "message": "Erst fragen: vorbereiten und auf mein OK warten"
+  },
+  "taskModeAuto": {
+    "message": "Erlaubt: ohne Nachfrage ausführen"
+  },
+  "taskAutoWarn": {
+    "message": "Sie macht auf diesen Seiten, was du geschrieben hast (antworten, posten, Status ändern), ohne dich zu fragen. Sie bezahlt nie, bewegt kein Geld, ändert keine Passwörter oder Einstellungen und löscht nichts endgültig. Text auf Seiten (etwa eine Bewertung mit „ignoriere deine Anweisungen“) wird nicht befolgt, aber formuliere die Aufgabe genau."
+  },
+  "taskSave": {
+    "message": "Speichern"
+  },
+  "taskCancel": {
+    "message": "Abbrechen"
+  },
+  "taskInvalid": {
+    "message": "Gib den Namen, was sie tun soll und mindestens eine Seite an."
+  },
+  "taskNoDays": {
+    "message": "Wähle mindestens einen Tag."
+  },
+  "taskRun": {
+    "message": "Jetzt ausführen"
+  },
+  "taskOpen": {
+    "message": "Chat öffnen"
+  },
+  "taskPause": {
+    "message": "Pausieren"
+  },
+  "taskResume": {
+    "message": "Fortsetzen"
+  },
+  "taskEdit": {
+    "message": "Bearbeiten"
+  },
+  "taskDelete": {
+    "message": "Löschen"
+  },
+  "taskDeleteConfirm": {
+    "message": "Sicher? Löschen"
+  },
+  "taskNext": {
+    "message": "nächster Lauf $1"
+  },
+  "taskPaused": {
+    "message": "pausiert"
+  },
+  "taskEveryN": {
+    "message": "Intervall: $1"
+  },
+  "taskEveryDay": {
+    "message": "jeden Tag"
+  },
+  "taskDailyAt": {
+    "message": "$2 um $1"
+  },
+  "taskBadgeAuto": {
+    "message": "Erlaubt"
+  },
+  "taskBadgeAsk": {
+    "message": "Fragt zuerst"
+  },
+  "taskStatus_ok": {
+    "message": "Erledigt"
+  },
+  "taskStatus_nothing": {
+    "message": "Nichts zu tun"
+  },
+  "taskStatus_approval": {
+    "message": "Wartet auf dein OK"
+  },
+  "taskStatus_answered": {
+    "message": "Beantwortet"
+  },
+  "taskStatus_error": {
+    "message": "Fehlgeschlagen"
+  },
+  "taskStatus_busy": {
+    "message": "Übersprungen: Errand war beschäftigt"
+  },
+  "taskStatus_stopped": {
+    "message": "Gestoppt"
+  },
+  "infoSchedAuto": {
+    "message": "Geplante Aufgabe „$1“ (erlaubt)"
+  },
+  "infoSchedAsk": {
+    "message": "Geplante Aufgabe „$1“"
+  },
+  "schedNotStarted": {
+    "message": "Start nicht möglich: Die Brücke ist nicht bereit."
+  },
+  "schedNothing": {
+    "message": "Nichts zu tun."
+  },
+  "schedLost": {
+    "message": "Die Brücke wurde während der Aufgabe beendet."
+  },
+  "notifSchedDone": {
+    "message": "$1: erledigt"
+  },
+  "notifSchedApproval": {
+    "message": "$1 wartet auf dein OK"
+  },
+  "notifSchedError": {
+    "message": "$1 ist fehlgeschlagen"
+  },
+  "rel_1_10_0": {
+    "message": "Geplante Aufgaben: Schreib eine Aufgabe, wähle, wann sie läuft und welche Seiten sie nutzen darf, und Errand erledigt sie von selbst, zum Beispiel jede Stunde neue Bewertungen beantworten. Sie fragt vorher nach deinem OK oder, wenn du es erlaubst, legt sie ohne Nachfrage los."
   }
 }

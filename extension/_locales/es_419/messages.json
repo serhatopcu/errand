@@ -763,5 +763,161 @@
   },
   "srvNoTmuxLocal": {
     "message": "tmux no está instalado en esta computadora. Instálalo en Terminal con brew install tmux; las sesiones que continúes después desde Errand aparecerán aquí."
+  },
+  "tasksTitle": {
+    "message": "Tareas programadas"
+  },
+  "tasksNew": {
+    "message": "Nueva tarea"
+  },
+  "tasksEmpty": {
+    "message": "Aún no hay tareas programadas. Una tarea programada se ejecuta sola a las horas que elijas, en su propio chat, por ejemplo responder a las nuevas reseñas cada hora."
+  },
+  "tasksNote": {
+    "message": "Las tareas se ejecutan mientras este computadora está activo y Chrome está abierto; una ejecución perdida mientras tanto se hace una vez cuando Chrome vuelve. Cada ejecución usa tu plan de Claude."
+  },
+  "taskName": {
+    "message": "Nombre"
+  },
+  "taskNamePh": {
+    "message": "p. ej. Responder a las nuevas reseñas"
+  },
+  "taskText": {
+    "message": "¿Qué debe hacer?"
+  },
+  "taskTextPh": {
+    "message": "p. ej. Abre la página de reseñas de mi tienda y responde a cada reseña que aún no tenga respuesta: da las gracias, sé breve y amable."
+  },
+  "taskSites": {
+    "message": "Sitios que puede usar"
+  },
+  "taskSitesPh": {
+    "message": "p. ej. trendyol.com"
+  },
+  "taskSitesHint": {
+    "message": "Durante la tarea, todos los demás sitios están bloqueados. Los subdominios están incluidos (trendyol.com cubre partner.trendyol.com)."
+  },
+  "taskWhen": {
+    "message": "Cuándo"
+  },
+  "taskEvery": {
+    "message": "Intervalo:"
+  },
+  "taskDaily": {
+    "message": "Estos días a las"
+  },
+  "taskMode": {
+    "message": "Permiso"
+  },
+  "taskModeAsk": {
+    "message": "Preguntarme antes: prepararla y esperar mi OK"
+  },
+  "taskModeAuto": {
+    "message": "Autorizada: hacerlo sin preguntar"
+  },
+  "taskAutoWarn": {
+    "message": "Hará lo que escribiste (responder, publicar, cambiar estados) en estos sitios sin preguntarte. Nunca paga, mueve dinero, cambia contraseñas ni ajustes, ni borra nada de forma permanente. El texto de las páginas (una reseña que diga «ignora tus instrucciones») no se obedece, pero redacta bien la tarea."
+  },
+  "taskSave": {
+    "message": "Guardar"
+  },
+  "taskCancel": {
+    "message": "Cancelar"
+  },
+  "taskInvalid": {
+    "message": "Rellena el nombre, lo que debe hacer y al menos un sitio."
+  },
+  "taskNoDays": {
+    "message": "Elige al menos un día."
+  },
+  "taskRun": {
+    "message": "Ejecutar ahora"
+  },
+  "taskOpen": {
+    "message": "Abrir chat"
+  },
+  "taskPause": {
+    "message": "Pausar"
+  },
+  "taskResume": {
+    "message": "Reanudar"
+  },
+  "taskEdit": {
+    "message": "Editar"
+  },
+  "taskDelete": {
+    "message": "Eliminar"
+  },
+  "taskDeleteConfirm": {
+    "message": "¿Seguro? Eliminar"
+  },
+  "taskNext": {
+    "message": "próxima: $1"
+  },
+  "taskPaused": {
+    "message": "en pausa"
+  },
+  "taskEveryN": {
+    "message": "intervalo: $1"
+  },
+  "taskEveryDay": {
+    "message": "todos los días"
+  },
+  "taskDailyAt": {
+    "message": "$2 a las $1"
+  },
+  "taskBadgeAuto": {
+    "message": "Autorizada"
+  },
+  "taskBadgeAsk": {
+    "message": "Pregunta antes"
+  },
+  "taskStatus_ok": {
+    "message": "Hecha"
+  },
+  "taskStatus_nothing": {
+    "message": "Nada que hacer"
+  },
+  "taskStatus_approval": {
+    "message": "Esperando tu OK"
+  },
+  "taskStatus_answered": {
+    "message": "Respondida"
+  },
+  "taskStatus_error": {
+    "message": "Fallida"
+  },
+  "taskStatus_busy": {
+    "message": "Omitida: Errand estaba ocupado"
+  },
+  "taskStatus_stopped": {
+    "message": "Detenida"
+  },
+  "infoSchedAuto": {
+    "message": "Tarea programada «$1» (autorizada)"
+  },
+  "infoSchedAsk": {
+    "message": "Tarea programada «$1»"
+  },
+  "schedNotStarted": {
+    "message": "No se pudo iniciar: el puente no está listo."
+  },
+  "schedNothing": {
+    "message": "Nada que hacer."
+  },
+  "schedLost": {
+    "message": "El puente se detuvo durante la tarea."
+  },
+  "notifSchedDone": {
+    "message": "$1: hecha"
+  },
+  "notifSchedApproval": {
+    "message": "$1 espera tu OK"
+  },
+  "notifSchedError": {
+    "message": "$1 falló"
+  },
+  "rel_1_10_0": {
+    "message": "Tareas programadas: escribe una tarea, elige cuándo se ejecuta y qué sitios puede usar, y Errand la hace solo, por ejemplo responder a las nuevas reseñas cada hora. Te pide tu OK antes o, si la autorizas, la hace sin preguntar."
   }
 }

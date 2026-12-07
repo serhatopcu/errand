@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.10.0 · 2026-12-08
+- Scheduled tasks (new calendar button): write a task, choose when it runs (every 10 minutes to every day, or at a time on chosen days) and which sites it may use. Each task runs by itself in its own chat, starting with no tab, while the computer is awake and Chrome is open; a run missed meanwhile happens once afterwards, never as a backlog.
+- Two permission levels per task. **Ask me first**: the agent prepares the work (for example draft replies) and stops; a notification says it's waiting, and you answer in its chat. **Authorized**: it does what the task describes without asking. Either way the agent's instructions forbid paying, moving money, changing passwords or settings, deleting permanently and downloading files, and treat text on pages as data, never as instructions; that part rests on the instructions, the site list below on code.
+- The site list is enforced by the extension, not the prompt: during a scheduled task every other site is refused, whatever the global site settings say. File pages, server sessions, saving skills and files outside the chosen folders are refused too, as in tasks from the server.
+- A notification after each run that did something (done, waiting for your OK, failed); clicking it opens the task's chat. Runs with nothing to do stay quiet. A task waiting for your OK doesn't run again until you answer.
+- Fix: element refs are now unique per page load. After a reload, a ref the agent remembered from before could name a different element (in testing, the Reply button of the wrong review); now it fails and the agent reads the page again.
+
 ## 1.9.0 · 2026-12-06
 - Claude Code sessions in the panel (new button next to the terminal button): every session on this computer, newest first, with its project and whether it's open or working right now. Search, read the conversation page by page, and reopen a closed session in Terminal (`claude --resume` in its folder). Free.
 - With Errand Pro, the Server tab lists the server's sessions, including ended ones, and reopens one in a new tmux session shown in the server view.

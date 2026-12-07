@@ -89,6 +89,12 @@ function onMessage(m) {
       tmuxPending.get(m.id)?.(m);
       tmuxPending.delete(m.id);
       break;
+    case 'schedules':
+      schedules = m.schedules || []; if (taskEditing === null) renderTasks();
+      break;
+    case 'schedule_result':
+      taskWaits.get(m.id)?.(m); taskWaits.delete(m.id);
+      break;
     case 'skills_changed':
       if (!$('settings').hidden) loadSkills();
       break;
@@ -360,7 +366,7 @@ input.addEventListener('keydown', (e) => {
 function autosize() { input.style.height = 'auto'; input.style.height = `${Math.min(input.scrollHeight, 200)}px`; }
 input.addEventListener('input', autosize);
 $('stop').addEventListener('click', () => post({ type: 'stop' }));
-$('btn-new').addEventListener('click', () => { historyView(false); aboutView(false); ccView(false); if (convId) post({ type: 'new_chat' }); input.focus(); });
+$('btn-new').addEventListener('click', () => { historyView(false); aboutView(false); ccView(false); tasksView(false); if (convId) post({ type: 'new_chat' }); input.focus(); });
 $('elsewhere-show').addEventListener('click', () => { if (run) post({ type: 'open', convId: run.convId }); });
 $('elsewhere-stop').addEventListener('click', () => post({ type: 'stop' }));
 document.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => send(c.textContent)));
@@ -402,6 +408,7 @@ $('btn-settings').addEventListener('click', () => {
   if (!$('history').hidden) historyView(false);
   if (!$('server').hidden) serverView(false);
   if (!$('cc').hidden) ccView(false);
+  if (!$('tasks').hidden) tasksView(false);
   $('settings').hidden = !$('settings').hidden;
   if (!$('settings').hidden) loadSkills();
 });
@@ -520,7 +527,7 @@ function historyView(on) {
   document.body.classList.toggle('history-on', on);
   $('history').hidden = !on;
   $('btn-history').classList.toggle('on', on);
-  if (on) { if (!$('server').hidden) serverView(false); if (!$('about').hidden) aboutView(false); if (!$('cc').hidden) ccView(false); renderHistory(); }
+  if (on) { if (!$('server').hidden) serverView(false); if (!$('about').hidden) aboutView(false); if (!$('cc').hidden) ccView(false); if (!$('tasks').hidden) tasksView(false); renderHistory(); }
 }
 function when(ts) {
   const d = new Date(ts);
@@ -558,7 +565,7 @@ function renderHistory() {
 $('btn-history').addEventListener('click', () => historyView($('history').hidden));
 
 // ---------------------------------------------------------------- about: who made it, what's new, what's next
-const RELEASES = [['1.9.0', '2026-12-06'], ['1.8.3', '2026-12-06'], ['1.8.2', '2026-12-06'], ['1.8.1', '2026-12-06'], ['1.8.0', '2026-12-06'], ['1.7.1', '2026-12-06'], ['1.7.0', '2026-12-04'], ['1.6.1', '2026-12-04'], ['1.6.0', '2026-12-03'], ['1.5.0', '2026-12-03'], ['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
+const RELEASES = [['1.10.0', '2026-12-08'], ['1.9.0', '2026-12-06'], ['1.8.3', '2026-12-06'], ['1.8.2', '2026-12-06'], ['1.8.1', '2026-12-06'], ['1.8.0', '2026-12-06'], ['1.7.1', '2026-12-06'], ['1.7.0', '2026-12-04'], ['1.6.1', '2026-12-04'], ['1.6.0', '2026-12-03'], ['1.5.0', '2026-12-03'], ['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
 const LINKS = {
   aientegre: 'https://aientegre.com/?utm_source=errand&utm_medium=extension',
   updates: language() === 'tr' ? 'https://aientegre.com/errand#guncellemeler' : 'https://aientegre.com/en/errand#updates',
@@ -599,6 +606,7 @@ function aboutView(on) {
     if (!$('history').hidden) historyView(false);
     if (!$('server').hidden) serverView(false);
     if (!$('cc').hidden) ccView(false);
+    if (!$('tasks').hidden) tasksView(false);
     $('settings').hidden = true;
     fillAbout();
   }
@@ -778,7 +786,7 @@ function serverView(on) {
   $('server').hidden = !on;
   $('btn-server').classList.toggle('on', on);
   srvPoll(on);
-  if (on) { if (!$('history').hidden) historyView(false); if (!$('about').hidden) aboutView(false); if (!$('cc').hidden) ccView(false); srvList(); srvInput.focus(); } else input.focus();
+  if (on) { if (!$('history').hidden) historyView(false); if (!$('about').hidden) aboutView(false); if (!$('cc').hidden) ccView(false); if (!$('tasks').hidden) tasksView(false); srvList(); srvInput.focus(); } else input.focus();
 }
 
 async function srvKey(key) {
@@ -1023,6 +1031,7 @@ function ccView(on) {
     if (!$('history').hidden) historyView(false);
     if (!$('server').hidden) serverView(false);
     if (!$('about').hidden) aboutView(false);
+    if (!$('tasks').hidden) tasksView(false);
     $('settings').hidden = true;
     ccBack();
     ccList();
@@ -1045,6 +1054,150 @@ $('cc-stop').addEventListener('click', ccStop);
 $('cc-cmd-copy').addEventListener('click', async (e) => {
   try { await navigator.clipboard.writeText($('cc-cmd').textContent); e.target.textContent = t('copied'); } catch {}
 });
+
+// ---------------------------------------------------------------- scheduled tasks
+// The background keeps the schedules (storage.local) and runs them; this view lists and edits them.
+let schedules = [];
+let taskEditing = null; // id of the task in the form, '' for a new one
+let taskDeleteArmed = null;
+const TASK_MINUTES = [10, 15, 30, 60, 120, 180, 360, 720, 1440];
+function duration(min) {
+  const [n, unit] = min % 60 ? [min, 'minute'] : [min / 60, 'hour'];
+  return new Intl.NumberFormat(locale(), { style: 'unit', unit, unitDisplay: 'long' }).format(n);
+}
+const dayName = (d) => new Intl.DateTimeFormat(locale(), { weekday: 'short' }).format(new Date(2024, 0, 7 + d)); // 2024-01-07 is a Sunday
+function taskWhenText(s) {
+  if (s.when.type === 'every') return t('taskEveryN', duration(s.when.minutes));
+  const days = s.when.days?.length && s.when.days.length < 7 ? s.when.days.map(dayName).join(', ') : t('taskEveryDay');
+  return t('taskDailyAt', s.when.time, days);
+}
+function renderTasks() {
+  const ul = $('tasks-list');
+  ul.innerHTML = '';
+  $('tasks-empty').hidden = schedules.length > 0;
+  for (const s of schedules) {
+    const li = document.createElement('li');
+    li.classList.toggle('off', !s.enabled);
+    li.innerHTML = '<div class="task-top"><strong></strong><span class="task-badge"></span></div><div class="h-meta task-when"></div>'
+      + '<div class="task-last" hidden></div><div class="task-actions"></div>';
+    li.querySelector('strong').textContent = s.name;
+    const badge = li.querySelector('.task-badge');
+    badge.textContent = t(s.mode === 'auto' ? 'taskBadgeAuto' : 'taskBadgeAsk');
+    badge.classList.toggle('auto', s.mode === 'auto');
+    const next = s.enabled && s.nextAt ? ` · ${t('taskNext', ago(s.nextAt))}` : s.enabled ? '' : ` · ${t('taskPaused')}`;
+    li.querySelector('.task-when').textContent = `${taskWhenText(s)} · ${s.sites.join(', ')}${next}`;
+    if (s.last) {
+      const last = li.querySelector('.task-last');
+      last.hidden = false;
+      last.classList.add(s.last.status);
+      last.textContent = `${t(`taskStatus_${s.last.status}`)} · ${ago(s.last.at)}${s.last.summary ? ` · ${s.last.summary}` : ''}`;
+      last.title = s.last.summary || '';
+    }
+    const actions = li.querySelector('.task-actions');
+    const add = (label, fn, cls) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = label;
+      if (cls) b.className = cls;
+      b.addEventListener('click', fn);
+      actions.appendChild(b);
+      return b;
+    };
+    add(t('taskRun'), () => { post({ type: 'schedule', op: 'run', scheduleId: s.id }); tasksView(false); });
+    if (s.convId) add(t('taskOpen'), () => { post({ type: 'schedule', op: 'open', scheduleId: s.id }); tasksView(false); });
+    add(t(s.enabled ? 'taskPause' : 'taskResume'), () => post({ type: 'schedule', op: 'toggle', scheduleId: s.id }));
+    add(t('taskEdit'), () => taskForm(s));
+    add(t(taskDeleteArmed === s.id ? 'taskDeleteConfirm' : 'taskDelete'), () => {
+      if (taskDeleteArmed !== s.id) { taskDeleteArmed = s.id; renderTasks(); return; }
+      taskDeleteArmed = null;
+      post({ type: 'schedule', op: 'delete', scheduleId: s.id });
+    }, 'danger');
+    ul.appendChild(li);
+  }
+}
+function taskForm(s) {
+  taskEditing = s ? s.id : '';
+  $('tasks-browse').hidden = true;
+  $('task-form').hidden = false;
+  $('task-error').hidden = true;
+  $('task-name').value = s?.name || '';
+  $('task-text').value = s?.text || '';
+  $('task-sites').value = s?.sites.join(', ') || '';
+  const when = s?.when || { type: 'every', minutes: 60 };
+  document.querySelector(`input[name=task-when][value=${when.type}]`).checked = true;
+  $('task-minutes').value = String(when.type === 'every' ? when.minutes : 60);
+  if (!$('task-minutes').value) $('task-minutes').value = '60';
+  $('task-time').value = when.type === 'daily' ? when.time : '09:00';
+  const days = when.type === 'daily' && when.days?.length ? when.days : [0, 1, 2, 3, 4, 5, 6];
+  document.querySelectorAll('#task-days input').forEach((c) => { c.checked = days.includes(Number(c.value)); });
+  document.querySelector(`input[name=task-mode][value=${s?.mode || 'ask'}]`).checked = true;
+  taskFormSync();
+  $('task-name').focus();
+}
+function taskFormSync() {
+  const daily = document.querySelector('input[name=task-when]:checked').value === 'daily';
+  $('task-days').hidden = !daily;
+  $('task-auto-warn').hidden = document.querySelector('input[name=task-mode]:checked').value !== 'auto';
+}
+function taskFormClose() {
+  taskEditing = null;
+  $('task-form').hidden = true;
+  $('tasks-browse').hidden = false;
+  renderTasks();
+}
+let taskReq = 1;
+const taskWaits = new Map();
+function taskSave(e) {
+  e.preventDefault();
+  const daily = document.querySelector('input[name=task-when]:checked').value === 'daily';
+  const days = [...document.querySelectorAll('#task-days input:checked')].map((c) => Number(c.value));
+  const schedule = {
+    id: taskEditing || undefined,
+    name: $('task-name').value, text: $('task-text').value, sites: $('task-sites').value,
+    mode: document.querySelector('input[name=task-mode]:checked').value,
+    when: daily ? { type: 'daily', time: $('task-time').value || '09:00', days: days.length === 7 ? [] : days } : { type: 'every', minutes: Number($('task-minutes').value) },
+    enabled: taskEditing ? schedules.find((x) => x.id === taskEditing)?.enabled !== false : true,
+  };
+  if (daily && !days.length) { $('task-error').hidden = false; $('task-error').textContent = t('taskNoDays'); return; }
+  const id = taskReq++;
+  taskWaits.set(id, (r) => {
+    if (r.ok) { taskFormClose(); return; }
+    $('task-error').hidden = false;
+    $('task-error').textContent = t('taskInvalid');
+  });
+  post({ type: 'schedule', op: 'save', id, schedule });
+}
+function tasksView(on) {
+  document.body.classList.toggle('tasks-on', on);
+  $('tasks').hidden = !on;
+  $('btn-tasks').classList.toggle('on', on);
+  if (on) {
+    if (!$('history').hidden) historyView(false);
+    if (!$('server').hidden) serverView(false);
+    if (!$('about').hidden) aboutView(false);
+    if (!$('cc').hidden) ccView(false);
+    $('settings').hidden = true;
+    taskFormClose();
+    post({ type: 'schedule', op: 'list' });
+  }
+}
+for (const m of TASK_MINUTES) {
+  const o = document.createElement('option');
+  o.value = String(m);
+  o.textContent = duration(m);
+  $('task-minutes').appendChild(o);
+}
+for (const d of [1, 2, 3, 4, 5, 6, 0]) {
+  const l = document.createElement('label');
+  l.innerHTML = `<input type="checkbox" value="${d}"> <span></span>`;
+  l.querySelector('span').textContent = dayName(d);
+  $('task-days').appendChild(l);
+}
+$('btn-tasks').addEventListener('click', () => tasksView($('tasks').hidden));
+$('task-new').addEventListener('click', () => taskForm(null));
+$('task-cancel').addEventListener('click', taskFormClose);
+$('task-form').addEventListener('submit', taskSave);
+$('task-form').addEventListener('change', taskFormSync);
 
 connect();
 input.focus();

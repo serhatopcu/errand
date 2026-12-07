@@ -94,6 +94,15 @@ With tmux installed on your computer (`brew install tmux`), **Continue in Termin
 
 The panel shows these transcripts only to you: Errand's agent never sees them. Your claude.ai chats and claude.ai/code sessions aren't listed (Claude has no public way to read them); the view links to both.
 
+### 5. Scheduled tasks
+
+The calendar button opens your scheduled tasks. Write what to do ("open my store's reviews page and reply to every review without an answer"), choose when (an interval from 10 minutes to a day, or a time on chosen days) and which sites it may use. Each task runs by itself in its own chat while your computer is awake and Chrome is open; a run missed meanwhile happens once afterwards.
+
+- **Ask me first:** the agent prepares the work (for example draft replies) and stops. A notification says it's waiting; answer in the task's chat, and the task doesn't run again until you do.
+- **Authorized:** it does what the task describes without asking.
+
+During a scheduled task every site not on its list is refused by the extension itself, whatever your global site settings say. Either way the agent's instructions forbid payments, moving money, password or settings changes, permanent deletion and downloads, and text on pages is data, never instructions; those limits rest on the instructions, the site list on code, so write the task precisely. You get a notification when a run did something, needs you or failed; runs with nothing to do stay quiet. Every run uses your Claude plan.
+
 ## How it works
 
 ![Architecture: Chrome + Errand, the local bridge and claude on your computer; Claude Code, remote-mcp.js and tmux sessions on your server](docs/how-it-works.png)

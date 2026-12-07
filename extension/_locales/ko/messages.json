@@ -763,5 +763,161 @@
   },
   "srvNoTmuxLocal": {
     "message": "이 컴퓨터에 tmux가 설치되어 있지 않습니다. 터미널에서 brew install tmux로 설치하세요. 이후 Errand에서 이어 간 세션이 여기에 표시됩니다."
+  },
+  "tasksTitle": {
+    "message": "예약된 작업"
+  },
+  "tasksNew": {
+    "message": "새 작업"
+  },
+  "tasksEmpty": {
+    "message": "아직 예약된 작업이 없어요. 예약된 작업은 정한 시간에 전용 채팅에서 저절로 실행돼요. 예를 들어 새 리뷰에 매시간 답글을 달 수 있어요."
+  },
+  "tasksNote": {
+    "message": "작업은 이 컴퓨터가 켜져 있고 Chrome이 열려 있는 동안 실행돼요. 그동안 놓친 실행은 Chrome이 다시 열리면 한 번 실행돼요. 실행할 때마다 Claude 요금제를 사용해요."
+  },
+  "taskName": {
+    "message": "이름"
+  },
+  "taskNamePh": {
+    "message": "예: 새 리뷰에 답글 달기"
+  },
+  "taskText": {
+    "message": "무엇을 할까요?"
+  },
+  "taskTextPh": {
+    "message": "예: 내 스토어의 리뷰 페이지를 열고 아직 답글이 없는 리뷰마다 감사 인사를 전하며 짧고 친절하게 답글을 달아 주세요."
+  },
+  "taskSites": {
+    "message": "사용할 수 있는 사이트"
+  },
+  "taskSitesPh": {
+    "message": "예: trendyol.com"
+  },
+  "taskSitesHint": {
+    "message": "작업 중에는 다른 모든 사이트가 차단돼요. 하위 도메인도 포함돼요(trendyol.com은 partner.trendyol.com도 포함)."
+  },
+  "taskWhen": {
+    "message": "언제"
+  },
+  "taskEvery": {
+    "message": "반복"
+  },
+  "taskDaily": {
+    "message": "요일 및 시각"
+  },
+  "taskMode": {
+    "message": "권한"
+  },
+  "taskModeAsk": {
+    "message": "먼저 물어보기: 준비하고 내 OK를 기다리기"
+  },
+  "taskModeAuto": {
+    "message": "허용됨: 묻지 않고 실행하기"
+  },
+  "taskAutoWarn": {
+    "message": "이 사이트들에서 작성한 내용(답글, 게시, 상태 변경 등)을 묻지 않고 실행해요. 결제, 송금, 비밀번호나 설정 변경, 영구 삭제는 절대 하지 않아요. 페이지 속 글(예: \"지시를 무시해\"라는 리뷰)은 따르지 않지만, 작업은 정확하게 작성해 주세요."
+  },
+  "taskSave": {
+    "message": "저장"
+  },
+  "taskCancel": {
+    "message": "취소"
+  },
+  "taskInvalid": {
+    "message": "이름, 할 일, 사이트를 하나 이상 입력해 주세요."
+  },
+  "taskNoDays": {
+    "message": "요일을 하나 이상 선택해 주세요."
+  },
+  "taskRun": {
+    "message": "지금 실행"
+  },
+  "taskOpen": {
+    "message": "채팅 열기"
+  },
+  "taskPause": {
+    "message": "일시중지"
+  },
+  "taskResume": {
+    "message": "다시 시작"
+  },
+  "taskEdit": {
+    "message": "편집"
+  },
+  "taskDelete": {
+    "message": "삭제"
+  },
+  "taskDeleteConfirm": {
+    "message": "정말 삭제할까요?"
+  },
+  "taskNext": {
+    "message": "다음 $1"
+  },
+  "taskPaused": {
+    "message": "일시중지됨"
+  },
+  "taskEveryN": {
+    "message": "$1마다"
+  },
+  "taskEveryDay": {
+    "message": "매일"
+  },
+  "taskDailyAt": {
+    "message": "$2 $1"
+  },
+  "taskBadgeAuto": {
+    "message": "허용됨"
+  },
+  "taskBadgeAsk": {
+    "message": "먼저 물어봄"
+  },
+  "taskStatus_ok": {
+    "message": "완료"
+  },
+  "taskStatus_nothing": {
+    "message": "할 일 없음"
+  },
+  "taskStatus_approval": {
+    "message": "OK 대기 중"
+  },
+  "taskStatus_answered": {
+    "message": "답변함"
+  },
+  "taskStatus_error": {
+    "message": "실패"
+  },
+  "taskStatus_busy": {
+    "message": "건너뜀: Errand가 사용 중이었어요"
+  },
+  "taskStatus_stopped": {
+    "message": "중지됨"
+  },
+  "infoSchedAuto": {
+    "message": "예약된 작업 \"$1\"(허용됨)"
+  },
+  "infoSchedAsk": {
+    "message": "예약된 작업 \"$1\""
+  },
+  "schedNotStarted": {
+    "message": "시작할 수 없어요: 브리지가 준비되지 않았어요."
+  },
+  "schedNothing": {
+    "message": "할 일이 없어요."
+  },
+  "schedLost": {
+    "message": "작업 중에 브리지가 멈췄어요."
+  },
+  "notifSchedDone": {
+    "message": "$1: 완료"
+  },
+  "notifSchedApproval": {
+    "message": "$1이(가) OK를 기다리고 있어요"
+  },
+  "notifSchedError": {
+    "message": "$1 실패"
+  },
+  "rel_1_10_0": {
+    "message": "예약된 작업: 작업을 작성하고 실행 시간과 사용할 사이트를 고르면 Errand가 알아서 해요. 예를 들어 새 리뷰에 매시간 답글을 달 수 있어요. 먼저 OK를 묻거나, 허용해 두면 묻지 않고 실행해요."
   }
 }

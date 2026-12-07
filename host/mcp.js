@@ -45,7 +45,7 @@ const TOOLS = [
         },
         coordinate: { type: 'array', items: { type: 'number' }, description: '[x, y]' },
         start_coordinate: { type: 'array', items: { type: 'number' }, description: 'left_click_drag start [x, y]' },
-        ref: { type: 'string', description: 'ref from read_page/find (e.g. ref_12)' },
+        ref: { type: 'string', description: 'ref from read_page/find (e.g. ref_k3f12); refs change when the page reloads' },
         text: { type: 'string', description: 'text for type; keys for key (e.g. "Enter", "cmd+a", "Tab Tab")' },
         scroll_direction: { type: 'string', enum: ['up', 'down', 'left', 'right'] },
         scroll_amount: { type: 'number', description: 'Scroll steps (default 3)' },

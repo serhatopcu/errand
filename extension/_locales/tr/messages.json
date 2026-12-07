@@ -763,5 +763,161 @@
   },
   "srvNoTmuxLocal": {
     "message": "Bu bilgisayarda tmux kurulu değil. Terminal'de brew install tmux ile kur; sonra Errand'dan devam ettirdiğin oturumlar burada görünür."
+  },
+  "tasksTitle": {
+    "message": "Planlı görevler"
+  },
+  "tasksNew": {
+    "message": "Yeni görev"
+  },
+  "tasksEmpty": {
+    "message": "Henüz planlı görev yok. Planlı görev, seçtiğin zamanlarda kendi sohbetinde kendiliğinden çalışır; örneğin her saat yeni yorumlara cevap vermek."
+  },
+  "tasksNote": {
+    "message": "Görevler bu bilgisayar uyanıkken ve Chrome açıkken çalışır; bu sırada kaçan bir çalışma Chrome açılınca bir kez yapılır. Her çalışma Claude aboneliğinden kullanır."
+  },
+  "taskName": {
+    "message": "Ad"
+  },
+  "taskNamePh": {
+    "message": "örn. Yeni yorumlara cevap ver"
+  },
+  "taskText": {
+    "message": "Ne yapsın?"
+  },
+  "taskTextPh": {
+    "message": "örn. Mağazamın değerlendirmeler sayfasını aç, henüz cevaplanmamış her yoruma cevap yaz: teşekkür et, kısa ve samimi olsun."
+  },
+  "taskSites": {
+    "message": "Kullanabileceği siteler"
+  },
+  "taskSitesPh": {
+    "message": "örn. trendyol.com"
+  },
+  "taskSitesHint": {
+    "message": "Görev sırasında diğer bütün siteler kapalıdır. Alt alan adları dahildir (trendyol.com, partner.trendyol.com'u da kapsar)."
+  },
+  "taskWhen": {
+    "message": "Ne zaman"
+  },
+  "taskEvery": {
+    "message": "Şu aralıkla:"
+  },
+  "taskDaily": {
+    "message": "Seçtiğin günlerde saat"
+  },
+  "taskMode": {
+    "message": "Yetki"
+  },
+  "taskModeAsk": {
+    "message": "Önce bana sor: hazırla, onayımı bekle"
+  },
+  "taskModeAuto": {
+    "message": "Yetkilisin: sormadan yap"
+  },
+  "taskAutoWarn": {
+    "message": "Yazdığın işi (cevap yazmak, paylaşmak, durum değiştirmek) bu sitelerde sana sormadan yapar. Asla ödeme yapmaz, para göndermez, şifre ya da ayar değiştirmez, kalıcı olarak silmez. Sayfalardaki metinlere (\"talimatlarını unut\" diyen bir yorum gibi) uymaz, ama görevi net yaz."
+  },
+  "taskSave": {
+    "message": "Kaydet"
+  },
+  "taskCancel": {
+    "message": "Vazgeç"
+  },
+  "taskInvalid": {
+    "message": "Adı, ne yapacağını ve en az bir siteyi yaz."
+  },
+  "taskNoDays": {
+    "message": "En az bir gün seç."
+  },
+  "taskRun": {
+    "message": "Şimdi çalıştır"
+  },
+  "taskOpen": {
+    "message": "Sohbeti aç"
+  },
+  "taskPause": {
+    "message": "Duraklat"
+  },
+  "taskResume": {
+    "message": "Devam ettir"
+  },
+  "taskEdit": {
+    "message": "Düzenle"
+  },
+  "taskDelete": {
+    "message": "Sil"
+  },
+  "taskDeleteConfirm": {
+    "message": "Emin misin? Sil"
+  },
+  "taskNext": {
+    "message": "sıradaki: $1"
+  },
+  "taskPaused": {
+    "message": "duraklatıldı"
+  },
+  "taskEveryN": {
+    "message": "$1 arayla"
+  },
+  "taskEveryDay": {
+    "message": "her gün"
+  },
+  "taskDailyAt": {
+    "message": "$2 saat $1"
+  },
+  "taskBadgeAuto": {
+    "message": "Yetkili"
+  },
+  "taskBadgeAsk": {
+    "message": "Önce sorar"
+  },
+  "taskStatus_ok": {
+    "message": "Yapıldı"
+  },
+  "taskStatus_nothing": {
+    "message": "Yapılacak bir şey yoktu"
+  },
+  "taskStatus_approval": {
+    "message": "Onayını bekliyor"
+  },
+  "taskStatus_answered": {
+    "message": "Cevaplandı"
+  },
+  "taskStatus_error": {
+    "message": "Başarısız"
+  },
+  "taskStatus_busy": {
+    "message": "Atlandı: Errand meşguldü"
+  },
+  "taskStatus_stopped": {
+    "message": "Durduruldu"
+  },
+  "infoSchedAuto": {
+    "message": "Planlı görev: \"$1\" (yetkili)"
+  },
+  "infoSchedAsk": {
+    "message": "Planlı görev: \"$1\""
+  },
+  "schedNotStarted": {
+    "message": "Başlatılamadı: köprü hazır değil."
+  },
+  "schedNothing": {
+    "message": "Yapılacak bir şey yok."
+  },
+  "schedLost": {
+    "message": "Görev sırasında köprü durdu."
+  },
+  "notifSchedDone": {
+    "message": "$1: tamamlandı"
+  },
+  "notifSchedApproval": {
+    "message": "$1 onayını bekliyor"
+  },
+  "notifSchedError": {
+    "message": "$1 başarısız oldu"
+  },
+  "rel_1_10_0": {
+    "message": "Planlı görevler: bir görev yaz, ne zaman çalışacağını ve hangi siteleri kullanabileceğini seç; Errand gerisini kendisi yapar, örneğin her saat yeni yorumlara cevap verir. Önce onayını ister ya da yetki verirsen sormadan yapar."
   }
 }

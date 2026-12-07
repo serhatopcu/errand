@@ -763,5 +763,161 @@
   },
   "srvNoTmuxLocal": {
     "message": "tmux n’est pas installé sur cet ordinateur. Installez-le dans le Terminal avec brew install tmux ; les sessions que vous reprenez ensuite depuis Errand apparaissent ici."
+  },
+  "tasksTitle": {
+    "message": "Tâches planifiées"
+  },
+  "tasksNew": {
+    "message": "Nouvelle tâche"
+  },
+  "tasksEmpty": {
+    "message": "Aucune tâche planifiée pour l'instant. Une tâche planifiée s'exécute toute seule aux heures que vous choisissez, dans sa propre discussion, par exemple répondre aux nouveaux avis toutes les heures."
+  },
+  "tasksNote": {
+    "message": "Les tâches s'exécutent tant que cet ordinateur est actif et que Chrome est ouvert ; une exécution manquée entre-temps a lieu une fois au retour de Chrome. Chaque exécution utilise votre forfait Claude."
+  },
+  "taskName": {
+    "message": "Nom"
+  },
+  "taskNamePh": {
+    "message": "ex. Répondre aux nouveaux avis"
+  },
+  "taskText": {
+    "message": "Que doit-elle faire ?"
+  },
+  "taskTextPh": {
+    "message": "ex. Ouvre la page des avis de ma boutique et réponds à chaque avis sans réponse : remercie, reste bref et aimable."
+  },
+  "taskSites": {
+    "message": "Sites autorisés"
+  },
+  "taskSitesPh": {
+    "message": "ex. trendyol.com"
+  },
+  "taskSitesHint": {
+    "message": "Pendant la tâche, tous les autres sites sont bloqués. Les sous-domaines sont inclus (trendyol.com couvre partner.trendyol.com)."
+  },
+  "taskWhen": {
+    "message": "Quand"
+  },
+  "taskEvery": {
+    "message": "Intervalle :"
+  },
+  "taskDaily": {
+    "message": "Ces jours-là à"
+  },
+  "taskMode": {
+    "message": "Autorisation"
+  },
+  "taskModeAsk": {
+    "message": "Me demander d'abord : préparer et attendre mon accord"
+  },
+  "taskModeAuto": {
+    "message": "Autorisée : le faire sans demander"
+  },
+  "taskAutoWarn": {
+    "message": "Elle fera ce que vous avez écrit (répondre, publier, changer des statuts) sur ces sites sans vous demander. Elle ne paie jamais, ne déplace pas d'argent, ne change ni mots de passe ni réglages et ne supprime rien définitivement. Le texte des pages (un avis disant « ignore tes instructions ») n'est pas suivi, mais rédigez la tâche avec précision."
+  },
+  "taskSave": {
+    "message": "Enregistrer"
+  },
+  "taskCancel": {
+    "message": "Annuler"
+  },
+  "taskInvalid": {
+    "message": "Renseignez le nom, ce qu'elle doit faire et au moins un site."
+  },
+  "taskNoDays": {
+    "message": "Choisissez au moins un jour."
+  },
+  "taskRun": {
+    "message": "Lancer maintenant"
+  },
+  "taskOpen": {
+    "message": "Ouvrir la discussion"
+  },
+  "taskPause": {
+    "message": "Mettre en pause"
+  },
+  "taskResume": {
+    "message": "Reprendre"
+  },
+  "taskEdit": {
+    "message": "Modifier"
+  },
+  "taskDelete": {
+    "message": "Supprimer"
+  },
+  "taskDeleteConfirm": {
+    "message": "Sûr ? Supprimer"
+  },
+  "taskNext": {
+    "message": "prochaine : $1"
+  },
+  "taskPaused": {
+    "message": "en pause"
+  },
+  "taskEveryN": {
+    "message": "intervalle : $1"
+  },
+  "taskEveryDay": {
+    "message": "tous les jours"
+  },
+  "taskDailyAt": {
+    "message": "$2 à $1"
+  },
+  "taskBadgeAuto": {
+    "message": "Autorisée"
+  },
+  "taskBadgeAsk": {
+    "message": "Demande d'abord"
+  },
+  "taskStatus_ok": {
+    "message": "Terminée"
+  },
+  "taskStatus_nothing": {
+    "message": "Rien à faire"
+  },
+  "taskStatus_approval": {
+    "message": "En attente de votre accord"
+  },
+  "taskStatus_answered": {
+    "message": "Répondu"
+  },
+  "taskStatus_error": {
+    "message": "Échec"
+  },
+  "taskStatus_busy": {
+    "message": "Ignorée : Errand était occupé"
+  },
+  "taskStatus_stopped": {
+    "message": "Arrêtée"
+  },
+  "infoSchedAuto": {
+    "message": "Tâche planifiée « $1 » (autorisée)"
+  },
+  "infoSchedAsk": {
+    "message": "Tâche planifiée « $1 »"
+  },
+  "schedNotStarted": {
+    "message": "Démarrage impossible : le pont n'est pas prêt."
+  },
+  "schedNothing": {
+    "message": "Rien à faire."
+  },
+  "schedLost": {
+    "message": "Le pont s'est arrêté pendant la tâche."
+  },
+  "notifSchedDone": {
+    "message": "$1 : terminée"
+  },
+  "notifSchedApproval": {
+    "message": "$1 attend votre accord"
+  },
+  "notifSchedError": {
+    "message": "$1 a échoué"
+  },
+  "rel_1_10_0": {
+    "message": "Tâches planifiées : écrivez une tâche, choisissez quand elle s'exécute et quels sites elle peut utiliser, et Errand s'en charge tout seul, par exemple répondre aux nouveaux avis toutes les heures. Elle demande d'abord votre accord ou, si vous l'autorisez, agit sans demander."
   }
 }

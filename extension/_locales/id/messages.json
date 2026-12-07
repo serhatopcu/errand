@@ -763,5 +763,161 @@
   },
   "srvNoTmuxLocal": {
     "message": "tmux belum terpasang di komputer ini. Pasang di Terminal dengan brew install tmux; sesi yang kemudian kamu lanjutkan dari Errand akan muncul di sini."
+  },
+  "tasksTitle": {
+    "message": "Tugas terjadwal"
+  },
+  "tasksNew": {
+    "message": "Tugas baru"
+  },
+  "tasksEmpty": {
+    "message": "Belum ada tugas terjadwal. Tugas terjadwal berjalan sendiri pada waktu yang kamu pilih, di chat-nya sendiri, misalnya membalas ulasan baru setiap jam."
+  },
+  "tasksNote": {
+    "message": "Tugas berjalan selama komputer ini aktif dan Chrome terbuka; jalannya tugas yang terlewat akan dilakukan sekali saat Chrome kembali. Setiap proses memakai paket Claude kamu."
+  },
+  "taskName": {
+    "message": "Nama"
+  },
+  "taskNamePh": {
+    "message": "mis. Balas ulasan baru"
+  },
+  "taskText": {
+    "message": "Apa yang harus dilakukan?"
+  },
+  "taskTextPh": {
+    "message": "mis. Buka halaman ulasan toko saya dan balas setiap ulasan yang belum dijawab: ucapkan terima kasih, singkat dan ramah."
+  },
+  "taskSites": {
+    "message": "Situs yang boleh dipakai"
+  },
+  "taskSitesPh": {
+    "message": "mis. trendyol.com"
+  },
+  "taskSitesHint": {
+    "message": "Selama tugas berjalan, semua situs lain diblokir. Subdomain termasuk (trendyol.com mencakup partner.trendyol.com)."
+  },
+  "taskWhen": {
+    "message": "Kapan"
+  },
+  "taskEvery": {
+    "message": "Setiap"
+  },
+  "taskDaily": {
+    "message": "Pada hari ini pukul"
+  },
+  "taskMode": {
+    "message": "Izin"
+  },
+  "taskModeAsk": {
+    "message": "Tanya dulu: siapkan dan tunggu OK dari saya"
+  },
+  "taskModeAuto": {
+    "message": "Diizinkan: lakukan tanpa bertanya"
+  },
+  "taskAutoWarn": {
+    "message": "Tugas ini akan melakukan apa yang kamu tulis (membalas, memposting, mengubah status) di situs-situs ini tanpa bertanya. Tugas ini tidak pernah membayar, memindahkan uang, mengubah kata sandi atau pengaturan, atau menghapus apa pun secara permanen. Teks di halaman (misalnya ulasan yang berbunyi \"abaikan instruksimu\") tidak dituruti, tetapi tulis tugasnya dengan jelas."
+  },
+  "taskSave": {
+    "message": "Simpan"
+  },
+  "taskCancel": {
+    "message": "Batal"
+  },
+  "taskInvalid": {
+    "message": "Isi nama, apa yang harus dilakukan, dan setidaknya satu situs."
+  },
+  "taskNoDays": {
+    "message": "Pilih setidaknya satu hari."
+  },
+  "taskRun": {
+    "message": "Jalankan sekarang"
+  },
+  "taskOpen": {
+    "message": "Buka chat"
+  },
+  "taskPause": {
+    "message": "Jeda"
+  },
+  "taskResume": {
+    "message": "Lanjutkan"
+  },
+  "taskEdit": {
+    "message": "Edit"
+  },
+  "taskDelete": {
+    "message": "Hapus"
+  },
+  "taskDeleteConfirm": {
+    "message": "Yakin? Hapus"
+  },
+  "taskNext": {
+    "message": "berikutnya: $1"
+  },
+  "taskPaused": {
+    "message": "dijeda"
+  },
+  "taskEveryN": {
+    "message": "setiap $1"
+  },
+  "taskEveryDay": {
+    "message": "setiap hari"
+  },
+  "taskDailyAt": {
+    "message": "$2 pukul $1"
+  },
+  "taskBadgeAuto": {
+    "message": "Diizinkan"
+  },
+  "taskBadgeAsk": {
+    "message": "Tanya dulu"
+  },
+  "taskStatus_ok": {
+    "message": "Selesai"
+  },
+  "taskStatus_nothing": {
+    "message": "Tidak ada yang perlu dikerjakan"
+  },
+  "taskStatus_approval": {
+    "message": "Menunggu OK kamu"
+  },
+  "taskStatus_answered": {
+    "message": "Sudah dijawab"
+  },
+  "taskStatus_error": {
+    "message": "Gagal"
+  },
+  "taskStatus_busy": {
+    "message": "Dilewati: Errand sedang sibuk"
+  },
+  "taskStatus_stopped": {
+    "message": "Dihentikan"
+  },
+  "infoSchedAuto": {
+    "message": "Tugas terjadwal \"$1\" (diizinkan)"
+  },
+  "infoSchedAsk": {
+    "message": "Tugas terjadwal \"$1\""
+  },
+  "schedNotStarted": {
+    "message": "Tidak bisa dimulai: bridge belum siap."
+  },
+  "schedNothing": {
+    "message": "Tidak ada yang perlu dikerjakan."
+  },
+  "schedLost": {
+    "message": "Bridge berhenti saat tugas berjalan."
+  },
+  "notifSchedDone": {
+    "message": "$1: selesai"
+  },
+  "notifSchedApproval": {
+    "message": "$1 menunggu OK kamu"
+  },
+  "notifSchedError": {
+    "message": "$1 gagal"
+  },
+  "rel_1_10_0": {
+    "message": "Tugas terjadwal: tulis tugas, pilih kapan berjalan dan situs mana yang boleh dipakai, lalu Errand mengerjakannya sendiri, misalnya membalas ulasan baru setiap jam. Errand meminta OK kamu dulu atau, jika kamu mengizinkan, langsung mengerjakannya tanpa bertanya."
   }
 }

@@ -6,10 +6,11 @@
 // extension's isolated world under window.__agentRefs.
 
 export function pageReadTree(filter, rootRef, maxDepth, query) {
-  const S = (window.__agentRefs ||= { byRef: new Map(), byEl: new WeakMap(), n: 0 });
+  // A tag per page load: after a reload or navigation an old ref fails instead of naming a different element.
+  const S = (window.__agentRefs ||= { byRef: new Map(), byEl: new WeakMap(), n: 0, tag: Math.random().toString(36).slice(2, 5) });
   const refOf = (el) => {
     let r = S.byEl.get(el);
-    if (!r) { r = `ref_${++S.n}`; S.byEl.set(el, r); }
+    if (!r) { r = `ref_${S.tag}${++S.n}`; S.byEl.set(el, r); }
     S.byRef.set(r, new WeakRef(el));
     return r;
   };

@@ -763,5 +763,161 @@
   },
   "srvNoTmuxLocal": {
     "message": "tmux non è installato su questo computer. Installalo nel Terminale con brew install tmux; le sessioni che riprendi poi da Errand compaiono qui."
+  },
+  "tasksTitle": {
+    "message": "Attività pianificate"
+  },
+  "tasksNew": {
+    "message": "Nuova attività"
+  },
+  "tasksEmpty": {
+    "message": "Ancora nessuna attività pianificata. Un'attività pianificata parte da sola agli orari che scegli, in una chat tutta sua, per esempio rispondere alle nuove recensioni ogni ora."
+  },
+  "tasksNote": {
+    "message": "Le attività vengono eseguite finché questo computer è attivo e Chrome è aperto; un'esecuzione saltata nel frattempo avviene una volta quando Chrome torna. Ogni esecuzione usa il tuo piano Claude."
+  },
+  "taskName": {
+    "message": "Nome"
+  },
+  "taskNamePh": {
+    "message": "es. Rispondere alle nuove recensioni"
+  },
+  "taskText": {
+    "message": "Cosa deve fare?"
+  },
+  "taskTextPh": {
+    "message": "es. Apri la pagina delle recensioni del mio negozio e rispondi a ogni recensione senza risposta: ringrazia, sii breve e cordiale."
+  },
+  "taskSites": {
+    "message": "Siti che può usare"
+  },
+  "taskSitesPh": {
+    "message": "es. trendyol.com"
+  },
+  "taskSitesHint": {
+    "message": "Durante l'attività tutti gli altri siti sono bloccati. I sottodomini sono inclusi (trendyol.com comprende partner.trendyol.com)."
+  },
+  "taskWhen": {
+    "message": "Quando"
+  },
+  "taskEvery": {
+    "message": "Intervallo:"
+  },
+  "taskDaily": {
+    "message": "In questi giorni alle"
+  },
+  "taskMode": {
+    "message": "Autorizzazione"
+  },
+  "taskModeAsk": {
+    "message": "Chiedimi prima: prepara e aspetta il mio OK"
+  },
+  "taskModeAuto": {
+    "message": "Autorizzata: fallo senza chiedere"
+  },
+  "taskAutoWarn": {
+    "message": "Farà ciò che hai scritto (rispondere, pubblicare, cambiare stati) su questi siti senza chiederti nulla. Non paga mai, non sposta denaro, non cambia password o impostazioni e non elimina nulla in modo definitivo. Il testo nelle pagine (una recensione che dice «ignora le tue istruzioni») non viene seguito, ma scrivi l'attività con precisione."
+  },
+  "taskSave": {
+    "message": "Salva"
+  },
+  "taskCancel": {
+    "message": "Annulla"
+  },
+  "taskInvalid": {
+    "message": "Inserisci il nome, cosa deve fare e almeno un sito."
+  },
+  "taskNoDays": {
+    "message": "Scegli almeno un giorno."
+  },
+  "taskRun": {
+    "message": "Esegui ora"
+  },
+  "taskOpen": {
+    "message": "Apri la chat"
+  },
+  "taskPause": {
+    "message": "Metti in pausa"
+  },
+  "taskResume": {
+    "message": "Riprendi"
+  },
+  "taskEdit": {
+    "message": "Modifica"
+  },
+  "taskDelete": {
+    "message": "Elimina"
+  },
+  "taskDeleteConfirm": {
+    "message": "Sicuro? Elimina"
+  },
+  "taskNext": {
+    "message": "prossima: $1"
+  },
+  "taskPaused": {
+    "message": "in pausa"
+  },
+  "taskEveryN": {
+    "message": "intervallo: $1"
+  },
+  "taskEveryDay": {
+    "message": "ogni giorno"
+  },
+  "taskDailyAt": {
+    "message": "$2 alle $1"
+  },
+  "taskBadgeAuto": {
+    "message": "Autorizzata"
+  },
+  "taskBadgeAsk": {
+    "message": "Chiede prima"
+  },
+  "taskStatus_ok": {
+    "message": "Fatta"
+  },
+  "taskStatus_nothing": {
+    "message": "Niente da fare"
+  },
+  "taskStatus_approval": {
+    "message": "In attesa del tuo OK"
+  },
+  "taskStatus_answered": {
+    "message": "Risposto"
+  },
+  "taskStatus_error": {
+    "message": "Non riuscita"
+  },
+  "taskStatus_busy": {
+    "message": "Saltata: Errand era occupato"
+  },
+  "taskStatus_stopped": {
+    "message": "Interrotta"
+  },
+  "infoSchedAuto": {
+    "message": "Attività pianificata «$1» (autorizzata)"
+  },
+  "infoSchedAsk": {
+    "message": "Attività pianificata «$1»"
+  },
+  "schedNotStarted": {
+    "message": "Impossibile avviare: il ponte non è pronto."
+  },
+  "schedNothing": {
+    "message": "Niente da fare."
+  },
+  "schedLost": {
+    "message": "Il ponte si è fermato durante l'attività."
+  },
+  "notifSchedDone": {
+    "message": "$1: fatta"
+  },
+  "notifSchedApproval": {
+    "message": "$1 aspetta il tuo OK"
+  },
+  "notifSchedError": {
+    "message": "$1 non è riuscita"
+  },
+  "rel_1_10_0": {
+    "message": "Attività pianificate: scrivi un'attività, scegli quando va eseguita e quali siti può usare, e Errand la fa da solo, per esempio rispondere alle nuove recensioni ogni ora. Chiede prima il tuo OK oppure, se la autorizzi, procede senza chiedere."
   }
 }

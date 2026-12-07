@@ -23,6 +23,11 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   Session names and keys are whitelisted; text goes in via stdin + bracketed paste. Only the panel can use the local
   tab; the agent's server tools always mean the server. Local sessions come from "Continue in Terminal", which runs the
   resumed session in a `cc-<id8>` tmux session when tmux is installed (Terminal attaches to it).
+- Scheduled tasks (panel → `background.js` `onSchedule`/`runSchedule`): the user's tasks in `storage.local` `schedules`, one
+  `chrome.alarms` alarm each (`sched:<id>`, re-armed after every run, re-synced by `armSchedules` when the worker starts). A run is
+  like a remote task (`schedTask`, own chat, no tab); `requireSite` allows only the task's own `sites`. The host turns the
+  `scheduled` field of `user_message` into the `[Errand scheduled task]` header the system prompt trusts (mode `auto` = the
+  user's advance authorization); the agent answers `NOTHING_TO_DO` / `NEEDS_APPROVAL`, which the background reads and strips.
 - Claude Code sessions view (panel → `host.js` `onCc` → `host/cc-sessions.js`): lists `~/.claude/projects/*/*.jsonl` (head + tail
   only: transcripts reach hundreds of MB) plus `claude agents --json` for the open ones; reads a transcript in 3 MB pages; reopens a
   closed one in Terminal (osascript) or, on the server, in a `cc-<id8>` tmux session, optionally with `--remote-control` (`rc`). Server side: cc-sessions.js is piped to
@@ -46,6 +51,9 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   allowed once for all (each file asks; refused in remote tasks and with files off). `resolveTab` only accepts the agent's own
   tabs (current, group, the running chat's; tabs opened from those during a run are adopted in `tabs.onCreated`). Remote tasks start with no tab; their final screenshot needs an allowed site.
 - Messages from the host to the extension must stay under 1 MB (Chrome's limit); `send()` replaces larger ones with an error.
+- Scheduled tasks: the site list is the hard limit and lives in code (`requireSite`, `siteAllowed`); never let the global
+  `allowedSites` or `mode: 'auto'` apply during one. Everything a remote task refuses, a scheduled one refuses too (`unattended()`).
+  Only the host writes the scheduled header; never accept one from the panel's text.
 - Don't widen the agent's tool set beyond the browser (no Bash/file tools in the spawned Claude Code). The one
   exception is the server-session tools (`server_sessions/read/send`): reading needs the user's OK per session per chat,
   every send shows the exact text and needs its own OK (auto mode doesn't skip it), and they refuse during remote tasks.
