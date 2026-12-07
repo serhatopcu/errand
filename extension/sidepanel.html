@@ -13,6 +13,9 @@
       <button id="btn-history" class="icon-btn" data-i18n-title="historyTitle">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
       </button>
+      <button id="btn-translate" class="icon-btn" data-i18n-title="trButton">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h9M8.5 3v2M6 5c.8 3.2 3 5.8 6 7.2M11 5c-.8 3.6-3.4 6.6-7 8"/><path d="M12.5 21l4-10 4 10M14 17.5h5"/></svg>
+      </button>
       <button id="btn-tasks" class="icon-btn" data-i18n-title="tasksTitle">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v3l2 1.5"/></svg>
       </button>
@@ -51,6 +54,23 @@
         <option value="shared" data-i18n="scopeShared"></option>
       </select>
     </label>
+    <div class="files-set tr-set">
+      <div class="sites-head" data-i18n="trHead"></div>
+      <label class="row">
+        <span data-i18n="trTo"></span>
+        <select id="set-tr-to"></select>
+      </label>
+      <label class="row check">
+        <span><span data-i18n="trAuto"></span><span class="hint block" data-i18n="trAutoHint"></span></span>
+        <input type="checkbox" id="set-tr-auto">
+      </label>
+      <p class="hint" data-i18n="trSkipHint"></p>
+      <ul id="tr-skip-list"></ul>
+      <form id="tr-skip-add" class="folder-add">
+        <input id="tr-skip-input" data-i18n-placeholder="trSkipPlaceholder" autocomplete="off">
+        <button type="submit" data-i18n="add"></button>
+      </form>
+    </div>
     <div class="files-set">
       <label class="row">
         <span data-i18n="fileAccess"></span>

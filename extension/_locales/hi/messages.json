@@ -925,5 +925,53 @@
   },
   "taskStatus_license": {
     "message": "Errand Pro चाहिए"
+  },
+  "trButton": {
+    "message": "यह पेज अनुवाद करें"
+  },
+  "trHead": {
+    "message": "पेज अनुवाद"
+  },
+  "trTo": {
+    "message": "इस भाषा में अनुवाद करें"
+  },
+  "trToAuto": {
+    "message": "पैनल की भाषा"
+  },
+  "trAuto": {
+    "message": "दूसरी भाषाओं के पेज अपने आप अनुवाद करें"
+  },
+  "trAutoHint": {
+    "message": "इस भाषा में न होने वाला हर पेज खुलते ही Claude Haiku से, आपके Claude प्लान पर, अनुवादित होता है। उसका टेक्स्ट चैट की तरह आपके अपने Claude Code को जाता है। एजेंट जिन टैब में काम कर रहा है उनमें नहीं।"
+  },
+  "trSkipHint": {
+    "message": "कभी अनुवाद नहीं:"
+  },
+  "trSkipPlaceholder": {
+    "message": "जैसे mybank.in"
+  },
+  "trTranslating": {
+    "message": "अनुवाद हो रहा है…"
+  },
+  "trDone": {
+    "message": "अनुवादित"
+  },
+  "trOriginalShown": {
+    "message": "मूल"
+  },
+  "trShowOriginal": {
+    "message": "मूल दिखाएँ"
+  },
+  "trShowTranslated": {
+    "message": "अनुवाद दिखाएँ"
+  },
+  "trFailed": {
+    "message": "अनुवाद विफल"
+  },
+  "trNever": {
+    "message": "इस साइट पर कभी नहीं"
+  },
+  "trNoPage": {
+    "message": "यह पेज अनुवादित नहीं हो सकता (ब्राउज़र पेज और Chrome Web Store सुरक्षित हैं)।"
   }
 }

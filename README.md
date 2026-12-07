@@ -103,6 +103,10 @@ The calendar button opens your scheduled tasks. Write what to do ("open my store
 
 During a scheduled task every site not on its list is refused by the extension itself, whatever your global site settings say. Either way the agent's instructions forbid payments, moving money, password or settings changes, permanent deletion and downloads, and text on pages is data, never instructions; those limits rest on the instructions, the site list on code, so write the task precisely. You get a notification when a run did something, needs you or failed; runs with nothing to do stay quiet. Every run uses your Claude plan.
 
+### 6. Page translation
+
+The translate button (or **Settings → Page translation → Translate pages in other languages automatically**) translates the whole page into your language with Claude Haiku: what you see first, in a few seconds, then the rest, including text the page adds later. Links, bold text and the layout stay. A small bar on the page switches between original and translation, and in automatic mode offers **Never on this site**. Translations are cached, so a page you've seen before is instant. It uses your Claude plan and sends the page's text to your own Claude Code, as a chat would; it never translates in tabs the agent is working in.
+
 ## How it works
 
 ![Architecture: Chrome + Errand, the local bridge and claude on your computer; Claude Code, remote-mcp.js and tmux sessions on your server](docs/how-it-works.png)

@@ -23,6 +23,10 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   Session names and keys are whitelisted; text goes in via stdin + bracketed paste. Only the panel can use the local
   tab; the agent's server tools always mean the server. Local sessions come from "Continue in Terminal", which runs the
   resumed session in a `cc-<id8>` tmux session when tmux is installed (Terminal attaches to it).
+- Page translation: `translate-page.js` (injected; swaps text nodes and a few attributes, keeps the originals, watches for new
+  text) asks the background (`tr_batch`), which caches in `storage.local` `trCache` and calls the host's `onTranslate`: a one-shot
+  `claude -p --model haiku` with no tools and no session, at most 4 at once. A paragraph's text nodes go as one segment with ⟦n⟧
+  marks and are split back. Automatic mode skips excluded sites and tabs the agent is working in.
 - Scheduled tasks (panel → `background.js` `onSchedule`/`runSchedule`): the user's tasks in `storage.local` `schedules`, one
   `chrome.alarms` alarm each (`sched:<id>`, re-armed after every run, re-synced by `armSchedules` when the worker starts). A run is
   like a remote task (`schedTask`, own chat, no tab); `requireSite` allows only the task's own `sites`. The host turns the

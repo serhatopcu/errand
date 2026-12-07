@@ -925,5 +925,53 @@
   },
   "taskStatus_license": {
     "message": "Requiere Errand Pro"
+  },
+  "trButton": {
+    "message": "Traducir esta página"
+  },
+  "trHead": {
+    "message": "Traducción de páginas"
+  },
+  "trTo": {
+    "message": "Traducir al"
+  },
+  "trToAuto": {
+    "message": "Idioma del panel"
+  },
+  "trAuto": {
+    "message": "Traducir automáticamente las páginas en otros idiomas"
+  },
+  "trAutoHint": {
+    "message": "Cada página que no esté en este idioma se traduce al abrirse con Claude Haiku, con tu plan de Claude. Su texto va a tu propio Claude Code, como en un chat. No en las pestañas donde trabaja el agente."
+  },
+  "trSkipHint": {
+    "message": "Nunca se traducen:"
+  },
+  "trSkipPlaceholder": {
+    "message": "p. ej. mibanco.es"
+  },
+  "trTranslating": {
+    "message": "Traduciendo…"
+  },
+  "trDone": {
+    "message": "Traducida"
+  },
+  "trOriginalShown": {
+    "message": "Original"
+  },
+  "trShowOriginal": {
+    "message": "Ver original"
+  },
+  "trShowTranslated": {
+    "message": "Ver traducción"
+  },
+  "trFailed": {
+    "message": "No se pudo traducir"
+  },
+  "trNever": {
+    "message": "Nunca en este sitio"
+  },
+  "trNoPage": {
+    "message": "Esta página no se puede traducir (las páginas del navegador y la Chrome Web Store están protegidas)."
   }
 }

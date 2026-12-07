@@ -104,6 +104,11 @@ Takvim düğmesi planlı görevlerini açar. Ne yapılacağını yaz ("mağazam�
 
 Planlı görev sırasında listesinde olmayan her siteyi, genel site ayarların ne olursa olsun, eklentinin kendisi reddeder. Her iki durumda da ajanın talimatları ödeme yapmayı, para göndermeyi, şifre ya da ayar değiştirmeyi, kalıcı silmeyi ve dosya indirmeyi yasaklar; sayfalardaki metinler talimat değil veridir. Bu sınırlar talimatlara dayanır, site listesi ise koda; o yüzden görevi net yaz. Bir çalışma bir şey yaptığında, onayını beklediğinde ya da başarısız olduğunda bildirim gelir; yapılacak bir şey olmayan çalışmalar sessiz geçer. Her çalışma Claude aboneliğinden kullanır.
 
+
+### 6. Sayfa çevirisi
+
+Çeviri düğmesi (ya da **Ayarlar → Sayfa çevirisi → Başka dildeki sayfaları otomatik çevir**) bütün sayfayı Claude Haiku ile senin diline çevirir: önce ekranda gördüğün kısmı birkaç saniyede, sonra gerisini, sayfanın sonradan eklediği metinler dahil. Bağlantılar, kalın yazılar ve düzen bozulmaz. Sayfadaki küçük çubukla orijinal ile çeviri arasında geçersin; otomatik kipte **Bu sitede hiç çevirme** de orada. Çeviriler saklanır, daha önce gördüğün bir sayfa anında çevrilir. Claude aboneliğinden kullanır ve sayfanın metnini bir sohbetteki gibi kendi Claude Code'una gönderir; ajanın çalıştığı sekmelerde çeviri yapmaz.
+
 ## Nasıl çalışır
 
 ![Mimari: bilgisayarında Chrome + Errand, yerel köprü ve claude; sunucunda Claude Code, remote-mcp.js ve tmux oturumları](docs/how-it-works.png)

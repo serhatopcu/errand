@@ -925,5 +925,53 @@
   },
   "taskStatus_license": {
     "message": "Perlu Errand Pro"
+  },
+  "trButton": {
+    "message": "Terjemahkan halaman ini"
+  },
+  "trHead": {
+    "message": "Terjemahan halaman"
+  },
+  "trTo": {
+    "message": "Terjemahkan ke"
+  },
+  "trToAuto": {
+    "message": "Bahasa panel"
+  },
+  "trAuto": {
+    "message": "Terjemahkan otomatis halaman berbahasa lain"
+  },
+  "trAutoHint": {
+    "message": "Setiap halaman yang tidak dalam bahasa ini diterjemahkan saat dibuka dengan Claude Haiku, memakai paket Claude kamu. Teksnya dikirim ke Claude Code milikmu sendiri, seperti dalam obrolan. Tidak di tab tempat agen sedang bekerja."
+  },
+  "trSkipHint": {
+    "message": "Tidak pernah diterjemahkan:"
+  },
+  "trSkipPlaceholder": {
+    "message": "mis. bankku.co.id"
+  },
+  "trTranslating": {
+    "message": "Menerjemahkan…"
+  },
+  "trDone": {
+    "message": "Diterjemahkan"
+  },
+  "trOriginalShown": {
+    "message": "Asli"
+  },
+  "trShowOriginal": {
+    "message": "Tampilkan asli"
+  },
+  "trShowTranslated": {
+    "message": "Tampilkan terjemahan"
+  },
+  "trFailed": {
+    "message": "Terjemahan gagal"
+  },
+  "trNever": {
+    "message": "Jangan di situs ini"
+  },
+  "trNoPage": {
+    "message": "Halaman ini tidak bisa diterjemahkan (halaman browser dan Chrome Web Store dilindungi)."
   }
 }

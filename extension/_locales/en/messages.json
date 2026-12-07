@@ -918,12 +918,60 @@
     "message": "$1 failed"
   },
   "rel_1_10_0": {
-    "message": "Scheduled tasks (Errand Pro): write a task, choose when it runs and which sites it may use, and Errand does it by itself, for example answering new reviews every hour. It asks for your OK first, or, if you authorize it, does it without asking."
+    "message": "Scheduled tasks (Errand Pro): write a task, choose when it runs and which sites it may use, and Errand does it by itself, for example answering new reviews every hour. It asks for your OK first, or, if you authorize it, does it without asking. Also: translate whole pages with Claude Haiku, by hand or automatically."
   },
   "tasksNeedsPro": {
     "message": "Scheduled tasks are an Errand Pro feature. Enter your license key in Settings."
   },
   "taskStatus_license": {
     "message": "Needs Errand Pro"
+  },
+  "trButton": {
+    "message": "Translate this page"
+  },
+  "trHead": {
+    "message": "Page translation"
+  },
+  "trTo": {
+    "message": "Translate into"
+  },
+  "trToAuto": {
+    "message": "Panel language"
+  },
+  "trAuto": {
+    "message": "Translate pages in other languages automatically"
+  },
+  "trAutoHint": {
+    "message": "Every page that isn't in this language is translated as it opens, with Claude Haiku on your Claude plan. Its text goes to your own Claude Code, as in a chat. Not in tabs the agent is working in."
+  },
+  "trSkipHint": {
+    "message": "Never translated:"
+  },
+  "trSkipPlaceholder": {
+    "message": "e.g. mybank.com"
+  },
+  "trTranslating": {
+    "message": "Translating…"
+  },
+  "trDone": {
+    "message": "Translated"
+  },
+  "trOriginalShown": {
+    "message": "Original"
+  },
+  "trShowOriginal": {
+    "message": "Show original"
+  },
+  "trShowTranslated": {
+    "message": "Show translation"
+  },
+  "trFailed": {
+    "message": "Translation failed"
+  },
+  "trNever": {
+    "message": "Never on this site"
+  },
+  "trNoPage": {
+    "message": "This page can't be translated (browser pages and the Chrome Web Store are protected)."
   }
 }

@@ -925,5 +925,53 @@
   },
   "taskStatus_license": {
     "message": "Errand Pro requis"
+  },
+  "trButton": {
+    "message": "Traduire cette page"
+  },
+  "trHead": {
+    "message": "Traduction de pages"
+  },
+  "trTo": {
+    "message": "Traduire en"
+  },
+  "trToAuto": {
+    "message": "Langue du panneau"
+  },
+  "trAuto": {
+    "message": "Traduire automatiquement les pages dans d’autres langues"
+  },
+  "trAutoHint": {
+    "message": "Chaque page qui n’est pas dans cette langue est traduite à l’ouverture avec Claude Haiku, sur votre abonnement Claude. Son texte va à votre propre Claude Code, comme dans une discussion. Pas dans les onglets où l’agent travaille."
+  },
+  "trSkipHint": {
+    "message": "Jamais traduits :"
+  },
+  "trSkipPlaceholder": {
+    "message": "ex. mabanque.fr"
+  },
+  "trTranslating": {
+    "message": "Traduction…"
+  },
+  "trDone": {
+    "message": "Traduit"
+  },
+  "trOriginalShown": {
+    "message": "Original"
+  },
+  "trShowOriginal": {
+    "message": "Afficher l’original"
+  },
+  "trShowTranslated": {
+    "message": "Afficher la traduction"
+  },
+  "trFailed": {
+    "message": "Échec de la traduction"
+  },
+  "trNever": {
+    "message": "Jamais sur ce site"
+  },
+  "trNoPage": {
+    "message": "Cette page ne peut pas être traduite (les pages du navigateur et le Chrome Web Store sont protégés)."
   }
 }

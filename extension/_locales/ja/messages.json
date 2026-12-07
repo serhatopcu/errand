@@ -925,5 +925,53 @@
   },
   "taskStatus_license": {
     "message": "Errand Pro が必要"
+  },
+  "trButton": {
+    "message": "このページを翻訳"
+  },
+  "trHead": {
+    "message": "ページ翻訳"
+  },
+  "trTo": {
+    "message": "翻訳先"
+  },
+  "trToAuto": {
+    "message": "パネルの言語"
+  },
+  "trAuto": {
+    "message": "他の言語のページを自動で翻訳"
+  },
+  "trAutoHint": {
+    "message": "この言語以外のページは、開いたときに Claude Haiku でお使いの Claude プランを使って翻訳されます。テキストはチャットと同じくご自身の Claude Code に送られます。エージェントが作業中のタブでは翻訳しません。"
+  },
+  "trSkipHint": {
+    "message": "翻訳しないサイト:"
+  },
+  "trSkipPlaceholder": {
+    "message": "例: mybank.co.jp"
+  },
+  "trTranslating": {
+    "message": "翻訳中…"
+  },
+  "trDone": {
+    "message": "翻訳済み"
+  },
+  "trOriginalShown": {
+    "message": "原文"
+  },
+  "trShowOriginal": {
+    "message": "原文を表示"
+  },
+  "trShowTranslated": {
+    "message": "翻訳を表示"
+  },
+  "trFailed": {
+    "message": "翻訳に失敗しました"
+  },
+  "trNever": {
+    "message": "このサイトでは翻訳しない"
+  },
+  "trNoPage": {
+    "message": "このページは翻訳できません (ブラウザのページと Chrome ウェブストアは保護されています)。"
   }
 }

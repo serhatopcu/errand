@@ -252,6 +252,39 @@ $('server-cmd-copy').addEventListener('click', async (e) => {
 });
 $('license-remove').addEventListener('click', () => { $('license-note').hidden = true; post({ type: 'license_set', key: '' }); });
 
+// Page translation settings: the target language, automatic mode and the sites never translated.
+const TR_LANGS = ['tr', 'en', 'de', 'fr', 'es', 'it', 'pt', 'nl', 'pl', 'ru', 'uk', 'ar', 'fa', 'he', 'hi', 'id', 'ja', 'ko', 'zh-CN', 'zh-TW', 'vi', 'th', 'el', 'sv', 'ro', 'az'];
+function renderTranslate() {
+  const sel = $('set-tr-to');
+  if (!sel.options.length) {
+    const names = new Intl.DisplayNames([locale()], { type: 'language' });
+    sel.appendChild(new Option(t('trToAuto'), ''));
+    for (const c of TR_LANGS) sel.appendChild(new Option(names.of(c), c));
+  }
+  sel.value = settings.translateTo || '';
+  $('set-tr-auto').checked = !!settings.translateAuto;
+  const ul = $('tr-skip-list');
+  ul.innerHTML = '';
+  for (const d of settings.translateSkip || []) {
+    const li = document.createElement('li');
+    li.innerHTML = '<span></span><button type="button"></button>';
+    li.querySelector('span').textContent = d;
+    li.querySelector('button').textContent = t('remove');
+    li.querySelector('button').addEventListener('click', () => post({ type: 'settings', patch: { translateSkip: settings.translateSkip.filter((x) => x !== d) } }));
+    ul.appendChild(li);
+  }
+}
+$('set-tr-to').addEventListener('change', (e) => post({ type: 'settings', patch: { translateTo: e.target.value } }));
+$('set-tr-auto').addEventListener('change', (e) => post({ type: 'settings', patch: { translateAuto: e.target.checked } }));
+$('tr-skip-add').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const d = $('tr-skip-input').value.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^www\./, '');
+  if (!/^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)) return;
+  $('tr-skip-input').value = '';
+  if (!(settings.translateSkip || []).includes(d)) post({ type: 'settings', patch: { translateSkip: [...(settings.translateSkip || []), d] } });
+});
+$('btn-translate').addEventListener('click', () => post({ type: 'translate' }));
+
 function renderSettings() {
   $('set-mode').value = settings.mode;
   $('set-scope').value = settings.chatScope || 'tab';
@@ -270,6 +303,7 @@ function renderSettings() {
     fl.appendChild(li);
   }
   renderModelPick();
+  renderTranslate();
   $('mode-hint').textContent = settings.mode === 'ask' ? t('modeAskHint') : t('modeAutoHint');
   const ul = $('site-list');
   ul.innerHTML = '';

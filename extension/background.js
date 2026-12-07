@@ -8,6 +8,7 @@ const HOST_NAME = 'dev.errand.host';
 const DEFAULT_SETTINGS = {
   model: 'sonnet', effort: 'medium', mode: 'ask', allowedSites: [], chatScope: 'tab', serverAccess: true,
   files: 'ask', fileFolders: ['~/Documents/Errand'], // files: 'off' | 'ask' | 'auto' (auto only inside fileFolders)
+  translateTo: '', translateAuto: false, translateSkip: [], // page translation; translateTo '' = the panel's language
 };
 const MAX_CONVS = 100; // conversations kept in history
 const MAX_SAVED_EVENTS = 400; // per conversation, on disk
@@ -240,6 +241,12 @@ async function onPanel(m, port) {
     case 'clear_history': return deleteConvs(convIndex.map((c) => c.id));
     case 'perm': return resolvePerm(m.id, m.decision);
     case 'schedule': return onSchedule(m, port);
+    case 'translate': { // the panel's translate button: the tab it belongs to, or the active one
+      let tabId = port.tabId;
+      if (tabId == null) [{ id: tabId } = {}] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+      if (!(await translateTab(tabId))) port.postMessage({ op: 'notice', text: t('trNoPage') });
+      return;
+    }
     case 'settings': {
       await setSettings(m.patch);
       if ('chatScope' in m.patch) await refreshPanels();
@@ -401,6 +408,7 @@ async function onHost(m) {
         hostPost({ type: 'stop' });
       }
       break;
+    case 'translate_result':
     case 'skills_result':
     case 'fs_result': {
       const w = hostWaiters.get(m.reqId);
@@ -504,6 +512,98 @@ async function finishRemoteTask(stopped) {
   }
   hostPost({ type: 'remote_task_result', taskId: task.taskId, text, isError: stopped || (!answer && errors.length > 0), image });
 }
+
+// ---------------------------------------------------------------- page translation
+// Not the agent: translate-page.js swaps the page's text, the bridge translates with Claude Haiku (one-shot, no tools).
+// Settings: translateTo ('' = the panel's language), translateAuto (every page in another language), translateSkip (sites).
+const TR_PARALLEL = 4;
+const TR_CACHE_MAX = 5000;
+let trBusy = 0;
+const trWaiting = [];
+let trCache = null; // Map 'target|text' -> translation, kept in storage.local
+let trCacheLoad = null; // one load for all the batches that arrive at once
+let trCacheTimer = null;
+function trCacheGet() {
+  trCacheLoad ||= chrome.storage.local.get('trCache').then((r) => { trCache = new Map(Object.entries(r.trCache || {})); return trCache; });
+  return trCacheLoad;
+}
+function trCacheSave() {
+  clearTimeout(trCacheTimer);
+  trCacheTimer = setTimeout(() => {
+    while (trCache.size > TR_CACHE_MAX) trCache.delete(trCache.keys().next().value);
+    chrome.storage.local.set({ trCache: Object.fromEntries(trCache) });
+  }, 2000);
+}
+function trTarget(s) {
+  const code = s.translateTo || (s.language && s.language !== 'auto' ? s.language : chrome.i18n.getUILanguage());
+  return code.replace('_', '-');
+}
+const trName = (code) => { try { return new Intl.DisplayNames(['en'], { type: 'language' }).of(code); } catch { return code; } };
+async function trBatch(texts) {
+  const s = await getSettings();
+  const target = trTarget(s);
+  const cache = await trCacheGet();
+  const out = texts.map((x) => cache.get(`${target}|${x}`));
+  const missing = texts.map((x, i) => [i, x]).filter(([i]) => out[i] == null);
+  if (missing.length) {
+    if (trBusy >= TR_PARALLEL) await new Promise((r) => trWaiting.push(r));
+    trBusy++;
+    const r = await hostRequest('translate', { target: trName(target), segments: Object.fromEntries(missing.map(([i, x]) => [String(i), x])) });
+    trBusy--;
+    trWaiting.shift()?.();
+    if (!r.ok) return { ok: false, error: r.error };
+    for (const [i, x] of missing) {
+      const v = r.map?.[String(i)];
+      if (typeof v !== 'string') continue;
+      out[i] = v;
+      cache.delete(`${target}|${x}`);
+      cache.set(`${target}|${x}`, v);
+    }
+    trCacheSave();
+  }
+  return { ok: true, texts: out };
+}
+function trStrings() {
+  return { translating: t('trTranslating'), done: t('trDone'), originalShown: t('trOriginalShown'), showOriginal: t('trShowOriginal'),
+    showTranslated: t('trShowTranslated'), failed: t('trFailed'), never: t('trNever') };
+}
+async function translateTab(tabId, auto = false) {
+  const tab = await chrome.tabs.get(tabId).catch(() => null);
+  if (!tab || !/^https?:/.test(tab.url || '')) return false;
+  try { siteOf(tab.url); } catch { return false; } // browser pages and the Web Store stay untouched
+  try {
+    await chrome.scripting.executeScript({ target: { tabId }, files: ['translate-page.js'] });
+    await chrome.tabs.sendMessage(tabId, { type: 'tr_start', target: trTarget(await getSettings()), strings: trStrings(), auto });
+    return true;
+  } catch { return false; }
+}
+// Automatic mode: when a page finishes loading in another language. Never in a tab the agent is working in (it would
+// read translated text) and never on the sites the user excluded.
+chrome.tabs.onUpdated.addListener(async (tabId, info, tab) => {
+  if (info.status !== 'complete' || !/^https?:/.test(tab.url || '')) return;
+  const s = await getSettings();
+  if (!s.translateAuto) return;
+  let host;
+  try { host = new URL(tab.url).hostname.replace(/^www\./, ''); } catch { return; }
+  if (s.translateSkip.some((d) => host === d || host.endsWith(`.${d}`))) return;
+  if (run && agentKnows(tabId)) return;
+  const lang = await chrome.tabs.detectLanguage(tabId).catch(() => 'und');
+  const base = (c) => String(c || '').toLowerCase().split(/[-_]/)[0];
+  if (!lang || lang === 'und' || base(lang) === base(trTarget(s))) return;
+  translateTab(tabId, true);
+});
+chrome.runtime.onMessage.addListener((m, sender, respond) => {
+  if (!sender.tab || sender.id !== chrome.runtime.id) return;
+  if (m?.type === 'tr_batch' && Array.isArray(m.texts)) {
+    trBatch(m.texts.slice(0, 80).map((x) => String(x).slice(0, 2000))).then(respond, (e) => respond({ ok: false, error: e.message }));
+    return true;
+  }
+  if (m?.type === 'tr_never' && typeof m.host === 'string') {
+    const host = m.host.replace(/^www\./, '').toLowerCase();
+    getSettings().then((s) => (s.translateSkip.includes(host) ? null : setSettings({ translateSkip: [...s.translateSkip, host] }))).then(() => respond(true));
+    return true;
+  }
+});
 
 // ---------------------------------------------------------------- scheduled tasks
 // The user's own tasks on a timer (chrome.alarms, one alarm per task, re-armed after each run). Each task has its own

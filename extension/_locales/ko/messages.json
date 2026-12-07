@@ -925,5 +925,53 @@
   },
   "taskStatus_license": {
     "message": "Errand Pro 필요"
+  },
+  "trButton": {
+    "message": "이 페이지 번역"
+  },
+  "trHead": {
+    "message": "페이지 번역"
+  },
+  "trTo": {
+    "message": "번역할 언어"
+  },
+  "trToAuto": {
+    "message": "패널 언어"
+  },
+  "trAuto": {
+    "message": "다른 언어의 페이지를 자동으로 번역"
+  },
+  "trAutoHint": {
+    "message": "이 언어가 아닌 페이지는 열릴 때 Claude 요금제로 Claude Haiku가 번역합니다. 텍스트는 채팅처럼 내 Claude Code로 전송됩니다. 에이전트가 작업 중인 탭에서는 번역하지 않습니다."
+  },
+  "trSkipHint": {
+    "message": "번역하지 않는 사이트:"
+  },
+  "trSkipPlaceholder": {
+    "message": "예: mybank.co.kr"
+  },
+  "trTranslating": {
+    "message": "번역 중…"
+  },
+  "trDone": {
+    "message": "번역됨"
+  },
+  "trOriginalShown": {
+    "message": "원문"
+  },
+  "trShowOriginal": {
+    "message": "원문 보기"
+  },
+  "trShowTranslated": {
+    "message": "번역 보기"
+  },
+  "trFailed": {
+    "message": "번역 실패"
+  },
+  "trNever": {
+    "message": "이 사이트에서는 번역 안 함"
+  },
+  "trNoPage": {
+    "message": "이 페이지는 번역할 수 없습니다 (브라우저 페이지와 Chrome 웹 스토어는 보호됩니다)."
   }
 }

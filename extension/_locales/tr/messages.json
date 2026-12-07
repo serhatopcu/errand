@@ -918,12 +918,60 @@
     "message": "$1 başarısız oldu"
   },
   "rel_1_10_0": {
-    "message": "Planlı görevler (Errand Pro): bir görev yaz, ne zaman çalışacağını ve hangi siteleri kullanabileceğini seç; Errand gerisini kendisi yapar, örneğin her saat yeni yorumlara cevap verir. Önce onayını ister ya da yetki verirsen sormadan yapar."
+    "message": "Planlı görevler (Errand Pro): bir görev yaz, ne zaman çalışacağını ve hangi siteleri kullanabileceğini seç; Errand gerisini kendisi yapar, örneğin her saat yeni yorumlara cevap verir. Önce onayını ister ya da yetki verirsen sormadan yapar. Ayrıca: sayfaları Claude Haiku ile elle ya da otomatik olarak baştan sona çevir."
   },
   "tasksNeedsPro": {
     "message": "Planlı görevler Errand Pro özelliğidir. Lisans anahtarını Ayarlar'a gir."
   },
   "taskStatus_license": {
     "message": "Errand Pro gerekli"
+  },
+  "trButton": {
+    "message": "Bu sayfayı çevir"
+  },
+  "trHead": {
+    "message": "Sayfa çevirisi"
+  },
+  "trTo": {
+    "message": "Şu dile çevir"
+  },
+  "trToAuto": {
+    "message": "Panelin dili"
+  },
+  "trAuto": {
+    "message": "Başka dildeki sayfaları otomatik çevir"
+  },
+  "trAutoHint": {
+    "message": "Bu dilde olmayan her sayfa açılırken Claude Haiku ile, Claude aboneliğinden çevrilir. Metni bir sohbetteki gibi kendi Claude Code'una gider. Ajanın çalıştığı sekmelerde çevrilmez."
+  },
+  "trSkipHint": {
+    "message": "Hiç çevrilmeyenler:"
+  },
+  "trSkipPlaceholder": {
+    "message": "örn. bankam.com"
+  },
+  "trTranslating": {
+    "message": "Çevriliyor…"
+  },
+  "trDone": {
+    "message": "Çevrildi"
+  },
+  "trOriginalShown": {
+    "message": "Orijinal"
+  },
+  "trShowOriginal": {
+    "message": "Orijinali göster"
+  },
+  "trShowTranslated": {
+    "message": "Çeviriyi göster"
+  },
+  "trFailed": {
+    "message": "Çeviri başarısız"
+  },
+  "trNever": {
+    "message": "Bu sitede hiç çevirme"
+  },
+  "trNoPage": {
+    "message": "Bu sayfa çevrilemez (tarayıcı sayfaları ve Chrome Web Store korunur)."
   }
 }

@@ -925,5 +925,53 @@
   },
   "taskStatus_license": {
     "message": "Errand Pro erforderlich"
+  },
+  "trButton": {
+    "message": "Diese Seite übersetzen"
+  },
+  "trHead": {
+    "message": "Seitenübersetzung"
+  },
+  "trTo": {
+    "message": "Übersetzen in"
+  },
+  "trToAuto": {
+    "message": "Sprache des Panels"
+  },
+  "trAuto": {
+    "message": "Seiten in anderen Sprachen automatisch übersetzen"
+  },
+  "trAutoHint": {
+    "message": "Jede Seite, die nicht in dieser Sprache ist, wird beim Öffnen mit Claude Haiku über dein Claude-Abo übersetzt. Ihr Text geht an dein eigenes Claude Code, wie in einem Chat. Nicht in Tabs, in denen der Agent arbeitet."
+  },
+  "trSkipHint": {
+    "message": "Nie übersetzt:"
+  },
+  "trSkipPlaceholder": {
+    "message": "z. B. meinebank.de"
+  },
+  "trTranslating": {
+    "message": "Wird übersetzt …"
+  },
+  "trDone": {
+    "message": "Übersetzt"
+  },
+  "trOriginalShown": {
+    "message": "Original"
+  },
+  "trShowOriginal": {
+    "message": "Original anzeigen"
+  },
+  "trShowTranslated": {
+    "message": "Übersetzung anzeigen"
+  },
+  "trFailed": {
+    "message": "Übersetzung fehlgeschlagen"
+  },
+  "trNever": {
+    "message": "Auf dieser Website nie"
+  },
+  "trNoPage": {
+    "message": "Diese Seite kann nicht übersetzt werden (Browserseiten und der Chrome Web Store sind geschützt)."
   }
 }
