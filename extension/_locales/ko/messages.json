@@ -973,5 +973,32 @@
   },
   "trNoPage": {
     "message": "이 페이지는 번역할 수 없습니다 (브라우저 페이지와 Chrome 웹 스토어는 보호됩니다)."
+  },
+  "setGeneral": {
+    "message": "일반"
+  },
+  "setPermissions": {
+    "message": "권한 및 사이트"
+  },
+  "setPro": {
+    "message": "Errand Pro 및 서버"
+  },
+  "setBack": {
+    "message": "설정"
+  },
+  "menuTitle": {
+    "message": "메뉴"
+  },
+  "backToChat": {
+    "message": "채팅으로 돌아가기"
+  },
+  "trValAuto": {
+    "message": "자동"
+  },
+  "trValManual": {
+    "message": "수동"
+  },
+  "setValActive": {
+    "message": "활성"
   }
 }

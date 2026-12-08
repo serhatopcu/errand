@@ -973,5 +973,32 @@
   },
   "trNoPage": {
     "message": "Halaman ini tidak bisa diterjemahkan (halaman browser dan Chrome Web Store dilindungi)."
+  },
+  "setGeneral": {
+    "message": "Umum"
+  },
+  "setPermissions": {
+    "message": "Izin dan situs"
+  },
+  "setPro": {
+    "message": "Errand Pro dan server"
+  },
+  "setBack": {
+    "message": "Setelan"
+  },
+  "menuTitle": {
+    "message": "Menu"
+  },
+  "backToChat": {
+    "message": "Kembali ke obrolan"
+  },
+  "trValAuto": {
+    "message": "Otomatis"
+  },
+  "trValManual": {
+    "message": "Manual"
+  },
+  "setValActive": {
+    "message": "Aktif"
   }
 }

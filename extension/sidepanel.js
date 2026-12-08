@@ -72,7 +72,7 @@ function onMessage(m) {
       $('activity-text').textContent = m.text;
       break;
     case 'host':
-      hostState = m.host; renderHost(); renderLicense(); if (taskEditing === null) renderTasks();
+      hostState = m.host; renderHost(); renderLicense(); if (settings) setValues(); if (taskEditing === null) renderTasks();
       break;
     case 'license_result': {
       const n = $('license-note');
@@ -237,6 +237,7 @@ function renderLicense() {
   else st.textContent = t('licenseFree');
   $('license-remove').hidden = l?.plan !== 'pro' && !['expired', 'account'].includes(l?.error);
   $('license-buy').hidden = l?.plan === 'pro';
+  $('license-form').hidden = l?.plan === 'pro'; // to change the key, remove this one first
   $('license-server').hidden = l?.plan !== 'pro';
   $('license-buy').href = language() === 'tr' ? 'https://aientegre.com/errand#pro' : 'https://aientegre.com/en/errand#pro';
 }
@@ -304,6 +305,7 @@ function renderSettings() {
   }
   renderModelPick();
   renderTranslate();
+  setValues();
   $('mode-hint').textContent = settings.mode === 'ask' ? t('modeAskHint') : t('modeAutoHint');
   const ul = $('site-list');
   ul.innerHTML = '';
@@ -400,7 +402,7 @@ input.addEventListener('keydown', (e) => {
 function autosize() { input.style.height = 'auto'; input.style.height = `${Math.min(input.scrollHeight, 200)}px`; }
 input.addEventListener('input', autosize);
 $('stop').addEventListener('click', () => post({ type: 'stop' }));
-$('btn-new').addEventListener('click', () => { historyView(false); aboutView(false); ccView(false); tasksView(false); if (convId) post({ type: 'new_chat' }); input.focus(); });
+$('btn-new').addEventListener('click', () => { closeViews(); if (convId) post({ type: 'new_chat' }); input.focus(); });
 $('elsewhere-show').addEventListener('click', () => { if (run) post({ type: 'open', convId: run.convId }); });
 $('elsewhere-stop').addEventListener('click', () => post({ type: 'stop' }));
 document.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => send(c.textContent)));
@@ -436,16 +438,58 @@ function renderAttachments() {
   });
 }
 
-// settings
-$('btn-settings').addEventListener('click', () => {
-  if (!$('about').hidden) aboutView(false);
-  if (!$('history').hidden) historyView(false);
-  if (!$('server').hidden) serverView(false);
-  if (!$('cc').hidden) ccView(false);
-  if (!$('tasks').hidden) tasksView(false);
-  $('settings').hidden = !$('settings').hidden;
-  if (!$('settings').hidden) loadSkills();
-});
+// settings: a list of sections, each opening its own page
+function settingsView(on) {
+  document.body.classList.toggle('settings-on', on);
+  $('settings').hidden = !on;
+  $('btn-settings').classList.toggle('on', on);
+  if (on) {
+    if (!$('about').hidden) aboutView(false);
+    if (!$('history').hidden) historyView(false);
+    if (!$('server').hidden) serverView(false);
+    if (!$('cc').hidden) ccView(false);
+    if (!$('tasks').hidden) tasksView(false);
+    setPage(null);
+    loadSkills();
+  }
+}
+function setPage(name) {
+  $('set-home').hidden = !!name;
+  document.querySelectorAll('.set-page').forEach((p) => { p.hidden = p.dataset.page !== name; });
+  $('settings').scrollTop = 0;
+}
+function setValues() {
+  const opt = (id) => $(id).selectedOptions[0]?.textContent || '';
+  $('set-val-general').textContent = opt('set-lang');
+  $('set-val-permissions').textContent = opt('set-mode');
+  $('set-val-translate').textContent = settings.translateAuto ? t('trValAuto') : t('trValManual');
+  $('set-val-files').textContent = opt('set-files');
+  $('set-val-pro').textContent = hostState?.license?.plan === 'pro' ? t('setValActive') : '';
+  $('set-val-skills').textContent = '';
+}
+$('btn-settings').addEventListener('click', () => settingsView($('settings').hidden));
+document.querySelectorAll('.set-row[data-page]').forEach((b) => b.addEventListener('click', () => setPage(b.dataset.page)));
+document.querySelectorAll('.set-back').forEach((b) => b.addEventListener('click', () => setPage(null)));
+$('set-about').addEventListener('click', () => aboutView(true));
+
+// The menu holds the views; one of them open shows a back arrow to the chat.
+function menuOpen(on) {
+  $('main-menu').hidden = !on;
+  $('btn-menu').setAttribute('aria-expanded', String(on));
+  $('btn-menu').classList.toggle('on', on);
+}
+$('btn-menu').addEventListener('click', (e) => { e.stopPropagation(); menuOpen($('main-menu').hidden); });
+$('main-menu').addEventListener('click', () => menuOpen(false));
+document.addEventListener('click', (e) => { if (!$('main-menu').hidden && !$('main-menu').contains(e.target)) menuOpen(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('main-menu').hidden) { menuOpen(false); $('btn-menu').focus(); } });
+function closeViews() {
+  historyView(false); tasksView(false); ccView(false); serverView(false); aboutView(false); settingsView(false);
+}
+// Inside a settings page the arrow goes back to the list of sections, elsewhere back to the chat.
+$('btn-back').addEventListener('click', () => (!$('settings').hidden && $('set-home').hidden ? setPage(null) : closeViews()));
+new MutationObserver(() => {
+  $('btn-back').hidden = !/\b(history|tasks|cc|server|about|settings)-on\b/.test(document.body.className);
+}).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
 // ---------------------------------------------------------------- skills (settings)
 function skillsReq(req) {
@@ -561,7 +605,7 @@ function historyView(on) {
   document.body.classList.toggle('history-on', on);
   $('history').hidden = !on;
   $('btn-history').classList.toggle('on', on);
-  if (on) { if (!$('server').hidden) serverView(false); if (!$('about').hidden) aboutView(false); if (!$('cc').hidden) ccView(false); if (!$('tasks').hidden) tasksView(false); renderHistory(); }
+  if (on) { if (!$('server').hidden) serverView(false); if (!$('about').hidden) aboutView(false); if (!$('cc').hidden) ccView(false); if (!$('tasks').hidden) tasksView(false); settingsView(false); renderHistory(); }
 }
 function when(ts) {
   const d = new Date(ts);
@@ -641,7 +685,7 @@ function aboutView(on) {
     if (!$('server').hidden) serverView(false);
     if (!$('cc').hidden) ccView(false);
     if (!$('tasks').hidden) tasksView(false);
-    $('settings').hidden = true;
+    settingsView(false);
     fillAbout();
   }
 }
@@ -820,7 +864,7 @@ function serverView(on) {
   $('server').hidden = !on;
   $('btn-server').classList.toggle('on', on);
   srvPoll(on);
-  if (on) { if (!$('history').hidden) historyView(false); if (!$('about').hidden) aboutView(false); if (!$('cc').hidden) ccView(false); if (!$('tasks').hidden) tasksView(false); srvList(); srvInput.focus(); } else input.focus();
+  if (on) { if (!$('history').hidden) historyView(false); if (!$('about').hidden) aboutView(false); if (!$('cc').hidden) ccView(false); if (!$('tasks').hidden) tasksView(false); settingsView(false); srvList(); srvInput.focus(); } else input.focus();
 }
 
 async function srvKey(key) {
@@ -1066,7 +1110,7 @@ function ccView(on) {
     if (!$('server').hidden) serverView(false);
     if (!$('about').hidden) aboutView(false);
     if (!$('tasks').hidden) tasksView(false);
-    $('settings').hidden = true;
+    settingsView(false);
     ccBack();
     ccList();
   }
@@ -1216,7 +1260,7 @@ function tasksView(on) {
     if (!$('server').hidden) serverView(false);
     if (!$('about').hidden) aboutView(false);
     if (!$('cc').hidden) ccView(false);
-    $('settings').hidden = true;
+    settingsView(false);
     taskFormClose();
     post({ type: 'schedule', op: 'list' });
   }

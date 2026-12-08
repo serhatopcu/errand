@@ -61,7 +61,7 @@ Anthropic'in Chrome entegrasyonu Claude Code ile Chrome'un aynı makinede olmas�
 
 <img src="docs/server-view.png" alt="Panelin sunucu görünümü, sunucudaki bir Claude Code oturumunu gösteriyor" width="380" align="right">
 
-Panelin üstündeki terminal düğmesi sunucundaki tmux oturumlarını listeler. Birini seçince ekranını birkaç saniyede bir yenilenerek görürsün ve ona yazabilirsin. Çok satırlı mesaj Claude Code'a tek parça gider ve Enter'la gönderilir. **Esc** Claude'u işin ortasında durdurur, **Enter** bekleyen bir soruyu cevaplar.
+**Menü → Terminal oturumları** sunucundaki tmux oturumlarını listeler. Birini seçince ekranını birkaç saniyede bir yenilenerek görürsün ve ona yazabilirsin. Çok satırlı mesaj Claude Code'a tek parça gider ve Enter'la gönderilir. **Esc** Claude'u işin ortasında durdurur, **Enter** bekleyen bir soruyu cevaplar.
 
 Böylece döngü iki yönlü kapanır: sunucun tarayıcını kullanır, tarayıcın da sunucunla konuşur.
 
@@ -84,11 +84,11 @@ Sunucudan tarayıcına görev vermek (2. bölüm) için tmux gerekmez: sunucudak
 
 ### 4. Bütün Claude Code oturumların tek listede
 
-Oturumlar düğmesi (terminal düğmesinin yanında) bilgisayarındaki bütün Claude Code oturumlarını en yeniden başlayarak, projesi ve şu an açık olup olmadığıyla listeler. Ara, birini açıp konuşmayı oku (geri gittikçe eski mesajlar yüklenir) ve kapanmış birini yeniden aç: **Terminal'de devam et**, Terminal'i oturumun klasöründe `claude --resume` ile açar. Şu an açık bir oturum burada sadece okunur; onu devam ettirmek açık olanın yanında ikinci bir kopya başlatırdı. **Oturumu sonlandır** onu kapatır (onaylamak için iki kez tıklanır), terminalini kapatmak gibi; konuşma kayıtlı kalır, sonra devam edebilirsin.
+**Menü → Claude Code oturumları** bilgisayarındaki bütün Claude Code oturumlarını en yeniden başlayarak, projesi ve şu an açık olup olmadığıyla listeler. Ara, birini açıp konuşmayı oku (geri gittikçe eski mesajlar yüklenir) ve kapanmış birini yeniden aç: **Terminal'de devam et**, Terminal'i oturumun klasöründe `claude --resume` ile açar. Şu an açık bir oturum burada sadece okunur; onu devam ettirmek açık olanın yanında ikinci bir kopya başlatırdı. **Oturumu sonlandır** onu kapatır (onaylamak için iki kez tıklanır), terminalini kapatmak gibi; konuşma kayıtlı kalır, sonra devam edebilirsin.
 
 Errand Pro ile **Sunucu** sekmesi, bitmiş olanlar dahil sunucudaki oturumları da listeler. **Sunucuda devam et** birini yeni bir tmux oturumunda açar ve sunucu ekranına geçer; oradan izleyip cevap verirsin.
 
-Bilgisayarında tmux kuruluysa (`brew install tmux`), **Terminal'de devam et** oturumu tmux içinde açar. Terminal ekranı (oturumlar düğmesinin yanındaki) onu **Bu bilgisayar** sekmesinde gösterir: ekranını okur, Chrome'dan talimat gönderirsin, sunucudaki oturumlar gibi. Başka bir terminalde (VS Code, iTerm) kendin başlattığın oturumlara bu yoldan ulaşılmaz: onlarda `/rc` yazıp claude.ai/code'dan devam et.
+Bilgisayarında tmux kuruluysa (`brew install tmux`), **Terminal'de devam et** oturumu tmux içinde açar. **Menü → Terminal oturumları** onu **Bu bilgisayar** sekmesinde gösterir: ekranını okur, Chrome'dan talimat gönderirsin, sunucudaki oturumlar gibi. Başka bir terminalde (VS Code, iTerm) kendin başlattığın oturumlara bu yoldan ulaşılmaz: onlarda `/rc` yazıp claude.ai/code'dan devam et.
 
 **Remote Control ile** aynısını Remote Control açık olarak yapar (`claude --resume <id> --remote-control`): oturum claude.ai/code'da ve Claude uygulamasında da görünür, telefondan devam edebilirsin. (Errand'ın kendi sohbeti Claude Code'u etkileşimsiz çalıştırır; oraya yazılan `/rc` düz mesajdır. Bu oturumlarda ise çalışır.)
 
@@ -97,7 +97,7 @@ Panel bu kayıtları yalnızca sana gösterir; Errand'ın ajanı onları hiç g�
 
 ### 5. Planlı görevler (Errand Pro)
 
-Takvim düğmesi planlı görevlerini açar. Ne yapılacağını yaz ("mağazamın değerlendirmeler sayfasını aç, cevapsız her yoruma cevap yaz"), ne zaman çalışacağını (10 dakikadan bir güne kadar bir aralık ya da seçtiğin günlerde bir saat) ve hangi siteleri kullanabileceğini seç. Her görev bilgisayarın uyanıkken ve Chrome açıkken kendi sohbetinde kendiliğinden çalışır; bu sırada kaçan bir çalışma sonradan bir kez yapılır.
+**Menü → Planlı görevler** görevlerini açar. Ne yapılacağını yaz ("mağazamın değerlendirmeler sayfasını aç, cevapsız her yoruma cevap yaz"), ne zaman çalışacağını (10 dakikadan bir güne kadar bir aralık ya da seçtiğin günlerde bir saat) ve hangi siteleri kullanabileceğini seç. Her görev bilgisayarın uyanıkken ve Chrome açıkken kendi sohbetinde kendiliğinden çalışır; bu sırada kaçan bir çalışma sonradan bir kez yapılır.
 
 - **Önce bana sor:** Ajan işi hazırlar (örneğin cevap taslakları) ve durur. Bir bildirim onayını beklediğini söyler; görevin sohbetinde cevap verirsin, sen cevap verene kadar görev yeniden çalışmaz.
 - **Yetkilisin:** Görevde yazanı sormadan yapar.

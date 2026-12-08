@@ -8,126 +8,182 @@
 </head>
 <body>
   <header class="top">
+    <button id="btn-back" class="icon-btn back-btn" data-i18n-title="backToChat" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button>
     <button id="btn-about" class="brand" data-i18n-title="aboutTitle"><img src="icons/32.png" alt="" width="18" height="18"> <span data-i18n="extShortName"></span><svg class="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="top-actions">
-      <button id="btn-history" class="icon-btn" data-i18n-title="historyTitle">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
-      </button>
       <button id="btn-translate" class="icon-btn" data-i18n-title="trButton">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h9M8.5 3v2M6 5c.8 3.2 3 5.8 6 7.2M11 5c-.8 3.6-3.4 6.6-7 8"/><path d="M12.5 21l4-10 4 10M14 17.5h5"/></svg>
-      </button>
-      <button id="btn-tasks" class="icon-btn" data-i18n-title="tasksTitle">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v3l2 1.5"/></svg>
-      </button>
-      <button id="btn-cc" class="icon-btn" data-i18n-title="ccTitle">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="5" rx="1.5"/><rect x="3" y="11" width="18" height="5" rx="1.5"/><path d="M6 20h12"/></svg>
-      </button>
-      <button id="btn-server" class="icon-btn" data-i18n-title="serverView">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>
-      </button>
-      <button id="btn-settings" class="icon-btn" data-i18n-title="settings">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
       </button>
       <button id="btn-new" class="icon-btn" data-i18n-title="newChat">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
       </button>
+      <button id="btn-menu" class="icon-btn" data-i18n-title="menuTitle" aria-haspopup="menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div id="main-menu" class="main-menu" role="menu" hidden>
+          <button id="btn-tasks" class="menu-row" role="menuitem">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v3l2 1.5"/></svg>
+            <span data-i18n="tasksTitle"></span>
+          </button>
+          <button id="btn-history" class="menu-row" role="menuitem">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg>
+            <span data-i18n="historyTitle"></span>
+          </button>
+          <button id="btn-cc" class="menu-row" role="menuitem">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="5" rx="1.5"/><rect x="3" y="11" width="18" height="5" rx="1.5"/><path d="M6 20h12"/></svg>
+            <span data-i18n="ccTitle"></span>
+          </button>
+          <button id="btn-server" class="menu-row" role="menuitem">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>
+            <span data-i18n="serverView"></span>
+          </button>
+          <button id="btn-settings" class="menu-row" role="menuitem">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+            <span data-i18n="settings"></span>
+          </button>
+      </div>
     </div>
   </header>
 
   <section id="settings" class="settings" hidden>
-    <label class="row">
-      <span data-i18n="language"></span>
-      <select id="set-lang"></select>
-    </label>
-    <label class="row">
-      <span data-i18n="permMode"></span>
-      <select id="set-mode">
-        <option value="ask" data-i18n="modeAsk"></option>
-        <option value="auto" data-i18n="modeAuto"></option>
-      </select>
-    </label>
-    <p class="hint" id="mode-hint"></p>
-    <label class="row">
-      <span data-i18n="chatScope"></span>
-      <select id="set-scope">
-        <option value="tab" data-i18n="scopeTab"></option>
-        <option value="shared" data-i18n="scopeShared"></option>
-      </select>
-    </label>
-    <div class="files-set tr-set">
-      <div class="sites-head" data-i18n="trHead"></div>
-      <label class="row">
-        <span data-i18n="trTo"></span>
-        <select id="set-tr-to"></select>
-      </label>
-      <label class="row check">
-        <span><span data-i18n="trAuto"></span><span class="hint block" data-i18n="trAutoHint"></span></span>
-        <input type="checkbox" id="set-tr-auto">
-      </label>
-      <p class="hint" data-i18n="trSkipHint"></p>
-      <ul id="tr-skip-list"></ul>
-      <form id="tr-skip-add" class="folder-add">
-        <input id="tr-skip-input" data-i18n-placeholder="trSkipPlaceholder" autocomplete="off">
-        <button type="submit" data-i18n="add"></button>
-      </form>
-    </div>
-    <div class="files-set">
-      <label class="row">
-        <span data-i18n="fileAccess"></span>
-        <select id="set-files">
-          <option value="ask" data-i18n="filesAsk"></option>
-          <option value="auto" data-i18n="filesAuto"></option>
-          <option value="off" data-i18n="filesOff"></option>
-        </select>
-      </label>
-      <p class="hint" data-i18n="filesHint"></p>
-      <ul id="folder-list"></ul>
-      <form id="folder-add" class="folder-add">
-        <input id="folder-input" data-i18n-placeholder="folderPlaceholder" autocomplete="off">
-        <button type="submit" data-i18n="add"></button>
-      </form>
-    </div>
-    <div class="license-set">
-      <div class="sites-head" data-i18n="licenseHead"></div>
-      <p class="hint" id="license-status"></p>
-      <form id="license-form" class="folder-add">
-        <input id="license-input" data-i18n-placeholder="licensePlaceholder" autocomplete="off" spellcheck="false">
-        <button type="submit" data-i18n="licenseActivate"></button>
-      </form>
-      <p class="hint" id="license-note" hidden></p>
-      <div id="license-server" hidden>
-        <p class="hint" data-i18n="licenseServerHint"></p>
-        <div class="install-cmd"><code id="server-cmd"></code><button type="button" class="copy" id="server-cmd-copy" data-i18n="copy"></button></div>
+    <nav id="set-home" class="set-home">
+      <div class="card">
+        <button type="button" class="set-row" data-page="general"><span class="set-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9s1.3-6.3 3.8-9z"/></svg></span><span class="set-label" data-i18n="setGeneral"></span><span class="set-val" id="set-val-general"></span><svg class="chev-r" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button type="button" class="set-row" data-page="permissions"><span class="set-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></span><span class="set-label" data-i18n="setPermissions"></span><span class="set-val" id="set-val-permissions"></span><svg class="chev-r" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button type="button" class="set-row" data-page="translate"><span class="set-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h9M8.5 3v2M6 5c.8 3.2 3 5.8 6 7.2M11 5c-.8 3.6-3.4 6.6-7 8"/><path d="M12.5 21l4-10 4 10M14 17.5h5"/></svg></span><span class="set-label" data-i18n="trHead"></span><span class="set-val" id="set-val-translate"></span><svg class="chev-r" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button type="button" class="set-row" data-page="files"><span class="set-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span><span class="set-label" data-i18n="fileAccess"></span><span class="set-val" id="set-val-files"></span><svg class="chev-r" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
-      <div class="license-links">
-        <a id="license-buy" target="_blank" rel="noopener" data-i18n="licenseBuy"></a>
-        <button type="button" id="license-remove" class="link-btn" data-i18n="licenseRemove" hidden></button>
+      <div class="card">
+        <button type="button" class="set-row" data-page="pro"><span class="set-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><span class="set-label" data-i18n="setPro"></span><span class="set-val" id="set-val-pro"></span><svg class="chev-r" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button type="button" class="set-row" data-page="skills"><span class="set-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6M9 18h4"/></svg></span><span class="set-label" data-i18n="skillsHead"></span><span class="set-val" id="set-val-skills"></span><svg class="chev-r" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+      <div class="card">
+        <button type="button" class="set-row made-by-row" id="set-about"><span class="set-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span class="set-label" data-i18n="aboutLink"></span><svg class="chev-r" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </nav>
+    <div class="set-page" data-page="general" hidden>
+      <div class="set-title"><button type="button" class="icon-btn set-back" data-i18n-title="setBack"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><strong data-i18n="setGeneral"></strong></div>
+      <div class="card">
+        <label class="row">
+          <span data-i18n="language"></span>
+          <select id="set-lang"></select>
+        </label>
+        <label class="row">
+          <span data-i18n="chatScope"></span>
+          <select id="set-scope">
+            <option value="tab" data-i18n="scopeTab"></option>
+            <option value="shared" data-i18n="scopeShared"></option>
+          </select>
+        </label>
       </div>
     </div>
-    <label class="row check">
-      <span><span data-i18n="serverAccess"></span><span class="hint block" data-i18n="serverAccessHint"></span></span>
-      <input type="checkbox" id="set-server">
-    </label>
-    <div class="skills-set">
-      <div class="sites-head" data-i18n="skillsHead"></div>
-      <ul id="skill-list"></ul>
-      <div class="skill-actions">
-        <button type="button" id="skill-new" data-i18n="skillNew"></button>
-        <select id="skill-import"><option value="" data-i18n="skillImport"></option></select>
+    <div class="set-page" data-page="permissions" hidden>
+      <div class="set-title"><button type="button" class="icon-btn set-back" data-i18n-title="setBack"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><strong data-i18n="setPermissions"></strong></div>
+      <div class="card">
+        <label class="row">
+          <span data-i18n="permMode"></span>
+          <select id="set-mode">
+            <option value="ask" data-i18n="modeAsk"></option>
+            <option value="auto" data-i18n="modeAuto"></option>
+          </select>
+        </label>
+        <p class="hint" id="mode-hint"></p>
       </div>
-      <form id="skill-form" class="skill-form" hidden>
-        <input id="skill-name" data-i18n-placeholder="skillNamePh" autocomplete="off">
-        <input id="skill-desc" data-i18n-placeholder="skillDescPh" autocomplete="off">
-        <textarea id="skill-body" rows="6" data-i18n-placeholder="skillBodyPh"></textarea>
-        <div class="skill-actions"><button type="submit" class="primary" data-i18n="skillSave"></button><button type="button" id="skill-cancel" data-i18n="cancel"></button></div>
-      </form>
-      <p class="hint" data-i18n="skillsHint"></p>
+      <div class="card">
+        <div class="sites">
+          <div class="sites-head" data-i18n="allowedSites"></div>
+          <ul id="site-list"></ul>
+        </div>
+      </div>
     </div>
-    <div class="sites">
-      <div class="sites-head" data-i18n="allowedSites"></div>
-      <ul id="site-list"></ul>
+    <div class="set-page" data-page="translate" hidden>
+      <div class="set-title"><button type="button" class="icon-btn set-back" data-i18n-title="setBack"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><strong data-i18n="trHead"></strong></div>
+      <div class="card">
+        <div class="files-set tr-set">
+          <label class="row">
+            <span data-i18n="trTo"></span>
+            <select id="set-tr-to"></select>
+          </label>
+          <label class="row check">
+            <span><span data-i18n="trAuto"></span><span class="hint block" data-i18n="trAutoHint"></span></span>
+            <input type="checkbox" id="set-tr-auto">
+          </label>
+          <p class="hint" data-i18n="trSkipHint"></p>
+          <ul id="tr-skip-list"></ul>
+          <form id="tr-skip-add" class="folder-add">
+            <input id="tr-skip-input" data-i18n-placeholder="trSkipPlaceholder" autocomplete="off">
+            <button type="submit" data-i18n="add"></button>
+          </form>
+        </div>
+      </div>
     </div>
-    <button class="made-by left" data-i18n="aboutLink"></button>
+    <div class="set-page" data-page="files" hidden>
+      <div class="set-title"><button type="button" class="icon-btn set-back" data-i18n-title="setBack"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><strong data-i18n="fileAccess"></strong></div>
+      <div class="card">
+        <div class="files-set">
+          <label class="row">
+            <span data-i18n="fileAccess"></span>
+            <select id="set-files">
+              <option value="ask" data-i18n="filesAsk"></option>
+              <option value="auto" data-i18n="filesAuto"></option>
+              <option value="off" data-i18n="filesOff"></option>
+            </select>
+          </label>
+          <p class="hint" data-i18n="filesHint"></p>
+          <ul id="folder-list"></ul>
+          <form id="folder-add" class="folder-add">
+            <input id="folder-input" data-i18n-placeholder="folderPlaceholder" autocomplete="off">
+            <button type="submit" data-i18n="add"></button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <div class="set-page" data-page="pro" hidden>
+      <div class="set-title"><button type="button" class="icon-btn set-back" data-i18n-title="setBack"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><strong data-i18n="setPro"></strong></div>
+      <div class="card">
+        <div class="license-set">
+          <p class="hint" id="license-status"></p>
+          <form id="license-form" class="folder-add">
+            <input id="license-input" data-i18n-placeholder="licensePlaceholder" autocomplete="off" spellcheck="false">
+            <button type="submit" data-i18n="licenseActivate"></button>
+          </form>
+          <p class="hint" id="license-note" hidden></p>
+          <div id="license-server" hidden>
+            <p class="hint" data-i18n="licenseServerHint"></p>
+            <div class="install-cmd"><code id="server-cmd"></code><button type="button" class="copy" id="server-cmd-copy" data-i18n="copy"></button></div>
+          </div>
+          <div class="license-links">
+            <a id="license-buy" target="_blank" rel="noopener" data-i18n="licenseBuy"></a>
+            <button type="button" id="license-remove" class="link-btn" data-i18n="licenseRemove" hidden></button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <label class="row check">
+          <span><span data-i18n="serverAccess"></span><span class="hint block" data-i18n="serverAccessHint"></span></span>
+          <input type="checkbox" id="set-server">
+        </label>
+      </div>
+    </div>
+    <div class="set-page" data-page="skills" hidden>
+      <div class="set-title"><button type="button" class="icon-btn set-back" data-i18n-title="setBack"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></button><strong data-i18n="skillsHead"></strong></div>
+      <div class="card">
+        <div class="skills-set">
+          <ul id="skill-list"></ul>
+          <div class="skill-actions">
+            <button type="button" id="skill-new" data-i18n="skillNew"></button>
+            <select id="skill-import"><option value="" data-i18n="skillImport"></option></select>
+          </div>
+          <form id="skill-form" class="skill-form" hidden>
+            <input id="skill-name" data-i18n-placeholder="skillNamePh" autocomplete="off">
+            <input id="skill-desc" data-i18n-placeholder="skillDescPh" autocomplete="off">
+            <textarea id="skill-body" rows="6" data-i18n-placeholder="skillBodyPh"></textarea>
+            <div class="skill-actions"><button type="submit" class="primary" data-i18n="skillSave"></button><button type="button" id="skill-cancel" data-i18n="cancel"></button></div>
+          </form>
+          <p class="hint" data-i18n="skillsHint"></p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <div id="host-banner" class="banner" hidden></div>

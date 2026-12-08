@@ -973,5 +973,32 @@
   },
   "trNoPage": {
     "message": "このページは翻訳できません (ブラウザのページと Chrome ウェブストアは保護されています)。"
+  },
+  "setGeneral": {
+    "message": "一般"
+  },
+  "setPermissions": {
+    "message": "権限とサイト"
+  },
+  "setPro": {
+    "message": "Errand Pro とサーバー"
+  },
+  "setBack": {
+    "message": "設定"
+  },
+  "menuTitle": {
+    "message": "メニュー"
+  },
+  "backToChat": {
+    "message": "チャットに戻る"
+  },
+  "trValAuto": {
+    "message": "自動"
+  },
+  "trValManual": {
+    "message": "手動"
+  },
+  "setValActive": {
+    "message": "有効"
   }
 }

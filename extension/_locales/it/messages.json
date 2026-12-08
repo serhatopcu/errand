@@ -973,5 +973,32 @@
   },
   "trNoPage": {
     "message": "Questa pagina non può essere tradotta (le pagine del browser e il Chrome Web Store sono protetti)."
+  },
+  "setGeneral": {
+    "message": "Generali"
+  },
+  "setPermissions": {
+    "message": "Permessi e siti"
+  },
+  "setPro": {
+    "message": "Errand Pro e server"
+  },
+  "setBack": {
+    "message": "Impostazioni"
+  },
+  "menuTitle": {
+    "message": "Menu"
+  },
+  "backToChat": {
+    "message": "Torna alla chat"
+  },
+  "trValAuto": {
+    "message": "Automatica"
+  },
+  "trValManual": {
+    "message": "A mano"
+  },
+  "setValActive": {
+    "message": "Attiva"
   }
 }

@@ -973,5 +973,32 @@
   },
   "trNoPage": {
     "message": "Cette page ne peut pas être traduite (les pages du navigateur et le Chrome Web Store sont protégés)."
+  },
+  "setGeneral": {
+    "message": "Général"
+  },
+  "setPermissions": {
+    "message": "Autorisations et sites"
+  },
+  "setPro": {
+    "message": "Errand Pro et serveur"
+  },
+  "setBack": {
+    "message": "Paramètres"
+  },
+  "menuTitle": {
+    "message": "Menu"
+  },
+  "backToChat": {
+    "message": "Retour à la discussion"
+  },
+  "trValAuto": {
+    "message": "Automatique"
+  },
+  "trValManual": {
+    "message": "À la main"
+  },
+  "setValActive": {
+    "message": "Active"
   }
 }

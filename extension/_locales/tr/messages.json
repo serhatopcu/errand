@@ -973,5 +973,32 @@
   },
   "trNoPage": {
     "message": "Bu sayfa çevrilemez (tarayıcı sayfaları ve Chrome Web Store korunur)."
+  },
+  "setGeneral": {
+    "message": "Genel"
+  },
+  "setPermissions": {
+    "message": "İzinler ve siteler"
+  },
+  "setPro": {
+    "message": "Errand Pro ve sunucu"
+  },
+  "setBack": {
+    "message": "Ayarlar"
+  },
+  "menuTitle": {
+    "message": "Menü"
+  },
+  "backToChat": {
+    "message": "Sohbete dön"
+  },
+  "trValAuto": {
+    "message": "Otomatik"
+  },
+  "trValManual": {
+    "message": "Elle"
+  },
+  "setValActive": {
+    "message": "Etkin"
   }
 }

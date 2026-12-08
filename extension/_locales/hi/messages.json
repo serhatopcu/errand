@@ -973,5 +973,32 @@
   },
   "trNoPage": {
     "message": "यह पेज अनुवादित नहीं हो सकता (ब्राउज़र पेज और Chrome Web Store सुरक्षित हैं)।"
+  },
+  "setGeneral": {
+    "message": "सामान्य"
+  },
+  "setPermissions": {
+    "message": "अनुमतियाँ और साइटें"
+  },
+  "setPro": {
+    "message": "Errand Pro और सर्वर"
+  },
+  "setBack": {
+    "message": "सेटिंग"
+  },
+  "menuTitle": {
+    "message": "मेनू"
+  },
+  "backToChat": {
+    "message": "चैट पर लौटें"
+  },
+  "trValAuto": {
+    "message": "अपने आप"
+  },
+  "trValManual": {
+    "message": "हाथ से"
+  },
+  "setValActive": {
+    "message": "सक्रिय"
   }
 }

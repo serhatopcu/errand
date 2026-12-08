@@ -61,7 +61,7 @@ Anthropic's Chrome integration needs Claude Code and Chrome on the same machine;
 
 <img src="docs/server-view.png" alt="The panel's server view showing a Claude Code session on the server" width="380" align="right">
 
-The terminal button at the top of the panel lists the tmux sessions on your server. Pick one to see its screen, refreshed every few seconds, and type into it. A multi-line message arrives in Claude Code as one block and is submitted with Enter. **Esc** interrupts Claude mid-task; **Enter** answers a waiting prompt.
+**Menu → Terminal sessions** lists the tmux sessions on your server. Pick one to see its screen, refreshed every few seconds, and type into it. A multi-line message arrives in Claude Code as one block and is submitted with Enter. **Esc** interrupts Claude mid-task; **Enter** answers a waiting prompt.
 
 So the loop closes both ways: your server can use your browser, and your browser can talk to your server.
 
@@ -84,11 +84,11 @@ Remote tasks (section 2) don't need tmux: any Claude Code session on the server 
 
 ### 4. All your Claude Code sessions in one list
 
-The sessions button (next to the terminal button) lists every Claude Code session on your computer, newest first, with its project and whether it's open right now. Search, open one to read the conversation (older messages load as you go back), and reopen a closed one: **Continue in Terminal** opens Terminal in the session's folder with `claude --resume`. A session that's open right now is read-only here, since resuming it would start a second copy beside the one you have open. **End session** closes it (click twice to confirm), as closing its terminal would; the conversation stays and you can continue it afterwards.
+**Menu → Claude Code sessions** lists every Claude Code session on your computer, newest first, with its project and whether it's open right now. Search, open one to read the conversation (older messages load as you go back), and reopen a closed one: **Continue in Terminal** opens Terminal in the session's folder with `claude --resume`. A session that's open right now is read-only here, since resuming it would start a second copy beside the one you have open. **End session** closes it (click twice to confirm), as closing its terminal would; the conversation stays and you can continue it afterwards.
 
 With Errand Pro the **Server** tab lists the server's sessions too, including ones that have ended. **Continue on the server** reopens one in a new tmux session and switches to the server view, so you can watch and answer it from the panel.
 
-With tmux installed on your computer (`brew install tmux`), **Continue in Terminal** runs the session inside tmux. The terminal view (the button next to sessions) then shows it under **This computer**: read its screen and send it instructions from Chrome, as with the server's sessions. Sessions you started yourself in another terminal (VS Code, iTerm) can't be reached this way: use `/rc` in them and continue at claude.ai/code.
+With tmux installed on your computer (`brew install tmux`), **Continue in Terminal** runs the session inside tmux. **Menu → Terminal sessions** then shows it under **This computer**: read its screen and send it instructions from Chrome, as with the server's sessions. Sessions you started yourself in another terminal (VS Code, iTerm) can't be reached this way: use `/rc` in them and continue at claude.ai/code.
 
 **With Remote Control** does the same with Remote Control on (`claude --resume <id> --remote-control`): the session also shows in claude.ai/code and the Claude app, so you can continue it from your phone. (Errand's own chat runs Claude Code non-interactively, so `/rc` typed there is just a message; it works in sessions like these.)
 
@@ -96,7 +96,7 @@ The panel shows these transcripts only to you: Errand's agent never sees them. Y
 
 ### 5. Scheduled tasks (Errand Pro)
 
-The calendar button opens your scheduled tasks. Write what to do ("open my store's reviews page and reply to every review without an answer"), choose when (an interval from 10 minutes to a day, or a time on chosen days) and which sites it may use. Each task runs by itself in its own chat while your computer is awake and Chrome is open; a run missed meanwhile happens once afterwards.
+**Menu → Scheduled tasks** opens your scheduled tasks. Write what to do ("open my store's reviews page and reply to every review without an answer"), choose when (an interval from 10 minutes to a day, or a time on chosen days) and which sites it may use. Each task runs by itself in its own chat while your computer is awake and Chrome is open; a run missed meanwhile happens once afterwards.
 
 - **Ask me first:** the agent prepares the work (for example draft replies) and stops. A notification says it's waiting; answer in the task's chat, and the task doesn't run again until you do.
 - **Authorized:** it does what the task describes without asking.

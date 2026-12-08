@@ -973,5 +973,32 @@
   },
   "trNoPage": {
     "message": "Esta página não pode ser traduzida (páginas do navegador e a Chrome Web Store são protegidas)."
+  },
+  "setGeneral": {
+    "message": "Geral"
+  },
+  "setPermissions": {
+    "message": "Permissões e sites"
+  },
+  "setPro": {
+    "message": "Errand Pro e servidor"
+  },
+  "setBack": {
+    "message": "Configurações"
+  },
+  "menuTitle": {
+    "message": "Menu"
+  },
+  "backToChat": {
+    "message": "Voltar à conversa"
+  },
+  "trValAuto": {
+    "message": "Automática"
+  },
+  "trValManual": {
+    "message": "Manual"
+  },
+  "setValActive": {
+    "message": "Ativa"
   }
 }
