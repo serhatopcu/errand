@@ -918,7 +918,7 @@
     "message": "$1 failed"
   },
   "rel_1_10_0": {
-    "message": "Scheduled tasks (Errand Pro): write a task, choose when it runs and which sites it may use, and Errand does it by itself, for example answering new reviews every hour. It asks for your OK first, or, if you authorize it, does it without asking. Also: translate whole pages with Claude Haiku, by hand or automatically. Translate buttons on pictures, documents and selected text."
+    "message": "Scheduled tasks (Errand Pro): write a task, choose when it runs and which sites it may use, and Errand does it by itself, for example answering new reviews every hour. It asks for your OK first, or, if you authorize it, does it without asking. Also: translate whole pages with Claude Haiku, by hand or automatically. Translate buttons on pictures, documents and selected text. Translate what you write in a field, too."
   },
   "tasksNeedsPro": {
     "message": "Scheduled tasks are an Errand Pro feature. Enter your license key in Settings."
@@ -1011,10 +1011,10 @@
     "message": "Translation: $1"
   },
   "trButtons": {
-    "message": "Translate button on pictures and selected text"
+    "message": "Translate buttons on pictures, selected text and fields"
   },
   "trButtonsHint": {
-    "message": "Hover over a picture or document, or select text, and a small Translate button appears. Nothing is sent until you click it."
+    "message": "Hover over a picture or document, select text, or write in a field, and a small Translate button appears. Nothing is sent until you click it."
   },
   "trScreenTitle": {
     "message": "Translation of the text on screen"
@@ -1033,5 +1033,14 @@
   },
   "serverPrompt": {
     "message": "Connect my server to Errand: follow step 5 of https://aientegre.com/errand/install.md. My server: user@server"
+  },
+  "trUndo": {
+    "message": "Undo"
+  },
+  "trComposeTitle": {
+    "message": "Translate what you wrote"
+  },
+  "trComposeTo": {
+    "message": "Translate what I write into"
   }
 }

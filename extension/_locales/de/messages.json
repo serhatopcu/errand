@@ -1011,10 +1011,10 @@
     "message": "Übersetzung: $1"
   },
   "trButtons": {
-    "message": "Übersetzen-Schaltfläche auf Bildern und markiertem Text"
+    "message": "Übersetzen-Schaltfläche auf Bildern, markiertem Text und in Feldern"
   },
   "trButtonsHint": {
-    "message": "Fahre über ein Bild oder Dokument oder markiere Text, und eine kleine Übersetzen-Schaltfläche erscheint. Erst ein Klick sendet etwas."
+    "message": "Fahre über ein Bild oder Dokument, markiere Text oder schreibe in ein Feld, und eine kleine Übersetzen-Schaltfläche erscheint. Erst ein Klick sendet etwas."
   },
   "trScreenTitle": {
     "message": "Übersetzung des Texts auf dem Bildschirm"
@@ -1033,5 +1033,14 @@
   },
   "serverPrompt": {
     "message": "Verbinde meinen Server mit Errand: folge Schritt 5 von https://aientegre.com/errand/install.md. Mein Server: user@server"
+  },
+  "trUndo": {
+    "message": "Rückgängig"
+  },
+  "trComposeTitle": {
+    "message": "Geschriebenes übersetzen"
+  },
+  "trComposeTo": {
+    "message": "Was ich schreibe, übersetzen in"
   }
 }

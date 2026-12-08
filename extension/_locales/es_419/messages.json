@@ -1011,10 +1011,10 @@
     "message": "Traducción: $1"
   },
   "trButtons": {
-    "message": "Botón Traducir en imágenes y texto seleccionado"
+    "message": "Botón Traducir en imágenes, texto seleccionado y campos"
   },
   "trButtonsHint": {
-    "message": "Pasa el puntero sobre una imagen o un documento, o selecciona texto, y aparece un pequeño botón Traducir. No se envía nada hasta que haces clic."
+    "message": "Pasa el puntero sobre una imagen o un documento, selecciona texto o escribe en un campo, y aparece un pequeño botón Traducir. No se envía nada hasta que haces clic."
   },
   "trScreenTitle": {
     "message": "Traducción del texto en pantalla"
@@ -1033,5 +1033,14 @@
   },
   "serverPrompt": {
     "message": "Conecta mi servidor a Errand: sigue el paso 5 de https://aientegre.com/errand/install.md. Mi servidor: user@server"
+  },
+  "trUndo": {
+    "message": "Deshacer"
+  },
+  "trComposeTitle": {
+    "message": "Traducir lo que escribiste"
+  },
+  "trComposeTo": {
+    "message": "Traducir lo que escribo al"
   }
 }

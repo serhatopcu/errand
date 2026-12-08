@@ -1011,10 +1011,10 @@
     "message": "번역: $1"
   },
   "trButtons": {
-    "message": "이미지와 선택한 텍스트에 번역 버튼 표시"
+    "message": "이미지, 선택한 텍스트, 입력란에 번역 버튼 표시"
   },
   "trButtonsHint": {
-    "message": "이미지나 문서 위에 마우스를 올리거나 텍스트를 선택하면 작은 번역 버튼이 나타납니다. 클릭하기 전에는 아무것도 전송되지 않습니다."
+    "message": "이미지나 문서 위에 마우스를 올리거나, 텍스트를 선택하거나, 입력란에 쓰면 작은 번역 버튼이 나타납니다. 클릭하기 전에는 아무것도 전송되지 않습니다."
   },
   "trScreenTitle": {
     "message": "화면 텍스트 번역"
@@ -1033,5 +1033,14 @@
   },
   "serverPrompt": {
     "message": "내 서버를 Errand에 연결해 줘: https://aientegre.com/errand/install.md 의 5단계를 따라 줘. 내 서버: user@server"
+  },
+  "trUndo": {
+    "message": "실행 취소"
+  },
+  "trComposeTitle": {
+    "message": "쓴 글 번역"
+  },
+  "trComposeTo": {
+    "message": "내가 쓰는 글을 번역할 언어"
   }
 }

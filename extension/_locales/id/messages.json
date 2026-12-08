@@ -1011,10 +1011,10 @@
     "message": "Terjemahan: $1"
   },
   "trButtons": {
-    "message": "Tombol Terjemahkan pada gambar dan teks yang dipilih"
+    "message": "Tombol Terjemahkan pada gambar, teks yang dipilih, dan kolom"
   },
   "trButtonsHint": {
-    "message": "Arahkan ke gambar atau dokumen, atau pilih teks, dan tombol Terjemahkan kecil muncul. Tidak ada yang dikirim sebelum kamu mengekliknya."
+    "message": "Arahkan ke gambar atau dokumen, pilih teks, atau menulis di kolom, dan tombol Terjemahkan kecil muncul. Tidak ada yang dikirim sebelum kamu mengekliknya."
   },
   "trScreenTitle": {
     "message": "Terjemahan teks di layar"
@@ -1033,5 +1033,14 @@
   },
   "serverPrompt": {
     "message": "Hubungkan serverku ke Errand: ikuti langkah 5 di https://aientegre.com/errand/install.md. Serverku: user@server"
+  },
+  "trUndo": {
+    "message": "Urungkan"
+  },
+  "trComposeTitle": {
+    "message": "Terjemahkan yang kamu tulis"
+  },
+  "trComposeTo": {
+    "message": "Terjemahkan tulisanku ke"
   }
 }

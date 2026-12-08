@@ -10,6 +10,7 @@ const DEFAULT_SETTINGS = {
   files: 'ask', fileFolders: ['~/Documents/Errand'], // files: 'off' | 'ask' | 'auto' (auto only inside fileFolders)
   translateTo: '', translateAuto: false, translateSkip: [], // page translation; translateTo '' = the panel's language
   translateButtons: true, // a Translate button over pictures and next to selected text
+  composeTo: 'en', // the language what the user writes in a field is translated into
 };
 const MAX_CONVS = 100; // conversations kept in history
 const MAX_SAVED_EVENTS = 400; // per conversation, on disk
@@ -139,7 +140,7 @@ async function setSettings(patch) {
   const s = { ...(await getSettings()), ...patch };
   await chrome.storage.local.set({ settings: s });
   if ('language' in patch) await setLanguage(s.language);
-  if (['translateButtons', 'translateTo', 'language'].some((k) => k in patch)) syncTrUi();
+  if (['translateButtons', 'translateTo', 'language', 'composeTo'].some((k) => k in patch)) syncTrUi();
   broadcast({ op: 'settings', settings: s });
   return s;
 }
@@ -607,12 +608,15 @@ chrome.tabs.onUpdated.addListener(async (tabId, info, tab) => {
 });
 // ---- the Translate buttons (translate-ui.js, registered for every page while the setting is on)
 const TR_IMG_MAX = 1568; // long edge sent to the model
+const TR_LANGS = ['en', 'tr', 'de', 'fr', 'es', 'it', 'pt', 'nl', 'pl', 'ru', 'uk', 'ar', 'fa', 'he', 'hi', 'id', 'ja', 'ko', 'zh-CN', 'zh-TW', 'vi', 'th', 'el', 'sv', 'ro', 'az'];
 async function trUiConfig() {
   const s = await getSettings();
   let label = '';
   try { label = new Intl.DisplayNames([s.language && s.language !== 'auto' ? s.language : chrome.i18n.getUILanguage()], { type: 'language' }).of(trTarget(s)); } catch {}
-  return { enabled: s.translateButtons !== false, strings: { translate: t('trButtonShort'), translating: t('trTranslating'), failed: t('trFailed'),
-    noText: t('trNoText'), copy: t('copy'), copied: t('copied'), to: t('trTo1', label) } };
+  return { enabled: s.translateButtons !== false, composeTo: s.composeTo || 'en', langs: TR_LANGS,
+    uiLang: s.language && s.language !== 'auto' ? s.language : chrome.i18n.getUILanguage(),
+    strings: { translate: t('trButtonShort'), translating: t('trTranslating'), failed: t('trFailed'), noText: t('trNoText'), copy: t('copy'),
+      copied: t('copied'), to: t('trTo1', label), undo: t('trUndo'), composeTitle: t('trComposeTitle') } };
 }
 async function syncTrUi() {
   const on = (await getSettings()).translateButtons !== false;
@@ -658,6 +662,13 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => {
     trImage(m.image).then((r) => respond(r.ok ? { ok: true, lines: r.lines || [] } : { ok: false, error: r.error }));
     return true;
   }
+  if (m?.type === 'tr_compose' && typeof m.text === 'string') {
+    const to = TR_LANGS.includes(m.to) ? m.to : 'en';
+    hostRequest('translate', { target: trName(to), style: 'compose', segments: { 1: m.text.slice(0, 8000) } }, 60000)
+      .then((r) => respond(r.ok && typeof r.map?.['1'] === 'string' ? { ok: true, text: r.map['1'] } : { ok: false, error: r.error }));
+    return true;
+  }
+  if (m?.type === 'tr_compose_lang' && TR_LANGS.includes(m.lang)) { setSettings({ composeTo: m.lang }).then(() => respond(true)); return true; }
   if (m?.type === 'tr_text' && typeof m.text === 'string') {
     trBatch([m.text.slice(0, 4000)]).then((r) => respond(r.ok ? { ok: true, text: r.texts[0] || '' } : r));
     return true;

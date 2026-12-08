@@ -111,6 +111,8 @@ Planlı görev sırasında listesinde olmayan her siteyi, genel site ayarların 
 
 Resim ve belgelerdeki yazılar istenince çevrilir: bir resmin, grafiğin ya da sayfaya gömülü bir PDF'in üzerine gelince köşesinde **Çevir** düğmesi çıkar; metin seçince yanında küçük bir düğme belirir. Çeviri resmin üzerinde bir kartta, Kopyala düğmesiyle görünür. Chrome'un kendi görüntüleyicisinde açık bir PDF'te çeviri düğmesi ekranda görüneni çevirir.
 
+Yazdıkların da çevrilir: bir yazı alanının köşesindeki küçük simge dili (hatırlanır) ve **Çevir**'i açar; metnin, o dili konuşan birinin yazacağı hâle gelir, **Geri al** seninkini geri getirir.
+
 ## Nasıl çalışır
 
 ![Mimari: bilgisayarında Chrome + Errand, yerel köprü ve claude; sunucunda Claude Code, remote-mcp.js ve tmux oturumları](docs/how-it-works.png)

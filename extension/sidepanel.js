@@ -275,6 +275,12 @@ function renderTranslate() {
     for (const c of TR_LANGS) sel.appendChild(new Option(names.of(c), c));
   }
   sel.value = settings.translateTo || '';
+  const cs = $('set-compose-to');
+  if (!cs.options.length) {
+    const names = new Intl.DisplayNames([locale()], { type: 'language' });
+    for (const c of ['en', ...TR_LANGS.filter((x) => x !== 'en')]) cs.appendChild(new Option(names.of(c), c));
+  }
+  cs.value = settings.composeTo || 'en';
   $('set-tr-auto').checked = !!settings.translateAuto;
   $('set-tr-buttons').checked = settings.translateButtons !== false;
   const ul = $('tr-skip-list');
@@ -290,6 +296,7 @@ function renderTranslate() {
 }
 $('set-tr-to').addEventListener('change', (e) => post({ type: 'settings', patch: { translateTo: e.target.value } }));
 $('set-tr-auto').addEventListener('change', (e) => post({ type: 'settings', patch: { translateAuto: e.target.checked } }));
+$('set-compose-to').addEventListener('change', (e) => post({ type: 'settings', patch: { composeTo: e.target.value } }));
 $('set-tr-buttons').addEventListener('change', (e) => post({ type: 'settings', patch: { translateButtons: e.target.checked } }));
 // A page the translation script can't enter (a PDF in Chrome's viewer): the translation of what's on the screen.
 function trSheet(m) {

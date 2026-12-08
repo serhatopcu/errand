@@ -1011,10 +1011,10 @@
     "message": "翻訳: $1"
   },
   "trButtons": {
-    "message": "画像と選択したテキストに翻訳ボタンを表示"
+    "message": "画像・選択テキスト・入力欄に翻訳ボタンを表示"
   },
   "trButtonsHint": {
-    "message": "画像や文書にカーソルを合わせるか、テキストを選択すると小さな翻訳ボタンが表示されます。クリックするまで何も送信されません。"
+    "message": "画像や文書にカーソルを合わせる、テキストを選択する、または入力欄に書くと小さな翻訳ボタンが表示されます。クリックするまで何も送信されません。"
   },
   "trScreenTitle": {
     "message": "画面上のテキストの翻訳"
@@ -1033,5 +1033,14 @@
   },
   "serverPrompt": {
     "message": "サーバーを Errand に接続して: https://aientegre.com/errand/install.md の手順 5 に従って。サーバー: user@server"
+  },
+  "trUndo": {
+    "message": "元に戻す"
+  },
+  "trComposeTitle": {
+    "message": "書いた文章を翻訳"
+  },
+  "trComposeTo": {
+    "message": "書いた文章の翻訳先"
   }
 }

@@ -35,13 +35,27 @@
     .head button:hover{background:rgba(127,127,127,.2)}
     .body{padding:10px 12px;overflow:auto;flex:1;min-height:0} .body p{margin:0 0 6px} .body p:last-child{margin:0}
     .body .none{color:var(--mut)}
+    .cico{position:fixed;width:26px;height:26px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--bd);
+      background:var(--bg);color:var(--fg);box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer}
+    .cico:hover,.cico.on{color:var(--acc)}
+    .cbar{position:fixed;display:flex;align-items:center;gap:6px;padding:6px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);
+      color:var(--fg);box-shadow:0 8px 24px rgba(0,0,0,.22)}
+    .cbar select{border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);padding:4px 6px;max-width:170px}
+    .cbar .go{border:0;border-radius:8px;background:var(--acc);color:#fff;padding:5px 11px;cursor:pointer;white-space:nowrap}
+    .cbar .go:disabled{opacity:.6;cursor:default}
+    .cbar .undo{border:0;background:none;color:var(--mut);padding:5px 6px;cursor:pointer;white-space:nowrap}
+    .cbar .undo:hover{color:var(--fg)} .cbar .msg{color:var(--mut);padding:0 4px;white-space:nowrap}
   </style>
   <button class="pill img" hidden>${ICON}<span></span></button>
-  <button class="pill icon sel" hidden>${ICON}</button>`;
+  <button class="pill icon sel" hidden>${ICON}</button>
+  <button class="cico" hidden>${ICON}</button>
+  <div class="cbar" hidden><select></select><button class="go"></button><button class="undo" hidden></button><span class="msg" hidden></span></div>`;
   const imgPill = root.querySelector('.img');
   const selPill = root.querySelector('.sel');
   const attach = () => { if (!host.isConnected) document.documentElement.appendChild(host); };
-  const str = (k) => cfg?.strings?.[k] || '';
+  const EN = { translate: 'Translate', translating: 'Translating…', failed: 'Translation failed', noText: 'No text found here.', copy: 'Copy',
+    copied: 'Copied', to: 'Translation', composeTo: 'Translate what you write into', undo: 'Undo', composeTitle: 'Translate what you wrote' };
+  const str = (k) => { const v = cfg?.strings?.[k]; return v && v !== `tr${k[0].toUpperCase()}${k.slice(1)}` && !/^[a-z]+[A-Z]\w*$/.test(v) ? v : EN[k] || ''; };
 
   // ---------------------------------------------------------------- what counts as a picture or a document
   const MIN_W = 120;
@@ -50,6 +64,7 @@
   function visualAt(x, y) {
     for (const el of document.elementsFromPoint(x, y)) {
       if (el === host) return null;
+      if (el.matches?.('input,textarea,select,button,[contenteditable=""],[contenteditable="true"],[role=textbox],[role=button]')) return null; // a control on top, not a picture
       if (!el.matches?.(VISUAL)) continue;
       const r = el.getBoundingClientRect();
       if (r.width >= MIN_W && r.height >= MIN_H) return el;
@@ -154,6 +169,135 @@
     fillCard(card, res?.ok ? [res.text] : null, res?.ok ? '' : str('failed'));
   });
 
+  // ---------------------------------------------------------------- translating what the user writes in a field
+  // A small icon in the corner of the focused field; it opens a bar: the language (remembered) and Translate. The text
+  // (or the selected part of it) is replaced through the editor's own insertText, so the page's undo and events still work.
+  const cico = root.querySelector('.cico');
+  const cbar = root.querySelector('.cbar');
+  const csel = cbar.querySelector('select');
+  const cgo = cbar.querySelector('.go');
+  const cundo = cbar.querySelector('.undo');
+  const cmsg = cbar.querySelector('.msg');
+  let field = null; // the field the icon belongs to
+  let undo = null; // { field, before } after a translation
+  const EDITABLE = 'textarea,input[type=text],input[type=search],input:not([type]),[contenteditable=""],[contenteditable="true"],[role=textbox][contenteditable]';
+  function editableFrom(el) {
+    const f = el?.closest?.(EDITABLE);
+    if (!f || f.closest('#errand-tr-ui') || f.matches('[readonly],[disabled]')) return null;
+    if (f.isContentEditable && f.parentElement?.isContentEditable) { let top = f; while (top.parentElement?.isContentEditable) top = top.parentElement; return top; }
+    const r = f.getBoundingClientRect();
+    return r.width >= 160 && r.height >= 24 ? f : null;
+  }
+  const isText = (f) => f.tagName === 'TEXTAREA' || f.tagName === 'INPUT';
+  function fieldText(f) {
+    if (isText(f)) {
+      const a = f.selectionStart ?? 0, b = f.selectionEnd ?? 0;
+      return a !== b ? { text: f.value.slice(a, b), part: true } : { text: f.value, part: false };
+    }
+    const s = getSelection();
+    if (s?.rangeCount && !s.isCollapsed && f.contains(s.anchorNode) && f.contains(s.focusNode)) return { text: s.toString(), part: true };
+    return { text: f.innerText, part: false };
+  }
+  function putText(f, text, part) {
+    f.focus();
+    if (isText(f)) {
+      if (!part) f.select();
+      if (!document.execCommand('insertText', false, text)) { // the editor refused: set the value the way frameworks notice
+        const set = Object.getOwnPropertyDescriptor(Object.getPrototypeOf(f), 'value').set;
+        set.call(f, part ? f.value.slice(0, f.selectionStart) + text + f.value.slice(f.selectionEnd) : text);
+        f.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      return;
+    }
+    if (!part) { const r = document.createRange(); r.selectNodeContents(f); const s = getSelection(); s.removeAllRanges(); s.addRange(r); }
+    if (!document.execCommand('insertText', false, text)) f.innerText = text;
+  }
+  function placeCompose() {
+    if (!field?.isConnected) return hideCompose();
+    const r = field.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > innerHeight) { cico.hidden = true; cbar.hidden = true; return; }
+    cico.hidden = false;
+    const x = Math.min(innerWidth - 30, r.right - 32), y = Math.min(innerHeight - 30, Math.max(4, r.bottom - 32));
+    cico.style.left = `${x}px`;
+    cico.style.top = `${y}px`;
+    if (!cbar.hidden) {
+      const w = cbar.offsetWidth, h = cbar.offsetHeight;
+      cbar.style.left = `${Math.max(4, Math.min(innerWidth - w - 4, x + 26 - w))}px`;
+      cbar.style.top = `${y - h - 6 > 4 ? y - h - 6 : y + 32}px`;
+    }
+  }
+  function hideCompose() { cico.hidden = true; cbar.hidden = true; cico.classList.remove('on'); field = null; }
+  function fillLangs() {
+    if (csel.options.length) return;
+    let names = null;
+    try { names = new Intl.DisplayNames([cfg?.uiLang || 'en'], { type: 'language' }); } catch {}
+    for (const c of cfg?.langs || ['en']) csel.appendChild(new Option(names?.of(c) || c, c));
+  }
+  document.addEventListener('focusin', (e) => {
+    if (!cfg?.enabled || e.composedPath().includes(host)) return;
+    const f = editableFrom(e.target);
+    if (!f) { if (field && !cbar.hidden) return; hideCompose(); return; }
+    if (f !== field) { cbar.hidden = true; cico.classList.remove('on'); }
+    field = f;
+    attach();
+    cico.title = str('composeTitle');
+    placeCompose();
+  });
+  document.addEventListener('focusout', () => {
+    setTimeout(() => {
+      const a = document.activeElement;
+      if (a === host || (field && (a === field || field.contains(a)))) return; // into our bar, or still in the field
+      hideCompose();
+    }, 150);
+  });
+  document.addEventListener('input', (e) => { if (field && (e.target === field || field.contains(e.target))) { placeCompose(); if (undo?.field === field) { undo = null; cundo.hidden = true; } } }, true);
+  addEventListener('scroll', () => { if (field) placeCompose(); }, { passive: true, capture: true });
+  addEventListener('resize', () => { if (field) placeCompose(); }, { passive: true });
+  for (const b of [cico, cgo, cundo]) b.addEventListener('mousedown', (e) => e.preventDefault()); // keep the field focused
+  cico.addEventListener('click', () => {
+    if (!field) return;
+    fillLangs();
+    csel.value = cfg?.composeTo || 'en';
+    cgo.textContent = str('translate');
+    cundo.textContent = str('undo');
+    cmsg.hidden = true;
+    cundo.hidden = !(undo && undo.field === field);
+    cbar.hidden = !cbar.hidden;
+    cico.classList.toggle('on', !cbar.hidden);
+    placeCompose();
+  });
+  csel.addEventListener('change', () => {
+    if (cfg) cfg.composeTo = csel.value;
+    chrome.runtime.sendMessage({ type: 'tr_compose_lang', lang: csel.value }).catch(() => {});
+    field?.focus();
+  });
+  cgo.addEventListener('click', async () => {
+    const f = field;
+    if (!f) return;
+    const { text, part } = fieldText(f);
+    if (!text.trim()) { cmsg.hidden = false; cmsg.textContent = str('noText'); placeCompose(); return; }
+    cgo.disabled = true;
+    cgo.textContent = str('translating');
+    let r = null;
+    try { r = await chrome.runtime.sendMessage({ type: 'tr_compose', text, to: csel.value }); } catch {}
+    cgo.disabled = false;
+    cgo.textContent = str('translate');
+    if (!r?.ok || !r.text?.trim()) { cmsg.hidden = false; cmsg.textContent = str('failed'); placeCompose(); return; }
+    const before = isText(f) ? f.value : f.innerText;
+    putText(f, r.text, part);
+    undo = { field: f, before };
+    cundo.hidden = false;
+    cmsg.hidden = true;
+    placeCompose();
+  });
+  cundo.addEventListener('click', () => {
+    if (!undo || undo.field !== field) return;
+    putText(field, undo.before, false);
+    undo = null;
+    cundo.hidden = true;
+    placeCompose();
+  });
+
   // ---------------------------------------------------------------- the card with the translation
   let cards = [];
   function showCard(el, lines, note, anchor) {
@@ -214,6 +358,7 @@
     cards = cards.filter((c) => c.card !== card);
   }
   function hideAll() {
+    hideCompose();
     imgPill.hidden = true;
     selPill.hidden = true;
     for (const c of [...cards]) close(c.card);

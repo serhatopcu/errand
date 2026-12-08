@@ -109,6 +109,8 @@ The translate button (or **Settings → Page translation → Translate pages in 
 
 Text in pictures and documents is translated on request: hover over an image, a chart or an embedded PDF and a **Translate** button appears in its corner; select text and a small button appears next to it. The translation shows on a card over the picture, with Copy. On a PDF open in Chrome's viewer, the translate button translates what's on the screen.
 
+What you write can be translated too: in a text field, a small icon in its corner opens the language (remembered) and **Translate**; your text becomes what a native speaker would write, and **Undo** brings yours back.
+
 ## How it works
 
 ![Architecture: Chrome + Errand, the local bridge and claude on your computer; Claude Code, remote-mcp.js and tmux sessions on your server](docs/how-it-works.png)
