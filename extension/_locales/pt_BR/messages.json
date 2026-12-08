@@ -1087,5 +1087,8 @@
   },
   "rel_1_11_0": {
     "message": "Assistentes (Errand Pro): diga qual trabalho você quer que seja feito e o Claude configura um assistente para isso. Ele faz o trabalho uma vez com você, depois salva os passos, os sites e o horário, e o Errand repete sozinho. Não sabe por onde começar? Peça para ele sugerir assistentes para o seu negócio. As tarefas agendadas agora se chamam assistentes, e um assistente também pode rodar só quando você clicar em \"Executar agora\"."
+  },
+  "pageNotLoaded": {
+    "message": "A página não carregou."
   }
 }

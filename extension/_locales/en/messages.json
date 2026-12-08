@@ -1087,5 +1087,8 @@
   },
   "rel_1_11_0": {
     "message": "Assistants (Errand Pro): say which job you want done and Claude sets up an assistant for it. It does the job once with you, then saves the steps, the sites and the time, and Errand repeats it by itself. Not sure where to start? Ask it to suggest assistants for your business. Scheduled tasks are now called assistants, and one can also run only when you press Run."
+  },
+  "pageNotLoaded": {
+    "message": "The page didn't load."
   }
 }

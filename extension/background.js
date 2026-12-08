@@ -1356,11 +1356,13 @@ async function runTool(callId, rawName, args) {
   try {
     res = await execTool(name, args);
   } catch (e) {
-    res = { isError: true, content: [{ type: 'text', text: e.message || String(e) }] };
+    // Chrome's wording for a tab that shows its own error page (site down, no such address)
+    const noPage = /showing error page/i.test(e.message || '');
+    res = { isError: true, noPage, content: [{ type: 'text', text: noPage ? 'This page did not load: the browser shows its error page (site unreachable or wrong address). There is nothing to read here.' : e.message || String(e) }] };
   }
   ev.status = res.isError ? 'error' : 'done';
   const firstText = res.content.find((c) => c.type === 'text')?.text;
-  if (res.isError || name === 'navigate' || name === 'javascript_tool') ev.detail = (firstText || '').slice(0, 300);
+  if (res.isError || name === 'navigate' || name === 'javascript_tool') ev.detail = res.noPage ? t('pageNotLoaded') : (firstText || '').slice(0, 300);
   if (conv) updateEvent(conv.events.indexOf(ev), conv);
   hostPost({ type: 'tool_result', callId, content: res.content, isError: !!res.isError });
 }

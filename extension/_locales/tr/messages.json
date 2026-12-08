@@ -1087,5 +1087,8 @@
   },
   "rel_1_11_0": {
     "message": "Asistanlar (Errand Pro): hangi işi istediğini söyle, Claude o iş için bir asistan kursun. İşi seninle bir kez yapar, adımları, siteleri ve zamanı kaydeder; Errand sonra kendiliğinden tekrarlar. Nereden başlayacağını bilmiyorsan işletmen için asistan önermesini iste. Planlı görevlerin adı artık asistan; bir asistan yalnızca sen Çalıştır'a basınca da çalışabilir."
+  },
+  "pageNotLoaded": {
+    "message": "Sayfa açılmadı."
   }
 }

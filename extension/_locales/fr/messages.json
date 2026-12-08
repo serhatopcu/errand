@@ -1087,5 +1087,8 @@
   },
   "rel_1_11_0": {
     "message": "Assistants (Errand Pro) : dites quel travail vous voulez faire faire et Claude crée un assistant pour cela. Il fait le travail une fois avec vous, puis enregistre les étapes, les sites et l'horaire, et Errand le refait tout seul. Vous ne savez pas par où commencer ? Demandez-lui de suggérer des assistants pour votre entreprise. Les tâches planifiées s'appellent désormais des assistants, et un assistant peut aussi ne s'exécuter que lorsque vous appuyez sur « Lancer maintenant »."
+  },
+  "pageNotLoaded": {
+    "message": "La page ne s'est pas chargée."
   }
 }

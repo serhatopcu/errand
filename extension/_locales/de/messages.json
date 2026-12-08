@@ -1087,5 +1087,8 @@
   },
   "rel_1_11_0": {
     "message": "Assistenten (Errand Pro): Sag, welche Aufgabe erledigt werden soll, und Claude richtet dafür einen Assistenten ein. Er erledigt die Aufgabe einmal mit dir, speichert dann die Schritte, die Seiten und die Zeit, und Errand wiederholt sie von selbst. Du weißt nicht, wo du anfangen sollst? Lass dir Assistenten für dein Geschäft vorschlagen. Geplante Aufgaben heißen jetzt Assistenten, und ein Assistent kann auch nur dann laufen, wenn du auf „Jetzt ausführen“ drückst."
+  },
+  "pageNotLoaded": {
+    "message": "Die Seite wurde nicht geladen."
   }
 }

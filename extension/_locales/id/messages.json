@@ -1087,5 +1087,8 @@
   },
   "rel_1_11_0": {
     "message": "Asisten (Errand Pro): sebutkan pekerjaan yang ingin kamu selesaikan dan Claude menyiapkan asisten untuk itu. Asisten mengerjakannya sekali bersama kamu, lalu menyimpan langkah, situs, dan waktunya, dan Errand mengulanginya sendiri. Bingung mulai dari mana? Minta Claude menyarankan asisten untuk bisnis kamu. Tugas terjadwal sekarang disebut asisten, dan asisten juga bisa berjalan hanya saat kamu menekan \"Jalankan sekarang\"."
+  },
+  "pageNotLoaded": {
+    "message": "Halaman tidak dapat dimuat."
   }
 }
