@@ -21,7 +21,7 @@ const EFFORTS = [['low', 'effortLow'], ['medium', 'effortMedium'], ['high', 'eff
 let port;
 let events = [];
 let convId = null; // the conversation this panel shows
-let run = null; // { convId, remote } while Claude works on any conversation
+let runs = []; // [{ convId, remote }]: the conversations Claude is working on (several can run at once)
 let busy = false; // Claude is working on *this* conversation
 let history = [];
 let myWindowId = null;
@@ -51,15 +51,15 @@ chrome.tabs.onActivated.addListener((info) => { if (info.windowId === myWindowId
 function onMessage(m) {
   switch (m.op) {
     case 'init':
-      convId = m.convId; events = m.events; run = m.run; settings = m.settings; hostState = m.host; history = m.history;
+      convId = m.convId; events = m.events; runs = m.runs || []; settings = m.settings; hostState = m.host; history = m.history;
       renderAll(); renderSettings(); renderHost(); renderLicense(); renderBusy(); renderHistory();
       break;
     case 'push': case 'update':
       if (m.convId !== convId) break;
       events[m.idx] = m.ev; renderEvent(m.idx); scrollDown();
       break;
-    case 'run':
-      run = m.run; renderBusy(); renderHistory();
+    case 'runs':
+      runs = m.runs || []; renderBusy(); renderHistory();
       break;
     case 'history':
       history = m.history; renderHistory();
@@ -186,15 +186,16 @@ function renderEvent(i) {
 }
 
 function renderBusy() {
-  busy = !!run && !!convId && run.convId === convId;
+  busy = !!convId && runs.some((r) => r.convId === convId);
   $('send').hidden = busy;
   $('stop').hidden = !busy;
   $('activity').hidden = !busy;
   if (busy) $('activity-text').textContent = t('activityWorking');
   // Claude is busy with another conversation (another tab, or a task from the server)
-  const other = !!run && !busy;
+  // Shown only when that stops this chat from starting: as many as the bridge allows are already running.
+  const other = !busy && runs.length >= (hostState?.parallel || 1) ? runs[0] : null;
   $('elsewhere').hidden = !other;
-  if (other) $('elsewhere-text').textContent = t(run.remote ? 'elsewhereRemote' : 'elsewhereLocal');
+  if (other) $('elsewhere-text').textContent = runs.length > 1 ? t('elsewhereMany', String(runs.length)) : t(other.remote ? 'elsewhereRemote' : 'elsewhereLocal');
 }
 let noticeTimer = null;
 function showNotice(text) {
@@ -421,7 +422,7 @@ function markdown(src) {
 async function send(text) {
   text = text.trim();
   if ((!text && !attachments.length) || busy) return;
-  if (run) { showNotice(t(run.remote ? 'errRemoteRunning' : 'errBusyElsewhere')); return; }
+  if (runs.length >= (hostState?.parallel || 1)) { showNotice(runs.length > 1 ? t('errBusyMax', String(runs.length)) : t(runs[0].remote ? 'errRemoteRunning' : 'errBusyElsewhere')); return; }
   post({
     type: 'send',
     text: text || 'Look at the attached image.',
@@ -441,8 +442,8 @@ function autosize() { input.style.height = 'auto'; input.style.height = `${Math.
 input.addEventListener('input', autosize);
 $('stop').addEventListener('click', () => post({ type: 'stop' }));
 $('btn-new').addEventListener('click', () => { closeViews(); if (convId) post({ type: 'new_chat' }); input.focus(); });
-$('elsewhere-show').addEventListener('click', () => { if (run) post({ type: 'open', convId: run.convId }); });
-$('elsewhere-stop').addEventListener('click', () => post({ type: 'stop' }));
+$('elsewhere-show').addEventListener('click', () => { const o = runs.find((r) => r.convId !== convId); if (o) post({ type: 'open', convId: o.convId }); });
+$('elsewhere-stop').addEventListener('click', () => { const o = runs.find((r) => r.convId !== convId); if (o) post({ type: 'stop', convId: o.convId }); });
 document.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => send(c.textContent)));
 
 // image paste
@@ -666,13 +667,13 @@ function renderHistory() {
     li.querySelector('.h-title').textContent = c.title || t('untitled');
     const meta = [when(c.updatedAt)];
     if (c.remote) meta.push(t('historyRemote'));
-    if (run?.convId === c.id) meta.push(t('historyRunning'));
+    if (runs.some((r) => r.convId === c.id)) meta.push(t('historyRunning'));
     li.querySelector('.h-meta').textContent = meta.join(' · ');
     li.querySelector('.h-open').addEventListener('click', () => { post({ type: 'open', convId: c.id }); historyView(false); });
     const del = li.querySelector('.h-del');
     del.setAttribute('aria-label', t('historyDelete'));
     del.title = t('historyDelete');
-    del.disabled = run?.convId === c.id;
+    del.disabled = runs.some((r) => r.convId === c.id);
     del.addEventListener('click', () => post({ type: 'delete', convId: c.id }));
     ul.appendChild(li);
   }
@@ -681,7 +682,7 @@ function renderHistory() {
 $('btn-history').addEventListener('click', () => historyView($('history').hidden));
 
 // ---------------------------------------------------------------- about: who made it, what's new, what's next
-const RELEASES = [['1.11.0', '2026-12-08'], ['1.10.0', '2026-12-08'], ['1.9.0', '2026-12-06'], ['1.8.3', '2026-12-06'], ['1.8.2', '2026-12-06'], ['1.8.1', '2026-12-06'], ['1.8.0', '2026-12-06'], ['1.7.1', '2026-12-06'], ['1.7.0', '2026-12-04'], ['1.6.1', '2026-12-04'], ['1.6.0', '2026-12-03'], ['1.5.0', '2026-12-03'], ['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
+const RELEASES = [['1.12.0', '2026-12-09'], ['1.11.0', '2026-12-08'], ['1.10.0', '2026-12-08'], ['1.9.0', '2026-12-06'], ['1.8.3', '2026-12-06'], ['1.8.2', '2026-12-06'], ['1.8.1', '2026-12-06'], ['1.8.0', '2026-12-06'], ['1.7.1', '2026-12-06'], ['1.7.0', '2026-12-04'], ['1.6.1', '2026-12-04'], ['1.6.0', '2026-12-03'], ['1.5.0', '2026-12-03'], ['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
 const LINKS = {
   aientegre: 'https://aientegre.com/?utm_source=errand&utm_medium=extension',
   updates: language() === 'tr' ? 'https://aientegre.com/errand#guncellemeler' : 'https://aientegre.com/en/errand#updates',

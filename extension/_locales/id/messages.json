@@ -390,7 +390,7 @@
     "message": "Rilis pertama: agen browser di panel samping, berjalan di Claude Code Anda sendiri\nPenunjuk yang terlihat, grup tab Agen, tombol Hentikan di halaman\nIzin per situs\nClaude Code di server Anda dapat menyerahkan tugas ke browser Anda lewat tunnel SSH\nBahasa Inggris dan Turki"
   },
   "roadmap": {
-    "message": "Rilis di Chrome Web Store\nKlik yang lebih akurat saat halaman punya banyak tombol yang sama\nElemen di dalam frame tersemat (iframe)\nBeberapa chat bekerja bersamaan\nDukungan Windows, dan dukungan Linux yang sudah diuji"
+    "message": "Rilis di Chrome Web Store\nKlik yang lebih akurat saat halaman punya banyak tombol yang sama\nElemen di dalam frame tersemat (iframe)\nDukungan Windows, dan dukungan Linux yang sudah diuji"
   },
   "rel_1_3_1": {
     "message": "Tautan \"Dapatkan kabar terbaru\" kini membuka halaman pendaftaran di aientegre.com\nSetelah uninstal, halaman singkat opsional \"kenapa Anda berhenti?\" akan terbuka"
@@ -1090,5 +1090,14 @@
   },
   "pageNotLoaded": {
     "message": "Halaman tidak dapat dimuat."
+  },
+  "errBusyMax": {
+    "message": "$1 tugas sedang berjalan. Tunggu salah satunya selesai, atau hentikan satu."
+  },
+  "elsewhereMany": {
+    "message": "Claude sedang mengerjakan $1 tugas."
+  },
+  "rel_1_12_0": {
+    "message": "Beberapa tugas sekaligus: hingga tiga obrolan dan asisten kini bekerja bersamaan, masing-masing dengan Claude dan tabnya sendiri. Asisten membuka halamannya di jendela tersendiri, sehingga tidak mengambil tab yang sedang Anda lihat. Hentikan hanya mengakhiri tugas yang Anda hentikan. Memerlukan bridge 1.12; dengan yang lebih lama, Errand tetap menjalankan satu tugas dalam satu waktu."
   }
 }

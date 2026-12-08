@@ -15,7 +15,7 @@ const net = require('net');
 const os = require('os');
 const path = require('path');
 
-const VERSION = '1.11.0';
+const VERSION = '1.12.0';
 const DATA_DIR = path.join(os.homedir(), '.errand');
 const WORK_DIR = path.join(DATA_DIR, 'work');
 const LOG_FILE = path.join(DATA_DIR, 'host.log');
@@ -94,7 +94,7 @@ const server = net.createServer((socket) => {
       }
       const callId = nextCallId++;
       toolSockets.set(callId, { socket, mcpId: id });
-      send({ type: 'tool_call', callId, name, args });
+      send({ type: 'tool_call', callId, name, args, runId: call.run });
     }
   });
   socket.on('error', () => {});
@@ -132,7 +132,7 @@ function startRemoteServer() {
           }
           authed = true;
           clearTimeout(authTimer);
-          socket.write(JSON.stringify({ type: 'hello', busy }) + '\n');
+          socket.write(JSON.stringify({ type: 'hello', busy: remoteTasks.size > 0 || busyCount() >= MAX_RUNS }) + '\n');
           continue;
         }
         onRemote(socket, msg);
@@ -156,9 +156,9 @@ function startRemoteServer() {
 async function onRemote(socket, msg) {
   const reply = (o) => { try { socket.write(JSON.stringify({ id: msg.id, ...o }) + '\n'); } catch {} };
   if (!(await pro()).ok) return reply({ isError: true, text: PRO_ERROR });
-  if (msg.type === 'status') return reply({ text: busy ? 'The browser agent is busy.' : 'The browser agent is ready.' });
+  if (msg.type === 'status') return reply({ text: remoteTasks.size || busyCount() >= MAX_RUNS ? 'The browser agent is busy.' : 'The browser agent is ready.' });
   if (msg.type !== 'task') return reply({ isError: true, text: `Unknown request: ${msg.type}` });
-  if (busy || remoteTasks.size) return reply({ isError: true, text: 'The browser agent is busy with another task. Try again shortly.' });
+  if (remoteTasks.size || busyCount() >= MAX_RUNS) return reply({ isError: true, text: 'The browser agent is busy with another task. Try again shortly.' });
   const taskId = nextTaskId++;
   remoteTasks.set(taskId, { socket, id: msg.id });
   send({ type: 'remote_task', taskId, text: String(msg.text || ''), newSession: !!msg.newSession, screenshot: !!msg.screenshot });
@@ -525,7 +525,7 @@ fs.writeFileSync(path.join(PLUGIN_DIR, '.claude-plugin', 'plugin.json'),
   JSON.stringify({ name: 'errand', description: 'Skills saved in Errand', version: VERSION }, null, 2) + '\n');
 const CLAUDE_SKILLS_DIR = path.join(os.homedir(), '.claude', 'skills'); // the user's own Claude Code skills, to import from
 const SKILL_NAME = /^[a-z0-9][a-z0-9-]{0,63}$/;
-let skillsChanged = false;
+let skillsSeq = 0; // goes up when a skill is saved or deleted: running processes restart to load it
 
 function skillMeta(dir) {
   try {
@@ -558,13 +558,13 @@ function onSkills(msg) {
       if (!desc) return reply({ ok: false, error: 'A skill needs a description: when should Claude use it?' });
       fs.mkdirSync(target, { recursive: true });
       fs.writeFileSync(path.join(target, 'SKILL.md'), `---\nname: ${name}\ndescription: ${desc}\n---\n\n${String(msg.body || '').trim()}\n`);
-      skillsChanged = true;
+      skillsSeq++;
       log('skill saved', name);
       return reply({ ok: true });
     }
     if (msg.op === 'delete') {
       fs.rmSync(target, { recursive: true, force: true });
-      skillsChanged = true;
+      skillsSeq++;
       return reply({ ok: true });
     }
     if (msg.op === 'import') {
@@ -572,7 +572,7 @@ function onSkills(msg) {
       if (!fs.existsSync(path.join(from, 'SKILL.md'))) return reply({ ok: false, error: 'No such skill in ~/.claude/skills.' });
       if (fs.existsSync(target)) return reply({ ok: false, error: 'A skill with this name already exists in Errand.' });
       fs.cpSync(from, target, { recursive: true, dereference: true });
-      skillsChanged = true;
+      skillsSeq++;
       return reply({ ok: true });
     }
     reply({ ok: false, error: `unknown op ${msg.op}` });
@@ -583,12 +583,17 @@ function onSkills(msg) {
 
 // --- Claude Code process ---
 const SYSTEM_PROMPT = fs.readFileSync(path.join(__dirname, 'system-prompt.md'), 'utf8');
-let proc = null;
-let procModel = null;
-let procEffort = null;
-let sessionId = null;
-let busy = false;
-let stderrTail = '';
+// One Claude Code process per conversation that is running (runId = the extension's conversation id), so several
+// can work at once, each with its own MCP server. An extension from before 1.12 sends no runId: everything is 'default'.
+const MAX_RUNS = 3; // working at the same time; every one uses the user's Claude plan
+const MAX_IDLE = 2; // finished processes kept warm for the next message in their chat
+const runs = new Map(); // runId -> { proc, model, effort, sessionId, busy, stderrTail, usedAt }
+const busyCount = () => [...runs.values()].filter((r) => r.busy).length;
+const anyBusy = () => busyCount() > 0;
+function trimIdle() {
+  const idle = [...runs.entries()].filter(([, r]) => !r.busy && r.proc).sort((a, b) => a[1].usedAt - b[1].usedAt);
+  while (idle.length > MAX_IDLE) { const [id, r] = idle.shift(); stopClaude(r); runs.delete(id); }
+}
 
 // With an API key in the environment Claude Code bills the API instead of the user's
 // Claude Code login; drop it unless the user opted in (install.sh --use-api-key).
@@ -601,10 +606,10 @@ function claudeEnv() {
   return env;
 }
 
-function startClaude(model, effort, resumeId) {
+function startClaude(r, runId, model, effort, resumeId) {
   const mcpConfig = {
     mcpServers: {
-      browser: { command: CONFIG.node, args: [path.join(__dirname, 'mcp.js')], env: { CC_SOCK: SOCK_PATH } },
+      browser: { command: CONFIG.node, args: [path.join(__dirname, 'mcp.js')], env: { CC_SOCK: SOCK_PATH, CC_RUN: runId } },
     },
   };
   const args = [
@@ -631,12 +636,12 @@ function startClaude(model, effort, resumeId) {
 
   const env = claudeEnv();
 
-  log('spawn claude', { model, effort, resumeId });
-  stderrTail = '';
+  log('spawn claude', { runId, model, effort, resumeId });
+  r.stderrTail = '';
   const p = spawn(CONFIG.claude, args, { cwd: WORK_DIR, env, stdio: ['pipe', 'pipe', 'pipe'] });
-  proc = p;
-  procModel = model;
-  procEffort = effort;
+  r.proc = p;
+  r.model = model;
+  r.effort = effort;
 
   let outBuf = '';
   p.stdout.setEncoding('utf8');
@@ -647,61 +652,66 @@ function startClaude(model, effort, resumeId) {
       const line = outBuf.slice(0, i);
       outBuf = outBuf.slice(i + 1);
       if (!line.trim()) continue;
-      try { onClaudeEvent(JSON.parse(line)); } catch (e) { log('bad claude line', line.slice(0, 200)); }
+      try { if (r.proc === p) onClaudeEvent(r, runId, JSON.parse(line)); } catch (e) { log('bad claude line', line.slice(0, 200)); }
     }
   });
   p.stderr.setEncoding('utf8');
-  p.stderr.on('data', (d) => { stderrTail = (stderrTail + d).slice(-2000); log('claude stderr', d); });
+  p.stderr.on('data', (d) => { r.stderrTail = (r.stderrTail + d).slice(-2000); log('claude stderr', d); });
   p.on('exit', (code, signal) => {
-    log('claude exit', { code, signal });
-    if (proc !== p) return;
-    proc = null;
-    if (busy) {
-      busy = false;
+    log('claude exit', { runId, code, signal });
+    if (r.proc !== p) return;
+    r.proc = null;
+    if (r.busy) {
+      r.busy = false;
       if (!p.killedByUs) {
-        send({ type: 'error', code: 'claude_exited', detail: `(exit ${code}) ${stderrTail.trim()}`.trim() });
+        send({ type: 'error', runId, code: 'claude_exited', detail: `(exit ${code}) ${r.stderrTail.trim()}`.trim() });
       }
-      send({ type: 'turn_end', stopped: !!p.killedByUs });
+      send({ type: 'turn_end', runId, stopped: !!p.killedByUs });
     }
   });
   p.on('error', (e) => {
     log('spawn error', e.message);
-    if (proc === p) proc = null;
-    busy = false;
-    send({ type: 'error', code: 'spawn_failed', detail: e.message });
-    send({ type: 'turn_end' });
+    if (r.proc !== p) return;
+    r.proc = null;
+    r.busy = false;
+    send({ type: 'error', runId, code: 'spawn_failed', detail: e.message });
+    send({ type: 'turn_end', runId });
   });
 }
 
-function stopClaude() {
-  if (!proc) return;
-  proc.killedByUs = true;
-  try { proc.kill('SIGTERM'); } catch {}
-  const p = proc;
+// Doesn't wait for the process to die; the run's next message starts a new one with --resume.
+function stopClaude(r) {
+  const p = r.proc;
+  if (!p) return;
+  r.proc = null;
+  p.killedByUs = true;
+  try { p.kill('SIGTERM'); } catch {}
   setTimeout(() => { try { p.kill('SIGKILL'); } catch {} }, 3000);
 }
 
-function onClaudeEvent(ev) {
+function onClaudeEvent(r, runId, ev) {
   switch (ev.type) {
     case 'system':
       if (ev.subtype === 'init') {
-        sessionId = ev.session_id;
-        log('session init', { sessionId, model: ev.model, apiKeySource: ev.apiKeySource });
-        send({ type: 'session', sessionId, model: ev.model });
+        r.sessionId = ev.session_id;
+        log('session init', { runId, sessionId: r.sessionId, model: ev.model, apiKeySource: ev.apiKeySource });
+        send({ type: 'session', runId, sessionId: r.sessionId, model: ev.model });
       }
       break;
     case 'stream_event': {
       const e = ev.event;
       if (ev.parent_tool_use_id) break;
-      if (e.type === 'content_block_start' && e.content_block?.type === 'text') send({ type: 'text_start' });
-      else if (e.type === 'content_block_delta' && e.delta?.type === 'text_delta') send({ type: 'text_delta', text: e.delta.text });
-      else if (e.type === 'content_block_start' && e.content_block?.type === 'thinking') send({ type: 'thinking' });
+      if (e.type === 'content_block_start' && e.content_block?.type === 'text') send({ type: 'text_start', runId });
+      else if (e.type === 'content_block_delta' && e.delta?.type === 'text_delta') send({ type: 'text_delta', runId, text: e.delta.text });
+      else if (e.type === 'content_block_start' && e.content_block?.type === 'thinking') send({ type: 'thinking', runId });
       break;
     }
     case 'result':
-      busy = false;
-      if (ev.is_error) send({ type: 'error', detail: ev.result || ev.subtype || 'Unknown error' });
-      send({ type: 'turn_end', usage: ev.usage, durationMs: ev.duration_ms, numTurns: ev.num_turns });
+      r.busy = false;
+      r.usedAt = Date.now();
+      if (ev.is_error) send({ type: 'error', runId, detail: ev.result || ev.subtype || 'Unknown error' });
+      send({ type: 'turn_end', runId, usage: ev.usage, durationMs: ev.duration_ms, numTurns: ev.num_turns });
+      trimIdle();
       break;
     default:
       break;
@@ -711,7 +721,7 @@ function onClaudeEvent(ev) {
 function onExtension(msg) {
   switch (msg.type) {
     case 'hello':
-      send({ type: 'ready', version: VERSION, busy, sessionId });
+      send({ type: 'ready', version: VERSION, busy: anyBusy(), parallel: MAX_RUNS });
       licenseStatus().then((l) => send({ type: 'license_status', license: l }));
       break;
     case 'license_set':
@@ -727,50 +737,53 @@ function onExtension(msg) {
       onTranslateImage(msg);
       break;
     case 'user_message': {
-      if (busy) { send({ type: 'error', code: 'busy' }); return; }
+      const runId = String(msg.runId || 'default');
+      let r = runs.get(runId);
+      if (r?.busy || busyCount() >= MAX_RUNS) { send({ type: 'error', runId, code: 'busy' }); if (!r?.busy) send({ type: 'turn_end', runId }); return; }
+      if (!r) { r = { proc: null, model: null, effort: null, sessionId: null, busy: false, stderrTail: '', usedAt: Date.now() }; runs.set(runId, r); }
       // Scheduled tasks are Errand Pro, checked here on every run like the server features.
       if (msg.scheduled && !licensedRuns.has(msg)) {
-        busy = true; // nothing else starts while the key is checked
+        r.busy = true; // holds the run's place while the key is checked
         pro().then((l) => {
-          busy = false;
+          r.busy = false;
           if (l.ok) { licensedRuns.add(msg); return onExtension(msg); }
-          send({ type: 'error', code: 'license', detail: PRO_SCHED_ERROR });
-          send({ type: 'turn_end' });
+          send({ type: 'error', runId, code: 'license', detail: PRO_SCHED_ERROR });
+          send({ type: 'turn_end', runId });
         });
         return;
       }
-      if (msg.sessionId !== undefined && msg.sessionId !== sessionId) {
-        // The extension switched conversations (or the host restarted): resume that session.
-        stopClaude();
-        proc = null;
-        sessionId = msg.sessionId;
+      if (msg.sessionId !== undefined && msg.sessionId !== r.sessionId) {
+        // Another session for this chat (a scheduled task starts fresh every time), or the host restarted: resume that one.
+        stopClaude(r);
+        r.sessionId = msg.sessionId;
       }
       const effort = ['low', 'medium', 'high', 'xhigh', 'max'].includes(msg.effort) ? msg.effort : null;
       // a new model, effort or skill set: restart, resuming the same session
-      if (proc && (procModel !== (msg.model || null) || procEffort !== effort || skillsChanged)) { stopClaude(); proc = null; }
-      skillsChanged = false;
-      if (!proc) startClaude(msg.model || null, effort, sessionId);
-      busy = true;
+      if (r.proc && (r.model !== (msg.model || null) || r.effort !== effort || r.skillsSeq !== skillsSeq)) stopClaude(r);
+      r.skillsSeq = skillsSeq;
+      if (!r.proc) startClaude(r, runId, msg.model || null, effort, r.sessionId);
+      r.busy = true;
+      r.usedAt = Date.now();
       const content = [];
       for (const img of msg.images || []) {
         content.push({ type: 'image', source: { type: 'base64', media_type: img.mediaType, data: img.data } });
       }
       content.push({ type: 'text', text: scheduledHeader(msg.scheduled) + msg.text });
-      proc.stdin.write(JSON.stringify({ type: 'user', message: { role: 'user', content } }) + '\n');
+      r.proc.stdin.write(JSON.stringify({ type: 'user', message: { role: 'user', content } }) + '\n');
       break;
     }
-    case 'stop':
-      // Don't wait for the process to die; the next message starts a new one with --resume.
-      stopClaude();
-      proc = null;
-      if (busy) { busy = false; send({ type: 'turn_end', stopped: true }); }
+    case 'stop': // one run, or all of them (an extension from before 1.12 sends no runId)
+      for (const [runId, r] of runs) {
+        if (msg.runId && runId !== msg.runId) continue;
+        stopClaude(r);
+        if (r.busy) { r.busy = false; send({ type: 'turn_end', runId, stopped: true }); }
+      }
       break;
-    case 'new_chat':
-      stopClaude();
-      proc = null;
-      sessionId = null;
-      busy = false;
+    case 'new_chat': {
+      const r = runs.get(String(msg.runId || 'default'));
+      if (r) { stopClaude(r); runs.delete(String(msg.runId || 'default')); }
       break;
+    }
     case 'remote_task_result': {
       const t = remoteTasks.get(msg.taskId);
       if (!t) return;
@@ -835,7 +848,7 @@ function deleteSessions(ids) {
 }
 
 function shutdown() {
-  stopClaude();
+  for (const r of runs.values()) stopClaude(r);
   try { server.close(); } catch {}
   try { remoteServer?.close(); } catch {}
   try { fs.unlinkSync(SOCK_PATH); } catch {}

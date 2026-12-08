@@ -8,8 +8,12 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   `page-scripts.js`: functions injected into pages (must be self-contained). `sidepanel.*`: chat UI.
   `_locales/{en,tr}`: every user-facing string. The `key` in `manifest.json` pins the ID `hppflfijmbcajkpdjimalpcmnijhghhh`.
 - Conversations: `background.js` keeps one record per chat in `storage.local` (`convIndex` + `conv:<id>`), and
-  which tab shows which chat in `storage.session` (`tabConv`). One chat runs at a time (`run`); every host event goes
-  to the running chat, never to "the displayed one". Panels send `{type:'view', tabId}` and get `init` for that chat.
+  which tab shows which chat in `storage.session` (`tabConv`). Up to three chats run at once (`runs`: convId → run, with its
+  own tab, tab group, window and `remote`/`sched` task; `state.ctx` keeps those per chat). Everything a tool does takes the run
+  (`r`) as its first argument: never read "the current run" from a global. The host keeps one Claude Code per running chat
+  (`runs` in `host.js`, `runId` = the chat's id, passed to that process's `mcp.js` as `CC_RUN`) and tags every event with
+  `runId`; a host that doesn't say `parallel` in `ready` runs one at a time. Events go to their run's chat, never to "the displayed one".
+  Unattended runs (assistants, server tasks) open their tabs in their own window; `focusTab` doesn't take the front tab from another run. Panels send `{type:'view', tabId}` and get `init` for that chat.
 - `host/host.js` — native messaging host. Runs `claude -p --input-format stream-json` with `--tools Skill`,
   `--setting-sources ""`, `--plugin-dir ~/.errand/plugin` (skills), auto memory and CLAUDE.md loading off
   (`autoMemoryEnabled:false`, `CLAUDE_CODE_DISABLE_AUTO_MEMORY`, `CLAUDE_CODE_DISABLE_CLAUDE_MDS`: the home dir is a git

@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.12.0 · 2026-12-09
+- Several jobs at once: up to three chats and assistants work at the same time. The bridge runs one Claude Code per running chat, each with its own browser tools; the extension keeps every job's tabs, tab group, approval cards and site limits apart, so one job can't reach into another's tabs. Before, a second job had to wait (an assistant retried for ten minutes, then skipped the run).
+- An assistant or a task from the server opens its pages in a window of its own, behind the others, instead of taking the tab you are looking at. Two chats in the same window don't pull the visible tab from each other: reading and typing work in a background tab, and a tab is only brought to the front when a screenshot can't be taken otherwise.
+- **Stop** (in the panel, on the page's border, or Cancel on Chrome's debugging bar) ends only that job. The toolbar badge shows how many are running. When three are running, a fourth chat gets a notice and a due assistant waits for a free place as before.
+- Needs the 1.12 bridge. With an older bridge the extension keeps working one job at a time; an older extension works with the new bridge too.
+- Assistants are saved right after the trial: Claude tries the job without sending or issuing anything, shows the save card, and asks about the outward step afterwards. Suggestions are assistants that can start today in your browser, not a project plan.
+- A page that didn't load says so ("The page didn't load") instead of Chrome's raw error.
+
 ## 1.11.0 · 2026-12-08
 - Assistants (Menu → Assistants, Errand Pro): say which job you want done ("for each new order, issue an invoice in my accounting program, every morning at 9") and Claude sets up an assistant for it. It does the job once with you in your own browser, then proposes the assistant: its instructions, the sites it may use and when it runs. You see all of it and approve; from then on Errand repeats the job by itself.
 - **Suggest assistants for my business**: Claude asks what you do and which programs you work in, and proposes a few assistants to start with. Nothing is tied to a line of business or a country: an assistant works in whatever web programs you already use.
@@ -124,5 +132,4 @@ No dates promised; the order may change. [Tell us](https://aientegre.com/en/erra
 - Chrome Web Store release
 - More accurate clicks when a page has many identical buttons
 - Elements inside embedded frames (iframes)
-- Several chats working at the same time
 - Windows support, and tested Linux support

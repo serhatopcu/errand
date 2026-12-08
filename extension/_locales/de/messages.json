@@ -390,7 +390,7 @@
     "message": "Erste Version: ein Browser-Agent in der Seitenleiste, der mit deinem eigenen Claude Code läuft\nSichtbarer Mauszeiger, Tab-Gruppe „Agent“, Stopp-Taste auf der Seite\nBerechtigungen pro Website\nClaude Code auf deinem Server kann über einen SSH-Tunnel Aufgaben an deinen Browser übergeben\nEnglisch und Türkisch"
   },
   "roadmap": {
-    "message": "Veröffentlichung im Chrome Web Store\nGenauere Klicks, wenn eine Seite viele gleiche Schaltflächen hat\nElemente in eingebetteten Frames (iframes)\nMehrere Chats gleichzeitig\nUnterstützung für Windows und getestete Linux-Unterstützung"
+    "message": "Veröffentlichung im Chrome Web Store\nGenauere Klicks, wenn eine Seite viele gleiche Schaltflächen hat\nElemente in eingebetteten Frames (iframes)\nUnterstützung für Windows und getestete Linux-Unterstützung"
   },
   "rel_1_3_1": {
     "message": "Der Link „Updates erhalten“ öffnet jetzt die Anmeldeseite auf aientegre.com\nNach der Deinstallation öffnet sich eine kurze, optionale Seite „Warum bist du gegangen?“"
@@ -1090,5 +1090,14 @@
   },
   "pageNotLoaded": {
     "message": "Die Seite wurde nicht geladen."
+  },
+  "errBusyMax": {
+    "message": "Es laufen bereits $1 Aufgaben. Warte, bis eine fertig ist, oder stoppe eine."
+  },
+  "elsewhereMany": {
+    "message": "Claude arbeitet an $1 Aufgaben."
+  },
+  "rel_1_12_0": {
+    "message": "Mehrere Aufgaben gleichzeitig: Bis zu drei Chats und Assistenten arbeiten jetzt parallel, jeder mit eigenem Claude und eigenen Tabs. Ein Assistent öffnet seine Seiten in einem eigenen Fenster und nimmt dir nicht den Tab weg, den du gerade ansiehst. Stopp beendet nur die Aufgabe, die du stoppst. Benötigt die Bridge 1.12; mit einer älteren läuft weiterhin eine Aufgabe nach der anderen."
   }
 }

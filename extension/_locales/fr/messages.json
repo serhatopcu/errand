@@ -390,7 +390,7 @@
     "message": "Première version : un agent de navigation dans le panneau latéral, qui tourne sur votre propre Claude Code\nPointeur visible, groupe d’onglets Agent, bouton Arrêter sur la page\nAutorisations par site\nClaude Code sur votre serveur peut confier des tâches à votre navigateur via un tunnel SSH\nAnglais et turc"
   },
   "roadmap": {
-    "message": "Publication sur le Chrome Web Store\nClics plus précis quand une page contient beaucoup de boutons identiques\nÉléments dans les cadres intégrés (iframes)\nPlusieurs discussions en même temps\nPrise en charge de Windows, et prise en charge testée de Linux"
+    "message": "Publication sur le Chrome Web Store\nClics plus précis quand une page contient beaucoup de boutons identiques\nÉléments dans les cadres intégrés (iframes)\nPrise en charge de Windows, et prise en charge testée de Linux"
   },
   "rel_1_3_1": {
     "message": "Le lien « Recevoir les mises à jour » ouvre désormais la page d’inscription sur aientegre.com\nAprès une désinstallation, une courte page facultative « Pourquoi êtes-vous parti ? » s’ouvre"
@@ -1090,5 +1090,14 @@
   },
   "pageNotLoaded": {
     "message": "La page ne s'est pas chargée."
+  },
+  "errBusyMax": {
+    "message": "$1 tâches sont déjà en cours. Attendez qu'une se termine ou arrêtez-en une."
+  },
+  "elsewhereMany": {
+    "message": "Claude travaille sur $1 tâches."
+  },
+  "rel_1_12_0": {
+    "message": "Plusieurs tâches à la fois : jusqu'à trois conversations et assistants travaillent désormais en même temps, chacun avec son propre Claude et ses propres onglets. Un assistant ouvre ses pages dans sa propre fenêtre et ne prend pas l'onglet que vous regardez. Arrêter ne met fin qu'à la tâche que vous arrêtez. Nécessite le pont 1.12 ; avec un pont plus ancien, Errand continue d'exécuter une tâche à la fois."
   }
 }

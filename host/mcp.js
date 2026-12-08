@@ -215,7 +215,7 @@ async function callBrowser(name, args) {
       resolve({ isError: true, content: [{ type: 'text', text: 'The tool timed out.' }] });
     }, TOOL_TIMEOUT_MS);
     pending.set(id, { resolve, timer });
-    sock.write(JSON.stringify({ id, name, args }) + '\n');
+    sock.write(JSON.stringify({ id, name, args, run: process.env.CC_RUN }) + '\n');
   });
 }
 

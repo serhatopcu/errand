@@ -390,7 +390,7 @@
     "message": "First release: a browser agent in the side panel, running on your own Claude Code\nVisible pointer, Agent tab group, on-page Stop button\nPer-site permissions\nClaude Code on your server can hand tasks to your browser over an SSH tunnel\nEnglish and Turkish"
   },
   "roadmap": {
-    "message": "Chrome Web Store release\nMore accurate clicks when a page has many identical buttons\nElements inside embedded frames (iframes)\nSeveral chats working at the same time\nWindows support, and tested Linux support"
+    "message": "Chrome Web Store release\nMore accurate clicks when a page has many identical buttons\nElements inside embedded frames (iframes)\nWindows support, and tested Linux support"
   },
   "rel_1_3_1": {
     "message": "The \"Get updates\" link now opens the sign-up page on aientegre.com\nAfter an uninstall, a short optional \"why did you leave?\" page opens"
@@ -1090,5 +1090,14 @@
   },
   "pageNotLoaded": {
     "message": "The page didn't load."
+  },
+  "errBusyMax": {
+    "message": "$1 jobs are already running. Wait for one to finish, or stop one."
+  },
+  "elsewhereMany": {
+    "message": "Claude is working on $1 jobs."
+  },
+  "rel_1_12_0": {
+    "message": "Several jobs at once: up to three chats and assistants now work at the same time, each with its own Claude and its own tabs. An assistant opens its pages in a window of its own, so it doesn't take the tab you are looking at. Stop ends only the job you stop. Needs the 1.12 bridge; with an older one Errand keeps running one job at a time."
   }
 }

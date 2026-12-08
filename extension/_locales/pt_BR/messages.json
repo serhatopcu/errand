@@ -390,7 +390,7 @@
     "message": "Primeira versão: um agente de navegador no painel lateral, rodando no seu próprio Claude Code\nPonteiro visível, grupo de abas Agente, botão Parar na página\nPermissões por site\nO Claude Code no seu servidor pode passar tarefas para o seu navegador por um túnel SSH\nInglês e turco"
   },
   "roadmap": {
-    "message": "Lançamento na Chrome Web Store\nCliques mais precisos quando a página tem muitos botões iguais\nElementos dentro de frames incorporados (iframes)\nVárias conversas trabalhando ao mesmo tempo\nSuporte a Windows e suporte testado a Linux"
+    "message": "Lançamento na Chrome Web Store\nCliques mais precisos quando a página tem muitos botões iguais\nElementos dentro de frames incorporados (iframes)\nSuporte a Windows e suporte testado a Linux"
   },
   "rel_1_3_1": {
     "message": "O link \"Receber novidades\" agora abre a página de inscrição em aientegre.com\nDepois de desinstalar, abre uma página curta e opcional perguntando \"por que você saiu?\""
@@ -1090,5 +1090,14 @@
   },
   "pageNotLoaded": {
     "message": "A página não carregou."
+  },
+  "errBusyMax": {
+    "message": "Já há $1 tarefas em andamento. Espere uma terminar ou pare uma."
+  },
+  "elsewhereMany": {
+    "message": "Claude está trabalhando em $1 tarefas."
+  },
+  "rel_1_12_0": {
+    "message": "Várias tarefas ao mesmo tempo: até três conversas e assistentes agora trabalham simultaneamente, cada um com seu próprio Claude e suas próprias abas. Um assistente abre suas páginas em uma janela própria e não toma a aba que você está vendo. Parar encerra apenas a tarefa que você parar. Requer a ponte 1.12; com uma anterior, o Errand continua executando uma tarefa por vez."
   }
 }

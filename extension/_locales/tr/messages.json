@@ -390,7 +390,7 @@
     "message": "İlk sürüm: yan panelde, kendi Claude Code’unuzla çalışan tarayıcı ajanı\nGörünür imleç, Agent sekme grubu, sayfada Durdur düğmesi\nSite başına izin\nSunucunuzdaki Claude Code, SSH tüneliyle tarayıcınıza görev verebilir\nTürkçe ve İngilizce"
   },
   "roadmap": {
-    "message": "Chrome Web Store’da yayın\nSayfada aynı adlı çok düğme olduğunda daha isabetli tıklama\nSayfaya gömülü çerçevelerin (iframe) içindeki öğeler\nAynı anda birden fazla sohbetin çalışması\nWindows desteği ve test edilmiş Linux desteği"
+    "message": "Chrome Web Store’da yayın\nSayfada aynı adlı çok düğme olduğunda daha isabetli tıklama\nSayfaya gömülü çerçevelerin (iframe) içindeki öğeler\nWindows desteği ve test edilmiş Linux desteği"
   },
   "rel_1_3_1": {
     "message": "\"Güncellemelerden haberdar ol\" bağlantısı artık aientegre.com'daki kayıt sayfasını açıyor\nEklenti kaldırılınca kısa ve isteğe bağlı bir \"neden bıraktınız?\" sayfası açılıyor"
@@ -1090,5 +1090,14 @@
   },
   "pageNotLoaded": {
     "message": "Sayfa açılmadı."
+  },
+  "errBusyMax": {
+    "message": "Şu an $1 iş çalışıyor. Birinin bitmesini bekle ya da birini durdur."
+  },
+  "elsewhereMany": {
+    "message": "Claude $1 iş üzerinde çalışıyor."
+  },
+  "rel_1_12_0": {
+    "message": "Aynı anda birkaç iş: en çok üç sohbet ve asistan artık aynı anda çalışır; her birinin kendi Claude'u ve kendi sekmeleri vardır. Asistan sayfalarını kendi penceresinde açar, baktığın sekmeyi elinden almaz. Durdur yalnızca durdurduğun işi bitirir. 1.12 köprüsü gerekir; eski köprüyle Errand tek tek çalışmayı sürdürür."
   }
 }

@@ -390,7 +390,7 @@
     "message": "Prima versione: un agente per il browser nel pannello laterale, che usa il tuo Claude Code\nPuntatore visibile, gruppo di schede Agente, pulsante Interrompi sulla pagina\nAutorizzazioni per sito\nClaude Code sul tuo server può affidare attività al tuo browser tramite un tunnel SSH\nInglese e turco"
   },
   "roadmap": {
-    "message": "Pubblicazione sul Chrome Web Store\nClic più precisi quando una pagina ha molti pulsanti identici\nElementi all'interno di frame incorporati (iframe)\nPiù chat al lavoro contemporaneamente\nSupporto per Windows e supporto testato per Linux"
+    "message": "Pubblicazione sul Chrome Web Store\nClic più precisi quando una pagina ha molti pulsanti identici\nElementi all'interno di frame incorporati (iframe)\nSupporto per Windows e supporto testato per Linux"
   },
   "rel_1_3_1": {
     "message": "Il link \"Ricevi aggiornamenti\" ora apre la pagina di iscrizione su aientegre.com\nDopo la disinstallazione si apre una breve pagina facoltativa \"perché te ne sei andato?\""
@@ -1090,5 +1090,14 @@
   },
   "pageNotLoaded": {
     "message": "La pagina non si è caricata."
+  },
+  "errBusyMax": {
+    "message": "Ci sono già $1 attività in corso. Aspetta che una finisca o fermane una."
+  },
+  "elsewhereMany": {
+    "message": "Claude sta lavorando a $1 attività."
+  },
+  "rel_1_12_0": {
+    "message": "Più attività insieme: fino a tre chat e assistenti ora lavorano contemporaneamente, ciascuno con il proprio Claude e le proprie schede. Un assistente apre le sue pagine in una finestra propria e non ti toglie la scheda che stai guardando. Interrompi termina solo l'attività che interrompi. Richiede il bridge 1.12; con uno precedente Errand continua a eseguire un'attività alla volta."
   }
 }
