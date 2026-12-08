@@ -211,15 +211,20 @@ function renderHost() {
   if (hostState.status === 'ready' || hostState.status === 'connecting') { b.hidden = true; return; }
   b.hidden = false;
   if (hostState.status === 'not_installed') {
-    b.innerHTML = '<strong></strong><br><span class="body"></span><div class="install-cmd"><code></code><button class="copy"></button></div><button id="retry"></button>';
+    // Easiest for people who already use Claude Code: let it do the install from the public instructions.
+    b.innerHTML = '<strong></strong><br><span class="body ai"></span><div class="install-cmd"><code class="ai"></code><button class="copy ai"></button></div>'
+      + '<span class="body sh"></span><div class="install-cmd"><code class="sh"></code><button class="copy sh"></button></div><button id="retry"></button>';
     b.querySelector('strong').textContent = t('hostNotInstalledTitle');
-    b.querySelector('.body').textContent = t('hostNotInstalledBody');
-    b.querySelector('code').textContent = INSTALL_CMD;
-    const copy = b.querySelector('.copy');
-    copy.textContent = t('copy');
-    copy.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(INSTALL_CMD); copy.textContent = t('copied'); } catch {}
-    });
+    b.querySelector('.body.ai').textContent = t('hostInstallAi');
+    b.querySelector('.body.sh').textContent = t('hostNotInstalledBody');
+    for (const [cls, text] of [['ai', t('installPrompt')], ['sh', INSTALL_CMD]]) {
+      b.querySelector(`code.${cls}`).textContent = text;
+      const copy = b.querySelector(`.copy.${cls}`);
+      copy.textContent = t('copy');
+      copy.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(text); copy.textContent = t('copied'); } catch {}
+      });
+    }
   } else {
     b.innerHTML = '<strong></strong><br><span class="err"></span><br><button id="retry"></button>';
     b.querySelector('strong').textContent = t('hostErrorTitle');
@@ -251,6 +256,10 @@ $('license-form').addEventListener('submit', (e) => {
 });
 const SERVER_CMD = '~/.errand/app/remote-setup.sh user@server';
 $('server-cmd').textContent = SERVER_CMD;
+$('server-ai').textContent = t('serverPrompt');
+$('server-ai-copy').addEventListener('click', async (e) => {
+  try { await navigator.clipboard.writeText(t('serverPrompt')); e.target.textContent = t('copied'); } catch {}
+});
 $('server-cmd-copy').addEventListener('click', async (e) => {
   try { await navigator.clipboard.writeText(SERVER_CMD); e.target.textContent = t('copied'); } catch {}
 });

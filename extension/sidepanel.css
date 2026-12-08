@@ -422,3 +422,4 @@ body.settings-on > #server, body.settings-on > #cc, body.settings-on > #tasks { 
 .tr-sheet-head strong { flex: 1; }
 .tr-sheet-body { padding: 12px 14px; overflow: auto; }
 .tr-sheet-body p { margin: 0 0 6px; }
+.banner .body.sh { display: block; margin-top: 10px; }

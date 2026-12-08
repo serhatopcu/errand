@@ -125,11 +125,10 @@ Resim ve belgelerdeki yazılar istenince çevrilir: bir resmin, grafiğin ya da 
 **En kolayı: yapay zekâ asistanına kurdur.** Şunu Claude Code'a (ya da başka bir kodlama ajanına) yapıştır:
 
 ```
-Errand'ı benim için kur: https://github.com/serhatopcu/errand
-Repodaki AGENTS.md'yi izle. API anahtarı değil, Claude Code girişimi kullan.
+Errand'ı benim için kur: https://aientegre.com/errand/install.md adresindeki talimatları izle
 ```
 
-Repoyu indirir, kurulumu çalıştırır ve kendisinin yapamadığı tek adımda (eklentiyi Chrome'a yüklemek) sana yol gösterir. Elle kurmak istersen:
+Node.js ve Claude Code'u kontrol eder, köprüyü kurar ve kendisinin yapamadığı tek adımda (eklentiyi Chrome Web Store'dan eklemek) sana yol gösterir. Sonuna "Sunucum: user@server" eklersen Errand Pro ile sunucunu da bağlar. Elle kurmak istersen:
 
 ### Bilgisayarında
 
@@ -207,7 +206,7 @@ Sorun giderme ve sınırlar için [README.md](README.md).
 
 ## Geri bildirim
 
-Hata buldun ya da bir fikrin mi var? [Issue aç](https://github.com/serhatopcu/errand/issues). Neler değişti, neler planlanıyor: [CHANGELOG.md](CHANGELOG.md); panelde de Errand adına tıklayınca açılan **Hakkında** ekranında.
+Hata buldun ya da bir fikrin mi var? info@aientegre.com adresine yaz. Neler değişti, neler planlanıyor: [CHANGELOG.md](CHANGELOG.md); panelde de Errand adına tıklayınca açılan **Hakkında** ekranında.
 
 ## Lisans
 

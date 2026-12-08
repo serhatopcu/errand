@@ -1021,5 +1021,17 @@
   },
   "close": {
     "message": "Fermer"
+  },
+  "hostInstallAi": {
+    "message": "Le plus simple : collez ceci dans Claude Code, il installe Errand pour vous :"
+  },
+  "installPrompt": {
+    "message": "Installe Errand pour moi : suis https://aientegre.com/errand/install.md"
+  },
+  "serverAiHint": {
+    "message": "Ou laissez Claude Code le faire : collez ceci dans Claude Code sur cet ordinateur, avec votre serveur à la place de user@server :"
+  },
+  "serverPrompt": {
+    "message": "Connecte mon serveur à Errand : suis l’étape 5 de https://aientegre.com/errand/install.md. Mon serveur : user@server"
   }
 }

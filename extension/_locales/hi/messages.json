@@ -1021,5 +1021,17 @@
   },
   "close": {
     "message": "बंद करें"
+  },
+  "hostInstallAi": {
+    "message": "सबसे आसान: इसे Claude Code में चिपकाएँ, वह आपके लिए Errand इंस्टॉल कर देगा:"
+  },
+  "installPrompt": {
+    "message": "मेरे लिए Errand इंस्टॉल करो: https://aientegre.com/errand/install.md के निर्देश मानो"
+  },
+  "serverAiHint": {
+    "message": "या Claude Code से करवाएँ: इसे इस कंप्यूटर के Claude Code में चिपकाएँ, user@server की जगह अपना सर्वर लिखें:"
+  },
+  "serverPrompt": {
+    "message": "मेरे सर्वर को Errand से जोड़ो: https://aientegre.com/errand/install.md का चरण 5 मानो। मेरा सर्वर: user@server"
   }
 }

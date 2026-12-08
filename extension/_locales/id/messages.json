@@ -1021,5 +1021,17 @@
   },
   "close": {
     "message": "Tutup"
+  },
+  "hostInstallAi": {
+    "message": "Paling mudah: tempel ini ke Claude Code dan ia memasang Errand untukmu:"
+  },
+  "installPrompt": {
+    "message": "Pasang Errand untukku: ikuti https://aientegre.com/errand/install.md"
+  },
+  "serverAiHint": {
+    "message": "Atau biarkan Claude Code melakukannya: tempel ini ke Claude Code di komputer ini, ganti user@server dengan servermu:"
+  },
+  "serverPrompt": {
+    "message": "Hubungkan serverku ke Errand: ikuti langkah 5 di https://aientegre.com/errand/install.md. Serverku: user@server"
   }
 }

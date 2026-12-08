@@ -1021,5 +1021,17 @@
   },
   "close": {
     "message": "Kapat"
+  },
+  "hostInstallAi": {
+    "message": "En kolayı: bunu Claude Code'a yapıştır, Errand'ı senin yerine kursun:"
+  },
+  "installPrompt": {
+    "message": "Errand'ı benim için kur: https://aientegre.com/errand/install.md adresindeki talimatları izle"
+  },
+  "serverAiHint": {
+    "message": "Ya da Claude Code yapsın: bunu bu bilgisayardaki Claude Code'a yapıştır, user@server yerine kendi sunucunu yaz:"
+  },
+  "serverPrompt": {
+    "message": "Sunucumu Errand'a bağla: https://aientegre.com/errand/install.md adresindeki 5. adımı izle. Sunucum: user@server"
   }
 }

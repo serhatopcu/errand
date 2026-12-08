@@ -123,11 +123,10 @@ Text in pictures and documents is translated on request: hover over an image, a 
 **Easiest: let your AI assistant install it.** Paste this into Claude Code (or any coding agent):
 
 ```
-Install Errand for me: https://github.com/serhatopcu/errand
-Follow AGENTS.md in that repo. Use my Claude Code login, not an API key.
+Install Errand for me: follow https://aientegre.com/errand/install.md
 ```
 
-It clones the repo, runs the installer and walks you through the one step it can't do for you (loading the extension in Chrome). Or by hand:
+It checks Node.js and Claude Code, installs the bridge and walks you through the one step it can't do for you (adding the extension from the Chrome Web Store). Add "My server: user@server" and, with Errand Pro, it connects your server too. Or by hand:
 
 ### On your computer
 
@@ -236,7 +235,7 @@ Then remove the extension in `chrome://extensions`.
 
 ## Feedback
 
-Found a bug or have an idea? [Open an issue](https://github.com/serhatopcu/errand/issues). What changed and what's planned: [CHANGELOG.md](CHANGELOG.md), also under **About** in the panel (click the Errand name).
+Found a bug or have an idea? Write to info@aientegre.com. What changed and what's planned: [CHANGELOG.md](CHANGELOG.md), also under **About** in the panel (click the Errand name).
 
 ## License
 

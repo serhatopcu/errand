@@ -1021,5 +1021,17 @@
   },
   "close": {
     "message": "閉じる"
+  },
+  "hostInstallAi": {
+    "message": "いちばん簡単な方法: これを Claude Code に貼り付けると Errand をインストールしてくれます:"
+  },
+  "installPrompt": {
+    "message": "Errand をインストールして: https://aientegre.com/errand/install.md の手順に従って"
+  },
+  "serverAiHint": {
+    "message": "または Claude Code に任せる: このコンピュータの Claude Code に貼り付けてください (user@server はご自身のサーバーに置き換え):"
+  },
+  "serverPrompt": {
+    "message": "サーバーを Errand に接続して: https://aientegre.com/errand/install.md の手順 5 に従って。サーバー: user@server"
   }
 }
