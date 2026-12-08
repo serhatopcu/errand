@@ -94,9 +94,11 @@ With tmux installed on your computer (`brew install tmux`), **Continue in Termin
 
 The panel shows these transcripts only to you: Errand's agent never sees them. Your claude.ai chats and claude.ai/code sessions aren't listed (Claude has no public way to read them); the view links to both.
 
-### 5. Scheduled tasks (Errand Pro)
+### 5. Assistants (Errand Pro)
 
-**Menu → Scheduled tasks** opens your scheduled tasks. Write what to do ("open my store's reviews page and reply to every review without an answer"), choose when (an interval from 10 minutes to a day, or a time on chosen days) and which sites it may use. Each task runs by itself in its own chat while your computer is awake and Chrome is open; a run missed meanwhile happens once afterwards.
+**Menu → Assistants** opens your assistants: jobs Errand repeats for you by itself. The quick way: type the job in a sentence ("for each new order, issue an invoice in my accounting program, every morning at 9") and press **Set up the assistant**. Claude does the job once with you, then shows the assistant it wants to save (instructions, sites, time) for your approval. **Suggest assistants for my business** proposes a few to start with.
+
+**Add by hand** opens the form. Write what to do ("open my store's reviews page and reply to every review without an answer"), choose when (an interval from 10 minutes to a day, or a time on chosen days) and which sites it may use. Each task runs by itself in its own chat while your computer is awake and Chrome is open; a run missed meanwhile happens once afterwards.
 
 - **Ask me first:** the agent prepares the work (for example draft replies) and stops. A notification says it's waiting; answer in the task's chat, and the task doesn't run again until you do.
 - **Authorized:** it does what the task describes without asking.

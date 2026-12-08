@@ -233,19 +233,25 @@
     <div id="tasks-browse">
       <div class="history-head"><strong data-i18n="tasksTitle"></strong><button type="button" id="task-new" class="link-btn" data-i18n="tasksNew"></button></div>
       <p id="tasks-pro" class="srv-note" hidden><span data-i18n="tasksNeedsPro"></span> <a id="tasks-buy" target="_blank" rel="noopener" data-i18n="licenseBuy"></a></p>
+      <form id="as-form" class="as-form">
+        <label for="as-text" data-i18n="assistantAsk"></label>
+        <textarea id="as-text" rows="2" maxlength="1000" data-i18n-placeholder="assistantAskPh"></textarea>
+        <div class="task-buttons"><button type="submit" class="cc-resume" data-i18n="assistantBuild"></button><button type="button" id="as-suggest" class="link-btn" data-i18n="assistantSuggest"></button></div>
+      </form>
       <p id="tasks-empty" class="hint" data-i18n="tasksEmpty"></p>
       <ul id="tasks-list"></ul>
       <p class="hint" data-i18n="tasksNote"></p>
     </div>
     <form id="task-form" class="task-form" hidden>
       <label><span data-i18n="taskName"></span><input id="task-name" maxlength="80" data-i18n-placeholder="taskNamePh"></label>
-      <label><span data-i18n="taskText"></span><textarea id="task-text" rows="5" maxlength="4000" data-i18n-placeholder="taskTextPh"></textarea></label>
+      <label><span data-i18n="taskText"></span><textarea id="task-text" rows="5" maxlength="8000" data-i18n-placeholder="taskTextPh"></textarea></label>
       <label><span data-i18n="taskSites"></span><input id="task-sites" data-i18n-placeholder="taskSitesPh" autocomplete="off"><small class="hint" data-i18n="taskSitesHint"></small></label>
       <fieldset>
         <legend data-i18n="taskWhen"></legend>
         <label class="inline"><input type="radio" name="task-when" value="every" checked> <span data-i18n="taskEvery"></span> <select id="task-minutes"></select></label>
         <label class="inline"><input type="radio" name="task-when" value="daily"> <span data-i18n="taskDaily"></span> <input type="time" id="task-time" value="09:00"></label>
         <div id="task-days" class="task-days"></div>
+        <label class="inline"><input type="radio" name="task-when" value="manual"> <span data-i18n="taskManual"></span></label>
       </fieldset>
       <fieldset>
         <legend data-i18n="taskMode"></legend>

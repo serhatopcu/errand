@@ -95,9 +95,11 @@ Bilgisayarında tmux kuruluysa (`brew install tmux`), **Terminal'de devam et** o
 Panel bu kayıtları yalnızca sana gösterir; Errand'ın ajanı onları hiç görmez. claude.ai sohbetlerin ve claude.ai/code oturumların listelenmez (Claude'un bunları okumanın herkese açık bir yolu yok); ekranda ikisine de bağlantı var.
 
 
-### 5. Planlı görevler (Errand Pro)
+### 5. Asistanlar (Errand Pro)
 
-**Menü → Planlı görevler** görevlerini açar. Ne yapılacağını yaz ("mağazamın değerlendirmeler sayfasını aç, cevapsız her yoruma cevap yaz"), ne zaman çalışacağını (10 dakikadan bir güne kadar bir aralık ya da seçtiğin günlerde bir saat) ve hangi siteleri kullanabileceğini seç. Her görev bilgisayarın uyanıkken ve Chrome açıkken kendi sohbetinde kendiliğinden çalışır; bu sırada kaçan bir çalışma sonradan bir kez yapılır.
+**Menü → Asistanlar** asistanlarını açar: Errand'ın senin yerine kendiliğinden tekrarladığı işler. Kısa yol: işi bir cümleyle yaz ("her yeni sipariş için hesap programımda fatura kes, her sabah 9'da") ve **Asistanı kur**'a bas. Claude işi seninle bir kez yapar, sonra kaydetmek istediği asistanı (talimatlar, siteler, zaman) onayına sunar. **İşletmeme asistan öner** başlamak için birkaç asistan önerir.
+
+**Elle ekle** formu açar. Ne yapılacağını yaz ("mağazamın değerlendirmeler sayfasını aç, cevapsız her yoruma cevap yaz"), ne zaman çalışacağını (10 dakikadan bir güne kadar bir aralık ya da seçtiğin günlerde bir saat) ve hangi siteleri kullanabileceğini seç. Her görev bilgisayarın uyanıkken ve Chrome açıkken kendi sohbetinde kendiliğinden çalışır; bu sırada kaçan bir çalışma sonradan bir kez yapılır.
 
 - **Önce bana sor:** Ajan işi hazırlar (örneğin cevap taslakları) ve durur. Bir bildirim onayını beklediğini söyler; görevin sohbetinde cevap verirsin, sen cevap verene kadar görev yeniden çalışmaz.
 - **Yetkilisin:** Görevde yazanı sormadan yapar.

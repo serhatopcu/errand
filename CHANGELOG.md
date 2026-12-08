@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.11.0 · 2026-12-08
+- Assistants (Menu → Assistants, Errand Pro): say which job you want done ("for each new order, issue an invoice in my accounting program, every morning at 9") and Claude sets up an assistant for it. It does the job once with you in your own browser, then proposes the assistant: its instructions, the sites it may use and when it runs. You see all of it and approve; from then on Errand repeats the job by itself.
+- **Suggest assistants for my business**: Claude asks what you do and which programs you work in, and proposes a few assistants to start with. Nothing is tied to a line of business or a country: an assistant works in whatever web programs you already use.
+- Scheduled tasks are now called assistants; the ones you had are kept. An assistant can also have no timer and run only when you press **Run now**. **Add by hand** is the old form.
+- An assistant set up by Claude always starts in **Ask me first**; only you can switch it to act without asking, in its settings. Saving one under an existing name updates it and keeps that choice. Assistants can't be saved during a scheduled run or a task from the server.
+
 ## 1.10.0 · 2026-12-08
 - A calmer panel: the header keeps Translate, New chat and a menu (Scheduled tasks, History, Claude Code sessions, Terminal sessions, Settings), with an arrow back to the chat from any of them. Settings open as a list of sections (General, Permissions and sites, Page translation, Files, Errand Pro and server, Skills, About), each on its own page, with cards and switches; the license key field hides once a key is active.
 - Scheduled tasks (Menu → Scheduled tasks, Errand Pro: the bridge checks the license on every run): write a task, choose when it runs (every 10 minutes to every day, or at a time on chosen days) and which sites it may use. Each task runs by itself in its own chat, starting with no tab, while the computer is awake and Chrome is open; a run missed meanwhile happens once afterwards, never as a backlog.

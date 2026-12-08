@@ -341,6 +341,10 @@ body.tasks-on > .log, body.tasks-on > #composer, body.tasks-on > #activity, body
 .hint.warn { color: var(--danger); margin: 0; }
 .task-buttons { display: flex; gap: 12px; align-items: center; }
 #task-new { color: var(--accent); }
+.as-form { display: grid; gap: 6px; border: 1px solid var(--border); border-radius: 12px; padding: 10px; margin-bottom: 10px; background: var(--surface-2); }
+.as-form > label { font-size: 13px; font-weight: 600; }
+.as-form textarea { font: inherit; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); resize: vertical; }
+#as-suggest { color: var(--accent); }
 
 /* ---------------------------------------------------------------- header menu */
 .top { position: relative; gap: 6px; }

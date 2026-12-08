@@ -681,7 +681,7 @@ function renderHistory() {
 $('btn-history').addEventListener('click', () => historyView($('history').hidden));
 
 // ---------------------------------------------------------------- about: who made it, what's new, what's next
-const RELEASES = [['1.10.0', '2026-12-08'], ['1.9.0', '2026-12-06'], ['1.8.3', '2026-12-06'], ['1.8.2', '2026-12-06'], ['1.8.1', '2026-12-06'], ['1.8.0', '2026-12-06'], ['1.7.1', '2026-12-06'], ['1.7.0', '2026-12-04'], ['1.6.1', '2026-12-04'], ['1.6.0', '2026-12-03'], ['1.5.0', '2026-12-03'], ['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
+const RELEASES = [['1.11.0', '2026-12-08'], ['1.10.0', '2026-12-08'], ['1.9.0', '2026-12-06'], ['1.8.3', '2026-12-06'], ['1.8.2', '2026-12-06'], ['1.8.1', '2026-12-06'], ['1.8.0', '2026-12-06'], ['1.7.1', '2026-12-06'], ['1.7.0', '2026-12-04'], ['1.6.1', '2026-12-04'], ['1.6.0', '2026-12-03'], ['1.5.0', '2026-12-03'], ['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
 const LINKS = {
   aientegre: 'https://aientegre.com/?utm_source=errand&utm_medium=extension',
   updates: language() === 'tr' ? 'https://aientegre.com/errand#guncellemeler' : 'https://aientegre.com/en/errand#updates',
@@ -1183,6 +1183,7 @@ function duration(min) {
 }
 const dayName = (d) => new Intl.DateTimeFormat(locale(), { weekday: 'short' }).format(new Date(2024, 0, 7 + d)); // 2024-01-07 is a Sunday
 function taskWhenText(s) {
+  if (s.when.type === 'manual') return t('taskManual');
   if (s.when.type === 'every') return t('taskEveryN', duration(s.when.minutes));
   const days = s.when.days?.length && s.when.days.length < 7 ? s.when.days.map(dayName).join(', ') : t('taskEveryDay');
   return t('taskDailyAt', s.when.time, days);
@@ -1193,6 +1194,7 @@ function renderTasks() {
   const known = !!hostState?.license;
   $('tasks-pro').hidden = pro || !known;
   $('task-new').hidden = known && !pro;
+  $('as-form').hidden = known && !pro;
   $('tasks-buy').href = $('license-buy').href;
   const ul = $('tasks-list');
   ul.innerHTML = '';
@@ -1271,13 +1273,14 @@ let taskReq = 1;
 const taskWaits = new Map();
 function taskSave(e) {
   e.preventDefault();
-  const daily = document.querySelector('input[name=task-when]:checked').value === 'daily';
+  const kind = document.querySelector('input[name=task-when]:checked').value;
+  const daily = kind === 'daily';
   const days = [...document.querySelectorAll('#task-days input:checked')].map((c) => Number(c.value));
   const schedule = {
     id: taskEditing || undefined,
     name: $('task-name').value, text: $('task-text').value, sites: $('task-sites').value,
     mode: document.querySelector('input[name=task-mode]:checked').value,
-    when: daily ? { type: 'daily', time: $('task-time').value || '09:00', days: days.length === 7 ? [] : days } : { type: 'every', minutes: Number($('task-minutes').value) },
+    when: kind === 'manual' ? { type: 'manual' } : daily ? { type: 'daily', time: $('task-time').value || '09:00', days: days.length === 7 ? [] : days } : { type: 'every', minutes: Number($('task-minutes').value) },
     enabled: taskEditing ? schedules.find((x) => x.id === taskEditing)?.enabled !== false : true,
   };
   if (daily && !days.length) { $('task-error').hidden = false; $('task-error').textContent = t('taskNoDays'); return; }
@@ -1317,6 +1320,19 @@ for (const d of [1, 2, 3, 4, 5, 6, 0]) {
 }
 $('btn-tasks').addEventListener('click', () => tasksView($('tasks').hidden));
 $('task-new').addEventListener('click', () => taskForm(null));
+// "Set up an assistant": the sentence goes to the agent in a chat of its own; it does the job once and saves it (assistant_save).
+function assistantChat(text) {
+  tasksView(false);
+  post({ type: 'send', fresh: true, text });
+}
+$('as-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const job = $('as-text').value.trim();
+  if (!job) { $('as-text').focus(); return; }
+  $('as-text').value = '';
+  assistantChat(t('assistantBuildMsg', job));
+});
+$('as-suggest').addEventListener('click', () => assistantChat(t('assistantSuggestMsg')));
 $('task-cancel').addEventListener('click', taskFormClose);
 $('task-form').addEventListener('submit', taskSave);
 $('task-form').addEventListener('change', taskFormSync);

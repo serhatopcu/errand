@@ -17,7 +17,7 @@ const MAX_SAVED_EVENTS = 400; // per conversation, on disk
 const SHOT_MAX = 1456; // max long edge of screenshots sent to the model (px)
 
 // User-facing strings come from _locales; strings returned to the model stay in English.
-import { t, setLanguage } from './i18n.js';
+import { t, setLanguage, locale } from './i18n.js';
 
 chrome.runtime.onInstalled.addListener(() => {
   chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
@@ -218,7 +218,7 @@ async function onPanel(m, port) {
       return sendInit(port);
     case 'send': {
       if (run) { port.postMessage({ op: 'notice', text: t(runInfo().remote ? 'errRemoteRunning' : 'errBusyElsewhere') }); return; }
-      let conv = await getConv(await viewConvId(port.tabId));
+      let conv = m.fresh ? null : await getConv(await viewConvId(port.tabId)); // fresh: "Set up an assistant" starts its own chat
       if (!conv) { conv = newConv(); await bindView(port.tabId, conv.id); }
       const sent = await sendUserMessage(conv, m.text, port.tabId, m.images || []);
       // The user answered a scheduled task's draft: its next runs may start again.
@@ -689,7 +689,9 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => {
 // chat, starts with no tab and may only use the sites listed for it (enforced in requireSite, not by the prompt).
 // mode 'auto' carries the user's advance authorization for what the task describes; 'ask' prepares and waits for the user.
 // A schedule: { id, name, text, sites: ['trendyol.com'], mode: 'ask'|'auto', when: { type: 'every', minutes } |
-//   { type: 'daily', time: 'HH:MM', days: [0-6] (empty = every day) }, enabled, convId, nextAt, last: { at, status, summary } }
+//   { type: 'daily', time: 'HH:MM', days: [0-6] (empty = every day) } | { type: 'manual' } (only "Run now"),
+//   enabled, convId, nextAt, last: { at, status, summary } }
+// The panel calls them assistants: the agent can set one up itself from a sentence (assistant_save, below).
 const SCHED_MIN = 10; // minutes: the shortest interval, since every run uses the user's Claude plan
 const SCHED_RETRIES = 5; // tries, 2 minutes apart, while the agent is busy with something else
 async function getSchedules() { return (await chrome.storage.local.get('schedules')).schedules || []; }
@@ -701,6 +703,7 @@ function schedSiteOk(domain) {
   return schedTask.sites.some((d) => domain === d || domain.endsWith(`.${d}`));
 }
 function nextRun(s, from = Date.now()) {
+  if (s.when.type === 'manual') return null;
   if (s.when.type === 'every') return from + Math.max(SCHED_MIN, s.when.minutes | 0) * 60_000;
   const [h, m] = String(s.when.time || '09:00').split(':').map(Number);
   const d = new Date(from);
@@ -732,11 +735,11 @@ async function armSchedules() {
 function cleanSchedule(x, old) {
   const sites = [...new Set(String(x.sites || '').split(/[\s,]+/).map((d) => d.trim().toLowerCase()
     .replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^www\./, '')).filter((d) => /^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)))];
-  const when = x.when?.type === 'daily'
+  const when = x.when?.type === 'manual' ? { type: 'manual' } : x.when?.type === 'daily'
     ? { type: 'daily', time: /^\d{2}:\d{2}$/.test(x.when.time) ? x.when.time : '09:00', days: (x.when.days || []).filter((n) => n >= 0 && n <= 6) }
     : { type: 'every', minutes: Math.max(SCHED_MIN, Math.min(1440, x.when?.minutes | 0)) };
   return {
-    ...old, id: old?.id || crypto.randomUUID(), name: String(x.name || '').trim().slice(0, 80), text: String(x.text || '').trim().slice(0, 4000),
+    ...old, id: old?.id || crypto.randomUUID(), name: String(x.name || '').trim().slice(0, 80), text: String(x.text || '').trim().slice(0, 8000),
     sites, mode: x.mode === 'auto' ? 'auto' : 'ask', when, enabled: x.enabled !== false, nextAt: null,
   };
 }
@@ -1082,6 +1085,37 @@ async function saveSkill(a) {
   return txt(`Saved the skill "${name}". It is available from the next message on.`);
 }
 
+// ---------------------------------------------------------------- assistants (set up by the agent, saved only with the user's OK)
+// An assistant is a schedule (above) the agent wrote: its instructions, its sites and when it runs. The agent can never
+// grant the advance authorization: a new one always starts in 'ask' mode, and an updated one keeps the user's choice.
+function whenLabel(w) {
+  if (w.type === 'manual') return t('taskManual');
+  if (w.type === 'daily') return t('taskDailyAt', w.time, w.days.length ? w.days.map((d) => new Intl.DateTimeFormat(locale(), { weekday: 'short' }).format(new Date(2024, 0, 7 + d))).join(', ') : t('taskEveryDay'));
+  const [n, unit] = w.minutes % 60 ? [w.minutes, 'minute'] : [w.minutes / 60, 'hour'];
+  return t('taskEveryN', new Intl.NumberFormat(locale(), { style: 'unit', unit, unitDisplay: 'long' }).format(n));
+}
+async function saveAssistant(a) {
+  if (unattended()) throw new Error('Assistants cannot be saved during scheduled tasks or tasks sent from the server.');
+  const conv = runConv();
+  if (!conv || ![...panels].some((p) => p.convId === conv.id)) throw new Error('The user is not looking at this chat, so they cannot approve this. Ask them to open it.');
+  let list = await getSchedules();
+  const name = String(a.name || '').trim();
+  const old = list.find((s) => s.name.toLowerCase() === name.toLowerCase());
+  const s = cleanSchedule({ name, text: a.instructions, sites: [].concat(a.sites || []).join(' '), when: a.when || { type: 'manual' }, mode: old?.mode, enabled: old?.enabled }, old);
+  if (!s.name || !s.text) throw new Error('An assistant needs a name and instructions.');
+  if (!s.sites.length) throw new Error('List the sites the assistant works on, as domains (e.g. ["trendyol.com", "bizimhesap.com"]). It can use no other site.');
+  const body = `${t('assistantWhen', whenLabel(s.when))}\n${t('assistantSites', s.sites.join(', '))}\n\n${s.text}`;
+  const d = await askApproval({ title: t(old ? 'assistantPermUpdate' : 'assistantPermTitle', s.name), label: t('assistantPermBody'), body, buttons: ['once', 'deny'], labels: { once: 'assistantPermSave' } });
+  if (d === 'deny') throw new Error('The user did not want this assistant saved. Ask them what to change.');
+  list = await getSchedules();
+  list = old ? list.map((x) => (x.id === s.id ? s : x)) : [...list, s];
+  await chrome.alarms.clear(`sched:${s.id}`);
+  await saveSchedules(list);
+  await armSchedules();
+  const pro = !hostLicense || hostLicense.plan === 'pro';
+  return txt(`${old ? 'Updated' : 'Saved'} the assistant "${s.name}" (${s.when.type === 'manual' ? 'runs when the user presses Run' : 'runs on its schedule'}; it asks the user before acting unless they switch it to "without asking" themselves). They find it under Menu → Assistants.${pro ? '' : ' Tell the user that running assistants needs an Errand Pro license.'}`);
+}
+
 // ---------------------------------------------------------------- files on this computer (through the host)
 // Settings decide: 'off', 'ask' (default: a card for every access) or 'auto' (no card inside the chosen folders).
 // Outside the chosen folders every access asks, whatever the setting; during tasks from the server it's refused.
@@ -1295,7 +1329,7 @@ function toolSummary(name, a) {
     case 'resize_window': return `${a.width}×${a.height}`;
     case 'server_read': case 'server_send': return a.session || '';
     case 'files_list': case 'file_read': case 'file_write': case 'upload_file': return a.path || '';
-    case 'skill_save': return a.name || '';
+    case 'skill_save': case 'assistant_save': return a.name || '';
     default: return '';
   }
 }
@@ -1307,7 +1341,7 @@ function toolLabel(name, a) {
     get_page_text: t('toolPageText'), javascript_tool: t('toolJavascript'), read_console_messages: t('toolConsole'),
     read_network_requests: t('toolNetwork'), resize_window: t('toolResize'),
     server_sessions: t('toolServerList'), server_read: t('toolServerRead'), server_send: t('toolServerSend'),
-    skill_save: t('toolSkillSave'), files_list: t('toolFilesList'), file_read: t('toolFileRead'), file_write: t('toolFileWrite'), upload_file: t('toolUpload'),
+    skill_save: t('toolSkillSave'), assistant_save: t('toolAssistantSave'), files_list: t('toolFilesList'), file_read: t('toolFileRead'), file_write: t('toolFileWrite'), upload_file: t('toolUpload'),
   }[name] || name;
   return summary ? `${base}: ${summary}` : base;
 }
@@ -1378,6 +1412,7 @@ async function execTool(name, a) {
 
     case 'files_list': case 'file_read': case 'file_write': return fileTool(name, a);
     case 'skill_save': return saveSkill(a);
+    case 'assistant_save': return saveAssistant(a);
     case 'upload_file': return uploadFile(a);
 
     case 'read_page': {

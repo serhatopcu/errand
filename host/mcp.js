@@ -141,6 +141,18 @@ const TOOLS = [
     inputSchema: { type: 'object', properties: { name: { type: 'string' }, description: { type: 'string' }, instructions: { type: 'string' } }, required: ['name', 'description', 'instructions'] },
   },
   {
+    name: 'assistant_save',
+    description: 'Saves an assistant: a job Errand then does for the user by itself, on a timer or when they press Run, in its own chat with nobody watching. Use it when the user asks you to set up an assistant (or to automate / schedule / repeat a job), after you have done the job once with them. The user sees everything and must approve. name: short, in the user\'s language (saving under an existing name updates that assistant). instructions: everything a fresh session needs to do the job from scratch, in the user\'s language: the goal, the URLs, numbered steps, what to check, what to report, what must never be done. sites: every domain the job needs, e.g. ["trendyol.com", "bizimhesap.com"]; the assistant can use no other site. when: {"type":"manual"} (default), {"type":"every","minutes":60} (10 to 1440) or {"type":"daily","time":"09:00","days":[1,2,3,4,5]} (0 = Sunday; no days = every day).',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        name: { type: 'string' }, instructions: { type: 'string' }, sites: { type: 'array', items: { type: 'string' } },
+        when: { type: 'object', properties: { type: { type: 'string', enum: ['manual', 'every', 'daily'] }, minutes: { type: 'number' }, time: { type: 'string' }, days: { type: 'array', items: { type: 'number' } } }, required: ['type'] },
+      },
+      required: ['name', 'instructions', 'sites'],
+    },
+  },
+  {
     name: 'server_sessions',
     description: 'Lists the tmux sessions on the user\'s server (if they connected one), e.g. long-running Claude Code sessions. Read-only.',
     inputSchema: { type: 'object', properties: {} },

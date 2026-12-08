@@ -15,7 +15,7 @@ const net = require('net');
 const os = require('os');
 const path = require('path');
 
-const VERSION = '1.10.0';
+const VERSION = '1.11.0';
 const DATA_DIR = path.join(os.homedir(), '.errand');
 const WORK_DIR = path.join(DATA_DIR, 'work');
 const LOG_FILE = path.join(DATA_DIR, 'host.log');

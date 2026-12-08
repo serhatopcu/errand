@@ -765,13 +765,13 @@
     "message": "tmux belum terpasang di komputer ini. Pasang di Terminal dengan brew install tmux; sesi yang kemudian kamu lanjutkan dari Errand akan muncul di sini."
   },
   "tasksTitle": {
-    "message": "Tugas terjadwal"
+    "message": "Asisten"
   },
   "tasksNew": {
-    "message": "Tugas baru"
+    "message": "Tambah manual"
   },
   "tasksEmpty": {
-    "message": "Belum ada tugas terjadwal. Tugas terjadwal berjalan sendiri pada waktu yang kamu pilih, di chat-nya sendiri, misalnya membalas ulasan baru setiap jam."
+    "message": "Belum ada asisten. Asisten adalah pekerjaan yang dikerjakan Errand sendiri untuk kamu. Tulis di atas pekerjaan apa yang kamu mau: Claude menyiapkannya, mencobanya sekali bersama kamu, lalu menyimpannya."
   },
   "tasksNote": {
     "message": "Tugas berjalan selama komputer ini aktif dan Chrome terbuka; jalannya tugas yang terlewat akan dilakukan sekali saat Chrome kembali. Setiap proses memakai paket Claude kamu."
@@ -921,7 +921,7 @@
     "message": "Tugas terjadwal: tulis tugas, pilih kapan berjalan dan situs mana yang boleh dipakai, lalu Errand mengerjakannya sendiri, misalnya membalas ulasan baru setiap jam. Errand meminta OK kamu dulu atau, jika kamu mengizinkan, langsung mengerjakannya tanpa bertanya."
   },
   "tasksNeedsPro": {
-    "message": "Tugas terjadwal adalah fitur Errand Pro. Masukkan kunci lisensimu di Setelan."
+    "message": "Asisten adalah fitur Errand Pro. Masukkan kunci lisensi kamu di Setelan."
   },
   "taskStatus_license": {
     "message": "Perlu Errand Pro"
@@ -1042,5 +1042,50 @@
   },
   "trComposeTo": {
     "message": "Terjemahkan tulisanku ke"
+  },
+  "taskManual": {
+    "message": "Hanya saat saya menekan \"Jalankan sekarang\""
+  },
+  "assistantAsk": {
+    "message": "Pekerjaan apa yang perlu dikerjakan asisten untuk kamu?"
+  },
+  "assistantAskPh": {
+    "message": "mis. Setiap pagi, periksa pesanan kemarin dan buat daftar yang belum dikirim."
+  },
+  "assistantBuild": {
+    "message": "Siapkan asisten"
+  },
+  "assistantSuggest": {
+    "message": "Sarankan asisten untuk bisnis saya"
+  },
+  "assistantBuildMsg": {
+    "message": "Siapkan asisten untuk pekerjaan ini: $1"
+  },
+  "assistantSuggestMsg": {
+    "message": "Kenali bisnis saya dan sarankan asisten yang bisa kamu siapkan untuk saya."
+  },
+  "assistantPermTitle": {
+    "message": "Simpan asisten \"$1\"?"
+  },
+  "assistantPermUpdate": {
+    "message": "Perbarui asisten \"$1\"?"
+  },
+  "assistantPermBody": {
+    "message": "Errand akan mengerjakan pekerjaan ini sendiri, hanya di situs yang tercantum, dan bertanya kepada kamu sebelum bertindak:"
+  },
+  "assistantPermSave": {
+    "message": "Simpan asisten"
+  },
+  "assistantWhen": {
+    "message": "Kapan: $1"
+  },
+  "assistantSites": {
+    "message": "Situs: $1"
+  },
+  "toolAssistantSave": {
+    "message": "Menyimpan asisten"
+  },
+  "rel_1_11_0": {
+    "message": "Asisten (Errand Pro): sebutkan pekerjaan yang ingin kamu selesaikan dan Claude menyiapkan asisten untuk itu. Asisten mengerjakannya sekali bersama kamu, lalu menyimpan langkah, situs, dan waktunya, dan Errand mengulanginya sendiri. Bingung mulai dari mana? Minta Claude menyarankan asisten untuk bisnis kamu. Tugas terjadwal sekarang disebut asisten, dan asisten juga bisa berjalan hanya saat kamu menekan \"Jalankan sekarang\"."
   }
 }

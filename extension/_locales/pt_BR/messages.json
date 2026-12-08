@@ -765,13 +765,13 @@
     "message": "O tmux não está instalado neste computador. Instale-o no Terminal com brew install tmux; as sessões que você continuar pelo Errand depois aparecem aqui."
   },
   "tasksTitle": {
-    "message": "Tarefas agendadas"
+    "message": "Assistentes"
   },
   "tasksNew": {
-    "message": "Nova tarefa"
+    "message": "Adicionar à mão"
   },
   "tasksEmpty": {
-    "message": "Ainda não há tarefas agendadas. Uma tarefa agendada roda sozinha nos horários que você escolher, em uma conversa própria, por exemplo responder às novas avaliações a cada hora."
+    "message": "Ainda não há assistentes. Um assistente é um trabalho que o Errand faz para você sozinho. Escreva acima qual trabalho você quer: o Claude configura, testa uma vez com você e salva."
   },
   "tasksNote": {
     "message": "As tarefas rodam enquanto este computador está ativo e o Chrome está aberto; uma execução perdida nesse meio-tempo acontece uma vez quando o Chrome voltar. Cada execução usa seu plano do Claude."
@@ -921,7 +921,7 @@
     "message": "Tarefas agendadas: escreva uma tarefa, escolha quando ela roda e quais sites pode usar, e o Errand faz sozinho, por exemplo responder às novas avaliações a cada hora. Ele pede seu OK antes ou, se você autorizar, faz sem perguntar."
   },
   "tasksNeedsPro": {
-    "message": "Tarefas agendadas são um recurso do Errand Pro. Insira sua chave de licença nas Configurações."
+    "message": "Os assistentes são um recurso do Errand Pro. Insira sua chave de licença em Configurações."
   },
   "taskStatus_license": {
     "message": "Requer Errand Pro"
@@ -1042,5 +1042,50 @@
   },
   "trComposeTo": {
     "message": "Traduzir o que eu escrevo para"
+  },
+  "taskManual": {
+    "message": "Só quando eu clicar em \"Executar agora\""
+  },
+  "assistantAsk": {
+    "message": "Que trabalho um assistente deve fazer para você?"
+  },
+  "assistantAskPh": {
+    "message": "ex.: Toda manhã, verificar os pedidos de ontem e listar os que ainda não foram enviados."
+  },
+  "assistantBuild": {
+    "message": "Configurar o assistente"
+  },
+  "assistantSuggest": {
+    "message": "Sugerir assistentes para o meu negócio"
+  },
+  "assistantBuildMsg": {
+    "message": "Configure um assistente para este trabalho: $1"
+  },
+  "assistantSuggestMsg": {
+    "message": "Conheça o meu negócio e sugira assistentes que você poderia configurar para mim."
+  },
+  "assistantPermTitle": {
+    "message": "Salvar o assistente \"$1\"?"
+  },
+  "assistantPermUpdate": {
+    "message": "Atualizar o assistente \"$1\"?"
+  },
+  "assistantPermBody": {
+    "message": "O Errand vai fazer este trabalho sozinho, somente nos sites listados, e vai perguntar a você antes de agir:"
+  },
+  "assistantPermSave": {
+    "message": "Salvar o assistente"
+  },
+  "assistantWhen": {
+    "message": "Quando: $1"
+  },
+  "assistantSites": {
+    "message": "Sites: $1"
+  },
+  "toolAssistantSave": {
+    "message": "Salvando um assistente"
+  },
+  "rel_1_11_0": {
+    "message": "Assistentes (Errand Pro): diga qual trabalho você quer que seja feito e o Claude configura um assistente para isso. Ele faz o trabalho uma vez com você, depois salva os passos, os sites e o horário, e o Errand repete sozinho. Não sabe por onde começar? Peça para ele sugerir assistentes para o seu negócio. As tarefas agendadas agora se chamam assistentes, e um assistente também pode rodar só quando você clicar em \"Executar agora\"."
   }
 }

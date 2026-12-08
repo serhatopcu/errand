@@ -765,13 +765,13 @@
     "message": "tmux isn't installed on this computer. Install it in Terminal with brew install tmux; sessions you then continue from Errand show here."
   },
   "tasksTitle": {
-    "message": "Scheduled tasks"
+    "message": "Assistants"
   },
   "tasksNew": {
-    "message": "New task"
+    "message": "Add by hand"
   },
   "tasksEmpty": {
-    "message": "No scheduled tasks yet. A scheduled task runs by itself at the times you choose, in its own chat, for example answering new reviews every hour."
+    "message": "No assistants yet. An assistant is a job Errand does for you by itself. Say which job you want above: Claude sets it up, tries it once with you and saves it."
   },
   "tasksNote": {
     "message": "Tasks run while this computer is awake and Chrome is open; a run missed meanwhile happens once when Chrome is back. Every run uses your Claude plan."
@@ -921,7 +921,7 @@
     "message": "Scheduled tasks (Errand Pro): write a task, choose when it runs and which sites it may use, and Errand does it by itself, for example answering new reviews every hour. It asks for your OK first, or, if you authorize it, does it without asking. Also: translate whole pages with Claude Haiku, by hand or automatically. Translate buttons on pictures, documents and selected text. Translate what you write in a field, too."
   },
   "tasksNeedsPro": {
-    "message": "Scheduled tasks are an Errand Pro feature. Enter your license key in Settings."
+    "message": "Assistants are an Errand Pro feature. Enter your license key in Settings."
   },
   "taskStatus_license": {
     "message": "Needs Errand Pro"
@@ -1042,5 +1042,50 @@
   },
   "trComposeTo": {
     "message": "Translate what I write into"
+  },
+  "taskManual": {
+    "message": "Only when I press Run"
+  },
+  "assistantAsk": {
+    "message": "Which job should an assistant do for you?"
+  },
+  "assistantAskPh": {
+    "message": "e.g. Every morning, check yesterday's orders and list the ones that haven't shipped."
+  },
+  "assistantBuild": {
+    "message": "Set up the assistant"
+  },
+  "assistantSuggest": {
+    "message": "Suggest assistants for my business"
+  },
+  "assistantBuildMsg": {
+    "message": "Set up an assistant for this job: $1"
+  },
+  "assistantSuggestMsg": {
+    "message": "Get to know my business and suggest assistants you could set up for me."
+  },
+  "assistantPermTitle": {
+    "message": "Save the assistant \"$1\"?"
+  },
+  "assistantPermUpdate": {
+    "message": "Update the assistant \"$1\"?"
+  },
+  "assistantPermBody": {
+    "message": "Errand will do this job by itself, only on the sites listed, and ask you before it acts:"
+  },
+  "assistantPermSave": {
+    "message": "Save the assistant"
+  },
+  "assistantWhen": {
+    "message": "When: $1"
+  },
+  "assistantSites": {
+    "message": "Sites: $1"
+  },
+  "toolAssistantSave": {
+    "message": "Saving an assistant"
+  },
+  "rel_1_11_0": {
+    "message": "Assistants (Errand Pro): say which job you want done and Claude sets up an assistant for it. It does the job once with you, then saves the steps, the sites and the time, and Errand repeats it by itself. Not sure where to start? Ask it to suggest assistants for your business. Scheduled tasks are now called assistants, and one can also run only when you press Run."
   }
 }

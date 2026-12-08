@@ -765,13 +765,13 @@
     "message": "Bu bilgisayarda tmux kurulu değil. Terminal'de brew install tmux ile kur; sonra Errand'dan devam ettirdiğin oturumlar burada görünür."
   },
   "tasksTitle": {
-    "message": "Planlı görevler"
+    "message": "Asistanlar"
   },
   "tasksNew": {
-    "message": "Yeni görev"
+    "message": "Elle ekle"
   },
   "tasksEmpty": {
-    "message": "Henüz planlı görev yok. Planlı görev, seçtiğin zamanlarda kendi sohbetinde kendiliğinden çalışır; örneğin her saat yeni yorumlara cevap vermek."
+    "message": "Henüz asistan yok. Asistan, Errand'ın senin yerine kendiliğinden yaptığı bir iştir. Yukarıya hangi işi istediğini yaz: Claude kurar, seninle bir kez dener ve kaydeder."
   },
   "tasksNote": {
     "message": "Görevler bu bilgisayar uyanıkken ve Chrome açıkken çalışır; bu sırada kaçan bir çalışma Chrome açılınca bir kez yapılır. Her çalışma Claude aboneliğinden kullanır."
@@ -921,7 +921,7 @@
     "message": "Planlı görevler (Errand Pro): bir görev yaz, ne zaman çalışacağını ve hangi siteleri kullanabileceğini seç; Errand gerisini kendisi yapar, örneğin her saat yeni yorumlara cevap verir. Önce onayını ister ya da yetki verirsen sormadan yapar. Ayrıca: sayfaları Claude Haiku ile elle ya da otomatik olarak baştan sona çevir. Resimlerde, belgelerde ve seçili metinde Çevir düğmesi. Yazı alanlarında yazdığını da çevir."
   },
   "tasksNeedsPro": {
-    "message": "Planlı görevler Errand Pro özelliğidir. Lisans anahtarını Ayarlar'a gir."
+    "message": "Asistanlar Errand Pro özelliğidir. Lisans anahtarını Ayarlar'a gir."
   },
   "taskStatus_license": {
     "message": "Errand Pro gerekli"
@@ -1042,5 +1042,50 @@
   },
   "trComposeTo": {
     "message": "Yazdıklarımı şu dile çevir"
+  },
+  "taskManual": {
+    "message": "Yalnızca ben Çalıştır'a basınca"
+  },
+  "assistantAsk": {
+    "message": "Asistan senin için hangi işi yapsın?"
+  },
+  "assistantAskPh": {
+    "message": "örn. Her sabah dünkü siparişlere bak, kargoya verilmeyenleri listele."
+  },
+  "assistantBuild": {
+    "message": "Asistanı kur"
+  },
+  "assistantSuggest": {
+    "message": "İşletmeme asistan öner"
+  },
+  "assistantBuildMsg": {
+    "message": "Şu iş için bir asistan kur: $1"
+  },
+  "assistantSuggestMsg": {
+    "message": "İşletmemi tanı ve benim için kurabileceğin asistanları öner."
+  },
+  "assistantPermTitle": {
+    "message": "\"$1\" asistanı kaydedilsin mi?"
+  },
+  "assistantPermUpdate": {
+    "message": "\"$1\" asistanı güncellensin mi?"
+  },
+  "assistantPermBody": {
+    "message": "Errand bu işi yalnızca listedeki sitelerde kendiliğinden yapacak ve işlem yapmadan önce sana soracak:"
+  },
+  "assistantPermSave": {
+    "message": "Asistanı kaydet"
+  },
+  "assistantWhen": {
+    "message": "Zaman: $1"
+  },
+  "assistantSites": {
+    "message": "Siteler: $1"
+  },
+  "toolAssistantSave": {
+    "message": "Asistan kaydediliyor"
+  },
+  "rel_1_11_0": {
+    "message": "Asistanlar (Errand Pro): hangi işi istediğini söyle, Claude o iş için bir asistan kursun. İşi seninle bir kez yapar, adımları, siteleri ve zamanı kaydeder; Errand sonra kendiliğinden tekrarlar. Nereden başlayacağını bilmiyorsan işletmen için asistan önermesini iste. Planlı görevlerin adı artık asistan; bir asistan yalnızca sen Çalıştır'a basınca da çalışabilir."
   }
 }

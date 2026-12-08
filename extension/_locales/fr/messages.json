@@ -765,13 +765,13 @@
     "message": "tmux n’est pas installé sur cet ordinateur. Installez-le dans le Terminal avec brew install tmux ; les sessions que vous reprenez ensuite depuis Errand apparaissent ici."
   },
   "tasksTitle": {
-    "message": "Tâches planifiées"
+    "message": "Assistants"
   },
   "tasksNew": {
-    "message": "Nouvelle tâche"
+    "message": "Ajouter à la main"
   },
   "tasksEmpty": {
-    "message": "Aucune tâche planifiée pour l'instant. Une tâche planifiée s'exécute toute seule aux heures que vous choisissez, dans sa propre discussion, par exemple répondre aux nouveaux avis toutes les heures."
+    "message": "Aucun assistant pour l'instant. Un assistant est un travail qu'Errand fait pour vous tout seul. Écrivez ci-dessus le travail que vous voulez : Claude le met en place, l'essaie une fois avec vous et l'enregistre."
   },
   "tasksNote": {
     "message": "Les tâches s'exécutent tant que cet ordinateur est actif et que Chrome est ouvert ; une exécution manquée entre-temps a lieu une fois au retour de Chrome. Chaque exécution utilise votre forfait Claude."
@@ -921,7 +921,7 @@
     "message": "Tâches planifiées : écrivez une tâche, choisissez quand elle s'exécute et quels sites elle peut utiliser, et Errand s'en charge tout seul, par exemple répondre aux nouveaux avis toutes les heures. Elle demande d'abord votre accord ou, si vous l'autorisez, agit sans demander."
   },
   "tasksNeedsPro": {
-    "message": "Les tâches planifiées font partie d’Errand Pro. Saisissez votre clé de licence dans les Paramètres."
+    "message": "Les assistants sont une fonctionnalité d'Errand Pro. Saisissez votre clé de licence dans les Paramètres."
   },
   "taskStatus_license": {
     "message": "Errand Pro requis"
@@ -1042,5 +1042,50 @@
   },
   "trComposeTo": {
     "message": "Traduire ce que j’écris en"
+  },
+  "taskManual": {
+    "message": "Seulement quand j'appuie sur « Lancer maintenant »"
+  },
+  "assistantAsk": {
+    "message": "Quel travail un assistant doit-il faire pour vous ?"
+  },
+  "assistantAskPh": {
+    "message": "p. ex. Chaque matin, vérifier les commandes d'hier et lister celles qui ne sont pas encore expédiées."
+  },
+  "assistantBuild": {
+    "message": "Créer l'assistant"
+  },
+  "assistantSuggest": {
+    "message": "Suggérer des assistants pour mon entreprise"
+  },
+  "assistantBuildMsg": {
+    "message": "Crée un assistant pour ce travail : $1"
+  },
+  "assistantSuggestMsg": {
+    "message": "Apprends à connaître mon entreprise et suggère des assistants que tu pourrais créer pour moi."
+  },
+  "assistantPermTitle": {
+    "message": "Enregistrer l'assistant « $1 » ?"
+  },
+  "assistantPermUpdate": {
+    "message": "Mettre à jour l'assistant « $1 » ?"
+  },
+  "assistantPermBody": {
+    "message": "Errand fera ce travail tout seul, uniquement sur les sites indiqués, et vous demandera votre accord avant d'agir :"
+  },
+  "assistantPermSave": {
+    "message": "Enregistrer l'assistant"
+  },
+  "assistantWhen": {
+    "message": "Quand : $1"
+  },
+  "assistantSites": {
+    "message": "Sites : $1"
+  },
+  "toolAssistantSave": {
+    "message": "Enregistrement d'un assistant"
+  },
+  "rel_1_11_0": {
+    "message": "Assistants (Errand Pro) : dites quel travail vous voulez faire faire et Claude crée un assistant pour cela. Il fait le travail une fois avec vous, puis enregistre les étapes, les sites et l'horaire, et Errand le refait tout seul. Vous ne savez pas par où commencer ? Demandez-lui de suggérer des assistants pour votre entreprise. Les tâches planifiées s'appellent désormais des assistants, et un assistant peut aussi ne s'exécuter que lorsque vous appuyez sur « Lancer maintenant »."
   }
 }

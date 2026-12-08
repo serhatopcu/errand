@@ -765,13 +765,13 @@
     "message": "tmux ist auf diesem Computer nicht installiert. Installiere es im Terminal mit brew install tmux; Sitzungen, die du danach aus Errand fortsetzt, erscheinen hier."
   },
   "tasksTitle": {
-    "message": "Geplante Aufgaben"
+    "message": "Assistenten"
   },
   "tasksNew": {
-    "message": "Neue Aufgabe"
+    "message": "Von Hand hinzufügen"
   },
   "tasksEmpty": {
-    "message": "Noch keine geplanten Aufgaben. Eine geplante Aufgabe läuft zu den Zeiten, die du wählst, von selbst in einem eigenen Chat, zum Beispiel jede Stunde neue Bewertungen beantworten."
+    "message": "Noch keine Assistenten. Ein Assistent ist eine Aufgabe, die Errand von selbst für dich erledigt. Schreib oben, welche Aufgabe du möchtest: Claude richtet ihn ein, probiert ihn einmal mit dir aus und speichert ihn."
   },
   "tasksNote": {
     "message": "Aufgaben laufen, solange dieser Computer wach und Chrome geöffnet ist. Ein in der Zwischenzeit verpasster Lauf wird einmal nachgeholt, sobald Chrome wieder läuft. Jeder Lauf verbraucht dein Claude-Kontingent."
@@ -921,7 +921,7 @@
     "message": "Geplante Aufgaben: Schreib eine Aufgabe, wähle, wann sie läuft und welche Seiten sie nutzen darf, und Errand erledigt sie von selbst, zum Beispiel jede Stunde neue Bewertungen beantworten. Sie fragt vorher nach deinem OK oder, wenn du es erlaubst, legt sie ohne Nachfrage los."
   },
   "tasksNeedsPro": {
-    "message": "Geplante Aufgaben sind eine Funktion von Errand Pro. Gib deinen Lizenzschlüssel in den Einstellungen ein."
+    "message": "Assistenten sind eine Funktion von Errand Pro. Gib deinen Lizenzschlüssel in den Einstellungen ein."
   },
   "taskStatus_license": {
     "message": "Errand Pro erforderlich"
@@ -1042,5 +1042,50 @@
   },
   "trComposeTo": {
     "message": "Was ich schreibe, übersetzen in"
+  },
+  "taskManual": {
+    "message": "Nur wenn ich auf „Jetzt ausführen“ drücke"
+  },
+  "assistantAsk": {
+    "message": "Welche Aufgabe soll ein Assistent für dich erledigen?"
+  },
+  "assistantAskPh": {
+    "message": "z. B. Jeden Morgen die Bestellungen von gestern prüfen und die auflisten, die noch nicht verschickt wurden."
+  },
+  "assistantBuild": {
+    "message": "Assistenten einrichten"
+  },
+  "assistantSuggest": {
+    "message": "Assistenten für mein Geschäft vorschlagen"
+  },
+  "assistantBuildMsg": {
+    "message": "Richte einen Assistenten für diese Aufgabe ein: $1"
+  },
+  "assistantSuggestMsg": {
+    "message": "Lerne mein Geschäft kennen und schlage Assistenten vor, die du für mich einrichten könntest."
+  },
+  "assistantPermTitle": {
+    "message": "Assistenten „$1“ speichern?"
+  },
+  "assistantPermUpdate": {
+    "message": "Assistenten „$1“ aktualisieren?"
+  },
+  "assistantPermBody": {
+    "message": "Errand erledigt diese Aufgabe von selbst, nur auf den aufgeführten Seiten, und fragt dich, bevor es etwas tut:"
+  },
+  "assistantPermSave": {
+    "message": "Assistenten speichern"
+  },
+  "assistantWhen": {
+    "message": "Wann: $1"
+  },
+  "assistantSites": {
+    "message": "Seiten: $1"
+  },
+  "toolAssistantSave": {
+    "message": "Assistent wird gespeichert"
+  },
+  "rel_1_11_0": {
+    "message": "Assistenten (Errand Pro): Sag, welche Aufgabe erledigt werden soll, und Claude richtet dafür einen Assistenten ein. Er erledigt die Aufgabe einmal mit dir, speichert dann die Schritte, die Seiten und die Zeit, und Errand wiederholt sie von selbst. Du weißt nicht, wo du anfangen sollst? Lass dir Assistenten für dein Geschäft vorschlagen. Geplante Aufgaben heißen jetzt Assistenten, und ein Assistent kann auch nur dann laufen, wenn du auf „Jetzt ausführen“ drückst."
   }
 }
