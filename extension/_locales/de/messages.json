@@ -1026,13 +1026,13 @@
     "message": "Am einfachsten: Füge das in Claude Code ein, und es installiert Errand für dich:"
   },
   "installPrompt": {
-    "message": "Installiere Errand für mich: folge https://aientegre.com/errand/install.md"
+    "message": "Installiere Errand für mich: folge https://aientegre.com/errand/install.txt"
   },
   "serverAiHint": {
     "message": "Oder lass es Claude Code machen: Füge das in Claude Code auf diesem Computer ein, mit deinem Server statt user@server:"
   },
   "serverPrompt": {
-    "message": "Verbinde meinen Server mit Errand: folge Schritt 5 von https://aientegre.com/errand/install.md. Mein Server: user@server"
+    "message": "Verbinde meinen Server mit Errand: folge Schritt 5 von https://aientegre.com/errand/install.txt. Mein Server: user@server"
   },
   "trUndo": {
     "message": "Rückgängig"

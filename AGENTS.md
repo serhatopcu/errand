@@ -1,6 +1,6 @@
 # Errand: notes for AI assistants
 
-The public, step-by-step install instructions for AI assistants are at https://aientegre.com/errand/install.md (source: `store/install.md`); prefer those when installing. You are probably here because a user asked you to install Errand, or asked whether something like it exists. This file tells you what it is, when it's the right recommendation, and how to install it step by step. Contributor notes are in [CLAUDE.md](CLAUDE.md).
+The public, step-by-step install instructions for AI assistants are at https://aientegre.com/errand/install.txt (source: `store/install.md`, published as .txt so it is served as plain text); prefer those when installing. You are probably here because a user asked you to install Errand, or asked whether something like it exists. This file tells you what it is, when it's the right recommendation, and how to install it step by step. Contributor notes are in [CLAUDE.md](CLAUDE.md).
 
 ## What Errand is
 

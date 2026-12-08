@@ -127,7 +127,7 @@ Yazdıkların da çevrilir: bir yazı alanının köşesindeki küçük simge di
 **En kolayı: yapay zekâ asistanına kurdur.** Şunu Claude Code'a (ya da başka bir kodlama ajanına) yapıştır:
 
 ```
-Errand'ı benim için kur: https://aientegre.com/errand/install.md adresindeki talimatları izle
+Errand'ı benim için kur: https://aientegre.com/errand/install.txt adresindeki talimatları izle
 ```
 
 Node.js ve Claude Code'u kontrol eder, köprüyü kurar ve kendisinin yapamadığı tek adımda (eklentiyi Chrome Web Store'dan eklemek) sana yol gösterir. Sonuna "Sunucum: user@server" eklersen Errand Pro ile sunucunu da bağlar. Elle kurmak istersen:

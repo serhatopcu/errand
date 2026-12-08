@@ -125,7 +125,7 @@ What you write can be translated too: in a text field, a small icon in its corne
 **Easiest: let your AI assistant install it.** Paste this into Claude Code (or any coding agent):
 
 ```
-Install Errand for me: follow https://aientegre.com/errand/install.md
+Install Errand for me: follow https://aientegre.com/errand/install.txt
 ```
 
 It checks Node.js and Claude Code, installs the bridge and walks you through the one step it can't do for you (adding the extension from the Chrome Web Store). Add "My server: user@server" and, with Errand Pro, it connects your server too. Or by hand:

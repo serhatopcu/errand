@@ -1026,13 +1026,13 @@
     "message": "Lo más fácil: pega esto en Claude Code y instalará Errand por ti:"
   },
   "installPrompt": {
-    "message": "Instálame Errand: sigue https://aientegre.com/errand/install.md"
+    "message": "Instálame Errand: sigue https://aientegre.com/errand/install.txt"
   },
   "serverAiHint": {
     "message": "O deja que lo haga Claude Code: pega esto en Claude Code en esta computadora, con tu servidor en lugar de user@server:"
   },
   "serverPrompt": {
-    "message": "Conecta mi servidor a Errand: sigue el paso 5 de https://aientegre.com/errand/install.md. Mi servidor: user@server"
+    "message": "Conecta mi servidor a Errand: sigue el paso 5 de https://aientegre.com/errand/install.txt. Mi servidor: user@server"
   },
   "trUndo": {
     "message": "Deshacer"
