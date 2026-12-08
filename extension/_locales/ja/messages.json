@@ -1000,5 +1000,26 @@
   },
   "setValActive": {
     "message": "有効"
+  },
+  "trButtonShort": {
+    "message": "翻訳"
+  },
+  "trNoText": {
+    "message": "ここにはテキストがありません。"
+  },
+  "trTo1": {
+    "message": "翻訳: $1"
+  },
+  "trButtons": {
+    "message": "画像と選択したテキストに翻訳ボタンを表示"
+  },
+  "trButtonsHint": {
+    "message": "画像や文書にカーソルを合わせるか、テキストを選択すると小さな翻訳ボタンが表示されます。クリックするまで何も送信されません。"
+  },
+  "trScreenTitle": {
+    "message": "画面上のテキストの翻訳"
+  },
+  "close": {
+    "message": "閉じる"
   }
 }

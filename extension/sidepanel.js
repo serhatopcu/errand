@@ -89,6 +89,9 @@ function onMessage(m) {
       tmuxPending.get(m.id)?.(m);
       tmuxPending.delete(m.id);
       break;
+    case 'tr_screen':
+      trSheet(m);
+      break;
     case 'schedules':
       schedules = m.schedules || []; if (taskEditing === null) renderTasks();
       break;
@@ -264,6 +267,7 @@ function renderTranslate() {
   }
   sel.value = settings.translateTo || '';
   $('set-tr-auto').checked = !!settings.translateAuto;
+  $('set-tr-buttons').checked = settings.translateButtons !== false;
   const ul = $('tr-skip-list');
   ul.innerHTML = '';
   for (const d of settings.translateSkip || []) {
@@ -277,6 +281,24 @@ function renderTranslate() {
 }
 $('set-tr-to').addEventListener('change', (e) => post({ type: 'settings', patch: { translateTo: e.target.value } }));
 $('set-tr-auto').addEventListener('change', (e) => post({ type: 'settings', patch: { translateAuto: e.target.checked } }));
+$('set-tr-buttons').addEventListener('change', (e) => post({ type: 'settings', patch: { translateButtons: e.target.checked } }));
+// A page the translation script can't enter (a PDF in Chrome's viewer): the translation of what's on the screen.
+function trSheet(m) {
+  $('tr-sheet').hidden = false;
+  const body = $('tr-sheet-body');
+  body.textContent = '';
+  const add = (text, cls) => { const p = document.createElement('p'); p.textContent = text; if (cls) p.className = cls; body.appendChild(p); };
+  if (m.state === 'busy') add(t('trTranslating'), 'hint');
+  else if (m.state === 'failed') add(t('trFailed'), 'hint');
+  else if (!m.lines.length) add(t('trNoText'), 'hint');
+  else m.lines.forEach((l) => add(l));
+  $('tr-sheet-copy').hidden = m.state !== 'done' || !m.lines.length;
+  $('tr-sheet').dataset.text = (m.lines || []).join('\n');
+}
+$('tr-sheet-close').addEventListener('click', () => { $('tr-sheet').hidden = true; });
+$('tr-sheet-copy').addEventListener('click', async (e) => {
+  try { await navigator.clipboard.writeText($('tr-sheet').dataset.text || ''); e.target.textContent = t('copied'); } catch {}
+});
 $('tr-skip-add').addEventListener('submit', (e) => {
   e.preventDefault();
   const d = $('tr-skip-input').value.trim().toLowerCase().replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^www\./, '');

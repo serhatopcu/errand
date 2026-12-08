@@ -9,6 +9,7 @@ const DEFAULT_SETTINGS = {
   model: 'sonnet', effort: 'medium', mode: 'ask', allowedSites: [], chatScope: 'tab', serverAccess: true,
   files: 'ask', fileFolders: ['~/Documents/Errand'], // files: 'off' | 'ask' | 'auto' (auto only inside fileFolders)
   translateTo: '', translateAuto: false, translateSkip: [], // page translation; translateTo '' = the panel's language
+  translateButtons: true, // a Translate button over pictures and next to selected text
 };
 const MAX_CONVS = 100; // conversations kept in history
 const MAX_SAVED_EVENTS = 400; // per conversation, on disk
@@ -138,6 +139,7 @@ async function setSettings(patch) {
   const s = { ...(await getSettings()), ...patch };
   await chrome.storage.local.set({ settings: s });
   if ('language' in patch) await setLanguage(s.language);
+  if (['translateButtons', 'translateTo', 'language'].some((k) => k in patch)) syncTrUi();
   broadcast({ op: 'settings', settings: s });
   return s;
 }
@@ -244,7 +246,18 @@ async function onPanel(m, port) {
     case 'translate': { // the panel's translate button: the tab it belongs to, or the active one
       let tabId = port.tabId;
       if (tabId == null) [{ id: tabId } = {}] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
-      if (!(await translateTab(tabId))) port.postMessage({ op: 'notice', text: t('trNoPage') });
+      if (await translateTab(tabId)) return;
+      // A PDF in Chrome's viewer (or another page scripts can't enter): translate what's on the screen instead.
+      const tab = await chrome.tabs.get(tabId).catch(() => null);
+      let protectedPage = true;
+      try { if (tab && /^https?:/.test(tab.url || '')) { siteOf(tab.url); protectedPage = false; } } catch {}
+      if (protectedPage || !tab.active) { port.postMessage({ op: 'notice', text: t('trNoPage') }); return; }
+      port.postMessage({ op: 'tr_screen', state: 'busy' });
+      try {
+        const image = await trCapture(tab.windowId, { x: 0, y: 0, w: 1e5, h: 1e5, vw: 0 }, 1);
+        const r = await trImage(image);
+        port.postMessage({ op: 'tr_screen', state: r.ok ? 'done' : 'failed', lines: r.lines || [] });
+      } catch { port.postMessage({ op: 'tr_screen', state: 'failed', lines: [] }); }
       return;
     }
     case 'settings': {
@@ -285,14 +298,14 @@ async function onPanel(m, port) {
 }
 const tmuxRequests = new Map(); // host reqId -> { port, id } of the asking panel
 const hostWaiters = new Map(); // host reqId -> resolve, for the agent's server and file tools
-function hostRequest(type, req) {
+function hostRequest(type, req, timeout = 30000) {
   return new Promise((resolve) => {
     if (!host) connectHost();
     if (!host) { resolve({ ok: false, error: hostError || 'The bridge is not connected.' }); return; }
     const reqId = nextTmuxReq++;
     hostWaiters.set(reqId, resolve);
     hostPost({ type, reqId, ...req });
-    setTimeout(() => { if (hostWaiters.delete(reqId)) resolve({ ok: false, error: 'The bridge did not answer in time.' }); }, 30000);
+    setTimeout(() => { if (hostWaiters.delete(reqId)) resolve({ ok: false, error: 'The bridge did not answer in time.' }); }, timeout);
   });
 }
 const hostTmux = (req) => hostRequest('tmux', req);
@@ -592,8 +605,63 @@ chrome.tabs.onUpdated.addListener(async (tabId, info, tab) => {
   if (!lang || lang === 'und' || base(lang) === base(trTarget(s))) return;
   translateTab(tabId, true);
 });
+// ---- the Translate buttons (translate-ui.js, registered for every page while the setting is on)
+const TR_IMG_MAX = 1568; // long edge sent to the model
+async function trUiConfig() {
+  const s = await getSettings();
+  let label = '';
+  try { label = new Intl.DisplayNames([s.language && s.language !== 'auto' ? s.language : chrome.i18n.getUILanguage()], { type: 'language' }).of(trTarget(s)); } catch {}
+  return { enabled: s.translateButtons !== false, strings: { translate: t('trButtonShort'), translating: t('trTranslating'), failed: t('trFailed'),
+    noText: t('trNoText'), copy: t('copy'), copied: t('copied'), to: t('trTo1', label) } };
+}
+async function syncTrUi() {
+  const on = (await getSettings()).translateButtons !== false;
+  const have = (await chrome.scripting.getRegisteredContentScripts({ ids: ['errand-tr-ui'] }).catch(() => [])).length > 0;
+  if (on && !have) {
+    await chrome.scripting.registerContentScripts([{ id: 'errand-tr-ui', matches: ['http://*/*', 'https://*/*'], js: ['translate-ui.js'], runAt: 'document_idle' }]).catch(() => {});
+    // Tabs already open get it too, without a reload.
+    for (const tab of await chrome.tabs.query({ url: ['http://*/*', 'https://*/*'] })) {
+      chrome.scripting.executeScript({ target: { tabId: tab.id }, files: ['translate-ui.js'] }).catch(() => {});
+    }
+  } else if (!on && have) {
+    await chrome.scripting.unregisterContentScripts({ ids: ['errand-tr-ui'] }).catch(() => {});
+  }
+  const cfg = await trUiConfig();
+  for (const tab of await chrome.tabs.query({ url: ['http://*/*', 'https://*/*'] })) chrome.tabs.sendMessage(tab.id, { type: 'tr_ui_config', cfg }).catch(() => {});
+}
+// A screenshot of the visible tab, cut to rect (CSS pixels of the viewport), as JPEG base64.
+async function trCapture(windowId, rect, dpr) {
+  const url = await chrome.tabs.captureVisibleTab(windowId, { format: 'png' });
+  const bmp = await createImageBitmap(await (await fetch(url)).blob());
+  const k = bmp.width / Math.max(1, rect.vw || bmp.width / (dpr || 1)); // device pixels per CSS pixel, as captured
+  const sx = Math.max(0, Math.round(rect.x * k)), sy = Math.max(0, Math.round(rect.y * k));
+  const sw = Math.min(bmp.width - sx, Math.round(rect.w * k)), sh = Math.min(bmp.height - sy, Math.round(rect.h * k));
+  if (sw < 10 || sh < 10) throw new Error('too small');
+  const f = Math.min(1, TR_IMG_MAX / Math.max(sw, sh));
+  const canvas = new OffscreenCanvas(Math.round(sw * f), Math.round(sh * f));
+  canvas.getContext('2d').drawImage(bmp, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
+  return blobToBase64(await canvas.convertToBlob({ type: 'image/jpeg', quality: 0.85 }));
+}
+async function trImage(image) {
+  const s = await getSettings();
+  return hostRequest('translate_image', { target: trName(trTarget(s)), image }, 120000);
+}
+
 chrome.runtime.onMessage.addListener((m, sender, respond) => {
   if (!sender.tab || sender.id !== chrome.runtime.id) return;
+  if (m?.type === 'tr_ui_init') { trUiConfig().then(respond); return true; }
+  if (m?.type === 'tr_capture' && m.rect) {
+    trCapture(sender.tab.windowId, m.rect, Number(m.dpr) || 1).then((image) => respond({ ok: true, image }), (e) => respond({ ok: false, error: e.message }));
+    return true;
+  }
+  if (m?.type === 'tr_image' && typeof m.image === 'string') {
+    trImage(m.image).then((r) => respond(r.ok ? { ok: true, lines: r.lines || [] } : { ok: false, error: r.error }));
+    return true;
+  }
+  if (m?.type === 'tr_text' && typeof m.text === 'string') {
+    trBatch([m.text.slice(0, 4000)]).then((r) => respond(r.ok ? { ok: true, text: r.texts[0] || '' } : r));
+    return true;
+  }
   if (m?.type === 'tr_batch' && Array.isArray(m.texts)) {
     trBatch(m.texts.slice(0, 80).map((x) => String(x).slice(0, 2000))).then(respond, (e) => respond({ ok: false, error: e.message }));
     return true;
@@ -791,6 +859,7 @@ chrome.notifications.onClicked.addListener((id) => {
   if (m) { chrome.notifications.clear(id); openSchedChat(m[1]); }
 });
 armSchedules();
+stateReady.then(syncTrUi);
 
 // ---------------------------------------------------------------- site permissions
 const pendingPerms = new Map();

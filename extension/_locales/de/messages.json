@@ -1000,5 +1000,26 @@
   },
   "setValActive": {
     "message": "Aktiv"
+  },
+  "trButtonShort": {
+    "message": "Übersetzen"
+  },
+  "trNoText": {
+    "message": "Hier wurde kein Text gefunden."
+  },
+  "trTo1": {
+    "message": "Übersetzung: $1"
+  },
+  "trButtons": {
+    "message": "Übersetzen-Schaltfläche auf Bildern und markiertem Text"
+  },
+  "trButtonsHint": {
+    "message": "Fahre über ein Bild oder Dokument oder markiere Text, und eine kleine Übersetzen-Schaltfläche erscheint. Erst ein Klick sendet etwas."
+  },
+  "trScreenTitle": {
+    "message": "Übersetzung des Texts auf dem Bildschirm"
+  },
+  "close": {
+    "message": "Schließen"
   }
 }

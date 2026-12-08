@@ -918,7 +918,7 @@
     "message": "$1 başarısız oldu"
   },
   "rel_1_10_0": {
-    "message": "Planlı görevler (Errand Pro): bir görev yaz, ne zaman çalışacağını ve hangi siteleri kullanabileceğini seç; Errand gerisini kendisi yapar, örneğin her saat yeni yorumlara cevap verir. Önce onayını ister ya da yetki verirsen sormadan yapar. Ayrıca: sayfaları Claude Haiku ile elle ya da otomatik olarak baştan sona çevir."
+    "message": "Planlı görevler (Errand Pro): bir görev yaz, ne zaman çalışacağını ve hangi siteleri kullanabileceğini seç; Errand gerisini kendisi yapar, örneğin her saat yeni yorumlara cevap verir. Önce onayını ister ya da yetki verirsen sormadan yapar. Ayrıca: sayfaları Claude Haiku ile elle ya da otomatik olarak baştan sona çevir. Resimlerde, belgelerde ve seçili metinde Çevir düğmesi."
   },
   "tasksNeedsPro": {
     "message": "Planlı görevler Errand Pro özelliğidir. Lisans anahtarını Ayarlar'a gir."
@@ -1000,5 +1000,26 @@
   },
   "setValActive": {
     "message": "Etkin"
+  },
+  "trButtonShort": {
+    "message": "Çevir"
+  },
+  "trNoText": {
+    "message": "Burada yazı bulunamadı."
+  },
+  "trTo1": {
+    "message": "Çeviri: $1"
+  },
+  "trButtons": {
+    "message": "Resimlerde ve seçili metinde Çevir düğmesi"
+  },
+  "trButtonsHint": {
+    "message": "Bir resmin ya da belgenin üzerine gelince veya metin seçince küçük bir Çevir düğmesi çıkar. Tıklamadıkça hiçbir şey gönderilmez."
+  },
+  "trScreenTitle": {
+    "message": "Ekrandaki metnin çevirisi"
+  },
+  "close": {
+    "message": "Kapat"
   }
 }

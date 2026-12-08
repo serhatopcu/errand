@@ -1000,5 +1000,26 @@
   },
   "setValActive": {
     "message": "활성"
+  },
+  "trButtonShort": {
+    "message": "번역"
+  },
+  "trNoText": {
+    "message": "여기에는 텍스트가 없습니다."
+  },
+  "trTo1": {
+    "message": "번역: $1"
+  },
+  "trButtons": {
+    "message": "이미지와 선택한 텍스트에 번역 버튼 표시"
+  },
+  "trButtonsHint": {
+    "message": "이미지나 문서 위에 마우스를 올리거나 텍스트를 선택하면 작은 번역 버튼이 나타납니다. 클릭하기 전에는 아무것도 전송되지 않습니다."
+  },
+  "trScreenTitle": {
+    "message": "화면 텍스트 번역"
+  },
+  "close": {
+    "message": "닫기"
   }
 }

@@ -109,6 +109,8 @@ Planlı görev sırasında listesinde olmayan her siteyi, genel site ayarların 
 
 Çeviri düğmesi (ya da **Ayarlar → Sayfa çevirisi → Başka dildeki sayfaları otomatik çevir**) bütün sayfayı Claude Haiku ile senin diline çevirir: önce ekranda gördüğün kısmı birkaç saniyede, sonra gerisini, sayfanın sonradan eklediği metinler dahil. Bağlantılar, kalın yazılar ve düzen bozulmaz. Sayfadaki küçük çubukla orijinal ile çeviri arasında geçersin; otomatik kipte **Bu sitede hiç çevirme** de orada. Çeviriler saklanır, daha önce gördüğün bir sayfa anında çevrilir. Claude aboneliğinden kullanır ve sayfanın metnini bir sohbetteki gibi kendi Claude Code'una gönderir; ajanın çalıştığı sekmelerde çeviri yapmaz.
 
+Resim ve belgelerdeki yazılar istenince çevrilir: bir resmin, grafiğin ya da sayfaya gömülü bir PDF'in üzerine gelince köşesinde **Çevir** düğmesi çıkar; metin seçince yanında küçük bir düğme belirir. Çeviri resmin üzerinde bir kartta, Kopyala düğmesiyle görünür. Chrome'un kendi görüntüleyicisinde açık bir PDF'te çeviri düğmesi ekranda görüneni çevirir.
+
 ## Nasıl çalışır
 
 ![Mimari: bilgisayarında Chrome + Errand, yerel köprü ve claude; sunucunda Claude Code, remote-mcp.js ve tmux oturumları](docs/how-it-works.png)

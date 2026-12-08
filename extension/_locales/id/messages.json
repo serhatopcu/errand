@@ -1000,5 +1000,26 @@
   },
   "setValActive": {
     "message": "Aktif"
+  },
+  "trButtonShort": {
+    "message": "Terjemahkan"
+  },
+  "trNoText": {
+    "message": "Tidak ada teks di sini."
+  },
+  "trTo1": {
+    "message": "Terjemahan: $1"
+  },
+  "trButtons": {
+    "message": "Tombol Terjemahkan pada gambar dan teks yang dipilih"
+  },
+  "trButtonsHint": {
+    "message": "Arahkan ke gambar atau dokumen, atau pilih teks, dan tombol Terjemahkan kecil muncul. Tidak ada yang dikirim sebelum kamu mengekliknya."
+  },
+  "trScreenTitle": {
+    "message": "Terjemahan teks di layar"
+  },
+  "close": {
+    "message": "Tutup"
   }
 }

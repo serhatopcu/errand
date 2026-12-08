@@ -52,6 +52,8 @@
   let pill = null;
   function bar() {
     if (pill) return pill;
+    // A bar left over from before the extension was reloaded belongs to a script that no longer runs.
+    document.querySelectorAll('#errand-tr-host').forEach((e) => e.remove());
     const host = document.createElement('div');
     host.id = 'errand-tr-host';
     host.style.cssText = 'all:initial;position:fixed;z-index:2147483647;right:16px;bottom:16px;';

@@ -1000,5 +1000,26 @@
   },
   "setValActive": {
     "message": "Ativa"
+  },
+  "trButtonShort": {
+    "message": "Traduzir"
+  },
+  "trNoText": {
+    "message": "Nenhum texto encontrado aqui."
+  },
+  "trTo1": {
+    "message": "Tradução: $1"
+  },
+  "trButtons": {
+    "message": "Botão Traduzir em imagens e texto selecionado"
+  },
+  "trButtonsHint": {
+    "message": "Passe o mouse sobre uma imagem ou documento, ou selecione um texto, e aparece um pequeno botão Traduzir. Nada é enviado até você clicar."
+  },
+  "trScreenTitle": {
+    "message": "Tradução do texto na tela"
+  },
+  "close": {
+    "message": "Fechar"
   }
 }

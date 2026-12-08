@@ -108,6 +108,10 @@
             <span><span data-i18n="trAuto"></span><span class="hint block" data-i18n="trAutoHint"></span></span>
             <input type="checkbox" id="set-tr-auto">
           </label>
+          <label class="row check">
+            <span><span data-i18n="trButtons"></span><span class="hint block" data-i18n="trButtonsHint"></span></span>
+            <input type="checkbox" id="set-tr-buttons">
+          </label>
           <p class="hint" data-i18n="trSkipHint"></p>
           <ul id="tr-skip-list"></ul>
           <form id="tr-skip-add" class="folder-add">
@@ -211,6 +215,13 @@
     <ul id="roadmap"></ul>
     <p class="hint" data-i18n="aboutPlannedNote"></p>
   </section>
+
+  <div id="tr-sheet" class="tr-sheet" hidden>
+    <div class="tr-sheet-card">
+      <div class="tr-sheet-head"><strong data-i18n="trScreenTitle"></strong><button type="button" id="tr-sheet-copy" class="link-btn" data-i18n="copy"></button><button type="button" id="tr-sheet-close" class="icon-btn" data-i18n-title="close">×</button></div>
+      <div id="tr-sheet-body" class="tr-sheet-body"></div>
+    </div>
+  </div>
 
   <section id="tasks" class="history tasks" hidden>
     <div id="tasks-browse">
