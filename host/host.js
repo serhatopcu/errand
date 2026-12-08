@@ -204,7 +204,8 @@ function onTranslate(msg) {
   const input = `Target language: ${target}\n${JSON.stringify(Object.fromEntries(keys.map((k) => [k, segs[k].slice(0, msg.style === 'compose' ? 8000 : 2000)])))}`;
   const run = () => {
     translating++;
-    const args = ['-p', '--model', 'haiku', '--tools', '', '--setting-sources', '', '--strict-mcp-config', '--no-session-persistence',
+    // Reading a page: Haiku, fast and cheap. What the user writes goes out in their name: Sonnet, better with idioms.
+    const args = ['-p', '--model', msg.style === 'compose' ? 'sonnet' : 'haiku', '--tools', '', '--setting-sources', '', '--strict-mcp-config', '--no-session-persistence',
       '--disable-slash-commands', '--output-format', 'json', '--system-prompt', msg.style === 'compose' ? COMPOSE_PROMPT : TRANSLATE_PROMPT];
     const p = spawn(CONFIG.claude, args, { cwd: WORK_DIR, env: claudeEnv(), stdio: ['pipe', 'pipe', 'pipe'] });
     let out = '';

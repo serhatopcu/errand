@@ -29,7 +29,7 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   marks and are split back. Automatic mode skips excluded sites and tabs the agent is working in.
   `translate-ui.js` (registered for every http(s) page while `translateButtons` is on) shows the Translate buttons over pictures and
   next to selected text; a picture is cut from `captureVisibleTab` (`trCapture`) and read by Haiku in the host (`onTranslateImage`).
-  It also puts a small icon on the focused text field (translate what the user wrote, `tr_compose` → host `style: 'compose'`,
+  It also puts a small icon on the focused text field (translate what the user wrote, `tr_compose` → host `style: 'compose'`, Sonnet rather than Haiku,
   replaced via `execCommand('insertText')` so the editor's undo and events work). Its UI lives in a closed shadow root: declare `[hidden]{display:none!important}` there, author styles beat the attribute.
 - Scheduled tasks (panel → `background.js` `onSchedule`/`runSchedule`): the user's tasks in `storage.local` `schedules`, one
   `chrome.alarms` alarm each (`sched:<id>`, re-armed after every run, re-synced by `armSchedules` when the worker starts). A run is
