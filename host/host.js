@@ -596,7 +596,32 @@ function claudeEnv() {
   return env;
 }
 
-function startClaude(r, runId, model, effort, resumeId) {
+// ---------------------------------------------------------------- connectors (the user's claude.ai connectors: Gmail, Drive, Canva…)
+// Claude Code loads them by itself when it isn't started with --strict-mcp-config (with --setting-sources "" nothing else comes
+// along: no plugins, no MCP servers from the user's own config). The panel's + menu says which ones are on.
+const connectorTool = (name) => `mcp__claude_ai_${String(name).replace(/[^A-Za-z0-9_-]/g, '_')}`;
+let connectorList = null; // [{ name, ok }], from `claude mcp list` (slow: it checks every server)
+function listConnectors() {
+  return new Promise((resolve) => {
+    let out = '';
+    const p = spawn(CONFIG.claude, ['mcp', 'list'], { cwd: WORK_DIR, env: claudeEnv(), stdio: ['ignore', 'pipe', 'ignore'] });
+    const timer = setTimeout(() => p.kill('SIGKILL'), 45000);
+    p.stdout.on('data', (d) => { out += d; });
+    p.on('error', () => { clearTimeout(timer); resolve(connectorList || []); });
+    p.on('close', () => {
+      clearTimeout(timer);
+      const list = [];
+      for (const line of out.split('\n')) {
+        const m = /^claude\.ai (.+?): \S+ - (.*)$/.exec(line.trim());
+        if (m) list.push({ name: m[1], ok: /connected/i.test(m[2]) });
+      }
+      if (list.length || !connectorList) connectorList = list;
+      resolve(connectorList);
+    });
+  });
+}
+
+function startClaude(r, runId, model, effort, resumeId, conn = { on: [], off: [] }) {
   const mcpConfig = {
     mcpServers: {
       browser: { command: CONFIG.node, args: [path.join(__dirname, 'mcp.js')], env: { CC_SOCK: SOCK_PATH, CC_RUN: runId } },
@@ -614,9 +639,10 @@ function startClaude(r, runId, model, effort, resumeId) {
     '--setting-sources', '',
     '--settings', JSON.stringify({ autoMemoryEnabled: false }),
     '--plugin-dir', PLUGIN_DIR,
-    '--strict-mcp-config',
+    ...(conn.on.length ? [] : ['--strict-mcp-config']),
     '--mcp-config', JSON.stringify(mcpConfig),
-    '--allowedTools', 'mcp__browser,Skill',
+    '--allowedTools', ['mcp__browser', 'Skill', ...conn.on.map(connectorTool)].join(','),
+    ...(conn.on.length && conn.off.length ? ['--disallowedTools', conn.off.map(connectorTool).join(',')] : []),
     '--permission-mode', 'dontAsk',
     '--system-prompt', SYSTEM_PROMPT,
   ];
@@ -694,6 +720,8 @@ function onClaudeEvent(r, runId, ev) {
       if (e.type === 'content_block_start' && e.content_block?.type === 'text') send({ type: 'text_start', runId });
       else if (e.type === 'content_block_delta' && e.delta?.type === 'text_delta') send({ type: 'text_delta', runId, text: e.delta.text });
       else if (e.type === 'content_block_start' && e.content_block?.type === 'thinking') send({ type: 'thinking', runId });
+      // a connector's tool runs inside Claude Code: tell the panel so the chat shows the step
+      else if (e.type === 'content_block_start' && e.content_block?.type === 'tool_use' && /^mcp__claude_ai_/.test(e.content_block.name || '')) send({ type: 'connector_tool', runId, name: e.content_block.name });
       break;
     }
     case 'result':
@@ -733,10 +761,16 @@ function onExtension(msg) {
         r.sessionId = msg.sessionId;
       }
       const effort = ['low', 'medium', 'high', 'xhigh', 'max'].includes(msg.effort) ? msg.effort : null;
-      // a new model, effort or skill set: restart, resuming the same session
-      if (r.proc && (r.model !== (msg.model || null) || r.effort !== effort || r.skillsSeq !== skillsSeq)) stopClaude(r);
+      const names = (a) => (Array.isArray(a) ? a.filter((n) => typeof n === 'string' && /^[\w .()&+-]{1,60}$/.test(n)).slice(0, 40) : []);
+      const conn = { on: names(msg.connectors), off: names(msg.connectorsOff) };
+      const connKey = JSON.stringify(conn);
+      // a new model, effort, skill set or set of connectors: restart, resuming the same session
+      if (r.proc && (r.model !== (msg.model || null) || r.effort !== effort || r.skillsSeq !== skillsSeq || r.connKey !== connKey)) stopClaude(r);
       r.skillsSeq = skillsSeq;
-      if (!r.proc) startClaude(r, runId, msg.model || null, effort, r.sessionId);
+      r.connKey = connKey;
+      let wait = 0;
+      // Connectors connect a moment after the process starts; a message written before that would not see them.
+      if (!r.proc) { startClaude(r, runId, msg.model || null, effort, r.sessionId, conn); if (conn.on.length) wait = 3000; }
       r.busy = true;
       r.usedAt = Date.now();
       const content = [];
@@ -744,7 +778,10 @@ function onExtension(msg) {
         content.push({ type: 'image', source: { type: 'base64', media_type: img.mediaType, data: img.data } });
       }
       content.push({ type: 'text', text: scheduledHeader(msg.scheduled) + msg.text });
-      r.proc.stdin.write(JSON.stringify({ type: 'user', message: { role: 'user', content } }) + '\n');
+      const proc = r.proc;
+      const line = JSON.stringify({ type: 'user', message: { role: 'user', content } }) + '\n';
+      if (wait) setTimeout(() => { if (r.proc === proc) proc.stdin.write(line); }, wait);
+      else proc.stdin.write(line);
       break;
     }
     case 'stop': // one run, or all of them (an extension from before 1.12 sends no runId)
@@ -777,6 +814,9 @@ function onExtension(msg) {
       break;
     case 'skills':
       onSkills(msg);
+      break;
+    case 'connectors': // the panel's + menu asks which claude.ai connectors the account has
+      (msg.cached && connectorList ? Promise.resolve(connectorList) : listConnectors()).then((list) => send({ type: 'connectors_result', reqId: msg.reqId, ok: true, list }));
       break;
     case 'tool_result': {
       const entry = toolSockets.get(msg.callId);

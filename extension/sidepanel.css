@@ -170,6 +170,19 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .composer-bar { display: flex; align-items: center; justify-content: space-between; }
 .mode-pick { position: relative; }
+.conn-box { border-top: 1px solid var(--border); margin-top: 4px; padding-top: 4px; display: grid; gap: 1px; }
+.conn-box .sec { font-size: 11.5px; color: var(--muted); padding: 6px 10px 2px; }
+.conn-box .hint { padding: 4px 10px; font-size: 12.5px; color: var(--muted); margin: 0; }
+.conn-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 10px; font-size: 13.5px; border-radius: 8px; }
+.conn-row:hover { background: var(--surface-2); }
+.conn-row.off-auth { color: var(--muted); }
+.conn-row small { color: var(--muted); font-size: 11.5px; }
+.conn-row input { appearance: none; width: 30px; height: 18px; border-radius: 999px; background: var(--border); position: relative; flex: none; cursor: pointer; transition: background .15s; margin: 0; }
+.conn-row input::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.conn-row input:checked { background: var(--accent); }
+.conn-row input:checked::after { transform: translateX(12px); }
+a.menu-row { text-decoration: none; color: var(--text); }
+.main-menu.plus-menu { max-height: 70vh; overflow-y: auto; min-width: 250px; }
 .main-menu.plus-menu { left: 0; right: auto; top: auto; bottom: calc(100% + 8px); }
 .attachments .file { display: flex; align-items: center; gap: 6px; max-width: 100%; padding: 4px 6px 4px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 12.5px; position: relative; }
 .attachments .file span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

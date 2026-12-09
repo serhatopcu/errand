@@ -516,7 +516,39 @@ $('plus-btn').addEventListener('click', (e) => {
   const open = $('plus-menu').hidden;
   $('plus-menu').hidden = !open;
   $('plus-btn').setAttribute('aria-expanded', String(open));
+  if (open) renderConnectors();
 });
+// Connectors of the user's Claude account (Gmail, Drive, Canva…): on unless switched off here.
+function connReq(req) { return new Promise((resolve) => { const id = tmuxNext++; tmuxPending.set(id, resolve); post({ type: 'connectors', id, ...req }); }); }
+let connSeen = false;
+async function renderConnectors() {
+  const box = $('conn-list');
+  if (!connSeen) { box.innerHTML = '<p class="hint"></p>'; box.firstChild.textContent = t('connLoading'); }
+  const res = await connReq({ refresh: false });
+  connSeen = true;
+  $('conn-box').hidden = !!res.old; // a bridge from before 1.12 can't use them
+  const off = new Set(res.off || []);
+  box.innerHTML = '';
+  if (!(res.list || []).length) { box.innerHTML = '<p class="hint"></p>'; box.firstChild.textContent = t('connNone'); return; }
+  for (const c of res.list) {
+    const row = document.createElement('label');
+    row.className = `conn-row${c.ok ? '' : ' off-auth'}`;
+    row.innerHTML = '<span></span>';
+    row.firstChild.textContent = c.name;
+    if (c.ok) {
+      const sw = document.createElement('input');
+      sw.type = 'checkbox';
+      sw.checked = !off.has(c.name);
+      sw.addEventListener('change', () => {
+        if (sw.checked) off.delete(c.name); else off.add(c.name);
+        post({ type: 'settings', patch: { connectorsOff: [...off] } });
+      });
+      row.appendChild(sw);
+    } else { const s = document.createElement('small'); s.textContent = t('connNeedsAuth'); row.appendChild(s); }
+    box.appendChild(row);
+  }
+}
+
 document.addEventListener('click', (e) => { if (!$('plus-menu').hidden && !e.target.closest('.plus-pick')) closePlusMenu(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('plus-menu').hidden) { closePlusMenu(); $('plus-btn').focus(); } });
 $('plus-files').addEventListener('click', () => { closePlusMenu(); $('file-pick').click(); });

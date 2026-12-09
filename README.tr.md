@@ -123,6 +123,10 @@ Yazdıkların da çevrilir: bir yazı alanının köşesindeki küçük simge di
 
 Mesaj kutusundaki mikrofon düğmesi söylediğini panelin dilinde yazar; okur, Enter'a basarsın. Chrome'un kendi konuşma tanımasını kullanır; Chrome sesi yazıya çevirmek için Google'ın konuşma hizmetine gönderir. İlk seferde mikrofon izni için bir sekme açılır.
 
+### 9. Bağlayıcılar
+
+Claude hesabındaki bağlayıcılar (Gmail, Google Drive, Takvim, Canva ve diğerleri) Errand'da da çalışır: Claude tarayıcıda çalışırken e-postanda ya da dosyalarında onlarla arama yapabilir. Mesaj kutusunun yanındaki **+** menüsü hepsini birer anahtarla listeler; orada kapatmadığın sürece açıktırlar. Yenisini eklemek ya da bağlamak için: claude.ai → Ayarlar → Bağlayıcılar.
+
 ## Nasıl çalışır
 
 ![Mimari: bilgisayarında Chrome + Errand, yerel köprü ve claude; sunucunda Claude Code, remote-mcp.js ve tmux oturumları](docs/how-it-works.png)
@@ -203,6 +207,7 @@ Varsayılan olarak köprü, Claude Code'un mevcut girişini kullanır ve ortamda
 - **Sohbet geçmişi bilgisayarında kalır:** Eski sohbetler (ajanın okuduğu sayfa metinleri dahil) eklentinin yerel deposunda, en fazla 100 sohbet olarak saklanır. Geçmiş ekranından tek tek ya da hepsini silebilirsin; silince Claude Code'un o sohbet için tuttuğu oturum dosyası da (`~/.claude/projects/` altında) silinir.
 - **Hata ayıklama çubuğu:** Ajan bir sekmeye bağlıyken Chrome üstte "hata ayıklama" çubuğu gösterir. Bu normaldir; gerçek tıklama ve ekran görüntüsü bu yolla yapılır.
 - `chrome://` sayfaları ve eklenti mağazası ajana kapalıdır.
+- Bağlayıcılar Anthropic'indir: Claude'un bir bağlayıcıyla okuduğu ya da yaptığı şey, claude.ai'de olduğu gibi Claude Code ile o hizmet arasında gider. Errand'ın kullanmasını istemediklerini kapat.
 - Eklentinin kendisi hiçbir yere veri göndermez; senin seçtiğin tek istisna var: mikrofon düğmesine bastığında Chrome'un konuşma tanıması sesi yazıya çevirmek için Google'a gönderir. Kendiliğinden açtığı tek sayfa, kaldırıldığında aientegre.com'daki kısa ve isteğe bağlı "neden bıraktınız?" anketidir. Gizlilik politikası: [aientegre.com/errand/gizlilik](https://aientegre.com/errand/gizlilik).
 
 ## Kaldırma

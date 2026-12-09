@@ -292,6 +292,11 @@ async function onPanel(m, port) {
     case 'retry_host':
       host = null; connectHost();
       return;
+    case 'connectors': { // the + menu: the claude.ai connectors of the user's account, and which ones are switched off here
+      const list = m.refresh ? await loadConnectors(true) : (await getConnectors()) || await loadConnectors(true);
+      port.postMessage({ op: 'skills', id: m.id, list, off: (await getSettings()).connectorsOff || [], old: bridgeOld });
+      return;
+    }
     case 'skills': { // settings: list / save / delete / import skills; answered to this panel only
       const r = await hostRequest('skills', { op: m.op, name: m.name, description: m.description, body: m.body });
       port.postMessage({ op: 'skills', id: m.id, ...r });
@@ -388,6 +393,7 @@ async function onHost(m) {
       reconnectDelay = 2000;
       maxRuns = Math.max(1, m.parallel | 0);
       bridgeOld = !m.proFree;
+      if (!bridgeOld) loadConnectors(false); // refresh the list in the background (it takes a few seconds)
       setHostStatus('ready');
       break;
     case 'license_status': case 'license': // from a bridge older than 1.12; nothing to do with it
@@ -441,7 +447,15 @@ async function onHost(m) {
       }
       break;
     }
+    case 'connector_tool': { // a connector's tool ran inside Claude Code: show the step in the chat
+      if (!r) break;
+      const [, server = '', tool = ''] = /^mcp__claude_ai_(.+?)__(.+)$/.exec(m.name || '') || [];
+      r.textIdx = null;
+      pushTo(r.conv, { kind: 'tool', name: 'connector', summary: '', label: `${server.replace(/_/g, ' ')}: ${tool.replace(/_/g, ' ')}`, status: 'done' });
+      break;
+    }
     case 'translate_result':
+    case 'connectors_result':
     case 'skills_result':
     case 'fs_result': {
       const w = hostWaiters.get(m.reqId);
@@ -469,6 +483,18 @@ async function onHost(m) {
 // tabId: the tab the user is looking at (the panel's tab); null = the active tab of the focused window
 // extra: { remote } for a task from the server, { sched: { id, name, mode, sites, … } } for a scheduled task; the host
 // turns sched into the task's header. Returns the run, or null when it could not start.
+// Connectors: the claude.ai connectors of the user's Claude account (Gmail, Drive, Canva…). Claude Code brings them; the host
+// lists them, the + menu switches them on and off (`connectorsOff` in the settings). On unless switched off.
+async function getConnectors() { return (await chrome.storage.local.get('connectors')).connectors || null; }
+let connectorsLoading = null;
+function loadConnectors(wait) {
+  connectorsLoading ||= hostRequest('connectors', {}, 60000).then(async (res) => {
+    connectorsLoading = null;
+    if (res.ok && Array.isArray(res.list)) await chrome.storage.local.set({ connectors: res.list });
+    return (await getConnectors()) || [];
+  });
+  return wait ? connectorsLoading : null;
+}
 // files: text files the user attached in the panel ({ name, text }); they go to Claude with the message, the chat shows only their names.
 async function sendUserMessage(conv, text, tabId, images, extra = {}, files = []) {
   await stateReady;
@@ -505,11 +531,14 @@ async function sendUserMessage(conv, text, tabId, images, extra = {}, files = []
       if (other) ctx = '[Browser context] The tab the user is looking at is in use by another task. Open your own with tabs_create.';
     }
   }
+  const off = settings.connectorsOff || [];
+  const connectors = bridgeOld ? [] : ((await getConnectors()) || []).filter((c) => c.ok);
   pushTo(conv, { kind: 'user', text, images: images.length, files: files.length ? files.map((f) => f.name) : undefined, remote: !!remote });
   const attached = files.map((f) => `\n\n[File attached by the user: ${JSON.stringify(f.name)}]\n${f.text}\n[End of file]`).join('');
   // null (not undefined) makes the host start a fresh Claude Code session for a new conversation
   hostPost({
     type: 'user_message', runId: conv.id, text: `${ctx}\n\n${text}${attached}`, model: settings.model, effort: settings.effort, sessionId: conv.sessionId ?? null, images,
+    connectors: connectors.filter((c) => !off.includes(c.name)).map((c) => c.name), connectorsOff: connectors.filter((c) => off.includes(c.name)).map((c) => c.name),
     scheduled: sched ? { name: sched.name, mode: sched.mode, sites: sched.sites } : undefined,
   });
   return r;

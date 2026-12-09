@@ -121,6 +121,10 @@ What you write can be translated too: in a text field, a small icon in its corne
 
 The microphone button in the message box writes what you say, in the panel's language; you read it and press Enter. It uses Chrome's own speech recognition, which sends the sound to Google's speech service to turn it into text. The first time, a tab asks for the microphone.
 
+### 9. Connectors
+
+The connectors of your Claude account (Gmail, Google Drive, Calendar, Canva and others) work in Errand too: Claude can search your mail or files with them while it works in the browser. The **+** menu next to the message box lists them, each with a switch; they are on unless you switch them off there. Add or connect more at claude.ai → Settings → Connectors.
+
 ## How it works
 
 ![Architecture: Chrome + Errand, the local bridge and claude on your computer; Claude Code, remote-mcp.js and tmux sessions on your server](docs/how-it-works.png)
@@ -215,6 +219,7 @@ Errand gives an AI agent control of a browser where you are logged in to things.
 - The bridge's data directory (`~/.errand`) is `0700`; the tool socket and the secret live there.
 - Chrome shows a "started debugging this browser" bar while the agent is attached to a tab. That's expected; it's how real clicks and screenshots work.
 - Browser-internal pages (`chrome://`, the Web Store) are off-limits.
+- Connectors are Anthropic's: what Claude reads or does through one goes between Claude Code and that service, as on claude.ai. Switch off the ones you don't want Errand to use.
 - The extension itself sends nothing anywhere, with one exception you choose: when you press the microphone button, Chrome's speech recognition sends the sound to Google to turn it into text. The only page it opens on its own is a short, optional "why did you leave?" survey on aientegre.com after you uninstall it. Privacy policy: [aientegre.com/en/errand/privacy](https://aientegre.com/en/errand/privacy).
 
 ## Uninstall
