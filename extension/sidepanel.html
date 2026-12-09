@@ -317,6 +317,13 @@
     <div id="attachments" class="attachments" hidden></div>
     <textarea id="input" rows="1" data-i18n-placeholder="inputPlaceholder" autocomplete="off"></textarea>
     <div class="composer-bar">
+      <div class="mode-pick">
+        <button type="button" id="mode-btn" class="voice mode-btn" aria-haspopup="menu" aria-expanded="false" data-i18n-title="permMode">
+          <svg class="m-ask" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+          <svg class="m-auto" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 6l7 6-7 6zM13 6l7 6-7 6z"/></svg>
+        </button>
+        <div id="mode-menu" class="model-menu mode-menu" role="menu" hidden></div>
+      </div>
       <div class="model-pick">
         <button type="button" id="model-btn" class="model-btn" aria-haspopup="menu" aria-expanded="false" data-i18n-title="model">
           <span id="model-name"></span><span id="effort-name" class="effort-name"></span>

@@ -340,6 +340,7 @@ function renderSettings() {
   renderTranslate();
   setValues();
   $('mode-hint').textContent = settings.mode === 'ask' ? t('modeAskHint') : t('modeAutoHint');
+  renderModePick();
   const ul = $('site-list');
   ul.innerHTML = '';
   if (!settings.allowedSites.length) {
@@ -664,9 +665,41 @@ function renderModelPick() {
     item(t(key), '', (settings.effort || 'medium') === id, () => post({ type: 'settings', patch: { effort: id } }), badge);
   }
 }
+// Permission mode next to the message box: the same setting as Settings → Permissions, one click away.
+function renderModePick() {
+  const auto = settings.mode === 'auto';
+  $('mode-btn').classList.toggle('auto', auto);
+  $('mode-btn').title = `${t('permMode')}: ${t(auto ? 'modeAuto' : 'modeAsk')}`;
+  $('mode-btn').setAttribute('aria-label', $('mode-btn').title);
+  const menu = $('mode-menu');
+  menu.innerHTML = '<div class="sec"></div>';
+  menu.querySelector('.sec').textContent = t('permMode');
+  for (const [mode, name, hint] of [['ask', 'modeAsk', 'modeAskHint'], ['auto', 'modeAuto', 'modeAutoHint']]) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('role', 'menuitemradio');
+    b.setAttribute('aria-checked', String(settings.mode === mode));
+    b.innerHTML = '<span class="name"></span><span class="check">✓</span><span class="desc"></span>';
+    b.querySelector('.name').textContent = t(name);
+    b.querySelector('.desc').textContent = t(hint);
+    b.addEventListener('click', () => { post({ type: 'settings', patch: { mode } }); closeModeMenu(); });
+    menu.appendChild(b);
+  }
+}
+function closeModeMenu() { $('mode-menu').hidden = true; $('mode-btn').setAttribute('aria-expanded', 'false'); }
+$('mode-btn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  closeModelMenu();
+  const open = $('mode-menu').hidden;
+  $('mode-menu').hidden = !open;
+  $('mode-btn').setAttribute('aria-expanded', String(open));
+});
+document.addEventListener('click', (e) => { if (!$('mode-menu').hidden && !e.target.closest('.mode-pick')) closeModeMenu(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('mode-menu').hidden) { closeModeMenu(); $('mode-btn').focus(); } });
 function closeModelMenu() { $('model-menu').hidden = true; $('model-btn').setAttribute('aria-expanded', 'false'); }
 $('model-btn').addEventListener('click', (e) => {
   e.stopPropagation();
+  closeModeMenu();
   const open = $('model-menu').hidden;
   $('model-menu').hidden = !open;
   $('model-btn').setAttribute('aria-expanded', String(open));

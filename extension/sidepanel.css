@@ -15,17 +15,17 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #262624;
-    --surface: #30302e;
-    --surface-2: #3a3a37;
+    --bg: #0d0d0c;
+    --surface: #1c1c1a;
+    --surface-2: #2a2a28;
     --text: #ecebe6;
     --muted: #a3a29c;
-    --border: #45443f;
+    --border: #32322f;
     --accent: #d97757;
     --danger: #f28b82;
     --ok: #81c995;
-    --user-bg: #3a3a37;
-    --code-bg: #1f1f1d;
+    --user-bg: #2a2a28;
+    --code-bg: #1c1c1a;
     color-scheme: dark;
   }
 }
@@ -169,6 +169,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
   width: 100%; border: 0; outline: 0; resize: none; background: transparent; color: var(--text); font: inherit; max-height: 200px;
 }
 .composer-bar { display: flex; align-items: center; justify-content: space-between; }
+.mode-pick { position: relative; }
+.mode-menu { left: 0; right: auto; }
+.mode-btn .m-auto, .mode-btn.auto .m-ask { display: none; }
+.mode-btn.auto .m-auto { display: block; }
+.mode-btn.auto { color: var(--accent); }
+.mode-btn[aria-expanded="true"] { background: var(--surface-2); }
 .model-pick { position: relative; margin-left: auto; margin-right: 8px; }
 .model-btn {
   display: flex; align-items: center; gap: 5px; border: 0; background: transparent; color: var(--text);
