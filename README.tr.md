@@ -125,7 +125,7 @@ Mesaj kutusundaki mikrofon düğmesi söylediğini panelin dilinde yazar; okur, 
 
 ### 9. Bağlayıcılar
 
-Claude hesabındaki bağlayıcılar (Gmail, Google Drive, Takvim, Canva ve diğerleri) Errand'da da çalışır: Claude tarayıcıda çalışırken e-postanda ya da dosyalarında onlarla arama yapabilir. Mesaj kutusunun yanındaki **+** menüsü hepsini birer anahtarla listeler; orada kapatmadığın sürece açıktırlar. Yenisini eklemek ya da bağlamak için: claude.ai → Ayarlar → Bağlayıcılar.
+Claude hesabındaki bağlayıcılar (Gmail, Google Drive, Takvim, Canva ve diğerleri) Errand'da da çalışır: Claude tarayıcıda çalışırken e-postanda ya da dosyalarında onlarla arama yapabilir. Mesaj kutusunun yanındaki **+** menüsü hepsini birer anahtarla listeler; sen açana kadar kapalıdırlar, çünkü açık olan her bağlayıcı her mesajın maliyetini artırır. Yenisini eklemek ya da bağlamak için: claude.ai → Ayarlar → Bağlayıcılar.
 
 ## Nasıl çalışır
 

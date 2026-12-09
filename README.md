@@ -123,7 +123,7 @@ The microphone button in the message box writes what you say, in the panel's lan
 
 ### 9. Connectors
 
-The connectors of your Claude account (Gmail, Google Drive, Calendar, Canva and others) work in Errand too: Claude can search your mail or files with them while it works in the browser. The **+** menu next to the message box lists them, each with a switch; they are on unless you switch them off there. Add or connect more at claude.ai → Settings → Connectors.
+The connectors of your Claude account (Gmail, Google Drive, Calendar, Canva and others) work in Errand too: Claude can search your mail or files with them while it works in the browser. The **+** menu next to the message box lists them, each with a switch; they are off until you switch one on, because each one adds to the cost of every message. Add or connect more at claude.ai → Settings → Connectors.
 
 ## How it works
 

@@ -76,7 +76,7 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   `allowedSites` or `mode: 'auto'` apply during one. Everything a remote task refuses, a scheduled one refuses too (`unattended()`).
   Only the host writes the scheduled header; never accept one from the panel's text.
 - Connectors (owner's decision, 1.12: parity with Claude in Chrome): the user's claude.ai connectors (`mcp__claude_ai_*`) are available to the agent in every run,
-  on unless switched off in the + menu (`connectorsOff`). The host drops `--strict-mcp-config` only when at least one is on (with `--setting-sources ""` nothing else loads:
+  but only the ones the user switched on in the + menu (`connectorsOn`; off by default: each costs tokens in every message). The host drops `--strict-mcp-config` only when at least one is on (with `--setting-sources ""` nothing else loads:
   no plugins, no user MCP servers; keep it that way), allows the enabled ones by name, disallows the rest, turns on `ToolSearch` with `alwaysLoad` on the browser server (without it every connector tool's schema
   goes into the prompt: 456k tokens for one "hello" with seven connectors; with it about 26k), and writes a new process's first message 3 s late because
   connectors connect asynchronously. `claude mcp list` (slow) gives the list; the extension caches it in `storage.local` `connectors`.

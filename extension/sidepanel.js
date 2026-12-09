@@ -519,7 +519,7 @@ $('plus-btn').addEventListener('click', (e) => {
   $('plus-btn').setAttribute('aria-expanded', String(open));
   if (open) renderConnectors();
 });
-// Connectors of the user's Claude account (Gmail, Drive, Canva…): on unless switched off here.
+// Connectors of the user's Claude account (Gmail, Drive, Canva…): off until switched on here.
 function connReq(req) { return new Promise((resolve) => { const id = tmuxNext++; tmuxPending.set(id, resolve); post({ type: 'connectors', id, ...req }); }); }
 let connSeen = false;
 async function renderConnectors() {
@@ -528,7 +528,7 @@ async function renderConnectors() {
   const res = await connReq({ refresh: false });
   connSeen = true;
   $('conn-box').hidden = !!res.old; // a bridge from before 1.12 can't use them
-  const off = new Set(res.off || []);
+  const on = new Set(res.on || []);
   box.innerHTML = '';
   if (!(res.list || []).length) { box.innerHTML = '<p class="hint"></p>'; box.firstChild.textContent = t('connNone'); return; }
   for (const c of res.list) {
@@ -539,10 +539,10 @@ async function renderConnectors() {
     if (c.ok) {
       const sw = document.createElement('input');
       sw.type = 'checkbox';
-      sw.checked = !off.has(c.name);
+      sw.checked = on.has(c.name);
       sw.addEventListener('change', () => {
-        if (sw.checked) off.delete(c.name); else off.add(c.name);
-        post({ type: 'settings', patch: { connectorsOff: [...off] } });
+        if (sw.checked) on.add(c.name); else on.delete(c.name);
+        post({ type: 'settings', patch: { connectorsOn: [...on] } });
       });
       row.appendChild(sw);
     } else { const s = document.createElement('small'); s.textContent = t('connNeedsAuth'); row.appendChild(s); }

@@ -1201,5 +1201,8 @@
   },
   "usageNote": {
     "message": "Menurut laporan terakhir Claude Code ($1); diperbarui setiap kali Anda mengirim pesan di Errand. Batas per model tidak dilaporkan di sini: lihat claude.ai → Setelan → Penggunaan."
+  },
+  "connHint": {
+    "message": "Nyalakan hanya yang Anda perlukan: setiap konektor menambah biaya setiap pesan."
   }
 }

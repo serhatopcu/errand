@@ -1201,5 +1201,8 @@
   },
   "usageNote": {
     "message": "Dernière valeur indiquée par Claude Code ($1) ; mise à jour à chaque message envoyé dans Errand. Les limites par modèle ne sont pas indiquées ici : voir claude.ai → Paramètres → Utilisation."
+  },
+  "connHint": {
+    "message": "N'activez que ceux dont vous avez besoin : chacun augmente le coût de chaque message."
   }
 }

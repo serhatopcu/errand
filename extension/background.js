@@ -294,7 +294,7 @@ async function onPanel(m, port) {
       return;
     case 'connectors': { // the + menu: the claude.ai connectors of the user's account, and which ones are switched off here
       const list = m.refresh ? await loadConnectors(true) : (await getConnectors()) || await loadConnectors(true);
-      port.postMessage({ op: 'skills', id: m.id, list, off: (await getSettings()).connectorsOff || [], old: bridgeOld });
+      port.postMessage({ op: 'skills', id: m.id, list, on: (await getSettings()).connectorsOn || [], old: bridgeOld });
       return;
     }
     case 'skills': { // settings: list / save / delete / import skills; answered to this panel only
@@ -492,7 +492,7 @@ async function onHost(m) {
 // extra: { remote } for a task from the server, { sched: { id, name, mode, sites, … } } for a scheduled task; the host
 // turns sched into the task's header. Returns the run, or null when it could not start.
 // Connectors: the claude.ai connectors of the user's Claude account (Gmail, Drive, Canva…). Claude Code brings them; the host
-// lists them, the + menu switches them on and off (`connectorsOff` in the settings). On unless switched off.
+// lists them, the + menu switches them on and off (`connectorsOn` in the settings). Off until the user switches one on: each one costs tokens in every message.
 async function getConnectors() { return (await chrome.storage.local.get('connectors')).connectors || null; }
 let connectorsLoading = null;
 function loadConnectors(wait) {
@@ -539,14 +539,14 @@ async function sendUserMessage(conv, text, tabId, images, extra = {}, files = []
       if (other) ctx = '[Browser context] The tab the user is looking at is in use by another task. Open your own with tabs_create.';
     }
   }
-  const off = settings.connectorsOff || [];
+  const on = settings.connectorsOn || [];
   const connectors = bridgeOld ? [] : ((await getConnectors()) || []).filter((c) => c.ok);
   pushTo(conv, { kind: 'user', text, images: images.length, files: files.length ? files.map((f) => f.name) : undefined, remote: !!remote });
   const attached = files.map((f) => `\n\n[File attached by the user: ${JSON.stringify(f.name)}]\n${f.text}\n[End of file]`).join('');
   // null (not undefined) makes the host start a fresh Claude Code session for a new conversation
   hostPost({
     type: 'user_message', runId: conv.id, text: `${ctx}\n\n${text}${attached}`, model: settings.model, effort: settings.effort, sessionId: conv.sessionId ?? null, images,
-    connectors: connectors.filter((c) => !off.includes(c.name)).map((c) => c.name), connectorsOff: connectors.filter((c) => off.includes(c.name)).map((c) => c.name),
+    connectors: connectors.filter((c) => on.includes(c.name)).map((c) => c.name), connectorsOff: connectors.filter((c) => !on.includes(c.name)).map((c) => c.name),
     scheduled: sched ? { name: sched.name, mode: sched.mode, sites: sched.sites } : undefined,
   });
   return r;

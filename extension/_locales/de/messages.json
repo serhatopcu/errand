@@ -1201,5 +1201,8 @@
   },
   "usageNote": {
     "message": "Wie von Claude Code zuletzt gemeldet ($1); wird mit jeder Nachricht in Errand aktualisiert. Limits pro Modell werden hier nicht gemeldet: siehe claude.ai → Einstellungen → Nutzung."
+  },
+  "connHint": {
+    "message": "Schalte nur ein, was du brauchst: Jeder Konnektor erhöht die Kosten jeder Nachricht."
   }
 }

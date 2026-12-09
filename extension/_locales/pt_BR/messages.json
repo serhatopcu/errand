@@ -1201,5 +1201,8 @@
   },
   "usageNote": {
     "message": "Conforme o último relato do Claude Code ($1); atualiza a cada mensagem enviada no Errand. Os limites por modelo não aparecem aqui: veja claude.ai → Configurações → Uso."
+  },
+  "connHint": {
+    "message": "Ative só os que você precisa: cada um aumenta o custo de cada mensagem."
   }
 }
