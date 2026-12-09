@@ -1098,7 +1098,7 @@
     "message": "Claude is working on $1 jobs."
   },
   "rel_1_12_0": {
-    "message": "Several jobs at once: up to three chats and assistants now work at the same time, each with its own Claude and its own tabs. An assistant opens its pages in a window of its own, so it doesn't take the tab you are looking at. A chat's job goes on in its own tab while you use another one: Errand no longer pulls you back to it. Stop ends only the job you stop. Needs the 1.12 bridge; with an older one Errand keeps running one job at a time. Assistants are now free: no license key needed."
+    "message": "Several jobs at once: up to three chats and assistants now work at the same time, each with its own Claude and its own tabs. An assistant opens its pages in a window of its own, so it doesn't take the tab you are looking at. A chat's job goes on in its own tab while you use another one: Errand no longer pulls you back to it. Stop ends only the job you stop. Needs the 1.12 bridge; with an older one Errand keeps running one job at a time. Assistants are now free: no license key needed. Notes (Menu → Notes): write notes in the panel, add a page or selected text with a right-click, keep an answer as a note, or tell Claude “note this down”; an assistant can write its results there too."
   },
   "srvPackTitle": {
     "message": "Server packages"
@@ -1117,5 +1117,56 @@
   },
   "svcApply": {
     "message": "Ask for a call"
+  },
+  "notesTitle": {
+    "message": "Notes"
+  },
+  "notesExport": {
+    "message": "Download"
+  },
+  "notePh": {
+    "message": "Write a note…"
+  },
+  "notePage": {
+    "message": "Add this page's link"
+  },
+  "noteSave": {
+    "message": "Save note"
+  },
+  "notesSearch": {
+    "message": "Search notes"
+  },
+  "notesEmpty": {
+    "message": "No notes yet. Write one above, right-click a page or selected text and choose “Add to Errand notes”, or tell Claude “note this down”."
+  },
+  "notesNoMatch": {
+    "message": "No note matches."
+  },
+  "notesNote": {
+    "message": "Stored only on this computer, in this browser profile. Claude can add a note when you ask, but can't read your notes."
+  },
+  "noteMore": {
+    "message": "Click to show all of it"
+  },
+  "noteKeep": {
+    "message": "Keep as a note"
+  },
+  "noteAdded": {
+    "message": "Added to notes"
+  },
+  "noteFull": {
+    "message": "The notes list is full. Delete some notes first."
+  },
+  "noteFailed": {
+    "message": "The note couldn't be saved."
+  },
+  "ctxNoteSel": {
+    "message": "Add selection to Errand notes"
+  },
+  "ctxNotePage": {
+    "message": "Add this page to Errand notes"
+  },
+  "toolNoteSave": {
+    "message": "Taking a note"
   }
 }

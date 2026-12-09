@@ -18,6 +18,7 @@ const SHOT_MAX = 1456; // max long edge of screenshots sent to the model (px)
 
 // User-facing strings come from _locales; strings returned to the model stay in English.
 import { t, setLanguage, locale } from './i18n.js';
+import { addNote } from './notes.js';
 
 chrome.runtime.onInstalled.addListener(() => {
   chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
@@ -151,7 +152,7 @@ async function getSettings() {
 async function setSettings(patch) {
   const s = { ...(await getSettings()), ...patch };
   await chrome.storage.local.set({ settings: s });
-  if ('language' in patch) await setLanguage(s.language);
+  if ('language' in patch) { await setLanguage(s.language); syncNoteMenu(); }
   if (['translateButtons', 'translateTo', 'language', 'composeTo'].some((k) => k in patch)) syncTrUi();
   broadcast({ op: 'settings', settings: s });
   return s;
@@ -910,6 +911,7 @@ chrome.notifications.onClicked.addListener((id) => {
 });
 armSchedules();
 stateReady.then(syncTrUi);
+stateReady.then(syncNoteMenu);
 
 // ---------------------------------------------------------------- site permissions
 const pendingPerms = new Map();
@@ -1109,6 +1111,43 @@ async function serverTool(r, name, a) {
   const res = await hostTmux({ op: 'send', session, text });
   if (!res.ok) throw new Error(tmuxError(res));
   return txt(`Sent to "${session}". The session may take a while to answer; use server_read to check.`);
+}
+
+// ---------------------------------------------------------------- notes (notes.js; the panel shows them)
+// Right-click on a page: keep the selected text, or the page itself, as a note.
+function syncNoteMenu() {
+  chrome.contextMenus.removeAll(() => {
+    chrome.contextMenus.create({ id: 'note-sel', title: t('ctxNoteSel'), contexts: ['selection'] });
+    chrome.contextMenus.create({ id: 'note-page', title: t('ctxNotePage'), contexts: ['page'], documentUrlPatterns: ['http://*/*', 'https://*/*'] });
+  });
+}
+chrome.contextMenus.onClicked.addListener(async (info, tab) => {
+  if (info.menuItemId !== 'note-sel' && info.menuItemId !== 'note-page') return;
+  await stateReady;
+  let text = info.menuItemId === 'note-sel' ? info.selectionText : (tab?.title || info.pageUrl);
+  if (info.menuItemId === 'note-sel' && tab?.id != null) {
+    // selectionText comes on one line; ask the page for the text with its line breaks
+    try {
+      const [res] = await chrome.scripting.executeScript({ target: { tabId: tab.id, frameIds: [info.frameId || 0] }, func: () => String(getSelection()) });
+      if (res?.result?.trim()) text = res.result;
+    } catch {}
+  }
+  let message = t('noteAdded');
+  try { await addNote({ text, url: tab?.url || info.pageUrl, title: tab?.title, from: 'page' }); } catch (e) { message = t(e.message === 'full' ? 'noteFull' : 'noteFailed'); }
+  const id = `note:${Date.now()}`;
+  chrome.notifications.create(id, { type: 'basic', iconUrl: 'icons/128.png', priority: 0, title: t('notesTitle'), message });
+  setTimeout(() => chrome.notifications.clear(id), 4000);
+});
+// The agent writes a note when the user asks ("note this down") or when an assistant's instructions say so. It can't read them.
+async function saveNote(r, a) {
+  const text = String(a.text || '').trim();
+  if (!text) throw new Error('The note is empty.');
+  try {
+    await addNote({ text, url: a.url, title: a.title, from: 'agent', by: r.sched?.name });
+  } catch (e) {
+    throw new Error(e.message === 'full' ? 'The notes list is full. Tell the user to delete some notes in Menu → Notes.' : `The note could not be saved: ${e.message}`);
+  }
+  return txt('Saved to the user\'s notes (Menu → Notes).');
 }
 
 // ---------------------------------------------------------------- skills (saved by the agent only with the user's OK)
@@ -1380,6 +1419,7 @@ function toolSummary(name, a) {
     case 'server_read': case 'server_send': return a.session || '';
     case 'files_list': case 'file_read': case 'file_write': case 'upload_file': return a.path || '';
     case 'skill_save': case 'assistant_save': return a.name || '';
+    case 'note_save': return String(a.text || '').replace(/\s+/g, ' ').slice(0, 60);
     default: return '';
   }
 }
@@ -1391,7 +1431,7 @@ function toolLabel(name, a) {
     get_page_text: t('toolPageText'), javascript_tool: t('toolJavascript'), read_console_messages: t('toolConsole'),
     read_network_requests: t('toolNetwork'), resize_window: t('toolResize'),
     server_sessions: t('toolServerList'), server_read: t('toolServerRead'), server_send: t('toolServerSend'),
-    skill_save: t('toolSkillSave'), assistant_save: t('toolAssistantSave'), files_list: t('toolFilesList'), file_read: t('toolFileRead'), file_write: t('toolFileWrite'), upload_file: t('toolUpload'),
+    skill_save: t('toolSkillSave'), assistant_save: t('toolAssistantSave'), note_save: t('toolNoteSave'), files_list: t('toolFilesList'), file_read: t('toolFileRead'), file_write: t('toolFileWrite'), upload_file: t('toolUpload'),
   }[name] || name;
   return summary ? `${base}: ${summary}` : base;
 }
@@ -1480,6 +1520,7 @@ async function execTool(r, name, a) {
     case 'files_list': case 'file_read': case 'file_write': return fileTool(r, name, a);
     case 'skill_save': return saveSkill(r, a);
     case 'assistant_save': return saveAssistant(r, a);
+    case 'note_save': return saveNote(r, a);
     case 'upload_file': return uploadFile(r, a);
 
     case 'read_page': {

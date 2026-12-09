@@ -4,6 +4,7 @@
 // Side panel: chat view. All state lives in the background; the panel only renders.
 const $ = (id) => document.getElementById(id);
 import { t, setLanguage, language, locale, LANGUAGES } from './i18n.js';
+import { getNotes, addNote, updateNote, deleteNote, NOTE_MAX } from './notes.js';
 
 const langPref = (await chrome.storage.local.get('settings')).settings?.language || 'auto';
 await setLanguage(langPref);
@@ -142,6 +143,16 @@ function renderEvent(i) {
     case 'assistant':
       el.className = 'msg-assistant';
       el.innerHTML = markdown(ev.text);
+      if (ev.text.trim()) {
+        // keep this answer as a note
+        const b = document.createElement('button');
+        b.className = 'msg-note';
+        b.textContent = t('noteKeep');
+        b.addEventListener('click', async () => {
+          try { await addNote({ text: ev.text, from: 'chat' }); b.textContent = t('noteAdded'); b.disabled = true; } catch (e) { showNotice(t(e.message === 'full' ? 'noteFull' : 'noteFailed')); }
+        });
+        el.appendChild(b);
+      }
       break;
     case 'tool': {
       el.className = `tool ${ev.status}`;
@@ -491,7 +502,7 @@ function settingsView(on) {
     if (!$('history').hidden) historyView(false);
     if (!$('server').hidden) serverView(false);
     if (!$('cc').hidden) ccView(false);
-    if (!$('tasks').hidden) tasksView(false);
+    if (!$('tasks').hidden) tasksView(false); if (!$('notes').hidden) notesView(false);
     setPage(null);
     loadSkills();
   }
@@ -648,7 +659,7 @@ function historyView(on) {
   document.body.classList.toggle('history-on', on);
   $('history').hidden = !on;
   $('btn-history').classList.toggle('on', on);
-  if (on) { if (!$('server').hidden) serverView(false); if (!$('about').hidden) aboutView(false); if (!$('cc').hidden) ccView(false); if (!$('tasks').hidden) tasksView(false); settingsView(false); renderHistory(); }
+  if (on) { if (!$('server').hidden) serverView(false); if (!$('about').hidden) aboutView(false); if (!$('cc').hidden) ccView(false); if (!$('tasks').hidden) tasksView(false); if (!$('notes').hidden) notesView(false); settingsView(false); renderHistory(); }
 }
 function when(ts) {
   const d = new Date(ts);
@@ -684,6 +695,118 @@ function renderHistory() {
   $('history-clear').textContent = t(clearArmed ? 'historyClearConfirm' : 'historyClear');
 }
 $('btn-history').addEventListener('click', () => historyView($('history').hidden));
+
+// ---------------------------------------------------------------- notes (kept in this browser; see notes.js)
+let notes = [];
+let noteEditing = null; // id of the note being edited
+let noteArmed = null; // id of the note whose Delete was clicked once
+function notesView(on) {
+  document.body.classList.toggle('notes-on', on);
+  $('notes').hidden = !on;
+  $('btn-notes').classList.toggle('on', on);
+  if (on) {
+    if (!$('history').hidden) historyView(false);
+    if (!$('server').hidden) serverView(false);
+    if (!$('about').hidden) aboutView(false);
+    if (!$('cc').hidden) ccView(false);
+    if (!$('tasks').hidden) tasksView(false);
+    settingsView(false);
+    noteEditing = noteArmed = null;
+    loadNotes();
+    $('note-text').focus();
+  }
+}
+async function loadNotes() { notes = await getNotes(); renderNotes(); }
+function noteError(e) { showNotice(t(e.message === 'full' ? 'noteFull' : 'noteFailed')); }
+function renderNotes() {
+  if ($('notes').hidden) return;
+  const q = $('notes-search').value.trim().toLocaleLowerCase(locale());
+  const shown = q ? notes.filter((n) => `${n.text}\n${n.title || ''}\n${n.url || ''}`.toLocaleLowerCase(locale()).includes(q)) : notes;
+  $('notes-search').hidden = notes.length < 4 && !q;
+  $('notes-export').hidden = !notes.length;
+  $('notes-empty').hidden = shown.length > 0;
+  $('notes-empty').textContent = t(q ? 'notesNoMatch' : 'notesEmpty');
+  const ul = $('notes-list');
+  ul.innerHTML = '';
+  for (const n of shown) {
+    const li = document.createElement('li');
+    if (n.id === noteEditing) {
+      li.innerHTML = '<textarea rows="5"></textarea><div class="task-buttons"><button class="cc-resume n-save"></button><button class="link-btn n-cancel"></button></div>';
+      const ta = li.querySelector('textarea');
+      ta.maxLength = NOTE_MAX;
+      ta.value = n.text;
+      const save = async () => { try { await updateNote(n.id, ta.value); noteEditing = null; await loadNotes(); } catch (e) { noteError(e); } };
+      li.querySelector('.n-save').textContent = t('taskSave');
+      li.querySelector('.n-save').addEventListener('click', save);
+      li.querySelector('.n-cancel').textContent = t('taskCancel');
+      li.querySelector('.n-cancel').addEventListener('click', () => { noteEditing = null; renderNotes(); });
+      ta.addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); save(); } });
+      ul.appendChild(li);
+      ta.focus();
+      continue;
+    }
+    li.innerHTML = '<div class="n-text"></div><a class="n-src" target="_blank" rel="noopener" hidden></a><div class="n-meta"><span class="n-when"></span><span class="n-acts"><button class="n-copy"></button><button class="n-edit"></button><button class="n-del"></button></span></div>';
+    const text = li.querySelector('.n-text');
+    text.textContent = n.text;
+    if (n.text.length > 600 || n.text.split('\n').length > 9) {
+      text.classList.add('clip');
+      text.title = t('noteMore');
+      text.addEventListener('click', () => text.classList.toggle('clip'));
+    }
+    if (n.url) {
+      const a = li.querySelector('.n-src');
+      a.hidden = false;
+      a.href = n.url;
+      a.textContent = n.title || n.url;
+    }
+    const meta = [when(n.updatedAt)];
+    if (n.from === 'agent') meta.push(n.by ? `Claude · ${n.by}` : 'Claude');
+    li.querySelector('.n-when').textContent = meta.join(' · ');
+    const copy = li.querySelector('.n-copy');
+    copy.textContent = t('copy');
+    copy.addEventListener('click', async () => { try { await navigator.clipboard.writeText(n.text); copy.textContent = t('copied'); } catch {} });
+    li.querySelector('.n-edit').textContent = t('taskEdit');
+    li.querySelector('.n-edit').addEventListener('click', () => { noteEditing = n.id; noteArmed = null; renderNotes(); });
+    const del = li.querySelector('.n-del');
+    del.textContent = t(noteArmed === n.id ? 'taskDeleteConfirm' : 'taskDelete');
+    del.addEventListener('click', async () => {
+      if (noteArmed !== n.id) { noteArmed = n.id; renderNotes(); return; }
+      noteArmed = null;
+      await deleteNote(n.id);
+      loadNotes();
+    });
+    ul.appendChild(li);
+  }
+}
+async function noteSubmit() {
+  const text = $('note-text').value;
+  if (!text.trim()) return;
+  let page = {};
+  if ($('note-page').checked) {
+    const tab = viewTabId != null ? await chrome.tabs.get(viewTabId).catch(() => null) : (await chrome.tabs.query({ active: true, lastFocusedWindow: true }))[0];
+    if (tab) page = { url: tab.url, title: tab.title };
+  }
+  try {
+    await addNote({ text, ...page });
+    $('note-text').value = '';
+    $('note-page').checked = false;
+    await loadNotes();
+  } catch (e) { noteError(e); }
+}
+$('note-form').addEventListener('submit', (e) => { e.preventDefault(); noteSubmit(); });
+$('note-text').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); noteSubmit(); } });
+$('notes-search').addEventListener('input', renderNotes);
+$('notes-export').addEventListener('click', () => {
+  const md = notes.map((n) => `## ${new Date(n.createdAt).toLocaleString(locale())}\n\n${n.text}${n.url ? `\n\n${n.title ? `${n.title}\n` : ''}${n.url}` : ''}`).join('\n\n---\n\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([`# ${t('notesTitle')}\n\n${md}\n`], { type: 'text/markdown' }));
+  a.download = `errand-notes-${new Date().toISOString().slice(0, 10)}.md`;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+});
+// a note added elsewhere (right-click on a page, Claude, another window) shows up at once
+chrome.storage.onChanged.addListener((ch, area) => { if (area === 'local' && ch.notes && noteEditing == null) loadNotes(); });
+$('btn-notes').addEventListener('click', () => notesView($('notes').hidden));
 
 // ---------------------------------------------------------------- about: who made it, what's new, what's next
 const RELEASES = [['1.12.0', '2026-12-09'], ['1.11.0', '2026-12-08'], ['1.10.0', '2026-12-08'], ['1.9.0', '2026-12-06'], ['1.8.3', '2026-12-06'], ['1.8.2', '2026-12-06'], ['1.8.1', '2026-12-06'], ['1.8.0', '2026-12-06'], ['1.7.1', '2026-12-06'], ['1.7.0', '2026-12-04'], ['1.6.1', '2026-12-04'], ['1.6.0', '2026-12-03'], ['1.5.0', '2026-12-03'], ['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
@@ -727,7 +850,7 @@ function aboutView(on) {
     if (!$('history').hidden) historyView(false);
     if (!$('server').hidden) serverView(false);
     if (!$('cc').hidden) ccView(false);
-    if (!$('tasks').hidden) tasksView(false);
+    if (!$('tasks').hidden) tasksView(false); if (!$('notes').hidden) notesView(false);
     settingsView(false);
     fillAbout();
   }
@@ -907,7 +1030,7 @@ function serverView(on) {
   $('server').hidden = !on;
   $('btn-server').classList.toggle('on', on);
   srvPoll(on);
-  if (on) { if (!$('history').hidden) historyView(false); if (!$('about').hidden) aboutView(false); if (!$('cc').hidden) ccView(false); if (!$('tasks').hidden) tasksView(false); settingsView(false); srvList(); srvInput.focus(); } else input.focus();
+  if (on) { if (!$('history').hidden) historyView(false); if (!$('about').hidden) aboutView(false); if (!$('cc').hidden) ccView(false); if (!$('tasks').hidden) tasksView(false); if (!$('notes').hidden) notesView(false); settingsView(false); srvList(); srvInput.focus(); } else input.focus();
 }
 
 async function srvKey(key) {
@@ -1152,7 +1275,7 @@ function ccView(on) {
     if (!$('history').hidden) historyView(false);
     if (!$('server').hidden) serverView(false);
     if (!$('about').hidden) aboutView(false);
-    if (!$('tasks').hidden) tasksView(false);
+    if (!$('tasks').hidden) tasksView(false); if (!$('notes').hidden) notesView(false);
     settingsView(false);
     ccBack();
     ccList();
@@ -1306,6 +1429,7 @@ function tasksView(on) {
     if (!$('server').hidden) serverView(false);
     if (!$('about').hidden) aboutView(false);
     if (!$('cc').hidden) ccView(false);
+    if (!$('notes').hidden) notesView(false);
     settingsView(false);
     taskFormClose();
     post({ type: 'schedule', op: 'list' });

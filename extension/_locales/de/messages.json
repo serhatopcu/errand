@@ -1098,7 +1098,7 @@
     "message": "Claude arbeitet an $1 Aufgaben."
   },
   "rel_1_12_0": {
-    "message": "Mehrere Aufgaben gleichzeitig: Bis zu drei Chats und Assistenten arbeiten jetzt parallel, jeder mit eigenem Claude und eigenen Tabs. Ein Assistent öffnet seine Seiten in einem eigenen Fenster und nimmt dir nicht den Tab weg, den du gerade ansiehst. Auch die Aufgabe eines Chats läuft in ihrem eigenen Tab weiter, während du einen anderen nutzt: Errand holt dich nicht mehr dorthin zurück. Stopp beendet nur die Aufgabe, die du stoppst. Benötigt die Bridge 1.12; mit einer älteren läuft weiterhin eine Aufgabe nach der anderen. Assistenten sind jetzt kostenlos: kein Lizenzschlüssel nötig."
+    "message": "Mehrere Aufgaben gleichzeitig: Bis zu drei Chats und Assistenten arbeiten jetzt parallel, jeder mit eigenem Claude und eigenen Tabs. Ein Assistent öffnet seine Seiten in einem eigenen Fenster und nimmt dir nicht den Tab weg, den du gerade ansiehst. Auch die Aufgabe eines Chats läuft in ihrem eigenen Tab weiter, während du einen anderen nutzt: Errand holt dich nicht mehr dorthin zurück. Stopp beendet nur die Aufgabe, die du stoppst. Benötigt die Bridge 1.12; mit einer älteren läuft weiterhin eine Aufgabe nach der anderen. Assistenten sind jetzt kostenlos: kein Lizenzschlüssel nötig. Notizen (Menü → Notizen): Schreib Notizen im Panel, füg eine Seite oder markierten Text per Rechtsklick hinzu, behalte eine Antwort als Notiz oder sag Claude „notier das“; auch ein Assistent kann seine Ergebnisse dort ablegen."
   },
   "srvPackTitle": {
     "message": "Server-Pakete"
@@ -1117,5 +1117,56 @@
   },
   "svcApply": {
     "message": "Gespräch anfragen"
+  },
+  "notesTitle": {
+    "message": "Notizen"
+  },
+  "notesExport": {
+    "message": "Herunterladen"
+  },
+  "notePh": {
+    "message": "Notiz schreiben…"
+  },
+  "notePage": {
+    "message": "Link dieser Seite hinzufügen"
+  },
+  "noteSave": {
+    "message": "Notiz speichern"
+  },
+  "notesSearch": {
+    "message": "Notizen durchsuchen"
+  },
+  "notesEmpty": {
+    "message": "Noch keine Notizen. Schreib oben eine, klick mit der rechten Maustaste auf eine Seite oder markierten Text und wähle „Zu Errand-Notizen hinzufügen“, oder sag Claude „notier das“."
+  },
+  "notesNoMatch": {
+    "message": "Keine passende Notiz."
+  },
+  "notesNote": {
+    "message": "Nur auf diesem Computer in diesem Browserprofil gespeichert. Claude kann eine Notiz hinzufügen, wenn du darum bittest, aber deine Notizen nicht lesen."
+  },
+  "noteMore": {
+    "message": "Klicken, um alles anzuzeigen"
+  },
+  "noteKeep": {
+    "message": "Als Notiz behalten"
+  },
+  "noteAdded": {
+    "message": "Zu Notizen hinzugefügt"
+  },
+  "noteFull": {
+    "message": "Die Notizliste ist voll. Lösch zuerst ein paar Notizen."
+  },
+  "noteFailed": {
+    "message": "Die Notiz konnte nicht gespeichert werden."
+  },
+  "ctxNoteSel": {
+    "message": "Auswahl zu Errand-Notizen hinzufügen"
+  },
+  "ctxNotePage": {
+    "message": "Diese Seite zu Errand-Notizen hinzufügen"
+  },
+  "toolNoteSave": {
+    "message": "Notiz wird gespeichert"
   }
 }

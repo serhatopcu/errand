@@ -1098,7 +1098,7 @@
     "message": "Claude está trabajando en $1 tareas."
   },
   "rel_1_12_0": {
-    "message": "Varias tareas a la vez: hasta tres chats y asistentes trabajan ahora al mismo tiempo, cada uno con su propio Claude y sus propias pestañas. Un asistente abre sus páginas en una ventana propia y no te quita la pestaña que estás viendo. La tarea de un chat también sigue en su propia pestaña mientras usas otra: Errand ya no te lleva de vuelta a ella. Detener termina solo la tarea que detienes. Requiere el puente 1.12; con uno anterior, Errand sigue ejecutando una tarea cada vez. Los asistentes ahora son gratis: no hace falta clave de licencia."
+    "message": "Varias tareas a la vez: hasta tres chats y asistentes trabajan ahora al mismo tiempo, cada uno con su propio Claude y sus propias pestañas. Un asistente abre sus páginas en una ventana propia y no te quita la pestaña que estás viendo. La tarea de un chat también sigue en su propia pestaña mientras usas otra: Errand ya no te lleva de vuelta a ella. Detener termina solo la tarea que detienes. Requiere el puente 1.12; con uno anterior, Errand sigue ejecutando una tarea cada vez. Los asistentes ahora son gratis: no hace falta clave de licencia. Notas (Menú → Notas): escribe notas en el panel, añade una página o un texto seleccionado con clic derecho, guarda una respuesta como nota o dile a Claude “apunta esto”; un asistente también puede escribir ahí sus resultados."
   },
   "srvPackTitle": {
     "message": "Paquetes de servidor"
@@ -1117,5 +1117,56 @@
   },
   "svcApply": {
     "message": "Solicitar una llamada"
+  },
+  "notesTitle": {
+    "message": "Notas"
+  },
+  "notesExport": {
+    "message": "Descargar"
+  },
+  "notePh": {
+    "message": "Escribe una nota…"
+  },
+  "notePage": {
+    "message": "Añadir el enlace de esta página"
+  },
+  "noteSave": {
+    "message": "Guardar nota"
+  },
+  "notesSearch": {
+    "message": "Buscar en las notas"
+  },
+  "notesEmpty": {
+    "message": "Aún no hay notas. Escribe una arriba, haz clic derecho en una página o en un texto seleccionado y elige “Añadir a las notas de Errand”, o dile a Claude “apunta esto”."
+  },
+  "notesNoMatch": {
+    "message": "Ninguna nota coincide."
+  },
+  "notesNote": {
+    "message": "Se guarda solo en este ordenador, en este perfil del navegador. Claude puede añadir una nota cuando se lo pides, pero no puede leer tus notas."
+  },
+  "noteMore": {
+    "message": "Haz clic para verlo todo"
+  },
+  "noteKeep": {
+    "message": "Guardar como nota"
+  },
+  "noteAdded": {
+    "message": "Añadido a las notas"
+  },
+  "noteFull": {
+    "message": "La lista de notas está llena. Borra algunas notas primero."
+  },
+  "noteFailed": {
+    "message": "No se ha podido guardar la nota."
+  },
+  "ctxNoteSel": {
+    "message": "Añadir la selección a las notas de Errand"
+  },
+  "ctxNotePage": {
+    "message": "Añadir esta página a las notas de Errand"
+  },
+  "toolNoteSave": {
+    "message": "Tomando nota"
   }
 }

@@ -1098,7 +1098,7 @@
     "message": "Claude sedang mengerjakan $1 tugas."
   },
   "rel_1_12_0": {
-    "message": "Beberapa tugas sekaligus: hingga tiga obrolan dan asisten kini bekerja bersamaan, masing-masing dengan Claude dan tabnya sendiri. Asisten membuka halamannya di jendela tersendiri, sehingga tidak mengambil tab yang sedang Anda lihat. Tugas dari obrolan juga terus berjalan di tabnya sendiri selagi Anda memakai tab lain: Errand tidak lagi menarik Anda kembali ke sana. Hentikan hanya mengakhiri tugas yang Anda hentikan. Memerlukan bridge 1.12; dengan yang lebih lama, Errand tetap menjalankan satu tugas dalam satu waktu. Asisten kini gratis: tidak perlu kunci lisensi."
+    "message": "Beberapa tugas sekaligus: hingga tiga obrolan dan asisten kini bekerja bersamaan, masing-masing dengan Claude dan tabnya sendiri. Asisten membuka halamannya di jendela tersendiri, sehingga tidak mengambil tab yang sedang Anda lihat. Tugas dari obrolan juga terus berjalan di tabnya sendiri selagi Anda memakai tab lain: Errand tidak lagi menarik Anda kembali ke sana. Hentikan hanya mengakhiri tugas yang Anda hentikan. Memerlukan bridge 1.12; dengan yang lebih lama, Errand tetap menjalankan satu tugas dalam satu waktu. Asisten kini gratis: tidak perlu kunci lisensi. Catatan (Menu → Catatan): tulis catatan di panel, tambahkan halaman atau teks yang dipilih dengan klik kanan, simpan jawaban sebagai catatan, atau bilang ke Claude “catat ini”; asisten juga bisa menulis hasilnya di sana."
   },
   "srvPackTitle": {
     "message": "Paket server"
@@ -1117,5 +1117,56 @@
   },
   "svcApply": {
     "message": "Minta panggilan telepon"
+  },
+  "notesTitle": {
+    "message": "Catatan"
+  },
+  "notesExport": {
+    "message": "Unduh"
+  },
+  "notePh": {
+    "message": "Tulis catatan…"
+  },
+  "notePage": {
+    "message": "Tambahkan tautan halaman ini"
+  },
+  "noteSave": {
+    "message": "Simpan catatan"
+  },
+  "notesSearch": {
+    "message": "Cari catatan"
+  },
+  "notesEmpty": {
+    "message": "Belum ada catatan. Tulis di atas, klik kanan halaman atau teks yang dipilih lalu pilih “Tambahkan ke catatan Errand”, atau bilang ke Claude “catat ini”."
+  },
+  "notesNoMatch": {
+    "message": "Tidak ada catatan yang cocok."
+  },
+  "notesNote": {
+    "message": "Hanya disimpan di komputer ini, di profil browser ini. Claude bisa menambahkan catatan saat kamu minta, tapi tidak bisa membaca catatanmu."
+  },
+  "noteMore": {
+    "message": "Klik untuk menampilkan semuanya"
+  },
+  "noteKeep": {
+    "message": "Simpan sebagai catatan"
+  },
+  "noteAdded": {
+    "message": "Ditambahkan ke catatan"
+  },
+  "noteFull": {
+    "message": "Daftar catatan penuh. Hapus beberapa catatan dulu."
+  },
+  "noteFailed": {
+    "message": "Catatan tidak bisa disimpan."
+  },
+  "ctxNoteSel": {
+    "message": "Tambahkan pilihan ke catatan Errand"
+  },
+  "ctxNotePage": {
+    "message": "Tambahkan halaman ini ke catatan Errand"
+  },
+  "toolNoteSave": {
+    "message": "Mencatat"
   }
 }

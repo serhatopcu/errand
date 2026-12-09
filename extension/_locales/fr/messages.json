@@ -1098,7 +1098,7 @@
     "message": "Claude travaille sur $1 tâches."
   },
   "rel_1_12_0": {
-    "message": "Plusieurs tâches à la fois : jusqu'à trois conversations et assistants travaillent désormais en même temps, chacun avec son propre Claude et ses propres onglets. Un assistant ouvre ses pages dans sa propre fenêtre et ne prend pas l'onglet que vous regardez. La tâche d'une conversation continue aussi dans son propre onglet pendant que vous en utilisez un autre : Errand ne vous y ramène plus. Arrêter ne met fin qu'à la tâche que vous arrêtez. Nécessite le pont 1.12 ; avec un pont plus ancien, Errand continue d'exécuter une tâche à la fois. Les assistants sont désormais gratuits : aucune clé de licence n'est nécessaire."
+    "message": "Plusieurs tâches à la fois : jusqu'à trois conversations et assistants travaillent désormais en même temps, chacun avec son propre Claude et ses propres onglets. Un assistant ouvre ses pages dans sa propre fenêtre et ne prend pas l'onglet que vous regardez. La tâche d'une conversation continue aussi dans son propre onglet pendant que vous en utilisez un autre : Errand ne vous y ramène plus. Arrêter ne met fin qu'à la tâche que vous arrêtez. Nécessite le pont 1.12 ; avec un pont plus ancien, Errand continue d'exécuter une tâche à la fois. Les assistants sont désormais gratuits : aucune clé de licence n'est nécessaire. Notes (Menu → Notes) : écrivez des notes dans le panneau, ajoutez une page ou un texte sélectionné d'un clic droit, gardez une réponse comme note ou dites à Claude « note ça » ; un assistant peut aussi y écrire ses résultats."
   },
   "srvPackTitle": {
     "message": "Offres serveur"
@@ -1117,5 +1117,56 @@
   },
   "svcApply": {
     "message": "Demander un appel"
+  },
+  "notesTitle": {
+    "message": "Notes"
+  },
+  "notesExport": {
+    "message": "Télécharger"
+  },
+  "notePh": {
+    "message": "Écrire une note…"
+  },
+  "notePage": {
+    "message": "Ajouter le lien de cette page"
+  },
+  "noteSave": {
+    "message": "Enregistrer la note"
+  },
+  "notesSearch": {
+    "message": "Rechercher dans les notes"
+  },
+  "notesEmpty": {
+    "message": "Aucune note pour l'instant. Écrivez-en une ci-dessus, faites un clic droit sur une page ou un texte sélectionné et choisissez « Ajouter aux notes Errand », ou dites à Claude « note ça »."
+  },
+  "notesNoMatch": {
+    "message": "Aucune note ne correspond."
+  },
+  "notesNote": {
+    "message": "Stocké uniquement sur cet ordinateur, dans ce profil de navigateur. Claude peut ajouter une note quand vous le demandez, mais ne peut pas lire vos notes."
+  },
+  "noteMore": {
+    "message": "Cliquez pour tout afficher"
+  },
+  "noteKeep": {
+    "message": "Garder comme note"
+  },
+  "noteAdded": {
+    "message": "Ajouté aux notes"
+  },
+  "noteFull": {
+    "message": "La liste des notes est pleine. Supprimez d'abord quelques notes."
+  },
+  "noteFailed": {
+    "message": "La note n'a pas pu être enregistrée."
+  },
+  "ctxNoteSel": {
+    "message": "Ajouter la sélection aux notes Errand"
+  },
+  "ctxNotePage": {
+    "message": "Ajouter cette page aux notes Errand"
+  },
+  "toolNoteSave": {
+    "message": "Prise de note"
   }
 }

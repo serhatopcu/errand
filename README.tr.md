@@ -115,6 +115,10 @@ Resim ve belgelerdeki yazılar istenince çevrilir: bir resmin, grafiğin ya da 
 
 Yazdıkların da çevrilir: bir yazı alanının köşesindeki küçük simge dili (hatırlanır) ve **Çevir**'i açar; metnin, o dili konuşan birinin yazacağı hâle gelir, **Geri al** seninkini geri getirir.
 
+### 7. Notlar
+
+**Menü → Notlar** notlarını işinin yanında tutar: panelde yaz (istersen baktığın sayfanın bağlantısıyla), bir sayfaya ya da seçtiğin metne sağ tıklayıp **Errand notlarına ekle**'yi seç, Claude'un bir yanıtını not olarak sakla ya da Claude'a "bunu not al" de. Asistanlar da sonuçlarını oraya yazabilir. Notlarda arama, düzenleme, kopyalama ve hepsini Markdown dosyası olarak indirme var. Notlar yalnızca bu tarayıcıda saklanır; Claude not ekleyebilir ama notlarını okuyamaz.
+
 ## Nasıl çalışır
 
 ![Mimari: bilgisayarında Chrome + Errand, yerel köprü ve claude; sunucunda Claude Code, remote-mcp.js ve tmux oturumları](docs/how-it-works.png)

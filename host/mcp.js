@@ -153,6 +153,11 @@ const TOOLS = [
     },
   },
   {
+    name: 'note_save',
+    description: 'Adds a note to the user\'s notes in Errand (Menu → Notes). Use it when the user asks you to note, jot down or keep something, or when your instructions say to write a result to the notes. text: the note itself, in the user\'s language, complete enough to make sense on its own later. url (optional): the page the note is about. You can\'t read the notes back.',
+    inputSchema: { type: 'object', properties: { text: { type: 'string' }, url: { type: 'string' }, title: { type: 'string' } }, required: ['text'] },
+  },
+  {
     name: 'server_sessions',
     description: 'Lists the tmux sessions on the user\'s server (if they connected one), e.g. long-running Claude Code sessions. Read-only.',
     inputSchema: { type: 'object', properties: {} },

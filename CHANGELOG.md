@@ -7,6 +7,7 @@
 - Assistants are free: the bridge no longer asks for an Errand Pro key to run them. Errand Pro now means the server features only (tasks from your server, server sessions), and Settings → Errand Pro and server shows two offers from aientegre with links to the site: **Server packages** (a ready server with Claude Code, connected to Errand) and **One-to-one AI integration** (a monthly service, server included).
 - Needs the 1.12 bridge. With an older bridge the extension keeps working one job at a time; an older extension works with the new bridge too.
 - Assistants are saved right after the trial: Claude tries the job without sending or issuing anything, shows the save card, and asks about the outward step afterwards. Suggestions are assistants that can start today in your browser, not a project plan.
+- Notes (Menu → Notes): write notes in the panel (optionally with the link of the page you are on), add a page or selected text with a right-click (**Add to Errand notes**), keep one of Claude's answers as a note, or tell Claude "note this down"; an assistant can write its results there too. Search, edit, copy, delete, and download them all as a Markdown file. Notes stay in this browser; Claude can add one but can't read them. New permission: `contextMenus` (the right-click items).
 - A page that didn't load says so ("The page didn't load") instead of Chrome's raw error.
 
 ## 1.11.0 · 2026-12-08

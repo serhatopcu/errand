@@ -113,6 +113,10 @@ Text in pictures and documents is translated on request: hover over an image, a 
 
 What you write can be translated too: in a text field, a small icon in its corner opens the language (remembered) and **Translate**; your text becomes what a native speaker would write, and **Undo** brings yours back.
 
+### 7. Notes
+
+**Menu → Notes** keeps your notes next to your work: write one in the panel (optionally with the link of the page you are on), right-click a page or selected text and choose **Add to Errand notes**, keep one of Claude's answers as a note, or just tell Claude "note this down". An assistant can write its results there too. Search, edit, copy, and download everything as a Markdown file. Notes are stored only in this browser; Claude can add a note but can't read them.
+
 ## How it works
 
 ![Architecture: Chrome + Errand, the local bridge and claude on your computer; Claude Code, remote-mcp.js and tmux sessions on your server](docs/how-it-works.png)
