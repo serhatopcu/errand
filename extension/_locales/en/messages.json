@@ -1041,7 +1041,7 @@
     "message": "Claude is working on $1 jobs."
   },
   "rel_1_12_0": {
-    "message": "Several jobs at once: up to three chats and assistants now work at the same time, each with its own Claude and its own tabs. An assistant opens its pages in a window of its own, so it doesn't take the tab you are looking at. A chat's job goes on in its own tab while you use another one: Errand no longer pulls you back to it. Stop ends only the job you stop. Needs the 1.12 bridge; with an older one Errand keeps running one job at a time. Errand is now completely free: assistants and the server features need no license key, and you can connect any server of your own. Notes (Menu → Notes): write notes in the panel, add a page or selected text with a right-click, keep an answer as a note, or tell Claude “note this down”; an assistant can write its results there too."
+    "message": "Several jobs at once: up to three chats and assistants now work at the same time, each with its own Claude and its own tabs. An assistant opens its pages in a window of its own, so it doesn't take the tab you are looking at. A chat's job goes on in its own tab while you use another one: Errand no longer pulls you back to it. Stop ends only the job you stop. Needs the 1.12 bridge; with an older one Errand keeps running one job at a time. Errand is now completely free: assistants and the server features need no license key, and you can connect any server of your own. Notes (Menu → Notes): write notes in the panel, add a page or selected text with a right-click, keep an answer as a note, or tell Claude “note this down”; an assistant can write its results there too. Voice: a microphone button in the message box writes what you say; you read it and press Enter."
   },
   "srvPackTitle": {
     "message": "Server packages"
@@ -1117,5 +1117,32 @@
   },
   "bridgeOld": {
     "message": "The Errand bridge on this computer is an old version. Update it: run the install command from aientegre.com/en/errand again, then restart Chrome. Everything in Errand is free; no key is needed."
+  },
+  "voiceStart": {
+    "message": "Speak instead of typing"
+  },
+  "voiceStop": {
+    "message": "Stop listening"
+  },
+  "voiceNote": {
+    "message": "Voice typing uses Chrome's speech recognition: Chrome sends the sound to Google's speech service to turn it into text. Nothing is sent to Claude until you press Enter."
+  },
+  "voiceNoMic": {
+    "message": "No microphone was found."
+  },
+  "voiceFailed": {
+    "message": "Voice typing didn't work. Check your internet connection and try again."
+  },
+  "micTitle": {
+    "message": "Microphone for Errand"
+  },
+  "micAsk": {
+    "message": "Choose “Allow” in Chrome's question so that you can speak your tasks in the Errand panel."
+  },
+  "micGranted": {
+    "message": "Done. Go back to the panel and press the microphone button again. This tab closes by itself."
+  },
+  "micDenied": {
+    "message": "The microphone is blocked for Errand. Click the icon at the left of the address bar, allow the microphone, then reload this page."
   }
 }

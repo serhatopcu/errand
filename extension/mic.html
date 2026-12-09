@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the MIT License: see LICENSE. -->
+<html>
+<head>
+<meta charset="utf-8">
+<title>Errand</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 15px/1.5 system-ui, sans-serif; margin: 0; min-height: 100vh; display: grid; place-items: center; background: #faf8f3; color: #1f1e1c; }
+  @media (prefers-color-scheme: dark) { body { background: #1f1e1c; color: #f2efe8; } }
+  main { max-width: 420px; padding: 24px; text-align: center; }
+  h1 { font-size: 20px; margin: 0 0 8px; }
+  p { margin: 0 0 8px; }
+  .muted { opacity: .7; font-size: 13.5px; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title"></h1>
+  <p id="body"></p>
+  <p id="note" class="muted"></p>
+</main>
+<script src="mic.js" type="module"></script>
+</body>
+</html>

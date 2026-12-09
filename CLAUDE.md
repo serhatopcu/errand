@@ -35,6 +35,8 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   next to selected text; a picture is cut from `captureVisibleTab` (`trCapture`) and read by Haiku in the host (`onTranslateImage`).
   It also puts a small icon on the focused text field (translate what the user wrote, `tr_compose` → host `style: 'compose'`, Sonnet rather than Haiku,
   replaced via `execCommand('insertText')` so the editor's undo and events work). Its UI lives in a closed shadow root: declare `[hidden]{display:none!important}` there, author styles beat the attribute.
+- Voice (`sidepanel.js`, `mic.html`): the composer's microphone button uses Chrome's `webkitSpeechRecognition` and only fills the box (never sends).
+  A side panel can't show the microphone prompt, so on `not-allowed` the panel opens `mic.html` in a tab, which asks once with `getUserMedia`.
 - Notes (`extension/notes.js`, `storage.local` `notes`, newest first): written by the panel, the right-click menu (`contextMenus`, `syncNoteMenu`) and
   the agent's `note_save` (allowed in unattended runs too, so an assistant can log results). Only the panel reads them: there is no tool that returns notes to the agent.
 - Scheduled tasks (panel → `background.js` `onSchedule`/`runSchedule`): the user's tasks in `storage.local` `schedules`, one

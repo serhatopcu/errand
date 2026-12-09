@@ -1041,7 +1041,7 @@
     "message": "Claude está trabajando en $1 tareas."
   },
   "rel_1_12_0": {
-    "message": "Varias tareas a la vez: hasta tres chats y asistentes trabajan ahora al mismo tiempo, cada uno con su propio Claude y sus propias pestañas. Un asistente abre sus páginas en una ventana propia y no te quita la pestaña que estás viendo. La tarea de un chat también sigue en su propia pestaña mientras usas otra: Errand ya no te lleva de vuelta a ella. Detener termina solo la tarea que detienes. Requiere el puente 1.12; con uno anterior, Errand sigue ejecutando una tarea a la vez. Errand ahora es completamente gratis: los asistentes y las funciones del servidor no necesitan clave de licencia, y puedes conectar cualquier servidor tuyo. Notas (Menú → Notas): escribe notas en el panel, agrega una página o un texto seleccionado con clic derecho, guarda una respuesta como nota o dile a Claude “anota esto”; un asistente también puede escribir ahí sus resultados."
+    "message": "Varias tareas a la vez: hasta tres chats y asistentes trabajan ahora al mismo tiempo, cada uno con su propio Claude y sus propias pestañas. Un asistente abre sus páginas en una ventana propia y no te quita la pestaña que estás viendo. La tarea de un chat también sigue en su propia pestaña mientras usas otra: Errand ya no te lleva de vuelta a ella. Detener termina solo la tarea que detienes. Requiere el puente 1.12; con uno anterior, Errand sigue ejecutando una tarea a la vez. Errand ahora es completamente gratis: los asistentes y las funciones del servidor no necesitan clave de licencia, y puedes conectar cualquier servidor tuyo. Notas (Menú → Notas): escribe notas en el panel, agrega una página o un texto seleccionado con clic derecho, guarda una respuesta como nota o dile a Claude “anota esto”; un asistente también puede escribir ahí sus resultados. Voz: un botón de micrófono en el cuadro de mensaje escribe lo que dices; lo lees y presionas Enter."
   },
   "srvPackTitle": {
     "message": "Paquetes de servidor"
@@ -1117,5 +1117,32 @@
   },
   "bridgeOld": {
     "message": "El puente de Errand en esta computadora es una versión antigua. Actualízalo: vuelve a ejecutar el comando de instalación de aientegre.com/en/errand y reinicia Chrome. Todo en Errand es gratis; no hace falta ninguna clave."
+  },
+  "voiceStart": {
+    "message": "Hablar en lugar de escribir"
+  },
+  "voiceStop": {
+    "message": "Dejar de escuchar"
+  },
+  "voiceNote": {
+    "message": "El dictado por voz usa el reconocimiento de voz de Chrome: Chrome envía el audio al servicio de voz de Google para convertirlo en texto. No se envía nada a Claude hasta que presionas Enter."
+  },
+  "voiceNoMic": {
+    "message": "No se encontró ningún micrófono."
+  },
+  "voiceFailed": {
+    "message": "El dictado por voz no funcionó. Revisa tu conexión a internet y vuelve a intentarlo."
+  },
+  "micTitle": {
+    "message": "Micrófono para Errand"
+  },
+  "micAsk": {
+    "message": "Elige “Permitir” en la pregunta de Chrome para poder dictar tus tareas en el panel de Errand."
+  },
+  "micGranted": {
+    "message": "Listo. Vuelve al panel y presiona de nuevo el botón del micrófono. Esta pestaña se cierra sola."
+  },
+  "micDenied": {
+    "message": "El micrófono está bloqueado para Errand. Haz clic en el ícono a la izquierda de la barra de direcciones, permite el micrófono y vuelve a cargar esta página."
   }
 }

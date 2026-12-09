@@ -119,6 +119,10 @@ Yazdıkların da çevrilir: bir yazı alanının köşesindeki küçük simge di
 
 **Menü → Notlar** notlarını işinin yanında tutar: panelde yaz (istersen baktığın sayfanın bağlantısıyla), bir sayfaya ya da seçtiğin metne sağ tıklayıp **Errand notlarına ekle**'yi seç, Claude'un bir yanıtını not olarak sakla ya da Claude'a "bunu not al" de. Asistanlar da sonuçlarını oraya yazabilir. Notlarda arama, düzenleme, kopyalama ve hepsini Markdown dosyası olarak indirme var. Notlar yalnızca bu tarayıcıda saklanır; Claude not ekleyebilir ama notlarını okuyamaz.
 
+### 8. Ses
+
+Mesaj kutusundaki mikrofon düğmesi söylediğini panelin dilinde yazar; okur, Enter'a basarsın. Chrome'un kendi konuşma tanımasını kullanır; Chrome sesi yazıya çevirmek için Google'ın konuşma hizmetine gönderir. İlk seferde mikrofon izni için bir sekme açılır.
+
 ## Nasıl çalışır
 
 ![Mimari: bilgisayarında Chrome + Errand, yerel köprü ve claude; sunucunda Claude Code, remote-mcp.js ve tmux oturumları](docs/how-it-works.png)
@@ -199,7 +203,7 @@ Varsayılan olarak köprü, Claude Code'un mevcut girişini kullanır ve ortamda
 - **Sohbet geçmişi bilgisayarında kalır:** Eski sohbetler (ajanın okuduğu sayfa metinleri dahil) eklentinin yerel deposunda, en fazla 100 sohbet olarak saklanır. Geçmiş ekranından tek tek ya da hepsini silebilirsin; silince Claude Code'un o sohbet için tuttuğu oturum dosyası da (`~/.claude/projects/` altında) silinir.
 - **Hata ayıklama çubuğu:** Ajan bir sekmeye bağlıyken Chrome üstte "hata ayıklama" çubuğu gösterir. Bu normaldir; gerçek tıklama ve ekran görüntüsü bu yolla yapılır.
 - `chrome://` sayfaları ve eklenti mağazası ajana kapalıdır.
-- Eklentinin kendisi hiçbir yere veri göndermez. Kendiliğinden açtığı tek sayfa, kaldırıldığında aientegre.com'daki kısa ve isteğe bağlı "neden bıraktınız?" anketidir. Gizlilik politikası: [aientegre.com/errand/gizlilik](https://aientegre.com/errand/gizlilik).
+- Eklentinin kendisi hiçbir yere veri göndermez; senin seçtiğin tek istisna var: mikrofon düğmesine bastığında Chrome'un konuşma tanıması sesi yazıya çevirmek için Google'a gönderir. Kendiliğinden açtığı tek sayfa, kaldırıldığında aientegre.com'daki kısa ve isteğe bağlı "neden bıraktınız?" anketidir. Gizlilik politikası: [aientegre.com/errand/gizlilik](https://aientegre.com/errand/gizlilik).
 
 ## Kaldırma
 

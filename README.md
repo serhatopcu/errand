@@ -117,6 +117,10 @@ What you write can be translated too: in a text field, a small icon in its corne
 
 **Menu → Notes** keeps your notes next to your work: write one in the panel (optionally with the link of the page you are on), right-click a page or selected text and choose **Add to Errand notes**, keep one of Claude's answers as a note, or just tell Claude "note this down". An assistant can write its results there too. Search, edit, copy, and download everything as a Markdown file. Notes are stored only in this browser; Claude can add a note but can't read them.
 
+### 8. Voice
+
+The microphone button in the message box writes what you say, in the panel's language; you read it and press Enter. It uses Chrome's own speech recognition, which sends the sound to Google's speech service to turn it into text. The first time, a tab asks for the microphone.
+
 ## How it works
 
 ![Architecture: Chrome + Errand, the local bridge and claude on your computer; Claude Code, remote-mcp.js and tmux sessions on your server](docs/how-it-works.png)
@@ -211,7 +215,7 @@ Errand gives an AI agent control of a browser where you are logged in to things.
 - The bridge's data directory (`~/.errand`) is `0700`; the tool socket and the secret live there.
 - Chrome shows a "started debugging this browser" bar while the agent is attached to a tab. That's expected; it's how real clicks and screenshots work.
 - Browser-internal pages (`chrome://`, the Web Store) are off-limits.
-- The extension itself sends nothing anywhere. The only page it opens on its own is a short, optional "why did you leave?" survey on aientegre.com after you uninstall it. Privacy policy: [aientegre.com/en/errand/privacy](https://aientegre.com/en/errand/privacy).
+- The extension itself sends nothing anywhere, with one exception you choose: when you press the microphone button, Chrome's speech recognition sends the sound to Google to turn it into text. The only page it opens on its own is a short, optional "why did you leave?" survey on aientegre.com after you uninstall it. Privacy policy: [aientegre.com/en/errand/privacy](https://aientegre.com/en/errand/privacy).
 
 ## Uninstall
 

@@ -200,12 +200,14 @@ function renderBusy() {
   if (other) $('elsewhere-text').textContent = runs.length > 1 ? t('elsewhereMany', String(runs.length)) : t(other.remote ? 'elsewhereRemote' : 'elsewhereLocal');
 }
 let noticeTimer = null;
-function showNotice(text) {
+// info: something to know, not something that went wrong (stays a little longer)
+function showNotice(text, info = false) {
   const n = $('notice');
   n.textContent = text;
+  n.classList.toggle('info', info);
   n.hidden = false;
   clearTimeout(noticeTimer);
-  noticeTimer = setTimeout(() => { n.hidden = true; }, 5000);
+  noticeTimer = setTimeout(() => { n.hidden = true; }, info ? 9000 : 5000);
 }
 
 const INSTALL_CMD = 'curl -fsSL https://aientegre.com/errand/install | bash';
@@ -417,6 +419,7 @@ async function send(text) {
     text: text || 'Look at the attached image.',
     images: attachments.map(({ mediaType, data }) => ({ mediaType, data })),
   });
+  voiceStop();
   input.value = '';
   attachments = [];
   renderAttachments();
@@ -430,6 +433,49 @@ input.addEventListener('keydown', (e) => {
 function autosize() { input.style.height = 'auto'; input.style.height = `${Math.min(input.scrollHeight, 200)}px`; }
 input.addEventListener('input', autosize);
 $('stop').addEventListener('click', () => post({ type: 'stop' }));
+
+// ---------------------------------------------------------------- voice: speak instead of typing
+// Chrome's own speech recognition writes into the box; nothing is sent until the user presses Enter.
+// Chrome sends the sound to its speech service (Google) to turn it into text: the first use says so.
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+const SPEECH_LANG = { en: 'en-US', tr: 'tr-TR', de: 'de-DE', fr: 'fr-FR', ko: 'ko-KR', ja: 'ja-JP', es_419: 'es-MX', es: 'es-ES', it: 'it-IT', hi: 'hi-IN', pt_BR: 'pt-BR', id: 'id-ID' };
+let voice = null; // the running recognition
+function voiceStop() { if (voice) voice.stop(); }
+function voiceState(on) {
+  const b = $('voice');
+  b.classList.toggle('on', on);
+  b.setAttribute('aria-pressed', String(on));
+  b.title = t(on ? 'voiceStop' : 'voiceStart');
+  b.setAttribute('aria-label', b.title);
+}
+async function voiceStart() {
+  if (!(await chrome.storage.local.get('voiceTold')).voiceTold) { showNotice(t('voiceNote'), true); chrome.storage.local.set({ voiceTold: true }); }
+  const rec = new SpeechRec();
+  rec.lang = SPEECH_LANG[language()] || navigator.language;
+  rec.continuous = true;
+  rec.interimResults = true;
+  const before = input.value && !/\s$/.test(input.value) ? `${input.value} ` : input.value; // what was in the box stays
+  rec.onresult = (e) => {
+    let said = '';
+    for (const r of e.results) said += r[0].transcript;
+    input.value = before + said.replace(/^\s+/, '');
+    autosize();
+  };
+  rec.onerror = (e) => {
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
+      // A side panel can't show Chrome's microphone question: a tab of ours asks once.
+      chrome.tabs.create({ url: chrome.runtime.getURL('mic.html') });
+    } else if (e.error !== 'no-speech' && e.error !== 'aborted') showNotice(t(e.error === 'audio-capture' ? 'voiceNoMic' : 'voiceFailed'));
+  };
+  rec.onend = () => { if (voice === rec) voice = null; voiceState(false); input.focus(); };
+  voice = rec;
+  voiceState(true);
+  try { rec.start(); } catch { voice = null; voiceState(false); }
+}
+if (SpeechRec) {
+  $('voice').hidden = false;
+  $('voice').addEventListener('click', () => (voice ? voiceStop() : voiceStart()));
+}
 $('btn-new').addEventListener('click', () => { closeViews(); if (convId) post({ type: 'new_chat' }); input.focus(); });
 $('elsewhere-show').addEventListener('click', () => { const o = runs.find((r) => r.convId !== convId); if (o) post({ type: 'open', convId: o.convId }); });
 $('elsewhere-stop').addEventListener('click', () => { const o = runs.find((r) => r.convId !== convId); if (o) post({ type: 'stop', convId: o.convId }); });
