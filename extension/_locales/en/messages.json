@@ -600,7 +600,7 @@
     "message": "License"
   },
   "licenseFree": {
-    "message": "Free plan: side panel chat and files, no limits. Tasks from your server and server sessions need Errand Pro."
+    "message": "Free: chat, assistants, page translation and files, no limits. Tasks from your server and server sessions come with the server package (Errand Pro key)."
   },
   "licensePro": {
     "message": "Errand Pro · $1 · valid through $2"
@@ -1098,6 +1098,15 @@
     "message": "Claude is working on $1 jobs."
   },
   "rel_1_12_0": {
-    "message": "Several jobs at once: up to three chats and assistants now work at the same time, each with its own Claude and its own tabs. An assistant opens its pages in a window of its own, so it doesn't take the tab you are looking at. Stop ends only the job you stop. Needs the 1.12 bridge; with an older one Errand keeps running one job at a time."
+    "message": "Several jobs at once: up to three chats and assistants now work at the same time, each with its own Claude and its own tabs. An assistant opens its pages in a window of its own, so it doesn't take the tab you are looking at. Stop ends only the job you stop. Needs the 1.12 bridge; with an older one Errand keeps running one job at a time. Assistants are now free: no license key needed."
+  },
+  "srvPackTitle": {
+    "message": "Server package"
+  },
+  "srvPackBody": {
+    "message": "aientegre sets up a server of your own with Claude Code ready and connected to Errand. The Claude on your server can then give tasks to this browser, and you follow the server's sessions from this panel. We do the setup; it runs on your own Claude plan."
+  },
+  "srvPackApply": {
+    "message": "Apply for a server"
   }
 }

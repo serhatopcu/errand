@@ -95,7 +95,7 @@ Bilgisayarında tmux kuruluysa (`brew install tmux`), **Terminal'de devam et** o
 Panel bu kayıtları yalnızca sana gösterir; Errand'ın ajanı onları hiç görmez. claude.ai sohbetlerin ve claude.ai/code oturumların listelenmez (Claude'un bunları okumanın herkese açık bir yolu yok); ekranda ikisine de bağlantı var.
 
 
-### 5. Asistanlar (Errand Pro)
+### 5. Asistanlar
 
 **Menü → Asistanlar** asistanlarını açar: Errand'ın senin yerine kendiliğinden tekrarladığı işler. Kısa yol: işi bir cümleyle yaz ("her yeni sipariş için hesap programımda fatura kes, her sabah 9'da") ve **Asistanı kur**'a bas. Claude işi seninle bir kez yapar, sonra kaydetmek istediği asistanı (talimatlar, siteler, zaman) onayına sunar. **İşletmeme asistan öner** başlamak için birkaç asistan önerir.
 
@@ -214,6 +214,6 @@ Hata buldun ya da bir fikrin mi var? info@aientegre.com adresine yaz. Neler değ
 
 ## Lisans
 
-Ticari yazılım. Yan panel ajanı ve dosyalar ücretsiz; sunucu özellikleri Errand Pro lisans anahtarı ister. Bkz. [LICENSE](LICENSE). 1.7.0 ve önceki sürümler AGPL-3.0 ile yayımlanmıştı.
+Ticari yazılım. Yan panel ajanı, asistanlar, sayfa çevirisi ve dosyalar ücretsiz; sunucu özellikleri, aientegre sunucu paketiyle gelen Errand Pro lisans anahtarını ister. Bkz. [LICENSE](LICENSE). 1.7.0 ve önceki sürümler AGPL-3.0 ile yayımlanmıştı.
 
 [aientegre](https://aientegre.com) tarafından geliştirildi.

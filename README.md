@@ -94,7 +94,7 @@ With tmux installed on your computer (`brew install tmux`), **Continue in Termin
 
 The panel shows these transcripts only to you: Errand's agent never sees them. Your claude.ai chats and claude.ai/code sessions aren't listed (Claude has no public way to read them); the view links to both.
 
-### 5. Assistants (Errand Pro)
+### 5. Assistants
 
 **Menu → Assistants** opens your assistants: jobs Errand repeats for you by itself. The quick way: type the job in a sentence ("for each new order, issue an invoice in my accounting program, every morning at 9") and press **Set up the assistant**. Claude does the job once with you, then shows the assistant it wants to save (instructions, sites, time) for your approval. **Suggest assistants for my business** proposes a few to start with.
 
@@ -243,6 +243,6 @@ Found a bug or have an idea? Write to info@aientegre.com. What changed and what'
 
 ## License
 
-Proprietary. Free to use (side panel agent, files); server features need an Errand Pro license key. See [LICENSE](LICENSE). Versions up to 1.7.0 were published under AGPL-3.0.
+Proprietary. Free to use (side panel agent, assistants, page translation, files); server features need an Errand Pro license key, which comes with the aientegre server package. See [LICENSE](LICENSE). Versions up to 1.7.0 were published under AGPL-3.0.
 
 Built by [aientegre](https://aientegre.com).

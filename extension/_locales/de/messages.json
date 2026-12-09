@@ -600,7 +600,7 @@
     "message": "Lizenz"
   },
   "licenseFree": {
-    "message": "Kostenloser Plan: Chat in der Seitenleiste und Dateien, ohne Limits. Aufgaben von deinem Server und Server-Sitzungen brauchen Errand Pro."
+    "message": "Kostenlos: Chat, Assistenten, Seitenübersetzung und Dateien, ohne Limits. Aufgaben von deinem Server und Server-Sitzungen gibt es mit dem Server-Paket (Errand-Pro-Schlüssel)."
   },
   "licensePro": {
     "message": "Errand Pro · $1 · gültig bis $2"
@@ -1098,6 +1098,15 @@
     "message": "Claude arbeitet an $1 Aufgaben."
   },
   "rel_1_12_0": {
-    "message": "Mehrere Aufgaben gleichzeitig: Bis zu drei Chats und Assistenten arbeiten jetzt parallel, jeder mit eigenem Claude und eigenen Tabs. Ein Assistent öffnet seine Seiten in einem eigenen Fenster und nimmt dir nicht den Tab weg, den du gerade ansiehst. Stopp beendet nur die Aufgabe, die du stoppst. Benötigt die Bridge 1.12; mit einer älteren läuft weiterhin eine Aufgabe nach der anderen."
+    "message": "Mehrere Aufgaben gleichzeitig: Bis zu drei Chats und Assistenten arbeiten jetzt parallel, jeder mit eigenem Claude und eigenen Tabs. Ein Assistent öffnet seine Seiten in einem eigenen Fenster und nimmt dir nicht den Tab weg, den du gerade ansiehst. Stopp beendet nur die Aufgabe, die du stoppst. Benötigt die Bridge 1.12; mit einer älteren läuft weiterhin eine Aufgabe nach der anderen. Assistenten sind jetzt kostenlos: kein Lizenzschlüssel nötig."
+  },
+  "srvPackTitle": {
+    "message": "Server-Paket"
+  },
+  "srvPackBody": {
+    "message": "aientegre richtet dir einen eigenen Server ein, auf dem Claude Code bereitsteht und mit Errand verbunden ist. Claude auf deinem Server kann diesem Browser dann Aufgaben geben, und du verfolgst die Sitzungen des Servers in dieser Seitenleiste. Die Einrichtung übernehmen wir; er läuft mit deinem eigenen Claude-Abo."
+  },
+  "srvPackApply": {
+    "message": "Server anfragen"
   }
 }

@@ -600,7 +600,7 @@
     "message": "Lisensi"
   },
   "licenseFree": {
-    "message": "Paket gratis: chat di panel samping dan file, tanpa batas. Tugas dari server Anda dan sesi server memerlukan Errand Pro."
+    "message": "Gratis: chat, asisten, terjemahan halaman, dan file, tanpa batas. Tugas dari server Anda dan sesi server tersedia dengan paket server (kunci Errand Pro)."
   },
   "licensePro": {
     "message": "Errand Pro · $1 · berlaku sampai $2"
@@ -1098,6 +1098,15 @@
     "message": "Claude sedang mengerjakan $1 tugas."
   },
   "rel_1_12_0": {
-    "message": "Beberapa tugas sekaligus: hingga tiga obrolan dan asisten kini bekerja bersamaan, masing-masing dengan Claude dan tabnya sendiri. Asisten membuka halamannya di jendela tersendiri, sehingga tidak mengambil tab yang sedang Anda lihat. Hentikan hanya mengakhiri tugas yang Anda hentikan. Memerlukan bridge 1.12; dengan yang lebih lama, Errand tetap menjalankan satu tugas dalam satu waktu."
+    "message": "Beberapa tugas sekaligus: hingga tiga obrolan dan asisten kini bekerja bersamaan, masing-masing dengan Claude dan tabnya sendiri. Asisten membuka halamannya di jendela tersendiri, sehingga tidak mengambil tab yang sedang Anda lihat. Hentikan hanya mengakhiri tugas yang Anda hentikan. Memerlukan bridge 1.12; dengan yang lebih lama, Errand tetap menjalankan satu tugas dalam satu waktu. Asisten kini gratis: tidak perlu kunci lisensi."
+  },
+  "srvPackTitle": {
+    "message": "Paket server"
+  },
+  "srvPackBody": {
+    "message": "aientegre menyiapkan server khusus untuk Anda, dengan Claude Code yang siap pakai dan terhubung ke Errand. Claude di server Anda kemudian dapat memberi tugas ke browser ini, dan Anda memantau sesi server dari panel ini. Penyiapannya kami yang kerjakan; server berjalan dengan paket Claude Anda sendiri."
+  },
+  "srvPackApply": {
+    "message": "Ajukan server"
   }
 }

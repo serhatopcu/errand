@@ -28,8 +28,6 @@ const cc = require('./cc-sessions');
 // Read on every use (not cached): the host runs for days and a key can expire or be added meanwhile.
 const authEnv = () => ({ ...process.env, PATH: CONFIG.path });
 const pro = () => license.load(LICENSE_FILE, CONFIG.claude, authEnv());
-const licensedRuns = new WeakSet(); // scheduled messages whose license check passed (never a field the extension could set)
-const PRO_SCHED_ERROR = 'Scheduled tasks need an Errand Pro license (Settings > License).';
 const PRO_ERROR = 'Server features need an Errand Pro license. The user can enter a key in the Errand panel: Settings > License.';
 
 fs.mkdirSync(WORK_DIR, { recursive: true });
@@ -721,7 +719,7 @@ function onClaudeEvent(r, runId, ev) {
 function onExtension(msg) {
   switch (msg.type) {
     case 'hello':
-      send({ type: 'ready', version: VERSION, busy: anyBusy(), parallel: MAX_RUNS });
+      send({ type: 'ready', version: VERSION, busy: anyBusy(), parallel: MAX_RUNS, assistantsFree: true });
       licenseStatus().then((l) => send({ type: 'license_status', license: l }));
       break;
     case 'license_set':
@@ -741,17 +739,6 @@ function onExtension(msg) {
       let r = runs.get(runId);
       if (r?.busy || busyCount() >= MAX_RUNS) { send({ type: 'error', runId, code: 'busy' }); if (!r?.busy) send({ type: 'turn_end', runId }); return; }
       if (!r) { r = { proc: null, model: null, effort: null, sessionId: null, busy: false, stderrTail: '', usedAt: Date.now() }; runs.set(runId, r); }
-      // Scheduled tasks are Errand Pro, checked here on every run like the server features.
-      if (msg.scheduled && !licensedRuns.has(msg)) {
-        r.busy = true; // holds the run's place while the key is checked
-        pro().then((l) => {
-          r.busy = false;
-          if (l.ok) { licensedRuns.add(msg); return onExtension(msg); }
-          send({ type: 'error', runId, code: 'license', detail: PRO_SCHED_ERROR });
-          send({ type: 'turn_end', runId });
-        });
-        return;
-      }
       if (msg.sessionId !== undefined && msg.sessionId !== r.sessionId) {
         // Another session for this chat (a scheduled task starts fresh every time), or the host restarted: resume that one.
         stopClaude(r);

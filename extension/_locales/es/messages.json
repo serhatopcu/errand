@@ -600,7 +600,7 @@
     "message": "Licencia"
   },
   "licenseFree": {
-    "message": "Plan gratuito: chat en el panel lateral y archivos, sin límites. Las tareas desde tu servidor y las sesiones del servidor requieren Errand Pro."
+    "message": "Gratis: chat, asistentes, traducción de páginas y archivos, sin límites. Las tareas desde tu servidor y las sesiones del servidor vienen con el paquete de servidor (clave de Errand Pro)."
   },
   "licensePro": {
     "message": "Errand Pro · $1 · válida hasta el $2"
@@ -1098,6 +1098,15 @@
     "message": "Claude está trabajando en $1 tareas."
   },
   "rel_1_12_0": {
-    "message": "Varias tareas a la vez: hasta tres chats y asistentes trabajan ahora al mismo tiempo, cada uno con su propio Claude y sus propias pestañas. Un asistente abre sus páginas en una ventana propia y no te quita la pestaña que estás viendo. Detener termina solo la tarea que detienes. Requiere el puente 1.12; con uno anterior, Errand sigue ejecutando una tarea cada vez."
+    "message": "Varias tareas a la vez: hasta tres chats y asistentes trabajan ahora al mismo tiempo, cada uno con su propio Claude y sus propias pestañas. Un asistente abre sus páginas en una ventana propia y no te quita la pestaña que estás viendo. Detener termina solo la tarea que detienes. Requiere el puente 1.12; con uno anterior, Errand sigue ejecutando una tarea cada vez. Los asistentes ahora son gratis: no hace falta clave de licencia."
+  },
+  "srvPackTitle": {
+    "message": "Paquete de servidor"
+  },
+  "srvPackBody": {
+    "message": "aientegre te configura un servidor propio, con Claude Code listo y conectado a Errand. Así, el Claude de tu servidor puede darle tareas a este navegador, y tú sigues las sesiones del servidor desde este panel. Nosotros nos encargamos de la instalación; funciona con tu propio plan de Claude."
+  },
+  "srvPackApply": {
+    "message": "Solicitar un servidor"
   }
 }

@@ -600,7 +600,7 @@
     "message": "Lisans"
   },
   "licenseFree": {
-    "message": "Ücretsiz plan: yan panelde sohbet ve dosyalar, sınırsız. Sunucudan görev ve sunucu oturumları için Errand Pro gerekir."
+    "message": "Ücretsiz: sohbet, asistanlar, sayfa çevirisi ve dosyalar, sınırsız. Sunucudan görev ve sunucu oturumları sunucu paketiyle gelir (Errand Pro anahtarı)."
   },
   "licensePro": {
     "message": "Errand Pro · $1 · $2 tarihine kadar geçerli"
@@ -1098,6 +1098,15 @@
     "message": "Claude $1 iş üzerinde çalışıyor."
   },
   "rel_1_12_0": {
-    "message": "Aynı anda birkaç iş: en çok üç sohbet ve asistan artık aynı anda çalışır; her birinin kendi Claude'u ve kendi sekmeleri vardır. Asistan sayfalarını kendi penceresinde açar, baktığın sekmeyi elinden almaz. Durdur yalnızca durdurduğun işi bitirir. 1.12 köprüsü gerekir; eski köprüyle Errand tek tek çalışmayı sürdürür."
+    "message": "Aynı anda birkaç iş: en çok üç sohbet ve asistan artık aynı anda çalışır; her birinin kendi Claude'u ve kendi sekmeleri vardır. Asistan sayfalarını kendi penceresinde açar, baktığın sekmeyi elinden almaz. Durdur yalnızca durdurduğun işi bitirir. 1.12 köprüsü gerekir; eski köprüyle Errand tek tek çalışmayı sürdürür. Asistanlar artık ücretsiz: lisans anahtarı gerekmez."
+  },
+  "srvPackTitle": {
+    "message": "Sunucu paketi"
+  },
+  "srvPackBody": {
+    "message": "aientegre sana özel bir sunucu kurar: Claude Code hazır ve Errand'a bağlı gelir. Sunucundaki Claude bu tarayıcıya görev verebilir, sunucu oturumlarını da bu panelden izlersin. Kurulumu biz yaparız; kendi Claude aboneliğinle çalışır."
+  },
+  "srvPackApply": {
+    "message": "Sunucu için başvur"
   }
 }

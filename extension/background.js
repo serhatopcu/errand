@@ -40,6 +40,7 @@ const convs = new Map(); // id -> { id, title, createdAt, updatedAt, sessionId, 
 // one of the user's scheduled tasks (assistants).
 const runs = new Map();
 let maxRuns = 1; // how many the bridge runs at once; a bridge from before 1.12 runs one
+let schedFree = false; // assistants need no license from bridge 1.12 on; an older bridge still refuses them without one
 const unattended = (r) => !!(r && (r.remote || r.sched)); // nobody is necessarily watching: no approval cards to wait for
 const ctxOf = (convId) => (state.ctx[convId] ||= { agentTabId: null, groupId: null, windowId: null });
 const stateReady = Promise.all([
@@ -340,7 +341,7 @@ let host = null;
 let hostStatus = 'disconnected';
 let hostError = '';
 let hostLicense = null; // { plan: 'pro', name, exp } or { plan: 'free', error }, from the host
-function hostInfo() { return { status: hostStatus, error: hostError, license: hostLicense, parallel: maxRuns }; }
+function hostInfo() { return { status: hostStatus, error: hostError, license: hostLicense, parallel: maxRuns, schedFree }; }
 function setHostStatus(s, err = '') { hostStatus = s; hostError = err; broadcast({ op: 'host', host: hostInfo() }); }
 
 function connectHost() {
@@ -391,6 +392,7 @@ async function onHost(m) {
     case 'ready':
       reconnectDelay = 2000;
       maxRuns = Math.max(1, m.parallel | 0);
+      schedFree = !!m.assistantsFree;
       setHostStatus('ready');
       break;
     case 'license_status': // sent after 'ready'; checking the Claude account takes a moment
@@ -835,8 +837,8 @@ async function runSchedule(id, attempt = 0, now = false) {
   }
   // A draft is waiting for the user's answer in this chat: a new run would start over and lose it.
   if (!now && s.last?.status === 'approval') return;
-  // Errand Pro: the host checks the key on every run; without one, skip quietly instead of a failure every time.
-  if (hostLicense && hostLicense.plan !== 'pro') {
+  // A bridge from before 1.12 wants an Errand Pro key for these: without one, skip quietly instead of a failure every time.
+  if (!schedFree && hostLicense && hostLicense.plan !== 'pro') {
     if (now || s.last?.status !== 'license') await setLast(id, { status: 'license', summary: t('tasksNeedsPro') });
     return;
   }
@@ -1157,7 +1159,7 @@ async function saveAssistant(r, a) {
   await chrome.alarms.clear(`sched:${s.id}`);
   await saveSchedules(list);
   await armSchedules();
-  const pro = !hostLicense || hostLicense.plan === 'pro';
+  const pro = schedFree || !hostLicense || hostLicense.plan === 'pro';
   return txt(`${old ? 'Updated' : 'Saved'} the assistant "${s.name}" (${s.when.type === 'manual' ? 'runs when the user presses Run' : 'runs on its schedule'}; it asks the user before acting unless they switch it to "without asking" themselves). They find it under Menu → Assistants.${pro ? '' : ' Tell the user that running assistants needs an Errand Pro license.'}`);
 }
 

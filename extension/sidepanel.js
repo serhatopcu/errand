@@ -249,6 +249,7 @@ function renderLicense() {
   $('license-form').hidden = l?.plan === 'pro'; // to change the key, remove this one first
   $('license-server').hidden = l?.plan !== 'pro';
   $('license-buy').href = language() === 'tr' ? 'https://aientegre.com/errand#pro' : 'https://aientegre.com/en/errand#pro';
+  $('srvpack-apply').href = `${language() === 'tr' ? 'https://aientegre.com/errand' : 'https://aientegre.com/en/errand'}?utm_source=errand&utm_medium=extension&utm_campaign=server#${language() === 'tr' ? 'sunucu' : 'server'}`;
 }
 $('license-form').addEventListener('submit', (e) => {
   e.preventDefault();
@@ -1190,8 +1191,8 @@ function taskWhenText(s) {
   return t('taskDailyAt', s.when.time, days);
 }
 function renderTasks() {
-  // Errand Pro: without a key the list stays (to pause or delete) but nothing new is set up; the host refuses runs anyway.
-  const pro = hostState?.license?.plan === 'pro';
+  // Free from bridge 1.12 on. An older bridge wants a key: the list stays (to pause or delete) but nothing new is set up.
+  const pro = !!hostState?.schedFree || hostState?.license?.plan === 'pro';
   const known = !!hostState?.license;
   $('tasks-pro').hidden = pro || !known;
   $('task-new').hidden = known && !pro;

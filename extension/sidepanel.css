@@ -427,3 +427,6 @@ body.settings-on > #server, body.settings-on > #cc, body.settings-on > #tasks { 
 .tr-sheet-body { padding: 12px 14px; overflow: auto; }
 .tr-sheet-body p { margin: 0 0 6px; }
 .banner .body.sh { display: block; margin-top: 10px; }
+
+.srvpack { display: grid; gap: 8px; justify-items: start; }
+.srvpack .btn-primary { display: inline-block; padding: 7px 14px; border-radius: 8px; background: var(--accent, #d97757); color: #fff; text-decoration: none; font-weight: 600; font-size: 13px; }

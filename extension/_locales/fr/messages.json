@@ -600,7 +600,7 @@
     "message": "Licence"
   },
   "licenseFree": {
-    "message": "Offre gratuite : chat dans le panneau latéral et fichiers, sans limite. Les tâches envoyées depuis votre serveur et les sessions serveur nécessitent Errand Pro."
+    "message": "Gratuit : chat, assistants, traduction de pages et fichiers, sans limite. Les tâches envoyées depuis votre serveur et les sessions serveur sont incluses dans l'offre serveur (clé Errand Pro)."
   },
   "licensePro": {
     "message": "Errand Pro · $1 · valable jusqu'au $2"
@@ -1098,6 +1098,15 @@
     "message": "Claude travaille sur $1 tâches."
   },
   "rel_1_12_0": {
-    "message": "Plusieurs tâches à la fois : jusqu'à trois conversations et assistants travaillent désormais en même temps, chacun avec son propre Claude et ses propres onglets. Un assistant ouvre ses pages dans sa propre fenêtre et ne prend pas l'onglet que vous regardez. Arrêter ne met fin qu'à la tâche que vous arrêtez. Nécessite le pont 1.12 ; avec un pont plus ancien, Errand continue d'exécuter une tâche à la fois."
+    "message": "Plusieurs tâches à la fois : jusqu'à trois conversations et assistants travaillent désormais en même temps, chacun avec son propre Claude et ses propres onglets. Un assistant ouvre ses pages dans sa propre fenêtre et ne prend pas l'onglet que vous regardez. Arrêter ne met fin qu'à la tâche que vous arrêtez. Nécessite le pont 1.12 ; avec un pont plus ancien, Errand continue d'exécuter une tâche à la fois. Les assistants sont désormais gratuits : aucune clé de licence n'est nécessaire."
+  },
+  "srvPackTitle": {
+    "message": "Offre serveur"
+  },
+  "srvPackBody": {
+    "message": "aientegre installe un serveur rien que pour vous, avec Claude Code prêt à l'emploi et connecté à Errand. Le Claude de votre serveur peut alors confier des tâches à ce navigateur, et vous suivez les sessions du serveur depuis ce panneau. Nous nous occupons de l'installation ; il fonctionne avec votre propre abonnement Claude."
+  },
+  "srvPackApply": {
+    "message": "Demander un serveur"
   }
 }
