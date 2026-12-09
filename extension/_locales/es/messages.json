@@ -1041,7 +1041,7 @@
     "message": "Claude está trabajando en $1 tareas."
   },
   "rel_1_12_0": {
-    "message": "Varias tareas a la vez: hasta tres chats y asistentes trabajan ahora al mismo tiempo, cada uno con su propio Claude y sus propias pestañas. Un asistente abre sus páginas en una ventana propia y no te quita la pestaña que estás viendo. La tarea de un chat también sigue en su propia pestaña mientras usas otra: Errand ya no te lleva de vuelta a ella. Detener termina solo la tarea que detienes. Requiere el puente 1.12; con uno anterior, Errand sigue ejecutando una tarea cada vez. Errand ahora es completamente gratis, incluidas las funciones del servidor: puedes conectar cualquier servidor tuyo. Notas (Menú → Notas): escribe notas en el panel, añade una página o un texto seleccionado con clic derecho, guarda una respuesta como nota o dile a Claude “apunta esto”; un asistente también puede escribir ahí sus resultados. Voz: un botón de micrófono en el cuadro de mensaje escribe lo que dices; lo lees y pulsas Enter. Los ajustes ahora se abren en página completa, con todas las secciones a la izquierda. Un botón + junto al cuadro de mensaje adjunta imágenes y archivos de texto y abre tus skills. Conectores: Claude puede usar en Errand los conectores de tu cuenta de Claude (Gmail, Google Drive, Canva…); activa o desactiva cada uno en el menú +."
+    "message": "Varias tareas a la vez: hasta tres chats y asistentes trabajan ahora al mismo tiempo, cada uno con su propio Claude y sus propias pestañas. Un asistente abre sus páginas en una ventana propia y no te quita la pestaña que estás viendo. La tarea de un chat también sigue en su propia pestaña mientras usas otra: Errand ya no te lleva de vuelta a ella. Detener termina solo la tarea que detienes. Requiere el puente 1.12; con uno anterior, Errand sigue ejecutando una tarea cada vez. Errand ahora es completamente gratis, incluidas las funciones del servidor: puedes conectar cualquier servidor tuyo. Notas (Menú → Notas): escribe notas en el panel, añade una página o un texto seleccionado con clic derecho, guarda una respuesta como nota o dile a Claude “apunta esto”; un asistente también puede escribir ahí sus resultados. Voz: un botón de micrófono en el cuadro de mensaje escribe lo que dices; lo lees y pulsas Enter. Los ajustes ahora se abren en página completa, con todas las secciones a la izquierda. Un botón + junto al cuadro de mensaje adjunta imágenes y archivos de texto y abre tus skills. Conectores: Claude puede usar en Errand los conectores de tu cuenta de Claude (Gmail, Google Drive, Canva…); activa o desactiva cada uno en el menú +. Uso: Ajustes → Uso y el menú de modelos muestran cuánto llevas usado de los límites de sesión y semanales de tu plan."
   },
   "srvPackTitle": {
     "message": "Paquetes de servidor"
@@ -1183,5 +1183,23 @@
   },
   "connNone": {
     "message": "Todavía no hay conectores en tu cuenta de Claude. Añádelos en claude.ai → Ajustes → Conectores."
+  },
+  "usageTitle": {
+    "message": "Uso"
+  },
+  "usageSession": {
+    "message": "Sesión actual (5 horas)"
+  },
+  "usageWeek": {
+    "message": "Esta semana"
+  },
+  "usageResets": {
+    "message": "Se restablece: $1"
+  },
+  "usageNone": {
+    "message": "Todavía nada. Aparece después de enviar un mensaje en Errand."
+  },
+  "usageNote": {
+    "message": "Según lo último que informó Claude Code ($1); se actualiza con cada mensaje que envías en Errand. Los límites por modelo no se informan aquí: consulta claude.ai → Ajustes → Uso."
   }
 }

@@ -724,6 +724,9 @@ function onClaudeEvent(r, runId, ev) {
       else if (e.type === 'content_block_start' && e.content_block?.type === 'tool_use' && /^mcp__claude_ai_/.test(e.content_block.name || '')) send({ type: 'connector_tool', runId, name: e.content_block.name });
       break;
     }
+    case 'rate_limit_event': // how much of the plan's limits is used; Claude Code reports it with every turn
+      if (ev.rate_limit_info) send({ type: 'usage', runId, info: ev.rate_limit_info });
+      break;
     case 'result':
       r.busy = false;
       r.usedAt = Date.now();

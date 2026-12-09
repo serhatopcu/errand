@@ -30,6 +30,7 @@ let myWindowId = null;
 let viewTabId = null;
 let settings = { model: 'sonnet', effort: 'medium', mode: 'ask', allowedSites: [], chatScope: 'tab' };
 let hostState = { status: 'connecting', error: '' };
+let usage = null; // { windows: { five_hour: { used, resetsAt }, … }, at }: the plan's limits as last reported
 let attachments = []; // pictures { mediaType, data, url } and text files { name, text }
 const nodes = []; // events[i] -> DOM node
 
@@ -605,6 +606,7 @@ function setPage(name) {
   document.querySelectorAll('.set-row[data-page]').forEach((b) => b.classList.toggle('on', FULL && b.dataset.page === name));
   document.querySelectorAll('.set-page').forEach((p) => { p.hidden = p.dataset.page !== name; });
   if (name === 'permissions') micRow();
+  if (name === 'usage') renderUsage();
   $('settings').scrollTop = 0;
 }
 function setValues() {
@@ -738,6 +740,38 @@ function renderModelPick() {
     const badge = id === 'medium' ? { text: t('effortRecommended') } : id === 'max' ? { text: t('effortMaxWarn'), cls: 'warn' } : null;
     item(t(key), '', (settings.effort || 'medium') === id, () => post({ type: 'settings', patch: { effort: id } }), badge);
   }
+  const line = usageLine();
+  if (line) { const u = document.createElement('div'); u.className = 'usage-line'; u.textContent = line; menu.appendChild(u); }
+}
+// ---------------------------------------------------------------- plan usage
+// Claude Code reports how much of the plan's limits is used with every turn; the background keeps the last report.
+chrome.storage.local.get('usage').then((r) => { usage = r.usage || null; renderUsage(); renderModelPick(); });
+chrome.storage.onChanged.addListener((ch, area) => { if (area === 'local' && ch.usage) { usage = ch.usage.newValue || null; renderUsage(); renderModelPick(); } });
+const USAGE_NAMES = { five_hour: 'usageSession', seven_day: 'usageWeek' };
+const usageName = (k) => (USAGE_NAMES[k] ? t(USAGE_NAMES[k]) : k.replace(/^seven_day_/, `${t('usageWeek')} · `).replace(/_/g, ' '));
+const pct = (w) => `${Math.round(w.used * 100)}%`;
+function usageWhen(sec) {
+  const d = new Date(sec * 1000);
+  const sameDay = d.toDateString() === new Date().toDateString();
+  return d.toLocaleString(locale(), sameDay ? { hour: '2-digit', minute: '2-digit' } : { weekday: 'long', hour: '2-digit', minute: '2-digit' });
+}
+function renderUsage() {
+  const live = usage ? Object.entries(usage.windows).filter(([, w]) => !w.resetsAt || w.resetsAt * 1000 > Date.now()) : [];
+  $('set-val-usage').textContent = live.map(([, w]) => pct(w)).slice(0, 2).join(' · ');
+  const box = $('usage-list');
+  box.innerHTML = '';
+  for (const [k, w] of live) {
+    const row = document.createElement('div');
+    row.className = 'usage-row';
+    row.innerHTML = '<span class="u-name"></span><span class="u-pct"></span><div class="u-bar"><i></i></div><span class="u-reset"></span>';
+    row.querySelector('.u-name').textContent = usageName(k);
+    row.querySelector('.u-pct').textContent = pct(w);
+    row.querySelector('i').style.width = pct(w);
+    row.querySelector('i').classList.toggle('high', w.used >= 0.9);
+    row.querySelector('.u-reset').textContent = w.resetsAt ? t('usageResets', usageWhen(w.resetsAt)) : '';
+    box.appendChild(row);
+  }
+  $('usage-note').textContent = live.length ? t('usageNote', new Date(usage.at).toLocaleString(locale(), { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' })) : t('usageNone');
 }
 // Permission mode next to the message box: the same setting as Settings → Permissions, one click away.
 function renderModePick() {
@@ -770,6 +804,10 @@ $('mode-btn').addEventListener('click', (e) => {
 });
 document.addEventListener('click', (e) => { if (!$('mode-menu').hidden && !e.target.closest('.mode-pick')) closeModeMenu(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('mode-menu').hidden) { closeModeMenu(); $('mode-btn').focus(); } });
+function usageLine() {
+  const live = usage ? Object.entries(usage.windows).filter(([, w]) => !w.resetsAt || w.resetsAt * 1000 > Date.now()) : [];
+  return live.map(([k, w]) => `${usageName(k)} ${pct(w)}`).join(' · ');
+}
 function closeModelMenu() { $('model-menu').hidden = true; $('model-btn').setAttribute('aria-expanded', 'false'); }
 $('model-btn').addEventListener('click', (e) => {
   e.stopPropagation();

@@ -447,6 +447,14 @@ async function onHost(m) {
       }
       break;
     }
+    case 'usage': { // the plan's limits as Claude Code last reported them: kept for the settings page and the model menu
+      const windows = {};
+      for (const [k, w] of Object.entries(m.info?.unifiedWindows || {})) {
+        if (typeof w?.utilization === 'number') windows[String(k).slice(0, 40)] = { used: Math.max(0, Math.min(1, w.utilization)), resetsAt: Number(w.resetsAt) || null };
+      }
+      if (Object.keys(windows).length) await chrome.storage.local.set({ usage: { windows, at: Date.now() } });
+      break;
+    }
     case 'connector_tool': { // a connector's tool ran inside Claude Code: show the step in the chat
       if (!r) break;
       const [, server = '', tool = ''] = /^mcp__claude_ai_(.+?)__(.+)$/.exec(m.name || '') || [];
