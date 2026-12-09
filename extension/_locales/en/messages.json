@@ -282,7 +282,7 @@
     "message": "Press Enter in the session (confirms the highlighted option)"
   },
   "srvNoServer": {
-    "message": "No server is connected. With Errand Pro, run ~/.errand/app/remote-setup.sh user@server in Terminal, then reload the extension."
+    "message": "No server is connected. Run ~/.errand/app/remote-setup.sh user@server in Terminal, then reload the extension."
   },
   "srvNoSessions": {
     "message": "No tmux sessions are running on the server."
@@ -596,51 +596,6 @@
   "languageAuto": {
     "message": "Automatic (Chrome’s language)"
   },
-  "licenseHead": {
-    "message": "License"
-  },
-  "licenseFree": {
-    "message": "Free: chat, assistants, page translation and files, no limits. Tasks from your server and server sessions come with a server from aientegre (Errand Pro key)."
-  },
-  "licensePro": {
-    "message": "Errand Pro · $1 · valid through $2"
-  },
-  "licenseProNoExp": {
-    "message": "Errand Pro · $1"
-  },
-  "licenseExpired": {
-    "message": "Your Errand Pro license expired on $1. Server features are off until you renew."
-  },
-  "licensePlaceholder": {
-    "message": "Paste your license key"
-  },
-  "licenseActivate": {
-    "message": "Activate"
-  },
-  "licenseRemove": {
-    "message": "Remove license"
-  },
-  "licenseBuy": {
-    "message": "Get Errand Pro"
-  },
-  "licenseOk": {
-    "message": "Errand Pro is active."
-  },
-  "licenseInvalid": {
-    "message": "This key isn't valid. Check that you pasted all of it."
-  },
-  "licenseExpiredKey": {
-    "message": "This key has expired."
-  },
-  "licenseNoHost": {
-    "message": "The bridge isn't connected, so the key can't be checked."
-  },
-  "licenseWrongAccount": {
-    "message": "This key is for a different Claude account. An Errand Pro key works with the Claude account it was bought for: log in to Claude Code with that account, or contact aientegre."
-  },
-  "srvNeedsPro": {
-    "message": "Server sessions are part of Errand Pro. Enter your license key in Settings, or get one at aientegre.com/errand."
-  },
   "rel_1_8_2": {
     "message": "Installing the bridge takes one command: the panel shows it with a Copy button (curl -fsSL https://aientegre.com/errand/install | bash)"
   },
@@ -721,9 +676,6 @@
   },
   "ccPrivate": {
     "message": "Shown only in this panel. Errand's agent never sees these sessions."
-  },
-  "ccServerNeedsPro": {
-    "message": "The server's Claude Code sessions need Errand Pro. Enter a key in Settings > License."
   },
   "rel_1_9_0": {
     "message": "Claude Code sessions: every session on this computer, and with Errand Pro on your server, in one list. Read any of them; reopen a closed one in Terminal, or on the server in a tmux session you can watch from the panel. End a session that's open. Or reopen it with Remote Control. With tmux, send instructions to sessions on this computer from the terminal view.\nLinks to your claude.ai chats and claude.ai/code."
@@ -920,12 +872,6 @@
   "rel_1_10_0": {
     "message": "Scheduled tasks (Errand Pro): write a task, choose when it runs and which sites it may use, and Errand does it by itself, for example answering new reviews every hour. It asks for your OK first, or, if you authorize it, does it without asking. Also: translate whole pages with Claude Haiku, by hand or automatically. Translate buttons on pictures, documents and selected text. Translate what you write in a field, too."
   },
-  "tasksNeedsPro": {
-    "message": "Assistants are an Errand Pro feature. Enter your license key in Settings."
-  },
-  "taskStatus_license": {
-    "message": "Needs Errand Pro"
-  },
   "trButton": {
     "message": "Translate this page"
   },
@@ -981,7 +927,7 @@
     "message": "Permissions and sites"
   },
   "setPro": {
-    "message": "Errand Pro and server"
+    "message": "Server"
   },
   "setBack": {
     "message": "Settings"
@@ -997,9 +943,6 @@
   },
   "trValManual": {
     "message": "By hand"
-  },
-  "setValActive": {
-    "message": "Active"
   },
   "trButtonShort": {
     "message": "Translate"
@@ -1098,7 +1041,7 @@
     "message": "Claude is working on $1 jobs."
   },
   "rel_1_12_0": {
-    "message": "Several jobs at once: up to three chats and assistants now work at the same time, each with its own Claude and its own tabs. An assistant opens its pages in a window of its own, so it doesn't take the tab you are looking at. A chat's job goes on in its own tab while you use another one: Errand no longer pulls you back to it. Stop ends only the job you stop. Needs the 1.12 bridge; with an older one Errand keeps running one job at a time. Assistants are now free: no license key needed. Notes (Menu → Notes): write notes in the panel, add a page or selected text with a right-click, keep an answer as a note, or tell Claude “note this down”; an assistant can write its results there too."
+    "message": "Several jobs at once: up to three chats and assistants now work at the same time, each with its own Claude and its own tabs. An assistant opens its pages in a window of its own, so it doesn't take the tab you are looking at. A chat's job goes on in its own tab while you use another one: Errand no longer pulls you back to it. Stop ends only the job you stop. Needs the 1.12 bridge; with an older one Errand keeps running one job at a time. Errand is now completely free: assistants and the server features need no license key, and you can connect any server of your own. Notes (Menu → Notes): write notes in the panel, add a page or selected text with a right-click, keep an answer as a note, or tell Claude “note this down”; an assistant can write its results there too."
   },
   "srvPackTitle": {
     "message": "Server packages"
@@ -1168,5 +1111,11 @@
   },
   "toolNoteSave": {
     "message": "Taking a note"
+  },
+  "licenseAllFree": {
+    "message": "Errand is free, the server features included: no key is needed. Connect any server of your own below, or get a ready one from aientegre."
+  },
+  "bridgeOld": {
+    "message": "The Errand bridge on this computer is an old version. Update it: run the install command from aientegre.com/en/errand again, then restart Chrome. Everything in Errand is free; no key is needed."
   }
 }

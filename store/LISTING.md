@@ -15,12 +15,12 @@ Package: `./store/build.sh` → `store/errand-<version>.zip` (the manifest `key`
 Errand lets Claude Code use your real Chrome: the tabs you are already logged in to.
 
 • Side panel agent. Give Claude a task; it reads the page, clicks, types and reports back. A visible pointer shows every action and an on-page Stop button ends the task.
-• Tasks from your server (Errand Pro). Claude Code running on your own server can hand a task to your browser over an SSH tunnel and get back the answer, the steps and a screenshot. Useful when it needs a site only your browser can reach.
-• Your server sessions in the panel (Errand Pro). Watch the Claude Code sessions running in tmux on your server and message them, or ask Claude to do it; every message is shown to you for approval first.
+• Tasks from your server. Claude Code running on your own server can hand a task to your browser over an SSH tunnel and get back the answer, the steps and a screenshot. Useful when it needs a site only your browser can reach.
+• Your server sessions in the panel. Watch the Claude Code sessions running in tmux on your server and message them, or ask Claude to do it; every message is shown to you for approval first.
 • Files on your computer: save results to a folder, fill forms from documents, upload files to web forms. Only the folders you allow, with your approval.
 • A separate chat for each tab, chat history, per-site permissions, 12 languages.
 
-FREE AND PRO: The side panel agent and files are free, with no limits. Tasks from your server and server sessions need a paid Errand Pro license key (Settings → License).
+FREE: Everything is free, with no limits and no license key, including tasks from your server and server sessions. Connect any server of your own.
 
 IMPORTANT: Errand needs a small local bridge and Claude Code installed and logged in on your computer. Setup (macOS, Linux): https://aientegre.com/en/errand. Errand runs the official claude command on your computer; it does not read or store any credentials. It sends nothing to us.
 

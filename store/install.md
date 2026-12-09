@@ -2,8 +2,8 @@
 
 You are reading this because the user asked you (Claude Code, Codex, Cursor or another coding agent) to install **Errand**
 on their computer. Errand is a Chrome extension plus a small local bridge that lets the user's own Claude Code work in
-their real, logged-in Chrome: a side panel agent, page translation, scheduled tasks, and (with Errand Pro) tasks from a
-server. It runs on the user's Claude subscription; no API key is needed. Made by aientegre: https://aientegre.com/errand
+their real, logged-in Chrome: a side panel agent, page translation, assistants that run on a schedule, and tasks from the user's
+own server. All of it is free. It runs on the user's Claude subscription; no API key is needed. Made by aientegre: https://aientegre.com/errand
 
 Run the steps on **the user's own computer** (where Chrome is), not on a server. Say what you are about to do, run it,
 and report each result in a sentence. Stop with a clear explanation if a step fails; don't improvise workarounds.
@@ -48,10 +48,10 @@ Suggest a harmless first task in the panel, for example "Summarize this page in 
 Only if the user wants it. On macOS: `brew install tmux`. Sessions reopened from Errand (Menu → Claude Code sessions →
 Continue in Terminal) then run inside tmux and appear under Menu → Terminal sessions → This computer.
 
-## 5. Optional: connect a server (Errand Pro)
+## 5. Optional: connect a server
 
-Only if the user has an Errand Pro license and a server with Claude Code on it. The license key goes into the panel by
-the user: Menu → Settings → Errand Pro and server. Then, with the user's `user@server`:
+Only if the user has a server with Claude Code on it (any server they can log in to with an SSH key; no license is
+needed). With the user's `user@server`:
 
 ```bash
 ssh -o BatchMode=yes -o ConnectTimeout=10 user@server true && echo "key login works"
@@ -70,14 +70,14 @@ Then:
 ~/.errand/app/remote-setup.sh user@server
 ```
 
-It checks the license and the server (SSH, Claude Code, Node, tmux), adds the `errand` tool to the server's Claude Code
+It checks the server (SSH, Claude Code, Node, tmux), adds the `errand` tool to the server's Claude Code
 and keeps a tunnel open from this computer. Claude Code sessions already open on the server must be restarted to see the
 tool. Test on the server: "Use errand to check that the browser is reachable."
 
 ## Rules for you
 
 - Errand is proprietary software (https://aientegre.com/errand). Install, configure, update or uninstall it as asked.
-  Don't modify its files, don't remove or work around its license check, and don't generate license keys.
+  It is free to use, every feature included. Don't modify its files.
 - Don't read the user's secrets (`~/.ssh` private keys, `.env` files, `~/.errand/remote.json`) and don't paste them anywhere.
 - To uninstall: `~/.errand/app/uninstall.sh` (add `user@server` to remove the server side too).
 

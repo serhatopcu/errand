@@ -282,7 +282,7 @@
     "message": "Appuyer sur Entrée dans la session (valide l’option en surbrillance)"
   },
   "srvNoServer": {
-    "message": "Aucun serveur connecté. Avec Errand Pro, lancez ~/.errand/app/remote-setup.sh user@server dans le Terminal, puis rechargez l'extension."
+    "message": "Aucun serveur connecté. Lancez ~/.errand/app/remote-setup.sh user@server dans le Terminal, puis rechargez l'extension."
   },
   "srvNoSessions": {
     "message": "Aucune session tmux ne tourne sur le serveur."
@@ -596,51 +596,6 @@
   "languageAuto": {
     "message": "Automatique (langue de Chrome)"
   },
-  "licenseHead": {
-    "message": "Licence"
-  },
-  "licenseFree": {
-    "message": "Gratuit : chat, assistants, traduction de pages et fichiers, sans limite. Les tâches envoyées depuis votre serveur et les sessions serveur sont fournies avec un serveur aientegre (clé Errand Pro)."
-  },
-  "licensePro": {
-    "message": "Errand Pro · $1 · valable jusqu'au $2"
-  },
-  "licenseProNoExp": {
-    "message": "Errand Pro · $1"
-  },
-  "licenseExpired": {
-    "message": "Votre licence Errand Pro a expiré le $1. Les fonctions serveur sont désactivées jusqu'au renouvellement."
-  },
-  "licensePlaceholder": {
-    "message": "Collez votre clé de licence"
-  },
-  "licenseActivate": {
-    "message": "Activer"
-  },
-  "licenseRemove": {
-    "message": "Retirer la licence"
-  },
-  "licenseBuy": {
-    "message": "Obtenir Errand Pro"
-  },
-  "licenseOk": {
-    "message": "Errand Pro est activé."
-  },
-  "licenseInvalid": {
-    "message": "Cette clé n'est pas valide. Vérifiez que vous l'avez collée en entier."
-  },
-  "licenseExpiredKey": {
-    "message": "Cette clé a expiré."
-  },
-  "licenseNoHost": {
-    "message": "Le pont n'est pas connecté : la clé ne peut pas être vérifiée."
-  },
-  "licenseWrongAccount": {
-    "message": "Cette clé correspond à un autre compte Claude. Une clé Errand Pro fonctionne avec le compte Claude pour lequel elle a été achetée : connectez-vous à Claude Code avec ce compte ou contactez aientegre."
-  },
-  "srvNeedsPro": {
-    "message": "Les sessions serveur font partie d'Errand Pro. Saisissez votre clé de licence dans les Réglages ou obtenez-en une sur aientegre.com/errand."
-  },
   "rel_1_8_2": {
     "message": "Le pont s'installe en une commande : le panneau l'affiche avec un bouton Copier (curl -fsSL https://aientegre.com/errand/install | bash)"
   },
@@ -721,9 +676,6 @@
   },
   "ccPrivate": {
     "message": "Affiché uniquement dans ce panneau. L'agent d'Errand ne voit jamais ces sessions."
-  },
-  "ccServerNeedsPro": {
-    "message": "Les sessions Claude Code du serveur nécessitent Errand Pro. Saisissez une clé dans Paramètres > Licence."
   },
   "rel_1_9_0": {
     "message": "Sessions Claude Code : toutes les sessions de cet ordinateur et, avec Errand Pro, celles de votre serveur, dans une seule liste. Lisez-les ; rouvrez une session fermée dans le Terminal, ou sur le serveur dans une session tmux visible depuis le panneau.\nLiens vers vos conversations claude.ai et claude.ai/code."
@@ -920,12 +872,6 @@
   "rel_1_10_0": {
     "message": "Tâches planifiées : écrivez une tâche, choisissez quand elle s'exécute et quels sites elle peut utiliser, et Errand s'en charge tout seul, par exemple répondre aux nouveaux avis toutes les heures. Elle demande d'abord votre accord ou, si vous l'autorisez, agit sans demander."
   },
-  "tasksNeedsPro": {
-    "message": "Les assistants sont une fonctionnalité d'Errand Pro. Saisissez votre clé de licence dans les Paramètres."
-  },
-  "taskStatus_license": {
-    "message": "Errand Pro requis"
-  },
   "trButton": {
     "message": "Traduire cette page"
   },
@@ -981,7 +927,7 @@
     "message": "Autorisations et sites"
   },
   "setPro": {
-    "message": "Errand Pro et serveur"
+    "message": "Serveur"
   },
   "setBack": {
     "message": "Paramètres"
@@ -997,9 +943,6 @@
   },
   "trValManual": {
     "message": "À la main"
-  },
-  "setValActive": {
-    "message": "Active"
   },
   "trButtonShort": {
     "message": "Traduire"
@@ -1098,7 +1041,7 @@
     "message": "Claude travaille sur $1 tâches."
   },
   "rel_1_12_0": {
-    "message": "Plusieurs tâches à la fois : jusqu'à trois conversations et assistants travaillent désormais en même temps, chacun avec son propre Claude et ses propres onglets. Un assistant ouvre ses pages dans sa propre fenêtre et ne prend pas l'onglet que vous regardez. La tâche d'une conversation continue aussi dans son propre onglet pendant que vous en utilisez un autre : Errand ne vous y ramène plus. Arrêter ne met fin qu'à la tâche que vous arrêtez. Nécessite le pont 1.12 ; avec un pont plus ancien, Errand continue d'exécuter une tâche à la fois. Les assistants sont désormais gratuits : aucune clé de licence n'est nécessaire. Notes (Menu → Notes) : écrivez des notes dans le panneau, ajoutez une page ou un texte sélectionné d'un clic droit, gardez une réponse comme note ou dites à Claude « note ça » ; un assistant peut aussi y écrire ses résultats."
+    "message": "Plusieurs tâches à la fois : jusqu'à trois conversations et assistants travaillent désormais en même temps, chacun avec son propre Claude et ses propres onglets. Un assistant ouvre ses pages dans sa propre fenêtre et ne prend pas l'onglet que vous regardez. La tâche d'une conversation continue aussi dans son propre onglet pendant que vous en utilisez un autre : Errand ne vous y ramène plus. Arrêter ne met fin qu'à la tâche que vous arrêtez. Nécessite le pont 1.12 ; avec un pont plus ancien, Errand continue d'exécuter une tâche à la fois. Errand est désormais entièrement gratuit : les assistants et les fonctions serveur ne demandent aucune clé de licence, et vous pouvez connecter n'importe quel serveur à vous. Notes (Menu → Notes) : écrivez des notes dans le panneau, ajoutez une page ou un texte sélectionné d'un clic droit, gardez une réponse comme note ou dites à Claude « note ça » ; un assistant peut aussi y écrire ses résultats."
   },
   "srvPackTitle": {
     "message": "Offres serveur"
@@ -1168,5 +1111,11 @@
   },
   "toolNoteSave": {
     "message": "Prise de note"
+  },
+  "licenseAllFree": {
+    "message": "Errand est gratuit, fonctions serveur comprises : aucune clé n'est nécessaire. Connectez ci-dessous un serveur à vous, ou obtenez-en un prêt à l'emploi chez aientegre."
+  },
+  "bridgeOld": {
+    "message": "Le pont Errand de cet ordinateur est une ancienne version. Mettez-le à jour : relancez la commande d'installation de aientegre.com/en/errand, puis redémarrez Chrome. Tout est gratuit dans Errand ; aucune clé n'est nécessaire."
   }
 }

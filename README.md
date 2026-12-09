@@ -86,7 +86,7 @@ Remote tasks (section 2) don't need tmux: any Claude Code session on the server 
 
 **Menu → Claude Code sessions** lists every Claude Code session on your computer, newest first, with its project and whether it's open right now. Search, open one to read the conversation (older messages load as you go back), and reopen a closed one: **Continue in Terminal** opens Terminal in the session's folder with `claude --resume`. A session that's open right now is read-only here, since resuming it would start a second copy beside the one you have open. **End session** closes it (click twice to confirm), as closing its terminal would; the conversation stays and you can continue it afterwards.
 
-With Errand Pro the **Server** tab lists the server's sessions too, including ones that have ended. **Continue on the server** reopens one in a new tmux session and switches to the server view, so you can watch and answer it from the panel.
+With a server connected, the **Server** tab lists the server's sessions too, including ones that have ended. **Continue on the server** reopens one in a new tmux session and switches to the server view, so you can watch and answer it from the panel.
 
 With tmux installed on your computer (`brew install tmux`), **Continue in Terminal** runs the session inside tmux. **Menu → Terminal sessions** then shows it under **This computer**: read its screen and send it instructions from Chrome, as with the server's sessions. Sessions you started yourself in another terminal (VS Code, iTerm) can't be reached this way: use `/rc` in them and continue at claude.ai/code.
 
@@ -134,7 +134,7 @@ What you write can be translated too: in a text field, a small icon in its corne
 Install Errand for me: follow https://aientegre.com/errand/install.txt
 ```
 
-It checks Node.js and Claude Code, installs the bridge and walks you through the one step it can't do for you (adding the extension from the Chrome Web Store). Add "My server: user@server" and, with Errand Pro, it connects your server too. Or by hand:
+It checks Node.js and Claude Code, installs the bridge and walks you through the one step it can't do for you (adding the extension from the Chrome Web Store). Add "My server: user@server" and it connects your server too. Or by hand:
 
 ### On your computer
 
@@ -161,7 +161,7 @@ Try:
 ~/.errand/app/remote-setup.sh you@your-server   # from a clone: ./remote-setup.sh; optional 2nd argument: port (default 47800)
 ```
 
-Needs an Errand Pro license (Settings → License shows this command once the key is active). It checks the license and the server first (SSH key login, Claude Code, Node, tmux), then:
+Free, and any server of your own works (Settings → Server shows this command). It checks the server first (SSH key login, Claude Code, Node, tmux), then:
 1. generates a shared secret in `~/.errand/remote.json`,
 2. copies `remote/remote-mcp.js` and the secret to the server and registers it as the `errand` MCP server in the server's Claude Code (user scope),
 3. installs a persistent reverse tunnel on your computer (`launchd` on macOS, `systemd --user` on Linux).
@@ -247,6 +247,6 @@ Found a bug or have an idea? Write to info@aientegre.com. What changed and what'
 
 ## License
 
-Proprietary. Free to use (side panel agent, assistants, page translation, files); server features need an Errand Pro license key, which comes with the aientegre server package. See [LICENSE](LICENSE). Versions up to 1.7.0 were published under AGPL-3.0.
+Proprietary, and free to use: every feature, the server features included, with no license key. aientegre sells ready servers and a one-to-one integration service for those who want them; neither is needed to use Errand. See [LICENSE](LICENSE). Versions up to 1.7.0 were published under AGPL-3.0.
 
 Built by [aientegre](https://aientegre.com).

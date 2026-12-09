@@ -282,7 +282,7 @@
     "message": "세션에서 Enter 누르기 (선택된 옵션을 확정)"
   },
   "srvNoServer": {
-    "message": "연결된 서버가 없어요. Errand Pro가 있으면 터미널에서 ~/.errand/app/remote-setup.sh user@server를 실행한 다음 확장 프로그램을 다시 로드하세요."
+    "message": "연결된 서버가 없어요. 터미널에서 ~/.errand/app/remote-setup.sh user@server를 실행한 다음 확장 프로그램을 다시 로드하세요."
   },
   "srvNoSessions": {
     "message": "서버에서 실행 중인 tmux 세션이 없어요."
@@ -596,51 +596,6 @@
   "languageAuto": {
     "message": "자동 (Chrome 언어)"
   },
-  "licenseHead": {
-    "message": "라이선스"
-  },
-  "licenseFree": {
-    "message": "무료: 채팅, 어시스턴트, 페이지 번역, 파일을 제한 없이 쓸 수 있어요. 서버에서 보내는 작업과 서버 세션은 aientegre 서버(Errand Pro 키)와 함께 제공돼요."
-  },
-  "licensePro": {
-    "message": "Errand Pro · $1 · $2까지 유효"
-  },
-  "licenseProNoExp": {
-    "message": "Errand Pro · $1"
-  },
-  "licenseExpired": {
-    "message": "Errand Pro 라이선스가 $1에 만료됐어요. 갱신할 때까지 서버 기능이 꺼져 있어요."
-  },
-  "licensePlaceholder": {
-    "message": "라이선스 키를 붙여넣으세요"
-  },
-  "licenseActivate": {
-    "message": "활성화"
-  },
-  "licenseRemove": {
-    "message": "라이선스 제거"
-  },
-  "licenseBuy": {
-    "message": "Errand Pro 구매"
-  },
-  "licenseOk": {
-    "message": "Errand Pro가 활성화됐어요."
-  },
-  "licenseInvalid": {
-    "message": "유효하지 않은 키예요. 전체를 붙여넣었는지 확인하세요."
-  },
-  "licenseExpiredKey": {
-    "message": "만료된 키예요."
-  },
-  "licenseNoHost": {
-    "message": "브리지가 연결되지 않아 키를 확인할 수 없어요."
-  },
-  "licenseWrongAccount": {
-    "message": "이 키는 다른 Claude 계정용이에요. Errand Pro 키는 구매한 Claude 계정에서만 작동해요. 그 계정으로 Claude Code에 로그인하거나 aientegre에 문의하세요."
-  },
-  "srvNeedsPro": {
-    "message": "서버 세션은 Errand Pro 기능이에요. 설정에서 라이선스 키를 입력하거나 aientegre.com/errand에서 받으세요."
-  },
   "rel_1_8_2": {
     "message": "브리지는 명령 하나로 설치돼요. 패널에 복사 버튼과 함께 표시돼요 (curl -fsSL https://aientegre.com/errand/install | bash)"
   },
@@ -721,9 +676,6 @@
   },
   "ccPrivate": {
     "message": "이 패널에만 표시돼요. Errand 에이전트는 이 세션을 절대 보지 않아요."
-  },
-  "ccServerNeedsPro": {
-    "message": "서버의 Claude Code 세션은 Errand Pro가 필요해요. 설정 > 라이선스에서 키를 입력하세요."
   },
   "rel_1_9_0": {
     "message": "Claude Code 세션: 이 컴퓨터의 모든 세션과 Errand Pro로 서버의 세션까지 한 목록에서. 어떤 세션이든 읽고, 닫힌 세션은 터미널에서 또는 패널에서 볼 수 있는 서버의 tmux 세션에서 다시 열 수 있어요.\nclaude.ai 채팅과 claude.ai/code 링크."
@@ -920,12 +872,6 @@
   "rel_1_10_0": {
     "message": "예약된 작업: 작업을 작성하고 실행 시간과 사용할 사이트를 고르면 Errand가 알아서 해요. 예를 들어 새 리뷰에 매시간 답글을 달 수 있어요. 먼저 OK를 묻거나, 허용해 두면 묻지 않고 실행해요."
   },
-  "tasksNeedsPro": {
-    "message": "어시스턴트는 Errand Pro 기능이에요. 설정에서 라이선스 키를 입력하세요."
-  },
-  "taskStatus_license": {
-    "message": "Errand Pro 필요"
-  },
   "trButton": {
     "message": "이 페이지 번역"
   },
@@ -981,7 +927,7 @@
     "message": "권한 및 사이트"
   },
   "setPro": {
-    "message": "Errand Pro 및 서버"
+    "message": "서버"
   },
   "setBack": {
     "message": "설정"
@@ -997,9 +943,6 @@
   },
   "trValManual": {
     "message": "수동"
-  },
-  "setValActive": {
-    "message": "활성"
   },
   "trButtonShort": {
     "message": "번역"
@@ -1098,7 +1041,7 @@
     "message": "Claude가 작업 $1개를 진행 중입니다."
   },
   "rel_1_12_0": {
-    "message": "여러 작업 동시 실행: 이제 최대 세 개의 채팅과 어시스턴트가 동시에 작업하며, 각각 자신의 Claude와 탭을 사용합니다. 어시스턴트는 자체 창에서 페이지를 열어 보고 있는 탭을 가져가지 않습니다. 채팅의 작업도 다른 탭을 쓰는 동안 자기 탭에서 계속됩니다. Errand가 더 이상 그 탭으로 다시 끌고 가지 않습니다. 중지는 중지한 작업만 끝냅니다. 1.12 브리지가 필요하며, 이전 브리지에서는 한 번에 하나씩 실행됩니다. 어시스턴트는 이제 무료입니다. 라이선스 키가 필요 없습니다. 메모(메뉴 → 메모): 패널에서 메모를 작성하고, 오른쪽 클릭으로 페이지나 선택한 텍스트를 추가하고, 답변을 메모로 보관하거나 Claude에게 “이거 메모해 줘”라고 말해 보세요. 어시스턴트도 결과를 메모에 남길 수 있어요."
+    "message": "여러 작업 동시 실행: 이제 최대 세 개의 채팅과 어시스턴트가 동시에 작업하며, 각각 자신의 Claude와 탭을 사용합니다. 어시스턴트는 자체 창에서 페이지를 열어 보고 있는 탭을 가져가지 않습니다. 채팅의 작업도 다른 탭을 쓰는 동안 자기 탭에서 계속됩니다. Errand가 더 이상 그 탭으로 다시 끌고 가지 않습니다. 중지는 중지한 작업만 끝냅니다. 1.12 브리지가 필요하며, 이전 브리지에서는 한 번에 하나씩 실행됩니다. Errand는 이제 완전히 무료입니다. 어시스턴트와 서버 기능에 라이선스 키가 필요 없으며, 내 서버라면 어떤 서버든 연결할 수 있습니다. 메모(메뉴 → 메모): 패널에서 메모를 작성하고, 오른쪽 클릭으로 페이지나 선택한 텍스트를 추가하고, 답변을 메모로 보관하거나 Claude에게 “이거 메모해 줘”라고 말해 보세요. 어시스턴트도 결과를 메모에 남길 수 있어요."
   },
   "srvPackTitle": {
     "message": "서버 패키지"
@@ -1168,5 +1111,11 @@
   },
   "toolNoteSave": {
     "message": "메모하는 중"
+  },
+  "licenseAllFree": {
+    "message": "Errand는 서버 기능까지 모두 무료예요. 키가 필요 없어요. 아래에서 내 서버를 연결하거나 aientegre에서 준비된 서버를 받아 보세요."
+  },
+  "bridgeOld": {
+    "message": "이 컴퓨터의 Errand 브리지가 이전 버전입니다. 업데이트하세요: aientegre.com/en/errand 의 설치 명령을 다시 실행한 다음 Chrome을 다시 시작하세요. Errand의 모든 기능은 무료이며 키가 필요 없습니다."
   }
 }

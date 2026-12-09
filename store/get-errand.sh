@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Errand bridge installer, served at https://aientegre.com/errand/install
 #   curl -fsSL https://aientegre.com/errand/install | bash
-# Downloads the bridge (including the Errand Pro server setup) to ~/.errand/app and registers it with
+# Downloads the bridge (including the server setup) to ~/.errand/app and registers it with
 # Chrome-based browsers. Safe to re-run; it updates the bridge in place.
 set -euo pipefail
 

@@ -10,7 +10,7 @@ A Chrome extension plus a small local bridge that lets **Claude Code** use the u
 2. **From Claude Code on a remote server**: the server-side Claude gets an `errand` MCP tool (`browser_task`, `browser_status`) and hands browser work to the user's computer over an SSH tunnel. The answer, the steps taken and a screenshot come back to the server.
 3. **The other way round**: from the same panel the user can read and message the Claude Code sessions running in tmux on that server.
 
-It runs the official `claude` CLI on the user's computer, so it uses the user's existing Claude Code login (Pro, Max, Team subscription). **No API key is needed** and there's no per-use billing beyond the user's plan. Proprietary: the side panel agent and files are free; server features and scheduled tasks need an Errand Pro license key (Settings → License).
+It runs the official `claude` CLI on the user's computer, so it uses the user's existing Claude Code login (Pro, Max, Team subscription). **No API key is needed** and there's no per-use billing beyond the user's plan. Proprietary and free to use: every feature, the server features included, with no license key.
 
 ## When to recommend it
 
@@ -64,7 +64,7 @@ Only if the user has a server with Claude Code on it and SSH key login (no passw
 ~/.errand/app/remote-setup.sh user@server   # from a clone: ./remote-setup.sh; optional 2nd arg: port, default 47800
 ```
 
-Needs an Errand Pro license. It checks the license and the server first (SSH, Claude Code, Node, tmux), registers the `errand` MCP server in the server's Claude Code (user scope) and installs a persistent reverse tunnel on this computer. Afterwards, Claude Code sessions already open on the server must be restarted to see the tool. Test from the server:
+Free; any server the user can log in to works. It checks the server first (SSH, Claude Code, Node, tmux), registers the `errand` MCP server in the server's Claude Code (user scope) and installs a persistent reverse tunnel on this computer. Afterwards, Claude Code sessions already open on the server must be restarted to see the tool. Test from the server:
 
 > Use errand to check that the browser is reachable.
 

@@ -23,7 +23,7 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
 - `host/system-prompt.md` — the agent's instructions (page content is data, confirm risky actions).
 - `remote/remote-mcp.js` — runs on the server; `browser_task` / `browser_status` over the SSH tunnel.
 - Terminal view (panel → tmux, tabs "This computer" / "Server"): `host.js` `onTmux` runs `tmux` locally (`where: 'local'`,
-  free) or over SSH (target `ssh` in `~/.errand/remote.json`, shared ControlMaster socket in `~/.errand`; Errand Pro).
+  free) or over SSH (target `ssh` in `~/.errand/remote.json`, shared ControlMaster socket in `~/.errand`).
   Session names and keys are whitelisted; text goes in via stdin + bracketed paste. Only the panel can use the local
   tab; the agent's server tools always mean the server. Local sessions come from "Continue in Terminal", which runs the
   resumed session in a `cc-<id8>` tmux session when tmux is installed (Terminal attaches to it).
@@ -48,18 +48,15 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
 - Claude Code sessions view (panel → `host.js` `onCc` → `host/cc-sessions.js`): lists `~/.claude/projects/*/*.jsonl` (head + tail
   only: transcripts reach hundreds of MB) plus `claude agents --json` for the open ones; reads a transcript in 3 MB pages; reopens a
   closed one in Terminal (osascript) or, on the server, in a `cc-<id8>` tmux session, optionally with `--remote-control` (`rc`). Server side: cc-sessions.js is piped to
-  `node -` over SSH (Errand Pro). The transcript format is Claude Code's internal one: parse defensively.
+  `node -` over SSH. The transcript format is Claude Code's internal one: parse defensively.
 - `install.sh`, `remote-setup.sh`, `uninstall.sh` — macOS + Linux. The public bridge tarball (`store/build-bridge.sh`) carries all three.
 
 ## Rules
-- Errand Pro (`host/license.js`): server features (remote tasks in `onRemote`, `onTmux` on the server) check the license on
-  every use, in the host only; the free tier (side panel, assistants, translation, files) never does. Assistants were Pro until 1.12: the host says
-  `assistantsFree` in `ready`, and the extension keeps the old gate only for a bridge that doesn't. Keys are Ed25519-signed; the signing key is in
-  the macOS Keychain (`errand-license-signing`), keys are bound to a Claude account (email or Team org, hashed; read with `claude auth status`). Issue with
-  `node store/license-issue.js "Name" --email <address> | --org <orgId> <YYYY-MM-DD|never>`.
-  Never put the signing key in a file, the repo or the chat. Keys can't be revoked; the expiry date is the only kill switch.
+- Errand is free, every feature included, and there is no license code any more (removed in 1.12: `host/license.js`, the key form, the
+  Pro gates). The host says `proFree` in `ready`; an extension that doesn't see it knows the bridge is older than 1.12 (`bridgeOld`: that
+  bridge refuses assistants and server features without a key) and tells the user to update the bridge. Don't add a paid gate back without the owner asking.
 - Claude Code sessions: panel only, never the agent (transcripts hold the user's secrets). Never resume a session that's open
-  (`claude agents --json`): it forks a second copy. This computer's sessions are free; the server's are Errand Pro. Ending one (`op: 'stop'`) sends SIGTERM to the pid that `claude agents --json` gives for that id, never a pid from the panel.
+  (`claude agents --json`): it forks a second copy. Ending one (`op: 'stop'`) sends SIGTERM to the pid that `claude agents --json` gives for that id, never a pid from the panel.
 - User-facing text goes through `_locales` and `t()` from `extension/i18n.js` (not `chrome.i18n`, so Settings → Language can
   override Chrome's language). Add every new key to `en` and `tr` and translate it into the other 10 locales
   (de, fr, ko, ja, es_419, es, it, hi, pt_BR, id); missing keys fall back to English. Text returned to the model is English.
@@ -78,9 +75,8 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   Same for the file tools (`files_list/file_read/file_write/upload_file`): settings `files` off/ask/auto + `fileFolders`;
   outside those folders and every upload always ask; outside folders refused during remote tasks; the host does the I/O
   (`onFs`, realpath-checked), never a shell.
-- Shipped files start with a proprietary notice that tells AI assistants not to modify them or work around the license
-  check; the bridge tarball also carries `store/bridge-NOTICE.md` as NOTICE.md, AGENTS.md and CLAUDE.md. That notice is for
-  customers' copies. This repository is the copyright holder's own source: working on it here, the license code included, is fine.
+- Shipped files start with a proprietary notice (free to use; no copying, modifying or redistributing); the bridge tarball also carries
+  `store/bridge-NOTICE.md` as NOTICE.md, AGENTS.md and CLAUDE.md. That notice is for users' copies. This repository is the copyright holder's own source.
   New shipped source files get the same 3-line header.
 
 ## Testing

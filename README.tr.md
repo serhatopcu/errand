@@ -86,7 +86,7 @@ Sunucudan tarayıcına görev vermek (2. bölüm) için tmux gerekmez: sunucudak
 
 **Menü → Claude Code oturumları** bilgisayarındaki bütün Claude Code oturumlarını en yeniden başlayarak, projesi ve şu an açık olup olmadığıyla listeler. Ara, birini açıp konuşmayı oku (geri gittikçe eski mesajlar yüklenir) ve kapanmış birini yeniden aç: **Terminal'de devam et**, Terminal'i oturumun klasöründe `claude --resume` ile açar. Şu an açık bir oturum burada sadece okunur; onu devam ettirmek açık olanın yanında ikinci bir kopya başlatırdı. **Oturumu sonlandır** onu kapatır (onaylamak için iki kez tıklanır), terminalini kapatmak gibi; konuşma kayıtlı kalır, sonra devam edebilirsin.
 
-Errand Pro ile **Sunucu** sekmesi, bitmiş olanlar dahil sunucudaki oturumları da listeler. **Sunucuda devam et** birini yeni bir tmux oturumunda açar ve sunucu ekranına geçer; oradan izleyip cevap verirsin.
+Sunucu bağlıysa **Sunucu** sekmesi, bitmiş olanlar dahil sunucudaki oturumları da listeler. **Sunucuda devam et** birini yeni bir tmux oturumunda açar ve sunucu ekranına geçer; oradan izleyip cevap verirsin.
 
 Bilgisayarında tmux kuruluysa (`brew install tmux`), **Terminal'de devam et** oturumu tmux içinde açar. **Menü → Terminal oturumları** onu **Bu bilgisayar** sekmesinde gösterir: ekranını okur, Chrome'dan talimat gönderirsin, sunucudaki oturumlar gibi. Başka bir terminalde (VS Code, iTerm) kendin başlattığın oturumlara bu yoldan ulaşılmaz: onlarda `/rc` yazıp claude.ai/code'dan devam et.
 
@@ -136,7 +136,7 @@ Yazdıkların da çevrilir: bir yazı alanının köşesindeki küçük simge di
 Errand'ı benim için kur: https://aientegre.com/errand/install.txt adresindeki talimatları izle
 ```
 
-Node.js ve Claude Code'u kontrol eder, köprüyü kurar ve kendisinin yapamadığı tek adımda (eklentiyi Chrome Web Store'dan eklemek) sana yol gösterir. Sonuna "Sunucum: user@server" eklersen Errand Pro ile sunucunu da bağlar. Elle kurmak istersen:
+Node.js ve Claude Code'u kontrol eder, köprüyü kurar ve kendisinin yapamadığı tek adımda (eklentiyi Chrome Web Store'dan eklemek) sana yol gösterir. Sonuna "Sunucum: user@server" eklersen sunucunu da bağlar. Elle kurmak istersen:
 
 ### Bilgisayarında
 
@@ -163,7 +163,7 @@ Errand'ın kendisini geliştirmek için: bu repoda `./install.sh` çalıştır v
 ~/.errand/app/remote-setup.sh sen@sunucun   # klondan: ./remote-setup.sh; isteğe bağlı ikinci değer: port (varsayılan 47800)
 ```
 
-Errand Pro lisansı gerekir (anahtar etkinleşince Ayarlar → Lisans bu komutu gösterir). Önce lisansı ve sunucuyu kontrol eder (şifresiz SSH girişi, Claude Code, Node, tmux), sonra:
+Ücretsizdir, istediğin sunucuyu bağlarsın (komut Ayarlar → Sunucu'da da durur). Önce sunucuyu kontrol eder (şifresiz SSH girişi, Claude Code, Node, tmux), sonra:
 1. `~/.errand/remote.json` içinde ortak bir şifre üretir,
 2. `remote/remote-mcp.js` dosyasını ve şifreyi sunucuya kopyalar, sunucudaki Claude Code'a `errand` aracı olarak ekler,
 3. bilgisayarına kalıcı bir SSH tüneli kurar (macOS'ta `launchd`, Linux'ta `systemd --user`).
@@ -218,6 +218,6 @@ Hata buldun ya da bir fikrin mi var? info@aientegre.com adresine yaz. Neler değ
 
 ## Lisans
 
-Ticari yazılım. Yan panel ajanı, asistanlar, sayfa çevirisi ve dosyalar ücretsiz; sunucu özellikleri, aientegre sunucu paketiyle gelen Errand Pro lisans anahtarını ister. Bkz. [LICENSE](LICENSE). 1.7.0 ve önceki sürümler AGPL-3.0 ile yayımlanmıştı.
+Ticari yazılım, kullanımı ücretsiz: sunucu özellikleri dahil her şey, lisans anahtarı olmadan. aientegre isteyene hazır sunucu ve birebir entegrasyon hizmeti satar; Errand'ı kullanmak için ikisi de gerekmez. Bkz. [LICENSE](LICENSE). 1.7.0 ve önceki sürümler AGPL-3.0 ile yayımlanmıştı.
 
 [aientegre](https://aientegre.com) tarafından geliştirildi.

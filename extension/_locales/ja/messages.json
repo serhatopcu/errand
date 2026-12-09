@@ -282,7 +282,7 @@
     "message": "セッションで Enter を押す（選択中のオプションを確定します）"
   },
   "srvNoServer": {
-    "message": "接続されたサーバーがありません。Errand Pro をお持ちの場合、ターミナルで ~/.errand/app/remote-setup.sh user@server を実行してから、拡張機能を再読み込みしてください。"
+    "message": "接続されたサーバーがありません。ターミナルで ~/.errand/app/remote-setup.sh user@server を実行してから、拡張機能を再読み込みしてください。"
   },
   "srvNoSessions": {
     "message": "サーバーで実行中の tmux セッションはありません。"
@@ -596,51 +596,6 @@
   "languageAuto": {
     "message": "自動（Chrome の言語）"
   },
-  "licenseHead": {
-    "message": "ライセンス"
-  },
-  "licenseFree": {
-    "message": "無料: チャット、アシスタント、ページ翻訳、ファイル操作を無制限で利用できます。サーバーからのタスクとサーバーセッションは、aientegre のサーバー（Errand Pro キー）で利用できます。"
-  },
-  "licensePro": {
-    "message": "Errand Pro · $1 · $2 まで有効"
-  },
-  "licenseProNoExp": {
-    "message": "Errand Pro · $1"
-  },
-  "licenseExpired": {
-    "message": "Errand Pro ライセンスは $1 に期限切れになりました。更新するまでサーバー機能はオフです。"
-  },
-  "licensePlaceholder": {
-    "message": "ライセンスキーを貼り付け"
-  },
-  "licenseActivate": {
-    "message": "有効にする"
-  },
-  "licenseRemove": {
-    "message": "ライセンスを削除"
-  },
-  "licenseBuy": {
-    "message": "Errand Pro を入手"
-  },
-  "licenseOk": {
-    "message": "Errand Pro が有効になりました。"
-  },
-  "licenseInvalid": {
-    "message": "このキーは無効です。全体を貼り付けたか確認してください。"
-  },
-  "licenseExpiredKey": {
-    "message": "このキーは期限切れです。"
-  },
-  "licenseNoHost": {
-    "message": "ブリッジに接続されていないため、キーを確認できません。"
-  },
-  "licenseWrongAccount": {
-    "message": "このキーは別の Claude アカウント用です。Errand Pro キーは購入時の Claude アカウントで動作します。そのアカウントで Claude Code にログインするか、aientegre にお問い合わせください。"
-  },
-  "srvNeedsPro": {
-    "message": "サーバーセッションは Errand Pro の機能です。設定でライセンスキーを入力するか、aientegre.com/errand で入手してください。"
-  },
   "rel_1_8_2": {
     "message": "ブリッジはコマンド 1 つでインストールできます。パネルにコピーボタン付きで表示されます（curl -fsSL https://aientegre.com/errand/install | bash）"
   },
@@ -721,9 +676,6 @@
   },
   "ccPrivate": {
     "message": "このパネルにのみ表示されます。Errand のエージェントがこれらのセッションを見ることはありません。"
-  },
-  "ccServerNeedsPro": {
-    "message": "サーバーの Claude Code セッションには Errand Pro が必要です。設定 > ライセンスでキーを入力してください。"
   },
   "rel_1_9_0": {
     "message": "Claude Code セッション：このパソコンのすべてのセッションと、Errand Pro ならサーバーのセッションも 1 つのリストに。どれでも読めます。終了したセッションはターミナルで、またはパネルから見られるサーバーの tmux セッションで再開できます。\nclaude.ai のチャットと claude.ai/code へのリンク。"
@@ -920,12 +872,6 @@
   "rel_1_10_0": {
     "message": "スケジュールされたタスク: タスクを書いて、実行する時刻と使えるサイトを選ぶと、Errand が自動で実行します。たとえば、新しいレビューへの返信を毎時間行えます。先に OK を確認するか、許可した場合は確認なしで実行します。"
   },
-  "tasksNeedsPro": {
-    "message": "アシスタントは Errand Pro の機能です。設定でライセンスキーを入力してください。"
-  },
-  "taskStatus_license": {
-    "message": "Errand Pro が必要"
-  },
   "trButton": {
     "message": "このページを翻訳"
   },
@@ -981,7 +927,7 @@
     "message": "権限とサイト"
   },
   "setPro": {
-    "message": "Errand Pro とサーバー"
+    "message": "サーバー"
   },
   "setBack": {
     "message": "設定"
@@ -997,9 +943,6 @@
   },
   "trValManual": {
     "message": "手動"
-  },
-  "setValActive": {
-    "message": "有効"
   },
   "trButtonShort": {
     "message": "翻訳"
@@ -1098,7 +1041,7 @@
     "message": "Claudeは$1件の作業を進めています。"
   },
   "rel_1_12_0": {
-    "message": "複数の作業を同時に：最大3つのチャットとアシスタントが同時に動くようになりました。それぞれが専用のClaudeとタブを使います。アシスタントは専用のウィンドウでページを開くので、見ているタブを奪いません。チャットの作業も、別のタブを使っている間そのまま自分のタブで続きます。Errandがそのタブに引き戻すことはなくなりました。停止は、停止した作業だけを終了します。ブリッジ1.12が必要です。古いブリッジでは、これまでどおり1件ずつ実行します。アシスタントが無料になりました。ライセンスキーは不要です。 メモ（メニュー → メモ）：パネルでメモを書く、右クリックでページや選択したテキストを追加する、回答をメモとして残す、Claude に「これをメモして」と伝える、といった使い方ができます。アシスタントも結果をメモに書き込めます。"
+    "message": "複数の作業を同時に：最大3つのチャットとアシスタントが同時に動くようになりました。それぞれが専用のClaudeとタブを使います。アシスタントは専用のウィンドウでページを開くので、見ているタブを奪いません。チャットの作業も、別のタブを使っている間そのまま自分のタブで続きます。Errandがそのタブに引き戻すことはなくなりました。停止は、停止した作業だけを終了します。ブリッジ1.12が必要です。古いブリッジでは、これまでどおり1件ずつ実行します。Errandが完全に無料になりました。アシスタントもサーバー機能もライセンスキーは不要で、ご自身のサーバーならどれでも接続できます。 メモ（メニュー → メモ）：パネルでメモを書く、右クリックでページや選択したテキストを追加する、回答をメモとして残す、Claude に「これをメモして」と伝える、といった使い方ができます。アシスタントも結果をメモに書き込めます。"
   },
   "srvPackTitle": {
     "message": "サーバーパッケージ"
@@ -1168,5 +1111,11 @@
   },
   "toolNoteSave": {
     "message": "メモを作成中"
+  },
+  "licenseAllFree": {
+    "message": "Errand はサーバー機能も含めて無料です。キーは不要です。下からご自身のサーバーを接続するか、aientegre で用意済みのサーバーを入手できます。"
+  },
+  "bridgeOld": {
+    "message": "このコンピューターの Errand ブリッジは古いバージョンです。更新してください：aientegre.com/en/errand のインストールコマンドをもう一度実行し、Chrome を再起動します。Errand はすべて無料で、キーは不要です。"
   }
 }

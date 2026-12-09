@@ -164,21 +164,12 @@
       </div>
       <div class="card">
         <div class="license-set">
-          <p class="hint" id="license-status"></p>
-          <form id="license-form" class="folder-add">
-            <input id="license-input" data-i18n-placeholder="licensePlaceholder" autocomplete="off" spellcheck="false">
-            <button type="submit" data-i18n="licenseActivate"></button>
-          </form>
-          <p class="hint" id="license-note" hidden></p>
-          <div id="license-server" hidden>
+          <p class="hint" id="server-free"></p>
+          <div id="license-server">
             <p class="hint" data-i18n="licenseServerHint"></p>
             <div class="install-cmd"><code id="server-cmd"></code><button type="button" class="copy" id="server-cmd-copy" data-i18n="copy"></button></div>
             <p class="hint" data-i18n="serverAiHint"></p>
             <div class="install-cmd"><code id="server-ai"></code><button type="button" class="copy" id="server-ai-copy" data-i18n="copy"></button></div>
-          </div>
-          <div class="license-links">
-            <a id="license-buy" target="_blank" rel="noopener" data-i18n="licenseBuy"></a>
-            <button type="button" id="license-remove" class="link-btn" data-i18n="licenseRemove" hidden></button>
           </div>
         </div>
       </div>
@@ -246,7 +237,7 @@
   <section id="tasks" class="history tasks" hidden>
     <div id="tasks-browse">
       <div class="history-head"><strong data-i18n="tasksTitle"></strong><button type="button" id="task-new" class="link-btn" data-i18n="tasksNew"></button></div>
-      <p id="tasks-pro" class="srv-note" hidden><span data-i18n="tasksNeedsPro"></span> <a id="tasks-buy" target="_blank" rel="noopener" data-i18n="licenseBuy"></a></p>
+      <p id="tasks-pro" class="srv-note" hidden><span data-i18n="bridgeOld"></span></p>
       <form id="as-form" class="as-form">
         <label for="as-text" data-i18n="assistantAsk"></label>
         <textarea id="as-text" rows="2" maxlength="1000" data-i18n-placeholder="assistantAskPh"></textarea>
