@@ -1098,7 +1098,7 @@
     "message": "Claude $1 iş üzerinde çalışıyor."
   },
   "rel_1_12_0": {
-    "message": "Aynı anda birkaç iş: en çok üç sohbet ve asistan artık aynı anda çalışır; her birinin kendi Claude'u ve kendi sekmeleri vardır. Asistan sayfalarını kendi penceresinde açar, baktığın sekmeyi elinden almaz. Durdur yalnızca durdurduğun işi bitirir. 1.12 köprüsü gerekir; eski köprüyle Errand tek tek çalışmayı sürdürür. Asistanlar artık ücretsiz: lisans anahtarı gerekmez."
+    "message": "Aynı anda birkaç iş: en çok üç sohbet ve asistan artık aynı anda çalışır; her birinin kendi Claude'u ve kendi sekmeleri vardır. Asistan sayfalarını kendi penceresinde açar, baktığın sekmeyi elinden almaz. Sohbetteki iş de kendi sekmesinde sürer, sen başka sekmede çalışırsın: Errand seni artık o sekmeye geri çekmez. Durdur yalnızca durdurduğun işi bitirir. 1.12 köprüsü gerekir; eski köprüyle Errand tek tek çalışmayı sürdürür. Asistanlar artık ücretsiz: lisans anahtarı gerekmez."
   },
   "srvPackTitle": {
     "message": "Sunucu paketleri"

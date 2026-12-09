@@ -1098,7 +1098,7 @@
     "message": "Claude está trabalhando em $1 tarefas."
   },
   "rel_1_12_0": {
-    "message": "Várias tarefas ao mesmo tempo: até três conversas e assistentes agora trabalham simultaneamente, cada um com seu próprio Claude e suas próprias abas. Um assistente abre suas páginas em uma janela própria e não toma a aba que você está vendo. Parar encerra apenas a tarefa que você parar. Requer a ponte 1.12; com uma anterior, o Errand continua executando uma tarefa por vez. Os assistentes agora são gratuitos: não precisa de chave de licença."
+    "message": "Várias tarefas ao mesmo tempo: até três conversas e assistentes agora trabalham simultaneamente, cada um com seu próprio Claude e suas próprias abas. Um assistente abre suas páginas em uma janela própria e não toma a aba que você está vendo. A tarefa de uma conversa também continua na própria aba enquanto você usa outra: o Errand não puxa mais você de volta para ela. Parar encerra apenas a tarefa que você parar. Requer a ponte 1.12; com uma anterior, o Errand continua executando uma tarefa por vez. Os assistentes agora são gratuitos: não precisa de chave de licença."
   },
   "srvPackTitle": {
     "message": "Pacotes de servidor"

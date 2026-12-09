@@ -1098,7 +1098,7 @@
     "message": "Claude travaille sur $1 tâches."
   },
   "rel_1_12_0": {
-    "message": "Plusieurs tâches à la fois : jusqu'à trois conversations et assistants travaillent désormais en même temps, chacun avec son propre Claude et ses propres onglets. Un assistant ouvre ses pages dans sa propre fenêtre et ne prend pas l'onglet que vous regardez. Arrêter ne met fin qu'à la tâche que vous arrêtez. Nécessite le pont 1.12 ; avec un pont plus ancien, Errand continue d'exécuter une tâche à la fois. Les assistants sont désormais gratuits : aucune clé de licence n'est nécessaire."
+    "message": "Plusieurs tâches à la fois : jusqu'à trois conversations et assistants travaillent désormais en même temps, chacun avec son propre Claude et ses propres onglets. Un assistant ouvre ses pages dans sa propre fenêtre et ne prend pas l'onglet que vous regardez. La tâche d'une conversation continue aussi dans son propre onglet pendant que vous en utilisez un autre : Errand ne vous y ramène plus. Arrêter ne met fin qu'à la tâche que vous arrêtez. Nécessite le pont 1.12 ; avec un pont plus ancien, Errand continue d'exécuter une tâche à la fois. Les assistants sont désormais gratuits : aucune clé de licence n'est nécessaire."
   },
   "srvPackTitle": {
     "message": "Offres serveur"

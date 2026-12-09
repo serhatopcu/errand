@@ -1098,7 +1098,7 @@
     "message": "Claude arbeitet an $1 Aufgaben."
   },
   "rel_1_12_0": {
-    "message": "Mehrere Aufgaben gleichzeitig: Bis zu drei Chats und Assistenten arbeiten jetzt parallel, jeder mit eigenem Claude und eigenen Tabs. Ein Assistent öffnet seine Seiten in einem eigenen Fenster und nimmt dir nicht den Tab weg, den du gerade ansiehst. Stopp beendet nur die Aufgabe, die du stoppst. Benötigt die Bridge 1.12; mit einer älteren läuft weiterhin eine Aufgabe nach der anderen. Assistenten sind jetzt kostenlos: kein Lizenzschlüssel nötig."
+    "message": "Mehrere Aufgaben gleichzeitig: Bis zu drei Chats und Assistenten arbeiten jetzt parallel, jeder mit eigenem Claude und eigenen Tabs. Ein Assistent öffnet seine Seiten in einem eigenen Fenster und nimmt dir nicht den Tab weg, den du gerade ansiehst. Auch die Aufgabe eines Chats läuft in ihrem eigenen Tab weiter, während du einen anderen nutzt: Errand holt dich nicht mehr dorthin zurück. Stopp beendet nur die Aufgabe, die du stoppst. Benötigt die Bridge 1.12; mit einer älteren läuft weiterhin eine Aufgabe nach der anderen. Assistenten sind jetzt kostenlos: kein Lizenzschlüssel nötig."
   },
   "srvPackTitle": {
     "message": "Server-Pakete"

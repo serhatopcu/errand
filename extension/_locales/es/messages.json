@@ -1098,7 +1098,7 @@
     "message": "Claude está trabajando en $1 tareas."
   },
   "rel_1_12_0": {
-    "message": "Varias tareas a la vez: hasta tres chats y asistentes trabajan ahora al mismo tiempo, cada uno con su propio Claude y sus propias pestañas. Un asistente abre sus páginas en una ventana propia y no te quita la pestaña que estás viendo. Detener termina solo la tarea que detienes. Requiere el puente 1.12; con uno anterior, Errand sigue ejecutando una tarea cada vez. Los asistentes ahora son gratis: no hace falta clave de licencia."
+    "message": "Varias tareas a la vez: hasta tres chats y asistentes trabajan ahora al mismo tiempo, cada uno con su propio Claude y sus propias pestañas. Un asistente abre sus páginas en una ventana propia y no te quita la pestaña que estás viendo. La tarea de un chat también sigue en su propia pestaña mientras usas otra: Errand ya no te lleva de vuelta a ella. Detener termina solo la tarea que detienes. Requiere el puente 1.12; con uno anterior, Errand sigue ejecutando una tarea cada vez. Los asistentes ahora son gratis: no hace falta clave de licencia."
   },
   "srvPackTitle": {
     "message": "Paquetes de servidor"

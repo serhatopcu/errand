@@ -13,7 +13,7 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   (`r`) as its first argument: never read "the current run" from a global. The host keeps one Claude Code per running chat
   (`runs` in `host.js`, `runId` = the chat's id, passed to that process's `mcp.js` as `CC_RUN`) and tags every event with
   `runId`; a host that doesn't say `parallel` in `ready` runs one at a time. Events go to their run's chat, never to "the displayed one".
-  Unattended runs (assistants, server tasks) open their tabs in their own window; `focusTab` doesn't take the front tab from another run. Panels send `{type:'view', tabId}` and get `init` for that chat.
+  Unattended runs (assistants, server tasks) open their tabs in their own window; The agent never activates a tab the user isn't on: `ensureDebugger` turns on focus emulation so a background tab paints and takes input (`focusTab` is only the screenshot's last resort). Panels send `{type:'view', tabId}` and get `init` for that chat.
 - `host/host.js` — native messaging host. Runs `claude -p --input-format stream-json` with `--tools Skill`,
   `--setting-sources ""`, `--plugin-dir ~/.errand/plugin` (skills), auto memory and CLAUDE.md loading off
   (`autoMemoryEnabled:false`, `CLAUDE_CODE_DISABLE_AUTO_MEMORY`, `CLAUDE_CODE_DISABLE_CLAUDE_MDS`: the home dir is a git

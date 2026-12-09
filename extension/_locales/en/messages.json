@@ -1098,7 +1098,7 @@
     "message": "Claude is working on $1 jobs."
   },
   "rel_1_12_0": {
-    "message": "Several jobs at once: up to three chats and assistants now work at the same time, each with its own Claude and its own tabs. An assistant opens its pages in a window of its own, so it doesn't take the tab you are looking at. Stop ends only the job you stop. Needs the 1.12 bridge; with an older one Errand keeps running one job at a time. Assistants are now free: no license key needed."
+    "message": "Several jobs at once: up to three chats and assistants now work at the same time, each with its own Claude and its own tabs. An assistant opens its pages in a window of its own, so it doesn't take the tab you are looking at. A chat's job goes on in its own tab while you use another one: Errand no longer pulls you back to it. Stop ends only the job you stop. Needs the 1.12 bridge; with an older one Errand keeps running one job at a time. Assistants are now free: no license key needed."
   },
   "srvPackTitle": {
     "message": "Server packages"

@@ -1040,16 +1040,10 @@ async function resolveTab(r, args) {
   markActive(r, tab.id);
   return tab;
 }
-// Brings the tab to the front of its window, unless another task is working in the tab that is in front there:
-// reading and input work in a background tab, and two tasks must not keep pulling the window from each other.
-async function focusTab(r, tab, force = false) {
-  if (tab.active) return;
-  if (!force) {
-    const [front] = await chrome.tabs.query({ active: true, windowId: tab.windowId });
-    const o = front && runOfTab(front.id);
-    if (o && o !== r) return;
-  }
-  await chrome.tabs.update(tab.id, { active: true });
+// Brings the tab to the front of its window. The last resort only: the agent works in a tab that is behind another one
+// (ensureDebugger makes the page behave as if it were in front), so the user is never pulled back to it.
+async function focusTab(tab) {
+  if (!tab.active) await chrome.tabs.update(tab.id, { active: true });
 }
 // fromUrl: the page before a navigation; until the tab starts loading or changes URL, "complete" is the old page.
 async function waitForLoad(tabId, timeout = 20000, fromUrl = null) {
@@ -1250,6 +1244,8 @@ async function ensureDebugger(tabId) {
   dbg.set(tabId, info);
   await cdp(tabId, 'Runtime.enable').catch(() => {});
   await cdp(tabId, 'Network.enable').catch(() => {});
+  // The page paints, takes focus and runs its timers as if its tab were in front, so the user can stay in another tab.
+  await cdp(tabId, 'Emulation.setFocusEmulationEnabled', { enabled: true }).catch(() => {});
   return info;
 }
 chrome.debugger.onDetach.addListener((src, reason) => {
@@ -1282,7 +1278,6 @@ chrome.debugger.onEvent.addListener((src, method, p) => {
 });
 
 async function screenshot(r, tab, region) {
-  await focusTab(r, tab);
   const info = await ensureDebugger(tab.id);
   const [{ result: vp }] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: pageViewport });
   const params = { format: 'png' };
@@ -1294,14 +1289,14 @@ async function screenshot(r, tab, region) {
   }
   await overlay(tab.id, 'hide');
   let data;
-  // A tab behind another one may never paint: after 5 s bring it to the front and try once more.
+  // If a tab behind another one never paints: after 5 s bring it to the front and try once more.
   const shot = () => cdp(tab.id, 'Page.captureScreenshot', params);
   try {
     let late;
     const first = await Promise.race([shot(), new Promise((res) => { late = setTimeout(res, 5000, null); })]);
     clearTimeout(late);
     if (first) ({ data } = first);
-    else { await focusTab(r, tab, true); ({ data } = await shot()); }
+    else { await focusTab(tab); ({ data } = await shot()); }
   } finally { await overlay(tab.id, 'show'); }
   const bmp = await createImageBitmap(await (await fetch(`data:image/png;base64,${data}`)).blob());
   let w = region ? bmp.width : cssW, h = region ? bmp.height : cssH;
@@ -1451,10 +1446,9 @@ async function execTool(r, name, a) {
         }
       } else {
         const base = c.agentTabId != null ? await chrome.tabs.get(c.agentTabId).catch(() => null) : null;
-        // in front only when no other task is working in the tab that is in front
+        // in front only when the user is looking at this task's tab; in another tab of theirs they are left there
         const [front] = base ? await chrome.tabs.query({ active: true, windowId: base.windowId }) : [];
-        const o = front && runOfTab(front.id);
-        tab = await chrome.tabs.create({ url, active: !o || o === r, windowId: base?.windowId });
+        tab = await chrome.tabs.create({ url, active: !front || runOfTab(front.id) === r, windowId: base?.windowId });
       }
       adoptTab(r, tab.id);
       c.agentTabId = tab.id;
@@ -1573,7 +1567,6 @@ async function computer(r, a) {
     return txt(`Waited ${s} seconds.`);
   }
   await requireSite(r, tab.url, computerLabel(a.action));
-  await focusTab(r, tab);
   const info = await ensureDebugger(tab.id);
   const id = tab.id;
 

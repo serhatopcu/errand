@@ -1098,7 +1098,7 @@
     "message": "Claude sta lavorando a $1 attività."
   },
   "rel_1_12_0": {
-    "message": "Più attività insieme: fino a tre chat e assistenti ora lavorano contemporaneamente, ciascuno con il proprio Claude e le proprie schede. Un assistente apre le sue pagine in una finestra propria e non ti toglie la scheda che stai guardando. Interrompi termina solo l'attività che interrompi. Richiede il bridge 1.12; con uno precedente Errand continua a eseguire un'attività alla volta. Gli assistenti ora sono gratuiti: non serve una chiave di licenza."
+    "message": "Più attività insieme: fino a tre chat e assistenti ora lavorano contemporaneamente, ciascuno con il proprio Claude e le proprie schede. Un assistente apre le sue pagine in una finestra propria e non ti toglie la scheda che stai guardando. Anche l'attività di una chat prosegue nella propria scheda mentre ne usi un'altra: Errand non ti riporta più lì. Interrompi termina solo l'attività che interrompi. Richiede il bridge 1.12; con uno precedente Errand continua a eseguire un'attività alla volta. Gli assistenti ora sono gratuiti: non serve una chiave di licenza."
   },
   "srvPackTitle": {
     "message": "Pacchetti server"
