@@ -600,7 +600,7 @@
     "message": "Licence"
   },
   "licenseFree": {
-    "message": "Gratuit : chat, assistants, traduction de pages et fichiers, sans limite. Les tâches envoyées depuis votre serveur et les sessions serveur sont incluses dans l'offre serveur (clé Errand Pro)."
+    "message": "Gratuit : chat, assistants, traduction de pages et fichiers, sans limite. Les tâches envoyées depuis votre serveur et les sessions serveur sont fournies avec un serveur aientegre (clé Errand Pro)."
   },
   "licensePro": {
     "message": "Errand Pro · $1 · valable jusqu'au $2"
@@ -1101,12 +1101,21 @@
     "message": "Plusieurs tâches à la fois : jusqu'à trois conversations et assistants travaillent désormais en même temps, chacun avec son propre Claude et ses propres onglets. Un assistant ouvre ses pages dans sa propre fenêtre et ne prend pas l'onglet que vous regardez. Arrêter ne met fin qu'à la tâche que vous arrêtez. Nécessite le pont 1.12 ; avec un pont plus ancien, Errand continue d'exécuter une tâche à la fois. Les assistants sont désormais gratuits : aucune clé de licence n'est nécessaire."
   },
   "srvPackTitle": {
-    "message": "Offre serveur"
+    "message": "Offres serveur"
   },
   "srvPackBody": {
-    "message": "aientegre installe un serveur rien que pour vous, avec Claude Code prêt à l'emploi et connecté à Errand. Le Claude de votre serveur peut alors confier des tâches à ce navigateur, et vous suivez les sessions du serveur depuis ce panneau. Nous nous occupons de l'installation ; il fonctionne avec votre propre abonnement Claude."
+    "message": "Louez chez aientegre un serveur avec Claude Code prêt à l'emploi et connecté à Errand. Le Claude de votre serveur peut alors confier des tâches à ce navigateur, et vous suivez les sessions du serveur depuis ce panneau. Il fonctionne avec votre propre abonnement Claude."
   },
   "srvPackApply": {
-    "message": "Demander un serveur"
+    "message": "Voir les offres"
+  },
+  "svcTitle": {
+    "message": "Intégration IA personnalisée"
+  },
+  "svcBody": {
+    "message": "Nous faisons passer votre entreprise à l'IA avec vous : nous passons vos processus en revue ensemble, mettons en place vos assistants et restons à vos côtés. Un service mensuel ; le serveur est inclus."
+  },
+  "svcApply": {
+    "message": "Demander un appel"
   }
 }

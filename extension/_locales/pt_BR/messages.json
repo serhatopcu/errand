@@ -600,7 +600,7 @@
     "message": "Licença"
   },
   "licenseFree": {
-    "message": "Grátis: chat, assistentes, tradução de páginas e arquivos, sem limites. Tarefas vindas do seu servidor e sessões do servidor vêm com o pacote de servidor (chave do Errand Pro)."
+    "message": "Grátis: chat, assistentes, tradução de páginas e arquivos, sem limites. Tarefas vindas do seu servidor e sessões do servidor vêm com um servidor da aientegre (chave do Errand Pro)."
   },
   "licensePro": {
     "message": "Errand Pro · $1 · válida até $2"
@@ -1101,12 +1101,21 @@
     "message": "Várias tarefas ao mesmo tempo: até três conversas e assistentes agora trabalham simultaneamente, cada um com seu próprio Claude e suas próprias abas. Um assistente abre suas páginas em uma janela própria e não toma a aba que você está vendo. Parar encerra apenas a tarefa que você parar. Requer a ponte 1.12; com uma anterior, o Errand continua executando uma tarefa por vez. Os assistentes agora são gratuitos: não precisa de chave de licença."
   },
   "srvPackTitle": {
-    "message": "Pacote de servidor"
+    "message": "Pacotes de servidor"
   },
   "srvPackBody": {
-    "message": "A aientegre configura um servidor só seu, com o Claude Code pronto e conectado ao Errand. Assim, o Claude no seu servidor pode passar tarefas para este navegador, e você acompanha as sessões do servidor por este painel. Nós cuidamos da instalação; ele roda no seu próprio plano do Claude."
+    "message": "Alugue na aientegre um servidor com o Claude Code pronto e conectado ao Errand. Assim, o Claude no seu servidor pode passar tarefas para este navegador, e você acompanha as sessões do servidor por este painel. Ele roda no seu próprio plano do Claude."
   },
   "srvPackApply": {
-    "message": "Solicitar um servidor"
+    "message": "Ver os pacotes"
+  },
+  "svcTitle": {
+    "message": "Integração de IA personalizada"
+  },
+  "svcBody": {
+    "message": "Levamos o seu negócio para a IA junto com você: analisamos seus processos com você, configuramos seus assistentes e continuamos ao seu lado. É um serviço mensal; o servidor está incluído."
+  },
+  "svcApply": {
+    "message": "Solicitar uma ligação"
   }
 }

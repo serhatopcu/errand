@@ -249,7 +249,10 @@ function renderLicense() {
   $('license-form').hidden = l?.plan === 'pro'; // to change the key, remove this one first
   $('license-server').hidden = l?.plan !== 'pro';
   $('license-buy').href = language() === 'tr' ? 'https://aientegre.com/errand#pro' : 'https://aientegre.com/en/errand#pro';
-  $('srvpack-apply').href = `${language() === 'tr' ? 'https://aientegre.com/errand' : 'https://aientegre.com/en/errand'}?utm_source=errand&utm_medium=extension&utm_campaign=server#${language() === 'tr' ? 'sunucu' : 'server'}`;
+  // Two offers on the site: ready-made server packages, and a monthly one-to-one integration service (server included).
+  const site = (hash) => `${language() === 'tr' ? 'https://aientegre.com/errand' : 'https://aientegre.com/en/errand'}?utm_source=errand&utm_medium=extension&utm_campaign=${hash}#${hash}`;
+  $('srvpack-apply').href = site(language() === 'tr' ? 'sunucu' : 'server');
+  $('svc-apply').href = site(language() === 'tr' ? 'hizmet' : 'service');
 }
 $('license-form').addEventListener('submit', (e) => {
   e.preventDefault();

@@ -600,7 +600,7 @@
     "message": "License"
   },
   "licenseFree": {
-    "message": "Free: chat, assistants, page translation and files, no limits. Tasks from your server and server sessions come with the server package (Errand Pro key)."
+    "message": "Free: chat, assistants, page translation and files, no limits. Tasks from your server and server sessions come with a server from aientegre (Errand Pro key)."
   },
   "licensePro": {
     "message": "Errand Pro · $1 · valid through $2"
@@ -1101,12 +1101,21 @@
     "message": "Several jobs at once: up to three chats and assistants now work at the same time, each with its own Claude and its own tabs. An assistant opens its pages in a window of its own, so it doesn't take the tab you are looking at. Stop ends only the job you stop. Needs the 1.12 bridge; with an older one Errand keeps running one job at a time. Assistants are now free: no license key needed."
   },
   "srvPackTitle": {
-    "message": "Server package"
+    "message": "Server packages"
   },
   "srvPackBody": {
-    "message": "aientegre sets up a server of your own with Claude Code ready and connected to Errand. The Claude on your server can then give tasks to this browser, and you follow the server's sessions from this panel. We do the setup; it runs on your own Claude plan."
+    "message": "Rent a server from aientegre with Claude Code ready and connected to Errand. The Claude on your server can then give tasks to this browser, and you follow the server's sessions from this panel. It runs on your own Claude plan."
   },
   "srvPackApply": {
-    "message": "Apply for a server"
+    "message": "See the packages"
+  },
+  "svcTitle": {
+    "message": "One-to-one AI integration"
+  },
+  "svcBody": {
+    "message": "We move your business to AI together: we go through your processes with you, set up your assistants and stay involved. A monthly service; the server is included."
+  },
+  "svcApply": {
+    "message": "Ask for a call"
   }
 }

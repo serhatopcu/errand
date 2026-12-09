@@ -600,7 +600,7 @@
     "message": "라이선스"
   },
   "licenseFree": {
-    "message": "무료: 채팅, 어시스턴트, 페이지 번역, 파일을 제한 없이 쓸 수 있어요. 서버에서 보내는 작업과 서버 세션은 서버 패키지(Errand Pro 키)에 포함돼요."
+    "message": "무료: 채팅, 어시스턴트, 페이지 번역, 파일을 제한 없이 쓸 수 있어요. 서버에서 보내는 작업과 서버 세션은 aientegre 서버(Errand Pro 키)와 함께 제공돼요."
   },
   "licensePro": {
     "message": "Errand Pro · $1 · $2까지 유효"
@@ -1104,9 +1104,18 @@
     "message": "서버 패키지"
   },
   "srvPackBody": {
-    "message": "aientegre가 전용 서버를 설치해 드려요. Claude Code가 준비되어 있고 Errand에 연결된 상태예요. 그러면 서버의 Claude가 이 브라우저에 작업을 맡길 수 있고, 서버 세션은 이 패널에서 확인할 수 있어요. 설치는 저희가 해 드리고, 사용 중인 Claude 요금제로 작동해요."
+    "message": "Claude Code가 준비되어 있고 Errand에 연결된 서버를 aientegre에서 빌려 쓰세요. 그러면 서버의 Claude가 이 브라우저에 작업을 맡길 수 있고, 서버 세션은 이 패널에서 확인할 수 있어요. 사용 중인 Claude 요금제로 작동해요."
   },
   "srvPackApply": {
-    "message": "서버 신청하기"
+    "message": "패키지 보기"
+  },
+  "svcTitle": {
+    "message": "1:1 AI 도입"
+  },
+  "svcBody": {
+    "message": "비즈니스에 AI를 도입하는 과정을 함께해요. 업무 프로세스를 함께 살펴보고, 어시스턴트를 설정해 드리고, 이후에도 계속 함께해요. 월 단위 서비스이며 서버가 포함돼요."
+  },
+  "svcApply": {
+    "message": "상담 신청하기"
   }
 }

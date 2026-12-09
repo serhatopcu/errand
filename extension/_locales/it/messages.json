@@ -600,7 +600,7 @@
     "message": "Licenza"
   },
   "licenseFree": {
-    "message": "Gratis: chat, assistenti, traduzione delle pagine e file, senza limiti. Le attività dal tuo server e le sessioni del server sono incluse nel pacchetto server (chiave Errand Pro)."
+    "message": "Gratis: chat, assistenti, traduzione delle pagine e file, senza limiti. Le attività dal tuo server e le sessioni del server sono incluse con un server di aientegre (chiave Errand Pro)."
   },
   "licensePro": {
     "message": "Errand Pro · $1 · valida fino al $2"
@@ -1101,12 +1101,21 @@
     "message": "Più attività insieme: fino a tre chat e assistenti ora lavorano contemporaneamente, ciascuno con il proprio Claude e le proprie schede. Un assistente apre le sue pagine in una finestra propria e non ti toglie la scheda che stai guardando. Interrompi termina solo l'attività che interrompi. Richiede il bridge 1.12; con uno precedente Errand continua a eseguire un'attività alla volta. Gli assistenti ora sono gratuiti: non serve una chiave di licenza."
   },
   "srvPackTitle": {
-    "message": "Pacchetto server"
+    "message": "Pacchetti server"
   },
   "srvPackBody": {
-    "message": "aientegre configura un server tutto tuo, con Claude Code pronto e collegato a Errand. Il Claude sul tuo server può così affidare attività a questo browser, e tu segui le sessioni del server da questo pannello. Della configurazione ci occupiamo noi; funziona con il tuo piano Claude."
+    "message": "Noleggia da aientegre un server con Claude Code pronto e collegato a Errand. Il Claude sul tuo server può così affidare attività a questo browser, e tu segui le sessioni del server da questo pannello. Funziona con il tuo piano Claude."
   },
   "srvPackApply": {
-    "message": "Richiedi un server"
+    "message": "Vedi i pacchetti"
+  },
+  "svcTitle": {
+    "message": "Integrazione AI personalizzata"
+  },
+  "svcBody": {
+    "message": "Portiamo insieme la tua attività sull'AI: esaminiamo i tuoi processi con te, configuriamo i tuoi assistenti e restiamo al tuo fianco. È un servizio mensile; il server è incluso."
+  },
+  "svcApply": {
+    "message": "Richiedi una chiamata"
   }
 }
