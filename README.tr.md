@@ -214,10 +214,12 @@ Sorun giderme ve sınırlar için [README.md](README.md).
 
 ## Geri bildirim
 
-Hata buldun ya da bir fikrin mi var? info@aientegre.com adresine yaz. Neler değişti, neler planlanıyor: [CHANGELOG.md](CHANGELOG.md); panelde de Errand adına tıklayınca açılan **Hakkında** ekranında.
+Hata buldun ya da bir fikrin mi var? Burada bir issue aç ya da info@aientegre.com adresine yaz. Katkılar (pull request) memnuniyetle karşılanır. Neler değişti, neler planlanıyor: [CHANGELOG.md](CHANGELOG.md); panelde de Errand adına tıklayınca açılan **Hakkında** ekranında.
 
 ## Lisans
 
-Ticari yazılım, kullanımı ücretsiz: sunucu özellikleri dahil her şey, lisans anahtarı olmadan. aientegre isteyene hazır sunucu ve birebir entegrasyon hizmeti satar; Errand'ı kullanmak için ikisi de gerekmez. Bkz. [LICENSE](LICENSE). 1.7.0 ve önceki sürümler AGPL-3.0 ile yayımlanmıştı.
+[MIT Lisansı](LICENSE) ile açık kaynak ve ücretsiz: sunucu özellikleri dahil her şey, lisans anahtarı olmadan. Tek gereken Claude aboneliğin. aientegre isteyene hazır sunucu ve birebir entegrasyon hizmeti satar; Errand'ı kullanmak için ikisi de gerekmez.
+
+Errand işine yaradıysa buraya bir yıldız ve Chrome Web Store'da bir puan, başkalarının da bulmasına yardım eder.
 
 [aientegre](https://aientegre.com) tarafından geliştirildi.

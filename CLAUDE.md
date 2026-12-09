@@ -75,9 +75,8 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   Same for the file tools (`files_list/file_read/file_write/upload_file`): settings `files` off/ask/auto + `fileFolders`;
   outside those folders and every upload always ask; outside folders refused during remote tasks; the host does the I/O
   (`onFs`, realpath-checked), never a shell.
-- Shipped files start with a proprietary notice (free to use; no copying, modifying or redistributing); the bridge tarball also carries
-  `store/bridge-NOTICE.md` as NOTICE.md, AGENTS.md and CLAUDE.md. That notice is for users' copies. This repository is the copyright holder's own source.
-  New shipped source files get the same 3-line header.
+- Open source under MIT since 1.12 (the repository is public: nothing private goes into it, see the secrets rule in the local notes). Source files start with a
+  one-line copyright + MIT header; new ones get the same. The bridge tarball carries `store/bridge-NOTICE.md` as NOTICE.md, AGENTS.md and CLAUDE.md.
 
 ## Testing
 No test suite yet. Manual end-to-end: load the extension in Chromium via Playwright

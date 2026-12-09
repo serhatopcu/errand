@@ -243,10 +243,12 @@ Then remove the extension in `chrome://extensions`.
 
 ## Feedback
 
-Found a bug or have an idea? Write to info@aientegre.com. What changed and what's planned: [CHANGELOG.md](CHANGELOG.md), also under **About** in the panel (click the Errand name).
+Found a bug or have an idea? Open an issue here, or write to info@aientegre.com. Pull requests are welcome. What changed and what's planned: [CHANGELOG.md](CHANGELOG.md), also under **About** in the panel (click the Errand name).
 
 ## License
 
-Proprietary, and free to use: every feature, the server features included, with no license key. aientegre sells ready servers and a one-to-one integration service for those who want them; neither is needed to use Errand. See [LICENSE](LICENSE). Versions up to 1.7.0 were published under AGPL-3.0.
+Open source under the [MIT License](LICENSE), and free: every feature, the server features included, with no license key. All you need is your Claude subscription. aientegre sells ready servers and a one-to-one integration service for those who want them; neither is needed to use Errand.
+
+If Errand is useful to you, a star here and a rating on the Chrome Web Store help others find it.
 
 Built by [aientegre](https://aientegre.com).

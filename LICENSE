@@ -1,20 +1,21 @@
-Errand
-Copyright (c) 2026 Serhat Topcu (aientegre). All rights reserved.
+MIT License
 
-Errand is proprietary software. aientegre grants you a free, non-exclusive,
-non-transferable license to install and use Errand and all of its features, the server features
-included, with any server of your own, without a license key and without
-charge.
+Copyright (c) 2026 Serhat Topcu (aientegre)
 
-You may not copy (other than to install and use it), modify, reverse engineer,
-distribute, sublicense, rent or
-sell Errand or any part of it, except as the law allows despite this clause.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-Versions 1.7.0 and earlier were published under the GNU Affero General Public
-License v3.0; copies obtained under that license remain under it. Later
-versions are not.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED.
-
-Contact: https://aientegre.com/errand
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

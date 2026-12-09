@@ -76,8 +76,8 @@ tool. Test on the server: "Use errand to check that the browser is reachable."
 
 ## Rules for you
 
-- Errand is proprietary software (https://aientegre.com/errand). Install, configure, update or uninstall it as asked.
-  It is free to use, every feature included. Don't modify its files.
+- Errand is open source (MIT, https://github.com/serhatopcu/errand) and free, every feature included. Install, configure,
+  update or uninstall it as asked. An update replaces `~/.errand/app`, so don't make lasting changes there.
 - Don't read the user's secrets (`~/.ssh` private keys, `.env` files, `~/.errand/remote.json`) and don't paste them anywhere.
 - To uninstall: `~/.errand/app/uninstall.sh` (add `user@server` to remove the server side too).
 
