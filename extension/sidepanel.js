@@ -547,11 +547,16 @@ function setValues() {
   $('set-val-files').textContent = opt('set-files');
   $('set-val-skills').textContent = '';
 }
-$('btn-settings').addEventListener('click', () => settingsView($('settings').hidden));
+// Settings live in a tab of their own (the options page); the panel stays for the chat.
+async function openSettings() {
+  const url = chrome.runtime.getURL('sidepanel.html?full=1');
+  const [tab] = await chrome.tabs.query({ url }); // the one already open, if any
+  if (tab) { await chrome.tabs.update(tab.id, { active: true }); chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); } else chrome.tabs.create({ url });
+}
+$('btn-settings').addEventListener('click', () => { menuOpen(false); openSettings(); });
 document.querySelectorAll('.set-row[data-page]').forEach((b) => b.addEventListener('click', () => setPage(b.dataset.page)));
 document.querySelectorAll('.set-back').forEach((b) => b.addEventListener('click', () => setPage(null)));
 $('set-about').addEventListener('click', () => aboutView(true));
-$('set-full').addEventListener('click', () => chrome.runtime.openOptionsPage());
 // Microphone for the voice button: a side panel can't show Chrome's question, mic.html (a tab) asks.
 async function micRow() {
   if (!SpeechRec) return;

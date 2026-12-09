@@ -464,7 +464,7 @@ body.notes-on > .log, body.notes-on > #composer, body.notes-on > #activity, body
 /* settings as a whole tab (the options page): sections on the left, the chosen one next to them */
 .set-row.on .set-label { color: var(--accent); font-weight: 600; }
 .mic-row > span { display: grid; gap: 2px; }
-body.full .top-actions, body.full .set-back, body.full #set-full-card, body.full .set-home .chev-r, body.full .set-home .set-val { display: none; }
+body.full .top-actions, body.full .set-back, body.full .set-home .chev-r, body.full .set-home .set-val { display: none; }
 body.full .settings { display: grid; grid-template-columns: 260px minmax(0, 640px); gap: 28px; justify-content: center; align-items: start; padding: 28px 24px; }
 body.full .set-home { position: sticky; top: 0; margin: 0; max-width: none; }
 body.full .set-page { margin: 0; max-width: none; }

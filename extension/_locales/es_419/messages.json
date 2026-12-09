@@ -1041,7 +1041,7 @@
     "message": "Claude está trabajando en $1 tareas."
   },
   "rel_1_12_0": {
-    "message": "Varias tareas a la vez: hasta tres chats y asistentes trabajan ahora al mismo tiempo, cada uno con su propio Claude y sus propias pestañas. Un asistente abre sus páginas en una ventana propia y no te quita la pestaña que estás viendo. La tarea de un chat también sigue en su propia pestaña mientras usas otra: Errand ya no te lleva de vuelta a ella. Detener termina solo la tarea que detienes. Requiere el puente 1.12; con uno anterior, Errand sigue ejecutando una tarea a la vez. Errand ahora es completamente gratis: los asistentes y las funciones del servidor no necesitan clave de licencia, y puedes conectar cualquier servidor tuyo. Notas (Menú → Notas): escribe notas en el panel, agrega una página o un texto seleccionado con clic derecho, guarda una respuesta como nota o dile a Claude “anota esto”; un asistente también puede escribir ahí sus resultados. Voz: un botón de micrófono en el cuadro de mensaje escribe lo que dices; lo lees y presionas Enter. La configuración también se abre en página completa (Configuración → Abrir en página completa, o las Opciones de la extensión)."
+    "message": "Varias tareas a la vez: hasta tres chats y asistentes trabajan ahora al mismo tiempo, cada uno con su propio Claude y sus propias pestañas. Un asistente abre sus páginas en una ventana propia y no te quita la pestaña que estás viendo. La tarea de un chat también sigue en su propia pestaña mientras usas otra: Errand ya no te lleva de vuelta a ella. Detener termina solo la tarea que detienes. Requiere el puente 1.12; con uno anterior, Errand sigue ejecutando una tarea a la vez. Errand ahora es completamente gratis: los asistentes y las funciones del servidor no necesitan clave de licencia, y puedes conectar cualquier servidor tuyo. Notas (Menú → Notas): escribe notas en el panel, agrega una página o un texto seleccionado con clic derecho, guarda una respuesta como nota o dile a Claude “anota esto”; un asistente también puede escribir ahí sus resultados. Voz: un botón de micrófono en el cuadro de mensaje escribe lo que dices; lo lees y presionas Enter. La configuración ahora se abre en página completa, con todas las secciones a la izquierda."
   },
   "srvPackTitle": {
     "message": "Paquetes de servidor"
@@ -1144,9 +1144,6 @@
   },
   "micDenied": {
     "message": "El micrófono está bloqueado para Errand. Haz clic en el ícono a la izquierda de la barra de direcciones, permite el micrófono y vuelve a cargar esta página."
-  },
-  "setFullPage": {
-    "message": "Abrir en página completa"
   },
   "micRow": {
     "message": "Micrófono"
