@@ -1204,5 +1204,14 @@
   },
   "connHint": {
     "message": "Switch on only the ones you need: each one adds to the cost of every message."
+  },
+  "taskModel": {
+    "message": "Model"
+  },
+  "taskModelDefault": {
+    "message": "The one selected in the panel"
+  },
+  "taskModelHint": {
+    "message": "For simple jobs that run often, Haiku or Sonnet uses much less of your plan."
   }
 }

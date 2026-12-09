@@ -1204,5 +1204,14 @@
   },
   "connHint": {
     "message": "N'activez que ceux dont vous avez besoin : chacun augmente le coût de chaque message."
+  },
+  "taskModel": {
+    "message": "Modèle"
+  },
+  "taskModelDefault": {
+    "message": "Celui sélectionné dans le panneau"
+  },
+  "taskModelHint": {
+    "message": "Pour les tâches simples et fréquentes, Haiku ou Sonnet consomme bien moins de votre forfait."
   }
 }

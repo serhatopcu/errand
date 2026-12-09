@@ -1204,5 +1204,14 @@
   },
   "connHint": {
     "message": "Schalte nur ein, was du brauchst: Jeder Konnektor erhöht die Kosten jeder Nachricht."
+  },
+  "taskModel": {
+    "message": "Modell"
+  },
+  "taskModelDefault": {
+    "message": "Das in der Seitenleiste gewählte"
+  },
+  "taskModelHint": {
+    "message": "Für einfache Aufgaben, die oft laufen, verbraucht Haiku oder Sonnet deutlich weniger von deinem Plan."
   }
 }

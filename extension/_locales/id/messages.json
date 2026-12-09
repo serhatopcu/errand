@@ -1204,5 +1204,14 @@
   },
   "connHint": {
     "message": "Nyalakan hanya yang Anda perlukan: setiap konektor menambah biaya setiap pesan."
+  },
+  "taskModel": {
+    "message": "Model"
+  },
+  "taskModelDefault": {
+    "message": "Yang dipilih di panel"
+  },
+  "taskModelHint": {
+    "message": "Untuk tugas sederhana yang sering berjalan, Haiku atau Sonnet jauh lebih hemat paket Anda."
   }
 }

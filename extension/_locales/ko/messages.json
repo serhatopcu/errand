@@ -1204,5 +1204,14 @@
   },
   "connHint": {
     "message": "필요한 것만 켜세요. 켜 둔 커넥터마다 모든 메시지의 비용이 늘어나요."
+  },
+  "taskModel": {
+    "message": "모델"
+  },
+  "taskModelDefault": {
+    "message": "패널에서 선택한 모델"
+  },
+  "taskModelHint": {
+    "message": "자주 실행되는 간단한 작업은 Haiku나 Sonnet이 요금제를 훨씬 덜 써요."
   }
 }

@@ -545,7 +545,7 @@ async function sendUserMessage(conv, text, tabId, images, extra = {}, files = []
   const attached = files.map((f) => `\n\n[File attached by the user: ${JSON.stringify(f.name)}]\n${f.text}\n[End of file]`).join('');
   // null (not undefined) makes the host start a fresh Claude Code session for a new conversation
   hostPost({
-    type: 'user_message', runId: conv.id, text: `${ctx}\n\n${text}${attached}`, model: settings.model, effort: settings.effort, sessionId: conv.sessionId ?? null, images,
+    type: 'user_message', runId: conv.id, text: `${ctx}\n\n${text}${attached}`, model: sched?.model || settings.model, effort: settings.effort, sessionId: conv.sessionId ?? null, images,
     connectors: connectors.filter((c) => on.includes(c.name)).map((c) => c.name), connectorsOff: connectors.filter((c) => !on.includes(c.name)).map((c) => c.name),
     scheduled: sched ? { name: sched.name, mode: sched.mode, sites: sched.sites } : undefined,
   });
@@ -809,6 +809,7 @@ function cleanSchedule(x, old) {
   return {
     ...old, id: old?.id || crypto.randomUUID(), name: String(x.name || '').trim().slice(0, 80), text: String(x.text || '').trim().slice(0, 8000),
     sites, mode: x.mode === 'auto' ? 'auto' : 'ask', when, enabled: x.enabled !== false, nextAt: null,
+    model: ['fable', 'opus', 'sonnet', 'haiku'].includes(x.model) ? x.model : '', // '' = whatever the panel has selected when it runs
   };
 }
 async function onSchedule(m, port) {
@@ -884,7 +885,7 @@ async function runSchedule(id, attempt = 0, now = false) {
   }
   conv.schedId = s.id;
   conv.sessionId = null; // every run starts a fresh Claude Code session; the chat keeps all runs
-  const sched = { id: s.id, startIdx: conv.events.length, sites: s.sites, mode: s.mode, name: s.name };
+  const sched = { id: s.id, startIdx: conv.events.length, sites: s.sites, mode: s.mode, name: s.name, model: s.model || '' };
   pushTo(conv, { kind: 'info', text: t(s.mode === 'auto' ? 'infoSchedAuto' : 'infoSchedAsk', s.name) });
   if (!(await sendUserMessage(conv, s.text, null, [], { sched }))) await setLast(id, { status: runs.size >= maxRuns ? 'busy' : 'error', summary: t('schedNotStarted') });
 }
@@ -1207,7 +1208,7 @@ async function saveAssistant(r, a) {
   let list = await getSchedules();
   const name = String(a.name || '').trim();
   const old = list.find((s) => s.name.toLowerCase() === name.toLowerCase());
-  const s = cleanSchedule({ name, text: a.instructions, sites: [].concat(a.sites || []).join(' '), when: a.when || { type: 'manual' }, mode: old?.mode, enabled: old?.enabled }, old);
+  const s = cleanSchedule({ name, text: a.instructions, sites: [].concat(a.sites || []).join(' '), when: a.when || { type: 'manual' }, mode: old?.mode, enabled: old?.enabled, model: old?.model }, old);
   if (!s.name || !s.text) throw new Error('An assistant needs a name and instructions.');
   if (!s.sites.length) throw new Error('List the sites the assistant works on, as domains (e.g. ["trendyol.com", "bizimhesap.com"]). It can use no other site.');
   const body = `${t('assistantWhen', whenLabel(s.when))}\n${t('assistantSites', s.sites.join(', '))}\n\n${s.text}`;

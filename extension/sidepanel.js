@@ -1564,6 +1564,10 @@ function taskForm(s) {
   const days = when.type === 'daily' && when.days?.length ? when.days : [0, 1, 2, 3, 4, 5, 6];
   document.querySelectorAll('#task-days input').forEach((c) => { c.checked = days.includes(Number(c.value)); });
   document.querySelector(`input[name=task-mode][value=${s?.mode || 'ask'}]`).checked = true;
+  // which model this assistant runs with: the panel's choice unless it has its own
+  $('task-model').innerHTML = '';
+  for (const [id, name] of [['', t('taskModelDefault')], ...MODELS]) { const o = document.createElement('option'); o.value = id; o.textContent = id ? [name, settings.modelVersions?.[id]].filter(Boolean).join(' ') : name; $('task-model').appendChild(o); }
+  $('task-model').value = s?.model || '';
   taskFormSync();
   $('task-name').focus();
 }
@@ -1589,6 +1593,7 @@ function taskSave(e) {
     id: taskEditing || undefined,
     name: $('task-name').value, text: $('task-text').value, sites: $('task-sites').value,
     mode: document.querySelector('input[name=task-mode]:checked').value,
+    model: $('task-model').value,
     when: kind === 'manual' ? { type: 'manual' } : daily ? { type: 'daily', time: $('task-time').value || '09:00', days: days.length === 7 ? [] : days } : { type: 'every', minutes: Number($('task-minutes').value) },
     enabled: taskEditing ? schedules.find((x) => x.id === taskEditing)?.enabled !== false : true,
   };

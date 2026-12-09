@@ -50,7 +50,7 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   user's advance authorization); the agent answers `NOTHING_TO_DO` / `NEEDS_APPROVAL`, which the background reads and strips.
   The panel calls them assistants. The agent sets one up itself with `assistant_save` (`saveAssistant`: approval card, always
   `mode: 'ask'` for a new one, same name = update keeping the user's mode); the panel's "Set up the assistant" box just sends the
-  sentence in a fresh chat (`send` with `fresh`). `when: { type: 'manual' }` has no alarm.
+  sentence in a fresh chat (`send` with `fresh`). `when: { type: 'manual' }` has no alarm. A schedule's `model` ('' = the panel's choice at run time) goes to the host with its runs.
 - Claude Code sessions view (panel → `host.js` `onCc` → `host/cc-sessions.js`): lists `~/.claude/projects/*/*.jsonl` (head + tail
   only: transcripts reach hundreds of MB) plus `claude agents --json` for the open ones; reads a transcript in 3 MB pages; reopens a
   closed one in Terminal (osascript) or, on the server, in a `cc-<id8>` tmux session, optionally with `--remote-control` (`rc`). Server side: cc-sessions.js is piped to

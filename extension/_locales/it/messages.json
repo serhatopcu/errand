@@ -1204,5 +1204,14 @@
   },
   "connHint": {
     "message": "Attiva solo quelli che ti servono: ognuno aumenta il costo di ogni messaggio."
+  },
+  "taskModel": {
+    "message": "Modello"
+  },
+  "taskModelDefault": {
+    "message": "Quello selezionato nel pannello"
+  },
+  "taskModelHint": {
+    "message": "Per le attività semplici e frequenti, Haiku o Sonnet consuma molto meno del tuo piano."
   }
 }

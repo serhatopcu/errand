@@ -1204,5 +1204,14 @@
   },
   "connHint": {
     "message": "Yalnızca gerekeni aç: açık olan her bağlayıcı her mesajın maliyetini artırır."
+  },
+  "taskModel": {
+    "message": "Model"
+  },
+  "taskModelDefault": {
+    "message": "Panelde seçili olan"
+  },
+  "taskModelHint": {
+    "message": "Sık çalışan basit işlerde Haiku ya da Sonnet planını çok daha az tüketir."
   }
 }

@@ -1204,5 +1204,14 @@
   },
   "connHint": {
     "message": "必要なものだけオンにしてください。オンのコネクタごとに、各メッセージのコストが増えます。"
+  },
+  "taskModel": {
+    "message": "モデル"
+  },
+  "taskModelDefault": {
+    "message": "パネルで選択中のモデル"
+  },
+  "taskModelHint": {
+    "message": "頻繁に実行する簡単な作業は、Haiku か Sonnet のほうがプランの消費がずっと少なくなります。"
   }
 }
