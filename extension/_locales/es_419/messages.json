@@ -1240,5 +1240,20 @@
   },
   "toolTerminal": {
     "message": "Ejecutando un comando"
+  },
+  "termPermTitleBg": {
+    "message": "¿Iniciar este comando en segundo plano?"
+  },
+  "toolTerminalStatus": {
+    "message": "Revisando el comando"
+  },
+  "toolTerminalStop": {
+    "message": "Deteniendo el comando"
+  },
+  "termJobDone": {
+    "message": "El comando en segundo plano terminó ($2): $1"
+  },
+  "termJobFailed": {
+    "message": "El comando en segundo plano terminó con un error (código $2): $1"
   }
 }

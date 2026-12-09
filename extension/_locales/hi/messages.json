@@ -1240,5 +1240,20 @@
   },
   "toolTerminal": {
     "message": "कमांड चल रही है"
+  },
+  "termPermTitleBg": {
+    "message": "यह कमांड बैकग्राउंड में शुरू करें?"
+  },
+  "toolTerminalStatus": {
+    "message": "कमांड देखी जा रही है"
+  },
+  "toolTerminalStop": {
+    "message": "कमांड रोकी जा रही है"
+  },
+  "termJobDone": {
+    "message": "बैकग्राउंड कमांड पूरी हुई ($2): $1"
+  },
+  "termJobFailed": {
+    "message": "बैकग्राउंड कमांड त्रुटि के साथ खत्म हुई (कोड $2): $1"
   }
 }

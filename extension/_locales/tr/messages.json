@@ -1240,5 +1240,20 @@
   },
   "toolTerminal": {
     "message": "Komut çalıştırılıyor"
+  },
+  "termPermTitleBg": {
+    "message": "Bu komut arka planda başlatılsın mı?"
+  },
+  "toolTerminalStatus": {
+    "message": "Komuta bakılıyor"
+  },
+  "toolTerminalStop": {
+    "message": "Komut durduruluyor"
+  },
+  "termJobDone": {
+    "message": "Arka plandaki komut bitti ($2): $1"
+  },
+  "termJobFailed": {
+    "message": "Arka plandaki komut hatayla bitti (kod $2): $1"
   }
 }

@@ -1240,5 +1240,20 @@
   },
   "toolTerminal": {
     "message": "Befehl wird ausgeführt"
+  },
+  "termPermTitleBg": {
+    "message": "Diesen Befehl im Hintergrund starten?"
+  },
+  "toolTerminalStatus": {
+    "message": "Befehl wird geprüft"
+  },
+  "toolTerminalStop": {
+    "message": "Befehl wird gestoppt"
+  },
+  "termJobDone": {
+    "message": "Der Hintergrundbefehl ist fertig ($2): $1"
+  },
+  "termJobFailed": {
+    "message": "Der Hintergrundbefehl endete mit einem Fehler (Code $2): $1"
   }
 }

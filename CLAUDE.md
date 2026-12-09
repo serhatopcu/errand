@@ -81,7 +81,8 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   goes into the prompt: 456k tokens for one "hello" with seven connectors; with it about 26k), and writes a new process's first message 3 s late because
   connectors connect asynchronously. `claude mcp list` (slow) gives the list; the extension caches it in `storage.local` `connectors`.
 - Terminal (owner's decision, 1.12): `terminal_run` is our own MCP tool, not Claude Code's Bash. Settings `terminal`: `off` (default) / `ask` (approval card with the exact
-  command and folder for every call) / `auto`. Refused for remote tasks; a scheduled run only with `auto`. The host runs it (`onShell`: login shell, 10 min cap, last 30 kB of output).
+  command and folder for every call) / `auto`. Refused for remote tasks; a scheduled run only with `auto`. The host runs it (`onShell`: login shell, 10 min cap, last 30 kB of output; `background: true` starts a job kept in the host's `jobs` map, up to 5 running and 6 h each,
+  log in `~/.errand/jobs/<id>.log`, read with `terminal_status`, stopped with `terminal_stop`, `shell_done` → a notice and an info line in the chat). Jobs end with the host (Chrome closing).
   Keep it off by default and never let anything but the user's setting turn it on.
 - Don't widen the agent's tool set beyond the browser, those connectors and that terminal tool (no Bash/file tools in the spawned Claude Code itself). The other
   exception is the server-session tools (`server_sessions/read/send`): reading needs the user's OK per session per chat,

@@ -1240,5 +1240,20 @@
   },
   "toolTerminal": {
     "message": "コマンドを実行中"
+  },
+  "termPermTitleBg": {
+    "message": "このコマンドをバックグラウンドで開始しますか？"
+  },
+  "toolTerminalStatus": {
+    "message": "コマンドを確認中"
+  },
+  "toolTerminalStop": {
+    "message": "コマンドを停止中"
+  },
+  "termJobDone": {
+    "message": "バックグラウンドのコマンドが完了しました（$2）：$1"
+  },
+  "termJobFailed": {
+    "message": "バックグラウンドのコマンドがエラーで終了しました（コード $2）：$1"
   }
 }

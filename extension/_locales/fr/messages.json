@@ -1240,5 +1240,20 @@
   },
   "toolTerminal": {
     "message": "Exécution d'une commande"
+  },
+  "termPermTitleBg": {
+    "message": "Lancer cette commande en arrière-plan ?"
+  },
+  "toolTerminalStatus": {
+    "message": "Vérification de la commande"
+  },
+  "toolTerminalStop": {
+    "message": "Arrêt de la commande"
+  },
+  "termJobDone": {
+    "message": "La commande en arrière-plan est terminée ($2) : $1"
+  },
+  "termJobFailed": {
+    "message": "La commande en arrière-plan s'est terminée avec une erreur (code $2) : $1"
   }
 }

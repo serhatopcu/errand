@@ -1240,5 +1240,20 @@
   },
   "toolTerminal": {
     "message": "명령 실행 중"
+  },
+  "termPermTitleBg": {
+    "message": "이 명령을 백그라운드에서 시작할까요?"
+  },
+  "toolTerminalStatus": {
+    "message": "명령 확인 중"
+  },
+  "toolTerminalStop": {
+    "message": "명령 중지 중"
+  },
+  "termJobDone": {
+    "message": "백그라운드 명령이 끝났어요($2): $1"
+  },
+  "termJobFailed": {
+    "message": "백그라운드 명령이 오류로 끝났어요(코드 $2): $1"
   }
 }

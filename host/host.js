@@ -470,12 +470,32 @@ function fsStat(raw, folders) {
 
 // ---------------------------------------------------------------- terminal (a command on this computer, for the agent's terminal_run)
 // Off unless the user turned it on in the settings; the extension decides that and shows the command for approval. The host only runs it.
+const JOBS_DIR = path.join(DATA_DIR, 'jobs'); // a background command's whole output: jobs/<id>.log
+const jobs = new Map(); // id -> { proc, command, cwd, out, code, signal, startedAt, endedAt }: background commands, kept while the host runs
+const JOB_MAX_RUNNING = 5;
+const JOB_MAX_MS = 6 * 60 * 60 * 1000;
+function jobInfo(id, j, tail = 4000) {
+  return { id, command: j.command, cwd: j.cwd, running: j.endedAt == null, code: j.code, signal: j.signal, seconds: Math.round(((j.endedAt || Date.now()) - j.startedAt) / 1000), log: j.log, output: j.out.slice(-tail) };
+}
 function onShell(msg) {
   const reply = (o) => send({ type: 'shell_result', reqId: msg.reqId, ...o });
+  if (msg.op === 'status') {
+    if (!msg.id) return reply({ ok: true, jobs: [...jobs].map(([id, j]) => jobInfo(id, j, 0)) });
+    const j = jobs.get(String(msg.id));
+    return j ? reply({ ok: true, job: jobInfo(String(msg.id), j, 12000) }) : reply({ ok: false, error: 'No background command with that id (they are forgotten when the browser restarts).' });
+  }
+  if (msg.op === 'stop') {
+    const j = jobs.get(String(msg.id));
+    if (!j) return reply({ ok: false, error: 'No background command with that id.' });
+    if (j.endedAt == null) { j.proc.kill('SIGTERM'); setTimeout(() => { if (j.endedAt == null) j.proc.kill('SIGKILL'); }, 3000); }
+    return reply({ ok: true, job: jobInfo(String(msg.id), j) });
+  }
   const command = String(msg.command || '');
   if (!command.trim()) return reply({ ok: false, error: 'Empty command.' });
   const cwd = path.resolve(os.homedir(), expandHome(String(msg.cwd || '~')));
   try { if (!fs.statSync(cwd).isDirectory()) throw new Error(); } catch { return reply({ ok: false, error: `No such folder: ${cwd}` }); }
+  const background = msg.op === 'start';
+  if (background && [...jobs.values()].filter((j) => j.endedAt == null).length >= JOB_MAX_RUNNING) return reply({ ok: false, error: `${JOB_MAX_RUNNING} background commands are already running. Wait for one or stop one.` });
   const seconds = Math.max(1, Math.min(600, Number(msg.timeout) || 120));
   let out = '';
   let timedOut = false;
@@ -483,6 +503,32 @@ function onShell(msg) {
   try {
     p = spawn(process.env.SHELL || '/bin/bash', ['-lc', command], { cwd, env: { ...process.env, PATH: CONFIG.path }, stdio: ['ignore', 'pipe', 'pipe'] });
   } catch (e) { return reply({ ok: false, error: e.message }); }
+  if (background) {
+    // Runs on after this call returns; terminal_status reads it, the panel gets a notice when it ends.
+    const id = require('crypto').randomBytes(3).toString('hex');
+    fs.mkdirSync(JOBS_DIR, { recursive: true, mode: 0o700 });
+    const logFile = path.join(JOBS_DIR, `${id}.log`);
+    const file = fs.createWriteStream(logFile, { mode: 0o600 });
+    const j = { proc: p, command, cwd, out: '', code: null, signal: null, startedAt: Date.now(), endedAt: null, log: logFile };
+    jobs.set(id, j);
+    const add = (d) => { j.out = (j.out + d).slice(-30000); file.write(d); };
+    p.stdout.on('data', add);
+    p.stderr.on('data', add);
+    const cap = setTimeout(() => { add('\n[Errand: stopped after 6 hours]\n'); p.kill('SIGKILL'); }, JOB_MAX_MS);
+    const end = (code, signal, err) => {
+      if (j.endedAt != null) return;
+      clearTimeout(cap);
+      if (err) add(`\n[${err}]\n`);
+      j.code = code; j.signal = signal; j.endedAt = Date.now();
+      file.end();
+      log('shell job ended', { id, code, signal });
+      send({ type: 'shell_done', id, code, signal, command: command.slice(0, 200), seconds: Math.round((j.endedAt - j.startedAt) / 1000), runId: msg.runId });
+      for (const [k, old] of jobs) if (old.endedAt != null && jobs.size > 30) jobs.delete(k); // keep the list short
+    };
+    p.on('error', (e) => end(null, null, e.message));
+    p.on('close', (code, signal) => end(code, signal));
+    return reply({ ok: true, started: true, id, cwd, log: logFile });
+  }
   const add = (d) => { out = (out + d).slice(-30000); }; // the end of the output is what matters
   p.stdout.on('data', add);
   p.stderr.on('data', add);

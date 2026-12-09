@@ -1240,5 +1240,20 @@
   },
   "toolTerminal": {
     "message": "Esecuzione di un comando"
+  },
+  "termPermTitleBg": {
+    "message": "Avviare questo comando in background?"
+  },
+  "toolTerminalStatus": {
+    "message": "Controllo del comando"
+  },
+  "toolTerminalStop": {
+    "message": "Arresto del comando"
+  },
+  "termJobDone": {
+    "message": "Il comando in background è terminato ($2): $1"
+  },
+  "termJobFailed": {
+    "message": "Il comando in background è terminato con un errore (codice $2): $1"
   }
 }

@@ -127,7 +127,7 @@ The connectors of your Claude account (Gmail, Google Drive, Calendar, Canva and 
 
 ### 10. Terminal (optional)
 
-Off by default. Turn it on under **Settings → Permissions → Terminal** and Claude can run commands on your computer: run your scripts, render or convert files in your project folders. In **Ask for every command** you see the exact command and the folder and approve each one; **Run without asking** skips that, and is the only mode in which assistants can use the terminal. Leave it off if you don't need it: with a terminal, a page that tricks Claude can do more harm than in the browser alone.
+Off by default. Turn it on under **Settings → Permissions → Terminal** and Claude can run commands on your computer: run your scripts, render or convert files in your project folders. In **Ask for every command** you see the exact command and the folder and approve each one; **Run without asking** skips that, and is the only mode in which assistants can use the terminal. Long work, such as rendering a video, runs in the background for up to six hours; you get a notice when it ends. Leave it off if you don't need it: with a terminal, a page that tricks Claude can do more harm than in the browser alone.
 
 ## How it works
 

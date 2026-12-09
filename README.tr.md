@@ -129,7 +129,7 @@ Claude hesabındaki bağlayıcılar (Gmail, Google Drive, Takvim, Canva ve diğe
 
 ### 10. Terminal (isteğe bağlı)
 
-Varsayılan olarak kapalıdır. **Ayarlar → İzinler ve siteler → Terminal**'den açarsan Claude bilgisayarında komut çalıştırabilir: betiklerini çalıştırır, proje klasörlerindeki dosyaları işler ya da dönüştürür. **Her komutta sor** kipinde komutun tam metnini ve klasörünü görür, her birini onaylarsın; **Sormadan çalıştır** bunu atlar ve asistanların terminali kullanabildiği tek kiptir. Gerekmiyorsa kapalı bırak: terminal varken Claude'u kandıran bir sayfa, yalnızca tarayıcıdakinden daha fazla zarar verebilir.
+Varsayılan olarak kapalıdır. **Ayarlar → İzinler ve siteler → Terminal**'den açarsan Claude bilgisayarında komut çalıştırabilir: betiklerini çalıştırır, proje klasörlerindeki dosyaları işler ya da dönüştürür. **Her komutta sor** kipinde komutun tam metnini ve klasörünü görür, her birini onaylarsın; **Sormadan çalıştır** bunu atlar ve asistanların terminali kullanabildiği tek kiptir. Video işleme gibi uzun işler arka planda en çok altı saat çalışır; bitince bildirim gelir. Gerekmiyorsa kapalı bırak: terminal varken Claude'u kandıran bir sayfa, yalnızca tarayıcıdakinden daha fazla zarar verebilir.
 
 ## Nasıl çalışır
 

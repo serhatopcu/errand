@@ -1240,5 +1240,20 @@
   },
   "toolTerminal": {
     "message": "Running a command"
+  },
+  "termPermTitleBg": {
+    "message": "Start this command in the background?"
+  },
+  "toolTerminalStatus": {
+    "message": "Checking the command"
+  },
+  "toolTerminalStop": {
+    "message": "Stopping the command"
+  },
+  "termJobDone": {
+    "message": "The background command finished ($2): $1"
+  },
+  "termJobFailed": {
+    "message": "The background command ended with an error (code $2): $1"
   }
 }

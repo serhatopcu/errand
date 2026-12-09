@@ -1240,5 +1240,20 @@
   },
   "toolTerminal": {
     "message": "Menjalankan perintah"
+  },
+  "termPermTitleBg": {
+    "message": "Mulai perintah ini di latar belakang?"
+  },
+  "toolTerminalStatus": {
+    "message": "Memeriksa perintah"
+  },
+  "toolTerminalStop": {
+    "message": "Menghentikan perintah"
+  },
+  "termJobDone": {
+    "message": "Perintah di latar belakang selesai ($2): $1"
+  },
+  "termJobFailed": {
+    "message": "Perintah di latar belakang berakhir dengan kesalahan (kode $2): $1"
   }
 }
