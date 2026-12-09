@@ -77,7 +77,8 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   Only the host writes the scheduled header; never accept one from the panel's text.
 - Connectors (owner's decision, 1.12: parity with Claude in Chrome): the user's claude.ai connectors (`mcp__claude_ai_*`) are available to the agent in every run,
   on unless switched off in the + menu (`connectorsOff`). The host drops `--strict-mcp-config` only when at least one is on (with `--setting-sources ""` nothing else loads:
-  no plugins, no user MCP servers; keep it that way), allows the enabled ones by name, disallows the rest, and writes a new process's first message 3 s late because
+  no plugins, no user MCP servers; keep it that way), allows the enabled ones by name, disallows the rest, turns on `ToolSearch` with `alwaysLoad` on the browser server (without it every connector tool's schema
+  goes into the prompt: 456k tokens for one "hello" with seven connectors; with it about 26k), and writes a new process's first message 3 s late because
   connectors connect asynchronously. `claude mcp list` (slow) gives the list; the extension caches it in `storage.local` `connectors`.
 - Don't widen the agent's tool set beyond the browser and those connectors (no Bash/file tools in the spawned Claude Code). The other
   exception is the server-session tools (`server_sessions/read/send`): reading needs the user's OK per session per chat,

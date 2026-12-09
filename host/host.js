@@ -624,7 +624,7 @@ function listConnectors() {
 function startClaude(r, runId, model, effort, resumeId, conn = { on: [], off: [] }) {
   const mcpConfig = {
     mcpServers: {
-      browser: { command: CONFIG.node, args: [path.join(__dirname, 'mcp.js')], env: { CC_SOCK: SOCK_PATH, CC_RUN: runId } },
+      browser: { command: CONFIG.node, args: [path.join(__dirname, 'mcp.js')], env: { CC_SOCK: SOCK_PATH, CC_RUN: runId }, ...(conn.on.length ? { alwaysLoad: true } : {}) },
     },
   };
   const args = [
@@ -635,13 +635,15 @@ function startClaude(r, runId, model, effort, resumeId, conn = { on: [], off: []
     '--include-partial-messages',
     // The only built-in tool is Skill. Skills come from Errand's own plugin folder; no user/project settings,
     // CLAUDE.md files or auto memory are loaded (the user's notes must not reach a browser agent).
-    '--tools', 'Skill',
+    // With connectors, their tools (hundreds: one "merhaba" was 456k tokens with all of them in the prompt) are only listed by name and
+    // loaded through ToolSearch when needed; the browser's own tools stay loaded (alwaysLoad above). About 26k tokens instead.
+    '--tools', conn.on.length ? 'Skill,ToolSearch' : 'Skill',
     '--setting-sources', '',
     '--settings', JSON.stringify({ autoMemoryEnabled: false }),
     '--plugin-dir', PLUGIN_DIR,
     ...(conn.on.length ? [] : ['--strict-mcp-config']),
     '--mcp-config', JSON.stringify(mcpConfig),
-    '--allowedTools', ['mcp__browser', 'Skill', ...conn.on.map(connectorTool)].join(','),
+    '--allowedTools', ['mcp__browser', 'Skill', ...(conn.on.length ? ['ToolSearch'] : []), ...conn.on.map(connectorTool)].join(','),
     ...(conn.on.length && conn.off.length ? ['--disallowedTools', conn.off.map(connectorTool).join(',')] : []),
     '--permission-mode', 'dontAsk',
     '--system-prompt', SYSTEM_PROMPT,
