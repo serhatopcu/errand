@@ -434,9 +434,15 @@ function markdown(src) {
       html += ordered ? '</ol>' : '</ul>';
       continue;
     }
+    if (/^>\s?/.test(line)) { // a quote: its lines without the marks, as their own little document
+      const buf = [];
+      while (i < lines.length && /^>\s?/.test(lines[i])) buf.push(lines[i++].replace(/^>\s?/, ''));
+      html += `<blockquote>${markdown(buf.join('\n'))}</blockquote>`;
+      continue;
+    }
     if (!line.trim()) { i++; continue; }
     const para = [];
-    while (i < lines.length && lines[i].trim() && !/^(```|#{1,3}\s|\s*[-*]\s|\s*\d+[.)]\s)/.test(lines[i])) para.push(lines[i++]);
+    while (i < lines.length && lines[i].trim() && !/^(```|>|#{1,3}\s|\s*[-*]\s|\s*\d+[.)]\s)/.test(lines[i])) para.push(lines[i++]);
     html += `<p>${para.map(inline).join('<br>')}</p>`;
   }
   return html;
