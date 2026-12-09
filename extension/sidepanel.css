@@ -170,6 +170,10 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 .composer-bar { display: flex; align-items: center; justify-content: space-between; }
 .mode-pick { position: relative; }
+.main-menu.plus-menu { left: 0; right: auto; top: auto; bottom: calc(100% + 8px); }
+.attachments .file { display: flex; align-items: center; gap: 6px; max-width: 100%; padding: 4px 6px 4px 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 12.5px; position: relative; }
+.attachments .file span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.attachments .file button { position: static; }
 .mode-menu { left: 0; right: auto; }
 .mode-btn .m-auto, .mode-btn.auto .m-ask { display: none; }
 .mode-btn.auto .m-auto { display: block; }

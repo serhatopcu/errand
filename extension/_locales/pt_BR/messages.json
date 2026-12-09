@@ -1041,7 +1041,7 @@
     "message": "Claude está trabalhando em $1 tarefas."
   },
   "rel_1_12_0": {
-    "message": "Várias tarefas ao mesmo tempo: até três conversas e assistentes agora trabalham simultaneamente, cada um com seu próprio Claude e suas próprias abas. Um assistente abre suas páginas em uma janela própria e não toma a aba que você está vendo. A tarefa de uma conversa também continua na própria aba enquanto você usa outra: o Errand não puxa mais você de volta para ela. Parar encerra apenas a tarefa que você parar. Requer a ponte 1.12; com uma anterior, o Errand continua executando uma tarefa por vez. O Errand agora é totalmente gratuito: os assistentes e os recursos do servidor não precisam de chave de licença, e você pode conectar qualquer servidor seu. Notas (Menu → Notas): escreva notas no painel, adicione uma página ou um texto selecionado com o botão direito, guarde uma resposta como nota ou diga ao Claude “anota isso”; um assistente também pode escrever seus resultados lá. Voz: um botão de microfone na caixa de mensagem escreve o que você diz; você lê e pressiona Enter. As configurações agora abrem em página inteira, com todas as seções à esquerda."
+    "message": "Várias tarefas ao mesmo tempo: até três conversas e assistentes agora trabalham simultaneamente, cada um com seu próprio Claude e suas próprias abas. Um assistente abre suas páginas em uma janela própria e não toma a aba que você está vendo. A tarefa de uma conversa também continua na própria aba enquanto você usa outra: o Errand não puxa mais você de volta para ela. Parar encerra apenas a tarefa que você parar. Requer a ponte 1.12; com uma anterior, o Errand continua executando uma tarefa por vez. O Errand agora é totalmente gratuito: os assistentes e os recursos do servidor não precisam de chave de licença, e você pode conectar qualquer servidor seu. Notas (Menu → Notas): escreva notas no painel, adicione uma página ou um texto selecionado com o botão direito, guarde uma resposta como nota ou diga ao Claude “anota isso”; um assistente também pode escrever seus resultados lá. Voz: um botão de microfone na caixa de mensagem escreve o que você diz; você lê e pressiona Enter. As configurações agora abrem em página inteira, com todas as seções à esquerda. Um botão + ao lado da caixa de mensagem anexa imagens e arquivos de texto e abre suas skills."
   },
   "srvPackTitle": {
     "message": "Pacotes de servidor"
@@ -1156,5 +1156,17 @@
   },
   "micAllowed": {
     "message": "Permitido"
+  },
+  "plusTitle": {
+    "message": "Adicionar"
+  },
+  "plusFiles": {
+    "message": "Adicionar um arquivo ou uma imagem"
+  },
+  "fileTooBig": {
+    "message": "“$1” é grande demais para anexar (imagens de até 5 MB, arquivos de texto de até 200 KB)."
+  },
+  "fileUnsupported": {
+    "message": "“$1” não pode ser anexado aqui: só imagens e arquivos de texto. Para outros arquivos, deixe o Claude lê-los de uma pasta (Configurações → Arquivos)."
   }
 }

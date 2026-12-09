@@ -30,7 +30,7 @@ let myWindowId = null;
 let viewTabId = null;
 let settings = { model: 'sonnet', effort: 'medium', mode: 'ask', allowedSites: [], chatScope: 'tab' };
 let hostState = { status: 'connecting', error: '' };
-let attachments = []; // { mediaType, data, url }
+let attachments = []; // pictures { mediaType, data, url } and text files { name, text }
 const nodes = []; // events[i] -> DOM node
 
 // ---------------------------------------------------------------- connection
@@ -126,6 +126,12 @@ function renderEvent(i) {
         tag.className = 'att';
         tag.textContent = t('fromServer');
         el.prepend(tag);
+      }
+      if (ev.files?.length) {
+        const s = document.createElement('span');
+        s.className = 'att';
+        s.textContent = ev.files.join(', ');
+        el.appendChild(s);
       }
       if (ev.images) {
         const s = document.createElement('span');
@@ -420,8 +426,9 @@ async function send(text) {
   if (runs.length >= (hostState?.parallel || 1)) { showNotice(runs.length > 1 ? t('errBusyMax', String(runs.length)) : t(runs[0].remote ? 'errRemoteRunning' : 'errBusyElsewhere')); return; }
   post({
     type: 'send',
-    text: text || 'Look at the attached image.',
-    images: attachments.map(({ mediaType, data }) => ({ mediaType, data })),
+    text: text || (attachments.some((a) => a.data) ? 'Look at the attached image.' : 'Look at the attached file.'),
+    images: attachments.filter((a) => a.data).map(({ mediaType, data }) => ({ mediaType, data })),
+    files: attachments.filter((a) => a.name).map(({ name, text: body }) => ({ name, text: body })),
   });
   voiceStop();
   input.value = '';
@@ -501,6 +508,35 @@ input.addEventListener('paste', (e) => {
     reader.readAsDataURL(file);
   }
 });
+// The + button: pictures (as when pasted) and text files (their text goes to Claude with the message).
+function closePlusMenu() { $('plus-menu').hidden = true; $('plus-btn').setAttribute('aria-expanded', 'false'); }
+$('plus-btn').addEventListener('click', (e) => {
+  e.stopPropagation();
+  closeModelMenu(); closeModeMenu();
+  const open = $('plus-menu').hidden;
+  $('plus-menu').hidden = !open;
+  $('plus-btn').setAttribute('aria-expanded', String(open));
+});
+document.addEventListener('click', (e) => { if (!$('plus-menu').hidden && !e.target.closest('.plus-pick')) closePlusMenu(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('plus-menu').hidden) { closePlusMenu(); $('plus-btn').focus(); } });
+$('plus-files').addEventListener('click', () => { closePlusMenu(); $('file-pick').click(); });
+$('plus-skills').addEventListener('click', () => { closePlusMenu(); openSettings('skills'); });
+const TEXT_FILE = /\.(txt|md|csv|tsv|json|log|xml|html?|ya?ml)$/i;
+$('file-pick').addEventListener('change', async (e) => {
+  for (const file of e.target.files) {
+    if (file.type.startsWith('image/')) {
+      if (file.size > 5 * 1024 * 1024) { showNotice(t('fileTooBig', file.name)); continue; }
+      const url = await new Promise((res) => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(file); });
+      attachments.push({ mediaType: file.type, data: url.split(',')[1], url });
+    } else if (file.type.startsWith('text/') || TEXT_FILE.test(file.name) || file.type === 'application/json') {
+      if (file.size > 200 * 1024) { showNotice(t('fileTooBig', file.name)); continue; }
+      attachments.push({ name: file.name, text: await file.text() });
+    } else showNotice(t('fileUnsupported', file.name));
+  }
+  e.target.value = '';
+  renderAttachments();
+  input.focus();
+});
 function renderAttachments() {
   const box = $('attachments');
   box.hidden = !attachments.length;
@@ -508,9 +544,9 @@ function renderAttachments() {
   attachments.forEach((a, i) => {
     const d = document.createElement('div');
     d.className = 'thumb';
-    d.innerHTML = '<img alt=""><button type="button">×</button>';
+    if (a.name) { d.className = 'file'; d.innerHTML = '<span></span><button type="button">×</button>'; d.querySelector('span').textContent = a.name; }
+    else { d.innerHTML = '<img alt=""><button type="button">×</button>'; d.querySelector('img').src = a.url; }
     d.querySelector('button').setAttribute('aria-label', t('remove'));
-    d.querySelector('img').src = a.url;
     d.querySelector('button').addEventListener('click', () => { attachments.splice(i, 1); renderAttachments(); });
     box.appendChild(d);
   });
@@ -548,10 +584,11 @@ function setValues() {
   $('set-val-skills').textContent = '';
 }
 // Settings live in a tab of their own (the options page); the panel stays for the chat.
-async function openSettings() {
+async function openSettings(page = '') {
   const url = chrome.runtime.getURL('sidepanel.html?full=1');
   const [tab] = await chrome.tabs.query({ url }); // the one already open, if any
-  if (tab) { await chrome.tabs.update(tab.id, { active: true }); chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); } else chrome.tabs.create({ url });
+  if (page) page = `#${page}`;
+  if (tab) { await chrome.tabs.update(tab.id, page ? { active: true, url: url + page } : { active: true }); chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); } else chrome.tabs.create({ url: url + page });
 }
 $('btn-settings').addEventListener('click', () => { menuOpen(false); openSettings(); });
 document.querySelectorAll('.set-row[data-page]').forEach((b) => b.addEventListener('click', () => setPage(b.dataset.page)));
@@ -1543,4 +1580,11 @@ $('task-form').addEventListener('change', taskFormSync);
 connect();
 input.focus();
 
-if (FULL) { document.title = `Errand · ${t('settings')}`; settingsView(true); }
+if (FULL) {
+  document.title = `Errand · ${t('settings')}`;
+  settingsView(true);
+  // #skills etc. opens that section
+  const fromHash = () => { const p = location.hash.slice(1); if (document.querySelector(`.set-page[data-page="${CSS.escape(p)}"]`)) setPage(p); };
+  fromHash();
+  addEventListener('hashchange', fromHash);
+}

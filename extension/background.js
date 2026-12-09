@@ -243,7 +243,8 @@ async function onPanel(m, port) {
       if (conv && runs.has(conv.id)) return;
       if (runs.size >= maxRuns) { port.postMessage({ op: 'notice', text: maxRuns > 1 ? t('errBusyMax', String(maxRuns)) : t(runsInfo()[0].remote ? 'errRemoteRunning' : 'errBusyElsewhere') }); return; }
       if (!conv) { conv = newConv(); await bindView(port.tabId, conv.id); }
-      const sent = !!(await sendUserMessage(conv, m.text, port.tabId, m.images || []));
+      const files = (Array.isArray(m.files) ? m.files : []).slice(0, 10).map((f) => ({ name: String(f.name || 'file').slice(0, 120), text: String(f.text || '').slice(0, 300000) }));
+      const sent = !!(await sendUserMessage(conv, m.text, port.tabId, m.images || [], {}, files));
       // The user answered a scheduled task's draft: its next runs may start again.
       if (sent && conv.schedId) {
         const list = await getSchedules();
@@ -468,7 +469,8 @@ async function onHost(m) {
 // tabId: the tab the user is looking at (the panel's tab); null = the active tab of the focused window
 // extra: { remote } for a task from the server, { sched: { id, name, mode, sites, … } } for a scheduled task; the host
 // turns sched into the task's header. Returns the run, or null when it could not start.
-async function sendUserMessage(conv, text, tabId, images, extra = {}) {
+// files: text files the user attached in the panel ({ name, text }); they go to Claude with the message, the chat shows only their names.
+async function sendUserMessage(conv, text, tabId, images, extra = {}, files = []) {
   await stateReady;
   if (runs.has(conv.id) || runs.size >= maxRuns) return null;
   if (hostStatus === 'not_installed') {
@@ -503,10 +505,11 @@ async function sendUserMessage(conv, text, tabId, images, extra = {}) {
       if (other) ctx = '[Browser context] The tab the user is looking at is in use by another task. Open your own with tabs_create.';
     }
   }
-  pushTo(conv, { kind: 'user', text, images: images.length, remote: !!remote });
+  pushTo(conv, { kind: 'user', text, images: images.length, files: files.length ? files.map((f) => f.name) : undefined, remote: !!remote });
+  const attached = files.map((f) => `\n\n[File attached by the user: ${JSON.stringify(f.name)}]\n${f.text}\n[End of file]`).join('');
   // null (not undefined) makes the host start a fresh Claude Code session for a new conversation
   hostPost({
-    type: 'user_message', runId: conv.id, text: `${ctx}\n\n${text}`, model: settings.model, effort: settings.effort, sessionId: conv.sessionId ?? null, images,
+    type: 'user_message', runId: conv.id, text: `${ctx}\n\n${text}${attached}`, model: settings.model, effort: settings.effort, sessionId: conv.sessionId ?? null, images,
     scheduled: sched ? { name: sched.name, mode: sched.mode, sites: sched.sites } : undefined,
   });
   return r;
