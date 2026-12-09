@@ -352,6 +352,8 @@ function renderSettings() {
   $('set-lang').value = settings.language || 'auto';
   $('set-server').checked = settings.serverAccess !== false;
   $('set-files').value = settings.files || 'ask';
+  $('set-terminal').value = settings.terminal || 'off';
+  $('term-warn').hidden = (settings.terminal || 'off') !== 'auto';
   const fl = $('folder-list');
   fl.innerHTML = '';
   for (const f of settings.fileFolders || []) {
@@ -848,6 +850,7 @@ $('set-mode').addEventListener('change', (e) => post({ type: 'settings', patch: 
 $('set-scope').addEventListener('change', (e) => post({ type: 'settings', patch: { chatScope: e.target.value } }));
 $('set-server').addEventListener('change', (e) => post({ type: 'settings', patch: { serverAccess: e.target.checked } }));
 $('set-files').addEventListener('change', (e) => post({ type: 'settings', patch: { files: e.target.value } }));
+$('set-terminal').addEventListener('change', (e) => post({ type: 'settings', patch: { terminal: e.target.value } }));
 $('folder-add').addEventListener('submit', (e) => {
   e.preventDefault();
   const v = $('folder-input').value.trim().replace(/\/+$/, '');

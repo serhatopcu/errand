@@ -127,6 +127,10 @@ Mesaj kutusundaki mikrofon düğmesi söylediğini panelin dilinde yazar; okur, 
 
 Claude hesabındaki bağlayıcılar (Gmail, Google Drive, Takvim, Canva ve diğerleri) Errand'da da çalışır: Claude tarayıcıda çalışırken e-postanda ya da dosyalarında onlarla arama yapabilir. Mesaj kutusunun yanındaki **+** menüsü hepsini birer anahtarla listeler; sen açana kadar kapalıdırlar, çünkü açık olan her bağlayıcı her mesajın maliyetini artırır. Yenisini eklemek ya da bağlamak için: claude.ai → Ayarlar → Bağlayıcılar.
 
+### 10. Terminal (isteğe bağlı)
+
+Varsayılan olarak kapalıdır. **Ayarlar → İzinler ve siteler → Terminal**'den açarsan Claude bilgisayarında komut çalıştırabilir: betiklerini çalıştırır, proje klasörlerindeki dosyaları işler ya da dönüştürür. **Her komutta sor** kipinde komutun tam metnini ve klasörünü görür, her birini onaylarsın; **Sormadan çalıştır** bunu atlar ve asistanların terminali kullanabildiği tek kiptir. Gerekmiyorsa kapalı bırak: terminal varken Claude'u kandıran bir sayfa, yalnızca tarayıcıdakinden daha fazla zarar verebilir.
+
 ## Nasıl çalışır
 
 ![Mimari: bilgisayarında Chrome + Errand, yerel köprü ve claude; sunucunda Claude Code, remote-mcp.js ve tmux oturumları](docs/how-it-works.png)

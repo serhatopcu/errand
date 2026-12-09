@@ -125,6 +125,10 @@ The microphone button in the message box writes what you say, in the panel's lan
 
 The connectors of your Claude account (Gmail, Google Drive, Calendar, Canva and others) work in Errand too: Claude can search your mail or files with them while it works in the browser. The **+** menu next to the message box lists them, each with a switch; they are off until you switch one on, because each one adds to the cost of every message. Add or connect more at claude.ai → Settings → Connectors.
 
+### 10. Terminal (optional)
+
+Off by default. Turn it on under **Settings → Permissions → Terminal** and Claude can run commands on your computer: run your scripts, render or convert files in your project folders. In **Ask for every command** you see the exact command and the folder and approve each one; **Run without asking** skips that, and is the only mode in which assistants can use the terminal. Leave it off if you don't need it: with a terminal, a page that tricks Claude can do more harm than in the browser alone.
+
 ## How it works
 
 ![Architecture: Chrome + Errand, the local bridge and claude on your computer; Claude Code, remote-mcp.js and tmux sessions on your server](docs/how-it-works.png)

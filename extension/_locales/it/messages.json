@@ -1041,7 +1041,7 @@
     "message": "Claude sta lavorando a $1 attività."
   },
   "rel_1_12_0": {
-    "message": "Più attività insieme: fino a tre chat e assistenti ora lavorano contemporaneamente, ciascuno con il proprio Claude e le proprie schede. Un assistente apre le sue pagine in una finestra propria e non ti toglie la scheda che stai guardando. Anche l'attività di una chat prosegue nella propria scheda mentre ne usi un'altra: Errand non ti riporta più lì. Interrompi termina solo l'attività che interrompi. Richiede il bridge 1.12; con uno precedente Errand continua a eseguire un'attività alla volta. Errand ora è completamente gratuito, funzioni server comprese: puoi collegare qualsiasi tuo server. Note (Menu → Note): scrivi note nel pannello, aggiungi una pagina o un testo selezionato con un clic destro, conserva una risposta come nota oppure di' a Claude “prendi nota”; anche un assistente può scriverci i suoi risultati. Voce: un pulsante microfono nella casella del messaggio scrive quello che dici; lo leggi e premi Invio. Le impostazioni ora si aprono a tutta pagina, con tutte le sezioni a sinistra. Un pulsante + accanto alla casella del messaggio allega immagini e file di testo e apre le tue skill. Connettori: Claude può usare in Errand i connettori del tuo account Claude (Gmail, Google Drive, Canva…); attiva o disattiva ciascuno dal menu +. Utilizzo: Impostazioni → Utilizzo e il menu dei modelli mostrano quanta parte dei limiti di sessione e settimanali del tuo piano è stata usata."
+    "message": "Più attività insieme: fino a tre chat e assistenti ora lavorano contemporaneamente, ciascuno con il proprio Claude e le proprie schede. Un assistente apre le sue pagine in una finestra propria e non ti toglie la scheda che stai guardando. Anche l'attività di una chat prosegue nella propria scheda mentre ne usi un'altra: Errand non ti riporta più lì. Interrompi termina solo l'attività che interrompi. Richiede il bridge 1.12; con uno precedente Errand continua a eseguire un'attività alla volta. Errand ora è completamente gratuito, funzioni server comprese: puoi collegare qualsiasi tuo server. Note (Menu → Note): scrivi note nel pannello, aggiungi una pagina o un testo selezionato con un clic destro, conserva una risposta come nota oppure di' a Claude “prendi nota”; anche un assistente può scriverci i suoi risultati. Voce: un pulsante microfono nella casella del messaggio scrive quello che dici; lo leggi e premi Invio. Le impostazioni ora si aprono a tutta pagina, con tutte le sezioni a sinistra. Un pulsante + accanto alla casella del messaggio allega immagini e file di testo e apre le tue skill. Connettori: Claude può usare in Errand i connettori del tuo account Claude (Gmail, Google Drive, Canva…); attiva o disattiva ciascuno dal menu +. Utilizzo: Impostazioni → Utilizzo e il menu dei modelli mostrano quanta parte dei limiti di sessione e settimanali del tuo piano è stata usata. Terminale: se lo attivi (Impostazioni → Autorizzazioni), Claude può eseguire comandi sul tuo computer, chiedendo ogni volta oppure no, come preferisci."
   },
   "srvPackTitle": {
     "message": "Pacchetti server"
@@ -1213,5 +1213,32 @@
   },
   "taskModelHint": {
     "message": "Per le attività semplici e frequenti, Haiku o Sonnet consuma molto meno del tuo piano."
+  },
+  "termAccess": {
+    "message": "Terminale (esecuzione di comandi)"
+  },
+  "termAsk": {
+    "message": "Chiedi per ogni comando"
+  },
+  "termAuto": {
+    "message": "Esegui senza chiedere"
+  },
+  "termHint": {
+    "message": "Se attivo, Claude può eseguire comandi su questo computer: avviare i tuoi script, generare o convertire file. Disattivato finché non lo attivi."
+  },
+  "termWarn": {
+    "message": "Senza chiedere, una pagina o un'e-mail che inganna Claude potrebbe fargli eseguire un comando sul tuo computer. Gli assistenti possono usare il terminale solo in questa modalità."
+  },
+  "termPermTitle": {
+    "message": "Eseguire questo comando?"
+  },
+  "termPermBody": {
+    "message": "Nella cartella: $1"
+  },
+  "termPermRun": {
+    "message": "Esegui"
+  },
+  "toolTerminal": {
+    "message": "Esecuzione di un comando"
   }
 }

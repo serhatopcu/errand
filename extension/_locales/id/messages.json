@@ -1041,7 +1041,7 @@
     "message": "Claude sedang mengerjakan $1 tugas."
   },
   "rel_1_12_0": {
-    "message": "Beberapa tugas sekaligus: hingga tiga obrolan dan asisten kini bekerja bersamaan, masing-masing dengan Claude dan tabnya sendiri. Asisten membuka halamannya di jendela tersendiri, sehingga tidak mengambil tab yang sedang Anda lihat. Tugas dari obrolan juga terus berjalan di tabnya sendiri selagi Anda memakai tab lain: Errand tidak lagi menarik Anda kembali ke sana. Hentikan hanya mengakhiri tugas yang Anda hentikan. Memerlukan bridge 1.12; dengan yang lebih lama, Errand tetap menjalankan satu tugas dalam satu waktu. Errand kini sepenuhnya gratis, termasuk fitur server: Anda dapat menghubungkan server mana pun milik Anda sendiri. Catatan (Menu → Catatan): tulis catatan di panel, tambahkan halaman atau teks yang dipilih dengan klik kanan, simpan jawaban sebagai catatan, atau bilang ke Claude “catat ini”; asisten juga bisa menulis hasilnya di sana. Suara: tombol mikrofon di kotak pesan menuliskan ucapan Anda; Anda membacanya lalu menekan Enter. Setelan kini dibuka di halaman penuh, dengan semua bagian di sebelah kiri. Tombol + di samping kotak pesan melampirkan gambar dan file teks serta membuka skill Anda. Konektor: Claude bisa memakai konektor akun Claude Anda (Gmail, Google Drive, Canva…) di Errand; nyalakan atau matikan masing-masing di menu +. Penggunaan: Setelan → Penggunaan dan menu model menunjukkan seberapa banyak batas sesi dan mingguan paket Anda yang sudah terpakai."
+    "message": "Beberapa tugas sekaligus: hingga tiga obrolan dan asisten kini bekerja bersamaan, masing-masing dengan Claude dan tabnya sendiri. Asisten membuka halamannya di jendela tersendiri, sehingga tidak mengambil tab yang sedang Anda lihat. Tugas dari obrolan juga terus berjalan di tabnya sendiri selagi Anda memakai tab lain: Errand tidak lagi menarik Anda kembali ke sana. Hentikan hanya mengakhiri tugas yang Anda hentikan. Memerlukan bridge 1.12; dengan yang lebih lama, Errand tetap menjalankan satu tugas dalam satu waktu. Errand kini sepenuhnya gratis, termasuk fitur server: Anda dapat menghubungkan server mana pun milik Anda sendiri. Catatan (Menu → Catatan): tulis catatan di panel, tambahkan halaman atau teks yang dipilih dengan klik kanan, simpan jawaban sebagai catatan, atau bilang ke Claude “catat ini”; asisten juga bisa menulis hasilnya di sana. Suara: tombol mikrofon di kotak pesan menuliskan ucapan Anda; Anda membacanya lalu menekan Enter. Setelan kini dibuka di halaman penuh, dengan semua bagian di sebelah kiri. Tombol + di samping kotak pesan melampirkan gambar dan file teks serta membuka skill Anda. Konektor: Claude bisa memakai konektor akun Claude Anda (Gmail, Google Drive, Canva…) di Errand; nyalakan atau matikan masing-masing di menu +. Penggunaan: Setelan → Penggunaan dan menu model menunjukkan seberapa banyak batas sesi dan mingguan paket Anda yang sudah terpakai. Terminal: jika Anda aktifkan (Setelan → Izin), Claude dapat menjalankan perintah di komputer Anda, dengan atau tanpa bertanya, sesuai pilihan Anda."
   },
   "srvPackTitle": {
     "message": "Paket server"
@@ -1213,5 +1213,32 @@
   },
   "taskModelHint": {
     "message": "Untuk tugas sederhana yang sering berjalan, Haiku atau Sonnet jauh lebih hemat paket Anda."
+  },
+  "termAccess": {
+    "message": "Terminal (menjalankan perintah)"
+  },
+  "termAsk": {
+    "message": "Tanya untuk setiap perintah"
+  },
+  "termAuto": {
+    "message": "Jalankan tanpa bertanya"
+  },
+  "termHint": {
+    "message": "Jika aktif, Claude dapat menjalankan perintah di komputer ini: menjalankan skrip Anda, merender atau mengonversi file. Nonaktif sampai Anda mengaktifkannya."
+  },
+  "termWarn": {
+    "message": "Tanpa bertanya, halaman atau email yang menipu Claude bisa membuatnya menjalankan perintah di komputer Anda. Asisten hanya bisa memakai terminal dalam mode ini."
+  },
+  "termPermTitle": {
+    "message": "Jalankan perintah ini?"
+  },
+  "termPermBody": {
+    "message": "Di folder: $1"
+  },
+  "termPermRun": {
+    "message": "Jalankan"
+  },
+  "toolTerminal": {
+    "message": "Menjalankan perintah"
   }
 }

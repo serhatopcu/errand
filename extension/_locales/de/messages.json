@@ -1041,7 +1041,7 @@
     "message": "Claude arbeitet an $1 Aufgaben."
   },
   "rel_1_12_0": {
-    "message": "Mehrere Aufgaben gleichzeitig: Bis zu drei Chats und Assistenten arbeiten jetzt parallel, jeder mit eigenem Claude und eigenen Tabs. Ein Assistent öffnet seine Seiten in einem eigenen Fenster und nimmt dir nicht den Tab weg, den du gerade ansiehst. Auch die Aufgabe eines Chats läuft in ihrem eigenen Tab weiter, während du einen anderen nutzt: Errand holt dich nicht mehr dorthin zurück. Stopp beendet nur die Aufgabe, die du stoppst. Benötigt die Bridge 1.12; mit einer älteren läuft weiterhin eine Aufgabe nach der anderen. Errand ist jetzt komplett kostenlos, Server-Funktionen inklusive: Du kannst jeden eigenen Server verbinden. Notizen (Menü → Notizen): Schreib Notizen im Panel, füg eine Seite oder markierten Text per Rechtsklick hinzu, behalte eine Antwort als Notiz oder sag Claude „notier das“; auch ein Assistent kann seine Ergebnisse dort ablegen. Sprache: Eine Mikrofontaste im Nachrichtenfeld schreibt, was du sagst; du liest es und drückst Enter. Die Einstellungen öffnen sich jetzt als ganze Seite, alle Bereiche stehen links. Eine +-Taste neben dem Nachrichtenfeld hängt Bilder und Textdateien an und öffnet deine Skills. Konnektoren: Claude kann die Konnektoren deines Claude-Kontos (Gmail, Google Drive, Canva…) in Errand nutzen; im +-Menü schaltest du jeden ein oder aus. Nutzung: Einstellungen → Nutzung und das Modellmenü zeigen, wie viel deiner Sitzungs- und Wochenlimits verbraucht ist."
+    "message": "Mehrere Aufgaben gleichzeitig: Bis zu drei Chats und Assistenten arbeiten jetzt parallel, jeder mit eigenem Claude und eigenen Tabs. Ein Assistent öffnet seine Seiten in einem eigenen Fenster und nimmt dir nicht den Tab weg, den du gerade ansiehst. Auch die Aufgabe eines Chats läuft in ihrem eigenen Tab weiter, während du einen anderen nutzt: Errand holt dich nicht mehr dorthin zurück. Stopp beendet nur die Aufgabe, die du stoppst. Benötigt die Bridge 1.12; mit einer älteren läuft weiterhin eine Aufgabe nach der anderen. Errand ist jetzt komplett kostenlos, Server-Funktionen inklusive: Du kannst jeden eigenen Server verbinden. Notizen (Menü → Notizen): Schreib Notizen im Panel, füg eine Seite oder markierten Text per Rechtsklick hinzu, behalte eine Antwort als Notiz oder sag Claude „notier das“; auch ein Assistent kann seine Ergebnisse dort ablegen. Sprache: Eine Mikrofontaste im Nachrichtenfeld schreibt, was du sagst; du liest es und drückst Enter. Die Einstellungen öffnen sich jetzt als ganze Seite, alle Bereiche stehen links. Eine +-Taste neben dem Nachrichtenfeld hängt Bilder und Textdateien an und öffnet deine Skills. Konnektoren: Claude kann die Konnektoren deines Claude-Kontos (Gmail, Google Drive, Canva…) in Errand nutzen; im +-Menü schaltest du jeden ein oder aus. Nutzung: Einstellungen → Nutzung und das Modellmenü zeigen, wie viel deiner Sitzungs- und Wochenlimits verbraucht ist. Terminal: Wenn du es einschaltest (Einstellungen → Berechtigungen), kann Claude Befehle auf deinem Computer ausführen, mit oder ohne Nachfrage, wie du willst."
   },
   "srvPackTitle": {
     "message": "Server-Pakete"
@@ -1213,5 +1213,32 @@
   },
   "taskModelHint": {
     "message": "Für einfache Aufgaben, die oft laufen, verbraucht Haiku oder Sonnet deutlich weniger von deinem Plan."
+  },
+  "termAccess": {
+    "message": "Terminal (Befehle ausführen)"
+  },
+  "termAsk": {
+    "message": "Bei jedem Befehl fragen"
+  },
+  "termAuto": {
+    "message": "Ohne Nachfrage ausführen"
+  },
+  "termHint": {
+    "message": "Wenn aktiv, kann Claude auf diesem Computer Befehle ausführen: deine Skripte starten, Dateien rendern oder umwandeln. Aus, bis du es einschaltest."
+  },
+  "termWarn": {
+    "message": "Ohne Nachfrage könnte eine Seite oder E-Mail, die Claude täuscht, einen Befehl auf deinem Computer ausführen lassen. Assistenten können das Terminal nur in diesem Modus nutzen."
+  },
+  "termPermTitle": {
+    "message": "Diesen Befehl ausführen?"
+  },
+  "termPermBody": {
+    "message": "Im Ordner: $1"
+  },
+  "termPermRun": {
+    "message": "Ausführen"
+  },
+  "toolTerminal": {
+    "message": "Befehl wird ausgeführt"
   }
 }

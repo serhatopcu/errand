@@ -80,7 +80,10 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   no plugins, no user MCP servers; keep it that way), allows the enabled ones by name, disallows the rest, turns on `ToolSearch` with `alwaysLoad` on the browser server (without it every connector tool's schema
   goes into the prompt: 456k tokens for one "hello" with seven connectors; with it about 26k), and writes a new process's first message 3 s late because
   connectors connect asynchronously. `claude mcp list` (slow) gives the list; the extension caches it in `storage.local` `connectors`.
-- Don't widen the agent's tool set beyond the browser and those connectors (no Bash/file tools in the spawned Claude Code). The other
+- Terminal (owner's decision, 1.12): `terminal_run` is our own MCP tool, not Claude Code's Bash. Settings `terminal`: `off` (default) / `ask` (approval card with the exact
+  command and folder for every call) / `auto`. Refused for remote tasks; a scheduled run only with `auto`. The host runs it (`onShell`: login shell, 10 min cap, last 30 kB of output).
+  Keep it off by default and never let anything but the user's setting turn it on.
+- Don't widen the agent's tool set beyond the browser, those connectors and that terminal tool (no Bash/file tools in the spawned Claude Code itself). The other
   exception is the server-session tools (`server_sessions/read/send`): reading needs the user's OK per session per chat,
   every send shows the exact text and needs its own OK (auto mode doesn't skip it), and they refuse during remote tasks.
   Same for the file tools (`files_list/file_read/file_write/upload_file`): settings `files` off/ask/auto + `fileFolders`;

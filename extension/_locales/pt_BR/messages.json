@@ -1041,7 +1041,7 @@
     "message": "Claude está trabalhando em $1 tarefas."
   },
   "rel_1_12_0": {
-    "message": "Várias tarefas ao mesmo tempo: até três conversas e assistentes agora trabalham simultaneamente, cada um com seu próprio Claude e suas próprias abas. Um assistente abre suas páginas em uma janela própria e não toma a aba que você está vendo. A tarefa de uma conversa também continua na própria aba enquanto você usa outra: o Errand não puxa mais você de volta para ela. Parar encerra apenas a tarefa que você parar. Requer a ponte 1.12; com uma anterior, o Errand continua executando uma tarefa por vez. O Errand agora é totalmente gratuito, incluindo os recursos do servidor: você pode conectar qualquer servidor seu. Notas (Menu → Notas): escreva notas no painel, adicione uma página ou um texto selecionado com o botão direito, guarde uma resposta como nota ou diga ao Claude “anota isso”; um assistente também pode escrever seus resultados lá. Voz: um botão de microfone na caixa de mensagem escreve o que você diz; você lê e pressiona Enter. As configurações agora abrem em página inteira, com todas as seções à esquerda. Um botão + ao lado da caixa de mensagem anexa imagens e arquivos de texto e abre suas skills. Conectores: o Claude pode usar no Errand os conectores da sua conta Claude (Gmail, Google Drive, Canva…); ative ou desative cada um no menu +. Uso: Configurações → Uso e o menu de modelos mostram quanto dos limites de sessão e semanais do seu plano já foi usado."
+    "message": "Várias tarefas ao mesmo tempo: até três conversas e assistentes agora trabalham simultaneamente, cada um com seu próprio Claude e suas próprias abas. Um assistente abre suas páginas em uma janela própria e não toma a aba que você está vendo. A tarefa de uma conversa também continua na própria aba enquanto você usa outra: o Errand não puxa mais você de volta para ela. Parar encerra apenas a tarefa que você parar. Requer a ponte 1.12; com uma anterior, o Errand continua executando uma tarefa por vez. O Errand agora é totalmente gratuito, incluindo os recursos do servidor: você pode conectar qualquer servidor seu. Notas (Menu → Notas): escreva notas no painel, adicione uma página ou um texto selecionado com o botão direito, guarde uma resposta como nota ou diga ao Claude “anota isso”; um assistente também pode escrever seus resultados lá. Voz: um botão de microfone na caixa de mensagem escreve o que você diz; você lê e pressiona Enter. As configurações agora abrem em página inteira, com todas as seções à esquerda. Um botão + ao lado da caixa de mensagem anexa imagens e arquivos de texto e abre suas skills. Conectores: o Claude pode usar no Errand os conectores da sua conta Claude (Gmail, Google Drive, Canva…); ative ou desative cada um no menu +. Uso: Configurações → Uso e o menu de modelos mostram quanto dos limites de sessão e semanais do seu plano já foi usado. Terminal: se você ativar (Configurações → Permissões), o Claude pode executar comandos no seu computador, perguntando a cada vez ou não, como você escolher."
   },
   "srvPackTitle": {
     "message": "Pacotes de servidor"
@@ -1213,5 +1213,32 @@
   },
   "taskModelHint": {
     "message": "Para tarefas simples que rodam com frequência, o Haiku ou o Sonnet consome bem menos do seu plano."
+  },
+  "termAccess": {
+    "message": "Terminal (executar comandos)"
+  },
+  "termAsk": {
+    "message": "Perguntar a cada comando"
+  },
+  "termAuto": {
+    "message": "Executar sem perguntar"
+  },
+  "termHint": {
+    "message": "Quando ativado, o Claude pode executar comandos neste computador: rodar seus scripts, renderizar ou converter arquivos. Desativado até você ativar."
+  },
+  "termWarn": {
+    "message": "Sem perguntar, uma página ou um e-mail que engane o Claude poderia fazê-lo executar um comando no seu computador. Os assistentes só podem usar o terminal neste modo."
+  },
+  "termPermTitle": {
+    "message": "Executar este comando?"
+  },
+  "termPermBody": {
+    "message": "Na pasta: $1"
+  },
+  "termPermRun": {
+    "message": "Executar"
+  },
+  "toolTerminal": {
+    "message": "Executando um comando"
   }
 }

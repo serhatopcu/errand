@@ -1041,7 +1041,7 @@
     "message": "Claude $1 iş üzerinde çalışıyor."
   },
   "rel_1_12_0": {
-    "message": "Aynı anda birkaç iş: en çok üç sohbet ve asistan artık aynı anda çalışır; her birinin kendi Claude'u ve kendi sekmeleri vardır. Asistan sayfalarını kendi penceresinde açar, baktığın sekmeyi elinden almaz. Sohbetteki iş de kendi sekmesinde sürer, sen başka sekmede çalışırsın: Errand seni artık o sekmeye geri çekmez. Durdur yalnızca durdurduğun işi bitirir. 1.12 köprüsü gerekir; eski köprüyle Errand tek tek çalışmayı sürdürür. Errand artık tamamen ücretsiz, sunucu özellikleri dahil: kendi sunucunu bağlayabilirsin. Notlar (Menü → Notlar): panelde not yaz, bir sayfayı ya da seçtiğin metni sağ tıkla ekle, bir yanıtı not olarak sakla ya da Claude'a “bunu not al” de; asistanlar da sonuçlarını oraya yazabilir. Ses: mesaj kutusundaki mikrofon düğmesi söylediğini yazar; okur, Enter'a basarsın. Ayarlar artık tam sayfada açılır; bütün bölümler solda listelenir. Mesaj kutusunun yanındaki + düğmesi görsel ve metin dosyası ekler, becerilerini açar. Bağlayıcılar: Claude, Claude hesabındaki bağlayıcıları (Gmail, Google Drive, Canva…) Errand'da kullanabilir; + menüsünden açana kadar kapalıdırlar. Kullanım: Ayarlar → Kullanım ve model menüsü, planının oturum ve hafta sınırlarının ne kadarının dolduğunu gösterir."
+    "message": "Aynı anda birkaç iş: en çok üç sohbet ve asistan artık aynı anda çalışır; her birinin kendi Claude'u ve kendi sekmeleri vardır. Asistan sayfalarını kendi penceresinde açar, baktığın sekmeyi elinden almaz. Sohbetteki iş de kendi sekmesinde sürer, sen başka sekmede çalışırsın: Errand seni artık o sekmeye geri çekmez. Durdur yalnızca durdurduğun işi bitirir. 1.12 köprüsü gerekir; eski köprüyle Errand tek tek çalışmayı sürdürür. Errand artık tamamen ücretsiz, sunucu özellikleri dahil: kendi sunucunu bağlayabilirsin. Notlar (Menü → Notlar): panelde not yaz, bir sayfayı ya da seçtiğin metni sağ tıkla ekle, bir yanıtı not olarak sakla ya da Claude'a “bunu not al” de; asistanlar da sonuçlarını oraya yazabilir. Ses: mesaj kutusundaki mikrofon düğmesi söylediğini yazar; okur, Enter'a basarsın. Ayarlar artık tam sayfada açılır; bütün bölümler solda listelenir. Mesaj kutusunun yanındaki + düğmesi görsel ve metin dosyası ekler, becerilerini açar. Bağlayıcılar: Claude, Claude hesabındaki bağlayıcıları (Gmail, Google Drive, Canva…) Errand'da kullanabilir; + menüsünden açana kadar kapalıdırlar. Kullanım: Ayarlar → Kullanım ve model menüsü, planının oturum ve hafta sınırlarının ne kadarının dolduğunu gösterir. Terminal: açarsan (Ayarlar → İzinler) Claude bilgisayarında komut çalıştırabilir; her komutta sorar ya da sormaz, sen seçersin."
   },
   "srvPackTitle": {
     "message": "Sunucu paketleri"
@@ -1213,5 +1213,32 @@
   },
   "taskModelHint": {
     "message": "Sık çalışan basit işlerde Haiku ya da Sonnet planını çok daha az tüketir."
+  },
+  "termAccess": {
+    "message": "Terminal (komut çalıştırma)"
+  },
+  "termAsk": {
+    "message": "Her komutta sor"
+  },
+  "termAuto": {
+    "message": "Sormadan çalıştır"
+  },
+  "termHint": {
+    "message": "Açıkken Claude bu bilgisayarda komut çalıştırabilir: betiklerini çalıştırır, dosya işler ya da dönüştürür. Sen açmadıkça kapalıdır."
+  },
+  "termWarn": {
+    "message": "Sormadan kipinde, Claude'u kandıran bir sayfa ya da e-posta bilgisayarında komut çalıştırtabilir. Asistanlar terminali yalnızca bu kipte kullanabilir."
+  },
+  "termPermTitle": {
+    "message": "Bu komut çalıştırılsın mı?"
+  },
+  "termPermBody": {
+    "message": "Klasör: $1"
+  },
+  "termPermRun": {
+    "message": "Çalıştır"
+  },
+  "toolTerminal": {
+    "message": "Komut çalıştırılıyor"
   }
 }

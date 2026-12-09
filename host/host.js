@@ -468,6 +468,29 @@ function fsStat(raw, folders) {
   return { real, inside: !!folder, folder, exists: !!st, isDir: !!st?.isDirectory(), size: st?.size ?? 0 };
 }
 
+// ---------------------------------------------------------------- terminal (a command on this computer, for the agent's terminal_run)
+// Off unless the user turned it on in the settings; the extension decides that and shows the command for approval. The host only runs it.
+function onShell(msg) {
+  const reply = (o) => send({ type: 'shell_result', reqId: msg.reqId, ...o });
+  const command = String(msg.command || '');
+  if (!command.trim()) return reply({ ok: false, error: 'Empty command.' });
+  const cwd = path.resolve(os.homedir(), expandHome(String(msg.cwd || '~')));
+  try { if (!fs.statSync(cwd).isDirectory()) throw new Error(); } catch { return reply({ ok: false, error: `No such folder: ${cwd}` }); }
+  const seconds = Math.max(1, Math.min(600, Number(msg.timeout) || 120));
+  let out = '';
+  let timedOut = false;
+  let p;
+  try {
+    p = spawn(process.env.SHELL || '/bin/bash', ['-lc', command], { cwd, env: { ...process.env, PATH: CONFIG.path }, stdio: ['ignore', 'pipe', 'pipe'] });
+  } catch (e) { return reply({ ok: false, error: e.message }); }
+  const add = (d) => { out = (out + d).slice(-30000); }; // the end of the output is what matters
+  p.stdout.on('data', add);
+  p.stderr.on('data', add);
+  const timer = setTimeout(() => { timedOut = true; p.kill('SIGTERM'); setTimeout(() => p.kill('SIGKILL'), 2000); }, seconds * 1000);
+  p.on('error', (e) => { clearTimeout(timer); reply({ ok: false, error: e.message }); });
+  p.on('close', (code, signal) => { clearTimeout(timer); log('shell', { cwd, code, timedOut }); reply({ ok: true, code, signal, timedOut, cwd, output: out }); });
+}
+
 function onFs(msg) {
   const reply = (o) => send({ type: 'fs_result', reqId: msg.reqId, ...o });
   try {
@@ -816,6 +839,9 @@ function onExtension(msg) {
       break;
     case 'fs':
       onFs(msg);
+      break;
+    case 'shell':
+      onShell(msg);
       break;
     case 'skills':
       onSkills(msg);

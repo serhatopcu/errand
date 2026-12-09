@@ -100,6 +100,20 @@
         </label>
         <p class="hint" id="mode-hint"></p>
       </div>
+      <div class="card">
+        <div class="files-set">
+          <label class="row">
+            <span data-i18n="termAccess"></span>
+            <select id="set-terminal">
+              <option value="off" data-i18n="filesOff"></option>
+              <option value="ask" data-i18n="termAsk"></option>
+              <option value="auto" data-i18n="termAuto"></option>
+            </select>
+          </label>
+          <p class="hint" data-i18n="termHint"></p>
+          <p class="hint warn" id="term-warn" data-i18n="termWarn" hidden></p>
+        </div>
+      </div>
       <div class="card" id="mic-card" hidden>
         <div class="row mic-row">
           <span><span data-i18n="micRow"></span><span class="hint" data-i18n="micRowHint"></span></span>
