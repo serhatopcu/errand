@@ -129,6 +129,10 @@ The connectors of your Claude account (Gmail, Google Drive, Calendar, Canva and 
 
 Off by default. Turn it on under **Settings → Permissions → Terminal** and Claude can run commands on your computer: run your scripts, render or convert files in your project folders. In **Ask for every command** you see the exact command and the folder and approve each one; **Run without asking** skips that, and is the only mode in which assistants can use the terminal. Long work, such as rendering a video, runs in the background for up to six hours; you get a notice when it ends. Leave it off if you don't need it: with a terminal, a page that tricks Claude can do more harm than in the browser alone.
 
+### Try it on the demo site
+
+`demo/` is a made-up shop back office (orders, a bookkeeping program, customer reviews, a supplier page in German) to try Errand on without touching your real accounts. Serve it with `python3 -m http.server 8000 --directory demo`, open http://localhost:8000 and ask, for example: *"For each new order on the Orders page, issue an invoice in Bookkeeping. Every morning at 9."* Everything stays in your browser; **Reset demo** starts over.
+
 ## How it works
 
 ![Architecture: Chrome + Errand, the local bridge and claude on your computer; Claude Code, remote-mcp.js and tmux sessions on your server](docs/how-it-works.png)

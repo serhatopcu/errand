@@ -1,0 +1,53 @@
+/* Errand demo site. Copyright (c) 2026 Serhat Topcu (aientegre). MIT License: see LICENSE. */
+:root { --bg: #f6f4ee; --card: #fff; --ink: #1f1e1c; --muted: #6f6c64; --line: #e4e0d5; --brand: #8a6a3b; --ok: #2e7d4f; --warn: #b3541e; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+header.site { display: flex; align-items: center; gap: 28px; padding: 14px 32px; background: var(--card); border-bottom: 1px solid var(--line); }
+header.site .logo { font-weight: 700; font-size: 18px; letter-spacing: -.2px; }
+header.site .logo b { color: var(--brand); }
+header.site nav { display: flex; gap: 18px; font-size: 14px; }
+header.site nav a { color: var(--muted); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+header.site nav a.on { color: var(--ink); border-color: var(--brand); }
+header.site .who { margin-left: auto; font-size: 13px; color: var(--muted); }
+main { max-width: 980px; margin: 0 auto; padding: 28px 32px 60px; }
+h1 { font-size: 24px; margin: 0 0 4px; letter-spacing: -.3px; }
+p.sub { margin: 0 0 20px; color: var(--muted); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-weight: 600; color: var(--muted); font-size: 12.5px; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+td { padding: 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.pill { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 999px; background: #efe9db; color: var(--brand); font-weight: 600; }
+.pill.ok { background: #e3f2e8; color: var(--ok); }
+.pill.warn { background: #fbe9df; color: var(--warn); }
+button, .btn { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); color: var(--ink); cursor: pointer; }
+button.primary { background: var(--brand); border-color: var(--brand); color: #fff; font-weight: 600; }
+button.small { padding: 4px 10px; font-size: 13px; white-space: nowrap; }
+form.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; }
+form.grid label { display: grid; gap: 4px; font-size: 13px; color: var(--muted); }
+form.grid .wide { grid-column: 1 / -1; }
+input, select, textarea { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); width: 100%; }
+textarea { resize: vertical; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.stat b { display: block; font-size: 22px; letter-spacing: -.3px; }
+.stat span { font-size: 12.5px; color: var(--muted); }
+.review { display: grid; gap: 8px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.review:last-child { border-bottom: 0; }
+.review .meta { font-size: 13px; color: var(--muted); }
+.review .stars { color: #c98a1b; letter-spacing: 1px; }
+.review .reply { background: #f6f4ee; border-radius: 8px; padding: 8px 10px; font-size: 14px; }
+.review form { display: flex; gap: 8px; }
+.toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toast.on { opacity: 1; }
+.hub { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.hub a { display: block; text-decoration: none; color: inherit; }
+.hub h2 { margin: 0 0 4px; font-size: 17px; }
+.hub p { margin: 0; color: var(--muted); font-size: 14px; }
+.note { font-size: 13px; color: var(--muted); }
+.product { display: grid; grid-template-columns: 300px 1fr; gap: 28px; }
+.product .pic { aspect-ratio: 1; border-radius: 12px; background: linear-gradient(135deg, #d9c2a0, #b58f5d); display: grid; place-items: center; color: #fff; font-size: 54px; }
+.product ul { padding-left: 18px; }
+.price { font-size: 26px; font-weight: 700; }

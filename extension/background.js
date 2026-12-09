@@ -811,7 +811,9 @@ async function armSchedules() {
 }
 function cleanSchedule(x, old) {
   const sites = [...new Set(String(x.sites || '').split(/[\s,]+/).map((d) => d.trim().toLowerCase()
-    .replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/^www\./, '')).filter((d) => /^[a-z0-9.-]+\.[a-z]{2,}$/.test(d)))];
+    .replace(/^https?:\/\//, '').replace(/\/.*$/, '').replace(/:\d+$/, '').replace(/^www\./, ''))
+    // a domain, or a program on this computer or the office network: localhost, an IP address
+    .filter((d) => /^[a-z0-9.-]+\.[a-z]{2,}$/.test(d) || d === 'localhost' || /^\d{1,3}(\.\d{1,3}){3}$/.test(d)))];
   const when = x.when?.type === 'manual' ? { type: 'manual' } : x.when?.type === 'daily'
     ? { type: 'daily', time: /^\d{2}:\d{2}$/.test(x.when.time) ? x.when.time : '09:00', days: (x.when.days || []).filter((n) => n >= 0 && n <= 6) }
     : { type: 'every', minutes: Math.max(SCHED_MIN, Math.min(1440, x.when?.minutes | 0)) };
@@ -1264,7 +1266,7 @@ async function saveAssistant(r, a) {
   const old = list.find((s) => s.name.toLowerCase() === name.toLowerCase());
   const s = cleanSchedule({ name, text: a.instructions, sites: [].concat(a.sites || []).join(' '), when: a.when || { type: 'manual' }, mode: old?.mode, enabled: old?.enabled, model: old?.model }, old);
   if (!s.name || !s.text) throw new Error('An assistant needs a name and instructions.');
-  if (!s.sites.length) throw new Error('List the sites the assistant works on, as domains (e.g. ["trendyol.com", "bizimhesap.com"]). It can use no other site.');
+  if (!s.sites.length) throw new Error('List the sites the assistant works on, as domains (e.g. ["trendyol.com", "bizimhesap.com"]; "localhost" or an IP address for a program on this computer or network). It can use no other site.');
   const body = `${t('assistantWhen', whenLabel(s.when))}\n${t('assistantSites', s.sites.join(', '))}\n\n${s.text}`;
   const d = await askApproval(r, { title: t(old ? 'assistantPermUpdate' : 'assistantPermTitle', s.name), label: t('assistantPermBody'), body, buttons: ['once', 'deny'], labels: { once: 'assistantPermSave' } });
   if (d === 'deny') throw new Error('The user did not want this assistant saved. Ask them what to change.');

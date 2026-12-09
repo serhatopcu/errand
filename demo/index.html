@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- Errand demo site. Copyright (c) 2026 Serhat Topcu (aientegre). MIT License: see LICENSE. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Linden & Co. · Errand demo</title><link rel="stylesheet" href="demo.css"></head>
+<body><main>
+<h1>Linden &amp; Co. back office</h1>
+<p class="sub">A made-up furniture shop to try Errand on. Nothing here is real: it all stays in this browser.</p>
+<div class="hub">
+  <a class="card" href="orders.html"><h2>Orders</h2><p>This week's orders; three are new and wait for an invoice.</p></a>
+  <a class="card" href="books.html"><h2>Bookkeeping</h2><p>A small accounting program: issue an invoice, see the list.</p></a>
+  <a class="card" href="reviews.html"><h2>Reviews</h2><p>Customer reviews, some still waiting for a reply.</p></a>
+  <a class="card" href="supplier.html"><h2>Supplier</h2><p>A supplier's product page in German, to try page translation.</p></a>
+</div>
+<div class="card"><strong>Things to ask Errand</strong>
+<ul>
+  <li>“For each new order on the Orders page, issue an invoice in Bookkeeping. Every morning at 9.”</li>
+  <li>“Draft a reply to every review that has none. Show me the drafts first.”</li>
+  <li>“How much is waiting to be invoiced?”</li>
+  <li>Open the Supplier page and press the translate button in the panel.</li>
+</ul>
+<p class="note">Start over: <button id="reset" class="small">Reset demo</button></p></div>
+</main>
+<script src="demo.js"></script>
+<script>header(''); document.getElementById('reset').addEventListener('click', () => { db.reset(); toast('Demo data reset.'); });</script>
+</body></html>
