@@ -12,6 +12,9 @@ for (const el of document.querySelectorAll('[data-i18n-title]')) { el.title = t(
 for (const el of document.querySelectorAll('[data-i18n-placeholder]')) el.placeholder = t(el.dataset.i18nPlaceholder);
 document.documentElement.lang = locale();
 const log = $('log');
+// Opened as the options page (a whole tab): only the settings, with their sections always listed on the left.
+const FULL = new URLSearchParams(location.search).has('full');
+document.body.classList.toggle('full', FULL);
 const input = $('input');
 // Claude Code aliases: each always means the latest model of that family.
 const MODELS = [['fable', 'Fable', 'modelFableDesc'], ['opus', 'Opus', 'modelOpusDesc'], ['sonnet', 'Sonnet', 'modelSonnetDesc'], ['haiku', 'Haiku', 'modelHaikuDesc']];
@@ -528,8 +531,11 @@ function settingsView(on) {
   }
 }
 function setPage(name) {
-  $('set-home').hidden = !!name;
+  if (FULL && !name) name = 'general'; // a whole tab always shows a section next to the list
+  $('set-home').hidden = !!name && !FULL;
+  document.querySelectorAll('.set-row[data-page]').forEach((b) => b.classList.toggle('on', FULL && b.dataset.page === name));
   document.querySelectorAll('.set-page').forEach((p) => { p.hidden = p.dataset.page !== name; });
+  if (name === 'permissions') micRow();
   $('settings').scrollTop = 0;
 }
 function setValues() {
@@ -544,6 +550,18 @@ $('btn-settings').addEventListener('click', () => settingsView($('settings').hid
 document.querySelectorAll('.set-row[data-page]').forEach((b) => b.addEventListener('click', () => setPage(b.dataset.page)));
 document.querySelectorAll('.set-back').forEach((b) => b.addEventListener('click', () => setPage(null)));
 $('set-about').addEventListener('click', () => aboutView(true));
+$('set-full').addEventListener('click', () => chrome.runtime.openOptionsPage());
+// Microphone for the voice button: a side panel can't show Chrome's question, mic.html (a tab) asks.
+async function micRow() {
+  if (!SpeechRec) return;
+  let state = 'prompt';
+  try { state = (await navigator.permissions.query({ name: 'microphone' })).state; } catch {}
+  $('mic-card').hidden = false;
+  $('mic-allow').textContent = t(state === 'granted' ? 'micAllowed' : 'micAllow');
+  $('mic-allow').disabled = state === 'granted';
+}
+$('mic-allow').addEventListener('click', () => chrome.tabs.create({ url: chrome.runtime.getURL('mic.html') }));
+window.addEventListener('focus', () => { if (!$('settings').hidden) micRow(); });
 
 // The menu holds the views; one of them open shows a back arrow to the chat.
 function menuOpen(on) {
@@ -557,6 +575,7 @@ document.addEventListener('click', (e) => { if (!$('main-menu').hidden && !$('ma
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('main-menu').hidden) { menuOpen(false); $('btn-menu').focus(); } });
 function closeViews() {
   historyView(false); tasksView(false); ccView(false); serverView(false); aboutView(false); settingsView(false);
+  if (FULL) settingsView(true);
 }
 // Inside a settings page the arrow goes back to the list of sections, elsewhere back to the chat.
 $('btn-back').addEventListener('click', () => (!$('settings').hidden && $('set-home').hidden ? setPage(null) : closeViews()));
@@ -1485,3 +1504,5 @@ $('task-form').addEventListener('change', taskFormSync);
 
 connect();
 input.focus();
+
+if (FULL) { document.title = `Errand · ${t('settings')}`; settingsView(true); }

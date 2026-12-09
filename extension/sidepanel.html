@@ -61,6 +61,9 @@
         <button type="button" class="set-row" data-page="pro"><span class="set-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"/></svg></span><span class="set-label" data-i18n="setPro"></span><span class="set-val" id="set-val-pro"></span><svg class="chev-r" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
         <button type="button" class="set-row" data-page="skills"><span class="set-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h11l3 3v13H5z"/><path d="M9 10h6M9 14h6M9 18h4"/></svg></span><span class="set-label" data-i18n="skillsHead"></span><span class="set-val" id="set-val-skills"></span><svg class="chev-r" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
+      <div class="card" id="set-full-card">
+        <button type="button" class="set-row" id="set-full"><span class="set-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span><span class="set-label" data-i18n="setFullPage"></span><svg class="chev-r" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
       <div class="card">
         <button type="button" class="set-row made-by-row" id="set-about"><span class="set-ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span><span class="set-label" data-i18n="aboutLink"></span><svg class="chev-r" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"/></svg></button>
       </div>
@@ -92,6 +95,12 @@
           </select>
         </label>
         <p class="hint" id="mode-hint"></p>
+      </div>
+      <div class="card" id="mic-card" hidden>
+        <div class="row mic-row">
+          <span><span data-i18n="micRow"></span><span class="hint" data-i18n="micRowHint"></span></span>
+          <button type="button" id="mic-allow" class="cc-resume alt"></button>
+        </div>
       </div>
       <div class="card">
         <div class="sites">

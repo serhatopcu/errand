@@ -1041,7 +1041,7 @@
     "message": "Claude travaille sur $1 tâches."
   },
   "rel_1_12_0": {
-    "message": "Plusieurs tâches à la fois : jusqu'à trois conversations et assistants travaillent désormais en même temps, chacun avec son propre Claude et ses propres onglets. Un assistant ouvre ses pages dans sa propre fenêtre et ne prend pas l'onglet que vous regardez. La tâche d'une conversation continue aussi dans son propre onglet pendant que vous en utilisez un autre : Errand ne vous y ramène plus. Arrêter ne met fin qu'à la tâche que vous arrêtez. Nécessite le pont 1.12 ; avec un pont plus ancien, Errand continue d'exécuter une tâche à la fois. Errand est désormais entièrement gratuit : les assistants et les fonctions serveur ne demandent aucune clé de licence, et vous pouvez connecter n'importe quel serveur à vous. Notes (Menu → Notes) : écrivez des notes dans le panneau, ajoutez une page ou un texte sélectionné d'un clic droit, gardez une réponse comme note ou dites à Claude « note ça » ; un assistant peut aussi y écrire ses résultats. Voix : un bouton micro dans la zone de message écrit ce que vous dites ; vous relisez et appuyez sur Entrée."
+    "message": "Plusieurs tâches à la fois : jusqu'à trois conversations et assistants travaillent désormais en même temps, chacun avec son propre Claude et ses propres onglets. Un assistant ouvre ses pages dans sa propre fenêtre et ne prend pas l'onglet que vous regardez. La tâche d'une conversation continue aussi dans son propre onglet pendant que vous en utilisez un autre : Errand ne vous y ramène plus. Arrêter ne met fin qu'à la tâche que vous arrêtez. Nécessite le pont 1.12 ; avec un pont plus ancien, Errand continue d'exécuter une tâche à la fois. Errand est désormais entièrement gratuit : les assistants et les fonctions serveur ne demandent aucune clé de licence, et vous pouvez connecter n'importe quel serveur à vous. Notes (Menu → Notes) : écrivez des notes dans le panneau, ajoutez une page ou un texte sélectionné d'un clic droit, gardez une réponse comme note ou dites à Claude « note ça » ; un assistant peut aussi y écrire ses résultats. Voix : un bouton micro dans la zone de message écrit ce que vous dites ; vous relisez et appuyez sur Entrée. Les paramètres s'ouvrent aussi en pleine page (Paramètres → Ouvrir en pleine page, ou les Options de l'extension)."
   },
   "srvPackTitle": {
     "message": "Offres serveur"
@@ -1144,5 +1144,20 @@
   },
   "micDenied": {
     "message": "Le micro est bloqué pour Errand. Cliquez sur l’icône à gauche de la barre d’adresse, autorisez le micro, puis rechargez cette page."
+  },
+  "setFullPage": {
+    "message": "Ouvrir en pleine page"
+  },
+  "micRow": {
+    "message": "Micro"
+  },
+  "micRowHint": {
+    "message": "Pour le bouton vocal de la zone de message."
+  },
+  "micAllow": {
+    "message": "Autoriser"
+  },
+  "micAllowed": {
+    "message": "Autorisé"
   }
 }

@@ -1041,7 +1041,7 @@
     "message": "Claude $1 iş üzerinde çalışıyor."
   },
   "rel_1_12_0": {
-    "message": "Aynı anda birkaç iş: en çok üç sohbet ve asistan artık aynı anda çalışır; her birinin kendi Claude'u ve kendi sekmeleri vardır. Asistan sayfalarını kendi penceresinde açar, baktığın sekmeyi elinden almaz. Sohbetteki iş de kendi sekmesinde sürer, sen başka sekmede çalışırsın: Errand seni artık o sekmeye geri çekmez. Durdur yalnızca durdurduğun işi bitirir. 1.12 köprüsü gerekir; eski köprüyle Errand tek tek çalışmayı sürdürür. Errand artık tamamen ücretsiz: asistanlar ve sunucu özellikleri lisans anahtarı istemez, kendi sunucunu bağlayabilirsin. Notlar (Menü → Notlar): panelde not yaz, bir sayfayı ya da seçtiğin metni sağ tıkla ekle, bir yanıtı not olarak sakla ya da Claude'a “bunu not al” de; asistanlar da sonuçlarını oraya yazabilir. Ses: mesaj kutusundaki mikrofon düğmesi söylediğini yazar; okur, Enter'a basarsın."
+    "message": "Aynı anda birkaç iş: en çok üç sohbet ve asistan artık aynı anda çalışır; her birinin kendi Claude'u ve kendi sekmeleri vardır. Asistan sayfalarını kendi penceresinde açar, baktığın sekmeyi elinden almaz. Sohbetteki iş de kendi sekmesinde sürer, sen başka sekmede çalışırsın: Errand seni artık o sekmeye geri çekmez. Durdur yalnızca durdurduğun işi bitirir. 1.12 köprüsü gerekir; eski köprüyle Errand tek tek çalışmayı sürdürür. Errand artık tamamen ücretsiz: asistanlar ve sunucu özellikleri lisans anahtarı istemez, kendi sunucunu bağlayabilirsin. Notlar (Menü → Notlar): panelde not yaz, bir sayfayı ya da seçtiğin metni sağ tıkla ekle, bir yanıtı not olarak sakla ya da Claude'a “bunu not al” de; asistanlar da sonuçlarını oraya yazabilir. Ses: mesaj kutusundaki mikrofon düğmesi söylediğini yazar; okur, Enter'a basarsın. Ayarlar tam sayfada da açılır (Ayarlar → Tam sayfada aç ya da eklentinin Seçenekler'i)."
   },
   "srvPackTitle": {
     "message": "Sunucu paketleri"
@@ -1144,5 +1144,20 @@
   },
   "micDenied": {
     "message": "Mikrofon Errand için engelli. Adres çubuğunun solundaki simgeye tıkla, mikrofona izin ver, sonra bu sayfayı yenile."
+  },
+  "setFullPage": {
+    "message": "Tam sayfada aç"
+  },
+  "micRow": {
+    "message": "Mikrofon"
+  },
+  "micRowHint": {
+    "message": "Mesaj kutusundaki ses düğmesi için."
+  },
+  "micAllow": {
+    "message": "İzin ver"
+  },
+  "micAllowed": {
+    "message": "İzin verildi"
   }
 }

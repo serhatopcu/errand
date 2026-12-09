@@ -1041,7 +1041,7 @@
     "message": "Claude sedang mengerjakan $1 tugas."
   },
   "rel_1_12_0": {
-    "message": "Beberapa tugas sekaligus: hingga tiga obrolan dan asisten kini bekerja bersamaan, masing-masing dengan Claude dan tabnya sendiri. Asisten membuka halamannya di jendela tersendiri, sehingga tidak mengambil tab yang sedang Anda lihat. Tugas dari obrolan juga terus berjalan di tabnya sendiri selagi Anda memakai tab lain: Errand tidak lagi menarik Anda kembali ke sana. Hentikan hanya mengakhiri tugas yang Anda hentikan. Memerlukan bridge 1.12; dengan yang lebih lama, Errand tetap menjalankan satu tugas dalam satu waktu. Errand kini sepenuhnya gratis: asisten dan fitur server tidak memerlukan kunci lisensi, dan Anda dapat menghubungkan server mana pun milik Anda sendiri. Catatan (Menu → Catatan): tulis catatan di panel, tambahkan halaman atau teks yang dipilih dengan klik kanan, simpan jawaban sebagai catatan, atau bilang ke Claude “catat ini”; asisten juga bisa menulis hasilnya di sana. Suara: tombol mikrofon di kotak pesan menuliskan ucapan Anda; Anda membacanya lalu menekan Enter."
+    "message": "Beberapa tugas sekaligus: hingga tiga obrolan dan asisten kini bekerja bersamaan, masing-masing dengan Claude dan tabnya sendiri. Asisten membuka halamannya di jendela tersendiri, sehingga tidak mengambil tab yang sedang Anda lihat. Tugas dari obrolan juga terus berjalan di tabnya sendiri selagi Anda memakai tab lain: Errand tidak lagi menarik Anda kembali ke sana. Hentikan hanya mengakhiri tugas yang Anda hentikan. Memerlukan bridge 1.12; dengan yang lebih lama, Errand tetap menjalankan satu tugas dalam satu waktu. Errand kini sepenuhnya gratis: asisten dan fitur server tidak memerlukan kunci lisensi, dan Anda dapat menghubungkan server mana pun milik Anda sendiri. Catatan (Menu → Catatan): tulis catatan di panel, tambahkan halaman atau teks yang dipilih dengan klik kanan, simpan jawaban sebagai catatan, atau bilang ke Claude “catat ini”; asisten juga bisa menulis hasilnya di sana. Suara: tombol mikrofon di kotak pesan menuliskan ucapan Anda; Anda membacanya lalu menekan Enter. Setelan juga bisa dibuka di halaman penuh (Setelan → Buka di halaman penuh, atau Opsi ekstensi)."
   },
   "srvPackTitle": {
     "message": "Paket server"
@@ -1144,5 +1144,20 @@
   },
   "micDenied": {
     "message": "Mikrofon diblokir untuk Errand. Klik ikon di sebelah kiri kolom URL, izinkan mikrofon, lalu muat ulang halaman ini."
+  },
+  "setFullPage": {
+    "message": "Buka di halaman penuh"
+  },
+  "micRow": {
+    "message": "Mikrofon"
+  },
+  "micRowHint": {
+    "message": "Untuk tombol suara di kotak pesan."
+  },
+  "micAllow": {
+    "message": "Izinkan"
+  },
+  "micAllowed": {
+    "message": "Diizinkan"
   }
 }
