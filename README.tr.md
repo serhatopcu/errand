@@ -227,7 +227,7 @@ Hata buldun ya da bir fikrin mi var? Burada bir issue aç ya da info@aientegre.c
 
 ## Lisans
 
-[MIT Lisansı](LICENSE) ile açık kaynak ve ücretsiz: sunucu özellikleri dahil her şey, lisans anahtarı olmadan. Tek gereken Claude aboneliğin. aientegre isteyene hazır sunucu ve birebir entegrasyon hizmeti satar; Errand'ı kullanmak için ikisi de gerekmez.
+[MIT Lisansı](LICENSE) ile açık kaynak ve ücretsiz: sunucu özellikleri dahil her şey. Tek gereken Claude aboneliğin. aientegre isteyene hazır sunucu ve birebir entegrasyon hizmeti satar; Errand'ı kullanmak için ikisi de gerekmez.
 
 Errand işine yaradıysa buraya bir yıldız ve Chrome Web Store'da bir puan, başkalarının da bulmasına yardım eder.
 

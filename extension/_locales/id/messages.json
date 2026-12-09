@@ -1041,7 +1041,7 @@
     "message": "Claude sedang mengerjakan $1 tugas."
   },
   "rel_1_12_0": {
-    "message": "Beberapa tugas sekaligus: hingga tiga obrolan dan asisten kini bekerja bersamaan, masing-masing dengan Claude dan tabnya sendiri. Asisten membuka halamannya di jendela tersendiri, sehingga tidak mengambil tab yang sedang Anda lihat. Tugas dari obrolan juga terus berjalan di tabnya sendiri selagi Anda memakai tab lain: Errand tidak lagi menarik Anda kembali ke sana. Hentikan hanya mengakhiri tugas yang Anda hentikan. Memerlukan bridge 1.12; dengan yang lebih lama, Errand tetap menjalankan satu tugas dalam satu waktu. Errand kini sepenuhnya gratis: asisten dan fitur server tidak memerlukan kunci lisensi, dan Anda dapat menghubungkan server mana pun milik Anda sendiri. Catatan (Menu → Catatan): tulis catatan di panel, tambahkan halaman atau teks yang dipilih dengan klik kanan, simpan jawaban sebagai catatan, atau bilang ke Claude “catat ini”; asisten juga bisa menulis hasilnya di sana. Suara: tombol mikrofon di kotak pesan menuliskan ucapan Anda; Anda membacanya lalu menekan Enter. Setelan kini dibuka di halaman penuh, dengan semua bagian di sebelah kiri. Tombol + di samping kotak pesan melampirkan gambar dan file teks serta membuka skill Anda. Konektor: Claude bisa memakai konektor akun Claude Anda (Gmail, Google Drive, Canva…) di Errand; nyalakan atau matikan masing-masing di menu +."
+    "message": "Beberapa tugas sekaligus: hingga tiga obrolan dan asisten kini bekerja bersamaan, masing-masing dengan Claude dan tabnya sendiri. Asisten membuka halamannya di jendela tersendiri, sehingga tidak mengambil tab yang sedang Anda lihat. Tugas dari obrolan juga terus berjalan di tabnya sendiri selagi Anda memakai tab lain: Errand tidak lagi menarik Anda kembali ke sana. Hentikan hanya mengakhiri tugas yang Anda hentikan. Memerlukan bridge 1.12; dengan yang lebih lama, Errand tetap menjalankan satu tugas dalam satu waktu. Errand kini sepenuhnya gratis, termasuk fitur server: Anda dapat menghubungkan server mana pun milik Anda sendiri. Catatan (Menu → Catatan): tulis catatan di panel, tambahkan halaman atau teks yang dipilih dengan klik kanan, simpan jawaban sebagai catatan, atau bilang ke Claude “catat ini”; asisten juga bisa menulis hasilnya di sana. Suara: tombol mikrofon di kotak pesan menuliskan ucapan Anda; Anda membacanya lalu menekan Enter. Setelan kini dibuka di halaman penuh, dengan semua bagian di sebelah kiri. Tombol + di samping kotak pesan melampirkan gambar dan file teks serta membuka skill Anda. Konektor: Claude bisa memakai konektor akun Claude Anda (Gmail, Google Drive, Canva…) di Errand; nyalakan atau matikan masing-masing di menu +."
   },
   "srvPackTitle": {
     "message": "Paket server"
@@ -1113,10 +1113,10 @@
     "message": "Mencatat"
   },
   "licenseAllFree": {
-    "message": "Errand gratis, termasuk fitur server: tidak perlu kunci. Hubungkan server Anda sendiri di bawah, atau dapatkan server siap pakai dari aientegre."
+    "message": "Errand gratis, termasuk fitur server. Hubungkan server Anda sendiri di bawah, atau dapatkan server siap pakai dari aientegre."
   },
   "bridgeOld": {
-    "message": "Bridge Errand di komputer ini versi lama. Perbarui: jalankan lagi perintah instalasi dari aientegre.com/en/errand, lalu mulai ulang Chrome. Semua fitur Errand gratis; tidak perlu kunci."
+    "message": "Bridge Errand di komputer ini versi lama. Perbarui: jalankan lagi perintah instalasi dari aientegre.com/en/errand, lalu mulai ulang Chrome."
   },
   "voiceStart": {
     "message": "Bicara alih-alih mengetik"

@@ -15,7 +15,7 @@ Errand, Claude Code'un gerçek Chrome'unuzu, yani zaten giriş yaptığınız se
 • Bilgisayarınızdaki dosyalar: sonuçları bir klasöre kaydedin, formları belgelerden doldurun, web formlarına dosya yükleyin. Yalnızca izin verdiğiniz klasörlerde, onayınızla.
 • Her sekmede ayrı sohbet, sohbet geçmişi, site başına izin, 12 dil.
 
-ÜCRETSİZ: Her şey ücretsizdir; sınır da lisans anahtarı da yoktur. Sunucudan görev ve sunucu oturumları buna dahildir. Kendi sunucunuzu bağlayın.
+ÜCRETSİZ: Her şey ücretsiz ve sınırsızdır. Sunucudan görev ve sunucu oturumları buna dahildir. Kendi sunucunuzu bağlayın.
 
 ÖNEMLİ: Errand bilgisayarınızda küçük bir yerel köprü ve kurulu, giriş yapılmış Claude Code gerektirir. Kurulum (macOS, Linux): https://aientegre.com/errand. Errand bilgisayarınızdaki resmi claude komutunu çalıştırır; hiçbir giriş bilgisini okumaz ya da saklamaz. Bize hiçbir veri göndermez.
 
@@ -31,7 +31,7 @@ Errand lässt Claude Code deinen echten Chrome nutzen: die Tabs, in denen du sch
 • Dateien auf deinem Computer: Ergebnisse in einem Ordner speichern, Formulare aus Dokumenten ausfüllen, Dateien in Webformulare hochladen. Nur in Ordnern, die du freigibst, und mit deiner Zustimmung.
 • Ein eigener Chat pro Tab, Chatverlauf, Berechtigungen pro Website, 12 Sprachen.
 
-KOSTENLOS: Alles ist kostenlos, ohne Limits und ohne Lizenzschlüssel, auch Aufgaben vom Server und Server-Sitzungen. Verbinde jeden eigenen Server.
+KOSTENLOS: Alles ist kostenlos, ohne Limits, auch Aufgaben vom Server und Server-Sitzungen. Verbinde jeden eigenen Server.
 
 WICHTIG: Errand braucht eine kleine lokale Brücke und ein installiertes, angemeldetes Claude Code auf deinem Computer. Einrichtung (macOS, Linux): https://aientegre.com/en/errand. Errand startet den offiziellen claude-Befehl auf deinem Computer; es liest und speichert keine Zugangsdaten. Es sendet nichts an uns.
 
@@ -47,7 +47,7 @@ Errand permet à Claude Code d'utiliser votre vrai Chrome : les onglets où vous
 • Fichiers sur votre ordinateur : enregistrer des résultats dans un dossier, remplir des formulaires à partir de documents, joindre des fichiers à des formulaires web. Uniquement dans les dossiers que vous autorisez, avec votre accord.
 • Une conversation par onglet, historique des conversations, autorisations par site, 12 langues.
 
-GRATUIT : tout est gratuit, sans limite et sans clé de licence, y compris les tâches depuis votre serveur et les sessions serveur. Connectez n'importe quel serveur à vous.
+GRATUIT : tout est gratuit, sans limite, y compris les tâches depuis votre serveur et les sessions serveur. Connectez n'importe quel serveur à vous.
 
 IMPORTANT : Errand nécessite un petit pont local et Claude Code installé et connecté sur votre ordinateur. Installation (macOS, Linux) : https://aientegre.com/en/errand. Errand lance la commande officielle claude sur votre ordinateur ; il ne lit ni ne stocke aucun identifiant. Il ne nous envoie rien.
 
@@ -63,7 +63,7 @@ Errand permite que Claude Code use tu Chrome real: las pestañas en las que ya i
 • Archivos en tu computadora: guarda resultados en una carpeta, completa formularios a partir de documentos, sube archivos a formularios web. Solo en las carpetas que permitas y con tu aprobación.
 • Un chat distinto para cada pestaña, historial de chats, permisos por sitio, 12 idiomas.
 
-GRATIS: todo es gratis, sin límites y sin clave de licencia, incluidas las tareas desde tu servidor y las sesiones del servidor. Conecta cualquier servidor tuyo.
+GRATIS: todo es gratis, sin límites, incluidas las tareas desde tu servidor y las sesiones del servidor. Conecta cualquier servidor tuyo.
 
 IMPORTANTE: Errand necesita un pequeño puente local y Claude Code instalado y con sesión iniciada en tu computadora. Instalación (macOS, Linux): https://aientegre.com/en/errand. Errand ejecuta el comando oficial claude en tu computadora; no lee ni guarda ninguna credencial. No nos envía nada.
 
@@ -79,7 +79,7 @@ Errand permette a Claude Code di usare il tuo vero Chrome: le schede in cui hai 
 • File sul tuo computer: salva i risultati in una cartella, compila moduli a partire da documenti, carica file nei moduli web. Solo nelle cartelle che autorizzi e con la tua approvazione.
 • Una chat separata per ogni scheda, cronologia delle chat, permessi per sito, 12 lingue.
 
-GRATIS: tutto è gratuito, senza limiti e senza chiave di licenza, compresi i compiti dal tuo server e le sessioni del server. Collega qualsiasi tuo server.
+GRATIS: tutto è gratuito, senza limiti, compresi i compiti dal tuo server e le sessioni del server. Collega qualsiasi tuo server.
 
 IMPORTANTE: Errand richiede un piccolo bridge locale e Claude Code installato e con accesso effettuato sul tuo computer. Installazione (macOS, Linux): https://aientegre.com/en/errand. Errand esegue il comando ufficiale claude sul tuo computer; non legge né salva alcuna credenziale. Non ci invia nulla.
 
@@ -95,7 +95,7 @@ O Errand permite que o Claude Code use o seu Chrome de verdade: as abas em que v
 • Arquivos no seu computador: salve resultados em uma pasta, preencha formulários a partir de documentos, envie arquivos em formulários da web. Só nas pastas que você permitir e com a sua aprovação.
 • Um chat separado para cada aba, histórico de chats, permissões por site, 12 idiomas.
 
-GRÁTIS: tudo é grátis, sem limites e sem chave de licença, incluindo tarefas do seu servidor e sessões do servidor. Conecte qualquer servidor seu.
+GRÁTIS: tudo é grátis, sem limites, incluindo tarefas do seu servidor e sessões do servidor. Conecte qualquer servidor seu.
 
 IMPORTANTE: o Errand precisa de uma pequena ponte local e do Claude Code instalado e conectado no seu computador. Instalação (macOS, Linux): https://aientegre.com/en/errand. O Errand executa o comando oficial claude no seu computador; ele não lê nem armazena nenhuma credencial. Ele não envia nada para nós.
 
@@ -111,7 +111,7 @@ Errand memungkinkan Claude Code memakai Chrome Anda yang asli: tab tempat Anda s
 • File di komputer Anda: simpan hasil ke folder, isi formulir dari dokumen, unggah file ke formulir web. Hanya di folder yang Anda izinkan, dengan persetujuan Anda.
 • Chat terpisah untuk setiap tab, riwayat chat, izin per situs, 12 bahasa.
 
-GRATIS: Semuanya gratis, tanpa batas dan tanpa kunci lisensi, termasuk tugas dari server Anda dan sesi server. Hubungkan server mana pun milik Anda sendiri.
+GRATIS: Semuanya gratis, tanpa batas, termasuk tugas dari server Anda dan sesi server. Hubungkan server mana pun milik Anda sendiri.
 
 PENTING: Errand memerlukan jembatan lokal kecil serta Claude Code yang terpasang dan sudah login di komputer Anda. Pemasangan (macOS, Linux): https://aientegre.com/en/errand. Errand menjalankan perintah resmi claude di komputer Anda; ia tidak membaca atau menyimpan kredensial apa pun. Ia tidak mengirim apa pun kepada kami.
 
@@ -127,7 +127,7 @@ Errand を使うと、Claude Code がいつもの Chrome、つまりすでにロ
 • パソコン上のファイル：結果をフォルダーに保存、書類からフォームに入力、ウェブフォームへのファイルのアップロード。許可したフォルダーのみ、承認のうえで行います。
 • タブごとに別のチャット、チャット履歴、サイトごとの許可、12 言語に対応。
 
-無料：すべて無料で、制限もライセンスキーもありません。サーバーからのタスクとサーバーのセッションも含まれます。ご自身のサーバーならどれでも接続できます。
+無料：すべて無料で、制限はありません。サーバーからのタスクとサーバーのセッションも含まれます。ご自身のサーバーならどれでも接続できます。
 
 重要：Errand を使うには、パソコンに小さなローカルブリッジと、インストール済みでログイン済みの Claude Code が必要です。セットアップ（macOS、Linux）：https://aientegre.com/en/errand 。Errand はパソコン上の公式 claude コマンドを実行します。認証情報を読み取ったり保存したりすることはありません。私たちには何も送信されません。
 
@@ -143,7 +143,7 @@ Errand를 사용하면 Claude Code가 실제 Chrome, 즉 이미 로그인한 탭
 • 컴퓨터의 파일: 결과를 폴더에 저장하고, 문서로 양식을 채우고, 웹 양식에 파일을 업로드합니다. 허용한 폴더에서만, 승인을 받아 처리합니다.
 • 탭마다 별도 채팅, 채팅 기록, 사이트별 권한, 12개 언어 지원.
 
-무료: 모든 기능이 무료이며 제한도 라이선스 키도 없습니다. 서버에서 보내는 작업과 서버 세션도 포함됩니다. 내 서버라면 어떤 서버든 연결하세요.
+무료: 모든 기능이 무료이며 제한이 없습니다. 서버에서 보내는 작업과 서버 세션도 포함됩니다. 내 서버라면 어떤 서버든 연결하세요.
 
 중요: Errand를 사용하려면 컴퓨터에 작은 로컬 브리지와, 설치 후 로그인한 Claude Code가 있어야 합니다. 설치(macOS, Linux): https://aientegre.com/en/errand. Errand는 컴퓨터에서 공식 claude 명령을 실행하며, 어떤 자격 증명도 읽거나 저장하지 않습니다. 저희에게는 아무것도 전송하지 않습니다.
 
@@ -159,7 +159,7 @@ Errand से Claude Code आपके असली Chrome का इस्त�
 • आपके कंप्यूटर की फ़ाइलें: नतीजे किसी फ़ोल्डर में सेव करें, दस्तावेज़ों से फ़ॉर्म भरें, वेब फ़ॉर्म में फ़ाइलें अपलोड करें। सिर्फ़ उन फ़ोल्डरों में जिनकी आप अनुमति दें, और आपकी मंज़ूरी से।
 • हर टैब के लिए अलग चैट, चैट इतिहास, हर साइट के लिए अनुमति, 12 भाषाएँ।
 
-मुफ़्त: सब कुछ मुफ़्त है, कोई सीमा नहीं और कोई लाइसेंस कुंजी नहीं, आपके सर्वर से काम और सर्वर सेशन भी। अपना कोई भी सर्वर जोड़ें।
+मुफ़्त: सब कुछ मुफ़्त है, कोई सीमा नहीं, आपके सर्वर से काम और सर्वर सेशन भी। अपना कोई भी सर्वर जोड़ें।
 
 ज़रूरी: Errand के लिए आपके कंप्यूटर पर एक छोटा लोकल ब्रिज और इंस्टॉल किया हुआ, लॉग इन Claude Code चाहिए। सेटअप (macOS, Linux): https://aientegre.com/en/errand। Errand आपके कंप्यूटर पर आधिकारिक claude कमांड चलाता है; यह कोई क्रेडेंशियल न पढ़ता है, न सेव करता है। यह हमें कुछ नहीं भेजता।
 

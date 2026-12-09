@@ -256,7 +256,7 @@ Found a bug or have an idea? Open an issue here, or write to info@aientegre.com.
 
 ## License
 
-Open source under the [MIT License](LICENSE), and free: every feature, the server features included, with no license key. All you need is your Claude subscription. aientegre sells ready servers and a one-to-one integration service for those who want them; neither is needed to use Errand.
+Open source under the [MIT License](LICENSE), and free: every feature, the server features included. All you need is your Claude subscription. aientegre sells ready servers and a one-to-one integration service for those who want them; neither is needed to use Errand.
 
 If Errand is useful to you, a star here and a rating on the Chrome Web Store help others find it.
 

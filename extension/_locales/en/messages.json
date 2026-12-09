@@ -1041,7 +1041,7 @@
     "message": "Claude is working on $1 jobs."
   },
   "rel_1_12_0": {
-    "message": "Several jobs at once: up to three chats and assistants now work at the same time, each with its own Claude and its own tabs. An assistant opens its pages in a window of its own, so it doesn't take the tab you are looking at. A chat's job goes on in its own tab while you use another one: Errand no longer pulls you back to it. Stop ends only the job you stop. Needs the 1.12 bridge; with an older one Errand keeps running one job at a time. Errand is now completely free: assistants and the server features need no license key, and you can connect any server of your own. Notes (Menu → Notes): write notes in the panel, add a page or selected text with a right-click, keep an answer as a note, or tell Claude “note this down”; an assistant can write its results there too. Voice: a microphone button in the message box writes what you say; you read it and press Enter. Settings now open as a full page, with every section listed on the left. A + button next to the message box attaches pictures and text files and opens your skills. Connectors: Claude can use the connectors of your Claude account (Gmail, Google Drive, Canva…) in Errand; switch each one on or off in the + menu."
+    "message": "Several jobs at once: up to three chats and assistants now work at the same time, each with its own Claude and its own tabs. An assistant opens its pages in a window of its own, so it doesn't take the tab you are looking at. A chat's job goes on in its own tab while you use another one: Errand no longer pulls you back to it. Stop ends only the job you stop. Needs the 1.12 bridge; with an older one Errand keeps running one job at a time. Errand is now completely free, the server features included: you can connect any server of your own. Notes (Menu → Notes): write notes in the panel, add a page or selected text with a right-click, keep an answer as a note, or tell Claude “note this down”; an assistant can write its results there too. Voice: a microphone button in the message box writes what you say; you read it and press Enter. Settings now open as a full page, with every section listed on the left. A + button next to the message box attaches pictures and text files and opens your skills. Connectors: Claude can use the connectors of your Claude account (Gmail, Google Drive, Canva…) in Errand; switch each one on or off in the + menu."
   },
   "srvPackTitle": {
     "message": "Server packages"
@@ -1113,10 +1113,10 @@
     "message": "Taking a note"
   },
   "licenseAllFree": {
-    "message": "Errand is free, the server features included: no key is needed. Connect any server of your own below, or get a ready one from aientegre."
+    "message": "Errand is free, the server features included. Connect any server of your own below, or get a ready one from aientegre."
   },
   "bridgeOld": {
-    "message": "The Errand bridge on this computer is an old version. Update it: run the install command from aientegre.com/en/errand again, then restart Chrome. Everything in Errand is free; no key is needed."
+    "message": "The Errand bridge on this computer is an old version. Update it: run the install command from aientegre.com/en/errand again, then restart Chrome."
   },
   "voiceStart": {
     "message": "Speak instead of typing"

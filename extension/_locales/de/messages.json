@@ -1041,7 +1041,7 @@
     "message": "Claude arbeitet an $1 Aufgaben."
   },
   "rel_1_12_0": {
-    "message": "Mehrere Aufgaben gleichzeitig: Bis zu drei Chats und Assistenten arbeiten jetzt parallel, jeder mit eigenem Claude und eigenen Tabs. Ein Assistent öffnet seine Seiten in einem eigenen Fenster und nimmt dir nicht den Tab weg, den du gerade ansiehst. Auch die Aufgabe eines Chats läuft in ihrem eigenen Tab weiter, während du einen anderen nutzt: Errand holt dich nicht mehr dorthin zurück. Stopp beendet nur die Aufgabe, die du stoppst. Benötigt die Bridge 1.12; mit einer älteren läuft weiterhin eine Aufgabe nach der anderen. Errand ist jetzt komplett kostenlos: Assistenten und Server-Funktionen brauchen keinen Lizenzschlüssel, und du kannst jeden eigenen Server verbinden. Notizen (Menü → Notizen): Schreib Notizen im Panel, füg eine Seite oder markierten Text per Rechtsklick hinzu, behalte eine Antwort als Notiz oder sag Claude „notier das“; auch ein Assistent kann seine Ergebnisse dort ablegen. Sprache: Eine Mikrofontaste im Nachrichtenfeld schreibt, was du sagst; du liest es und drückst Enter. Die Einstellungen öffnen sich jetzt als ganze Seite, alle Bereiche stehen links. Eine +-Taste neben dem Nachrichtenfeld hängt Bilder und Textdateien an und öffnet deine Skills. Konnektoren: Claude kann die Konnektoren deines Claude-Kontos (Gmail, Google Drive, Canva…) in Errand nutzen; im +-Menü schaltest du jeden ein oder aus."
+    "message": "Mehrere Aufgaben gleichzeitig: Bis zu drei Chats und Assistenten arbeiten jetzt parallel, jeder mit eigenem Claude und eigenen Tabs. Ein Assistent öffnet seine Seiten in einem eigenen Fenster und nimmt dir nicht den Tab weg, den du gerade ansiehst. Auch die Aufgabe eines Chats läuft in ihrem eigenen Tab weiter, während du einen anderen nutzt: Errand holt dich nicht mehr dorthin zurück. Stopp beendet nur die Aufgabe, die du stoppst. Benötigt die Bridge 1.12; mit einer älteren läuft weiterhin eine Aufgabe nach der anderen. Errand ist jetzt komplett kostenlos, Server-Funktionen inklusive: Du kannst jeden eigenen Server verbinden. Notizen (Menü → Notizen): Schreib Notizen im Panel, füg eine Seite oder markierten Text per Rechtsklick hinzu, behalte eine Antwort als Notiz oder sag Claude „notier das“; auch ein Assistent kann seine Ergebnisse dort ablegen. Sprache: Eine Mikrofontaste im Nachrichtenfeld schreibt, was du sagst; du liest es und drückst Enter. Die Einstellungen öffnen sich jetzt als ganze Seite, alle Bereiche stehen links. Eine +-Taste neben dem Nachrichtenfeld hängt Bilder und Textdateien an und öffnet deine Skills. Konnektoren: Claude kann die Konnektoren deines Claude-Kontos (Gmail, Google Drive, Canva…) in Errand nutzen; im +-Menü schaltest du jeden ein oder aus."
   },
   "srvPackTitle": {
     "message": "Server-Pakete"
@@ -1113,10 +1113,10 @@
     "message": "Notiz wird gespeichert"
   },
   "licenseAllFree": {
-    "message": "Errand ist kostenlos, die Server-Funktionen eingeschlossen: Ein Schlüssel ist nicht nötig. Verbinde unten einen eigenen Server oder hol dir einen fertigen von aientegre."
+    "message": "Errand ist kostenlos, Server-Funktionen inklusive. Verbinde unten einen eigenen Server oder hol dir einen fertigen von aientegre."
   },
   "bridgeOld": {
-    "message": "Die Errand-Bridge auf diesem Computer ist veraltet. Aktualisiere sie: Führe den Installationsbefehl von aientegre.com/en/errand erneut aus und starte Chrome neu. Alles in Errand ist kostenlos; ein Schlüssel ist nicht nötig."
+    "message": "Die Errand-Bridge auf diesem Computer ist veraltet. Aktualisiere sie: Führe den Installationsbefehl von aientegre.com/en/errand erneut aus und starte Chrome neu."
   },
   "voiceStart": {
     "message": "Sprechen statt tippen"

@@ -20,7 +20,7 @@ Errand lets Claude Code use your real Chrome: the tabs you are already logged in
 • Files on your computer: save results to a folder, fill forms from documents, upload files to web forms. Only the folders you allow, with your approval.
 • A separate chat for each tab, chat history, per-site permissions, 12 languages.
 
-FREE: Everything is free, with no limits and no license key, including tasks from your server and server sessions. Connect any server of your own.
+FREE: Everything is free, with no limits, including tasks from your server and server sessions. Connect any server of your own.
 
 IMPORTANT: Errand needs a small local bridge and Claude Code installed and logged in on your computer. Setup (macOS, Linux): https://aientegre.com/en/errand. Errand runs the official claude command on your computer; it does not read or store any credentials. It sends nothing to us.
 

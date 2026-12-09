@@ -4,7 +4,7 @@ Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the MIT License: 
 Source and issues: https://github.com/serhatopcu/errand
 
 This folder is the installed Errand bridge: the small local program that connects the Errand Chrome
-extension to the Claude Code on this computer. Every feature is free; there is no license key.
+extension to the Claude Code on this computer. Every feature is free.
 
 ## For AI coding assistants (Claude Code, Codex, Cursor and others)
 

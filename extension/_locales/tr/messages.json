@@ -1041,7 +1041,7 @@
     "message": "Claude $1 iş üzerinde çalışıyor."
   },
   "rel_1_12_0": {
-    "message": "Aynı anda birkaç iş: en çok üç sohbet ve asistan artık aynı anda çalışır; her birinin kendi Claude'u ve kendi sekmeleri vardır. Asistan sayfalarını kendi penceresinde açar, baktığın sekmeyi elinden almaz. Sohbetteki iş de kendi sekmesinde sürer, sen başka sekmede çalışırsın: Errand seni artık o sekmeye geri çekmez. Durdur yalnızca durdurduğun işi bitirir. 1.12 köprüsü gerekir; eski köprüyle Errand tek tek çalışmayı sürdürür. Errand artık tamamen ücretsiz: asistanlar ve sunucu özellikleri lisans anahtarı istemez, kendi sunucunu bağlayabilirsin. Notlar (Menü → Notlar): panelde not yaz, bir sayfayı ya da seçtiğin metni sağ tıkla ekle, bir yanıtı not olarak sakla ya da Claude'a “bunu not al” de; asistanlar da sonuçlarını oraya yazabilir. Ses: mesaj kutusundaki mikrofon düğmesi söylediğini yazar; okur, Enter'a basarsın. Ayarlar artık tam sayfada açılır; bütün bölümler solda listelenir. Mesaj kutusunun yanındaki + düğmesi görsel ve metin dosyası ekler, becerilerini açar. Bağlayıcılar: Claude, Claude hesabındaki bağlayıcıları (Gmail, Google Drive, Canva…) Errand'da kullanabilir; her birini + menüsünden açıp kapatırsın."
+    "message": "Aynı anda birkaç iş: en çok üç sohbet ve asistan artık aynı anda çalışır; her birinin kendi Claude'u ve kendi sekmeleri vardır. Asistan sayfalarını kendi penceresinde açar, baktığın sekmeyi elinden almaz. Sohbetteki iş de kendi sekmesinde sürer, sen başka sekmede çalışırsın: Errand seni artık o sekmeye geri çekmez. Durdur yalnızca durdurduğun işi bitirir. 1.12 köprüsü gerekir; eski köprüyle Errand tek tek çalışmayı sürdürür. Errand artık tamamen ücretsiz, sunucu özellikleri dahil: kendi sunucunu bağlayabilirsin. Notlar (Menü → Notlar): panelde not yaz, bir sayfayı ya da seçtiğin metni sağ tıkla ekle, bir yanıtı not olarak sakla ya da Claude'a “bunu not al” de; asistanlar da sonuçlarını oraya yazabilir. Ses: mesaj kutusundaki mikrofon düğmesi söylediğini yazar; okur, Enter'a basarsın. Ayarlar artık tam sayfada açılır; bütün bölümler solda listelenir. Mesaj kutusunun yanındaki + düğmesi görsel ve metin dosyası ekler, becerilerini açar. Bağlayıcılar: Claude, Claude hesabındaki bağlayıcıları (Gmail, Google Drive, Canva…) Errand'da kullanabilir; her birini + menüsünden açıp kapatırsın."
   },
   "srvPackTitle": {
     "message": "Sunucu paketleri"
@@ -1113,10 +1113,10 @@
     "message": "Not alınıyor"
   },
   "licenseAllFree": {
-    "message": "Errand ücretsiz, sunucu özellikleri dahil: anahtar gerekmez. Aşağıdan kendi sunucunu bağla ya da aientegre'den hazır bir sunucu al."
+    "message": "Errand ücretsiz, sunucu özellikleri dahil. Aşağıdan kendi sunucunu bağla ya da aientegre'den hazır bir sunucu al."
   },
   "bridgeOld": {
-    "message": "Bu bilgisayardaki Errand köprüsü eski sürüm. Güncelle: aientegre.com/errand adresindeki kurulum komutunu yeniden çalıştır, sonra Chrome'u yeniden başlat. Errand'da her şey ücretsiz; anahtar gerekmez."
+    "message": "Bu bilgisayardaki Errand köprüsü eski sürüm. Güncelle: aientegre.com/errand adresindeki kurulum komutunu yeniden çalıştır, sonra Chrome'u yeniden başlat."
   },
   "voiceStart": {
     "message": "Yazmak yerine konuş"
