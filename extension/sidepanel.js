@@ -144,7 +144,24 @@ function renderEvent(i) {
     case 'assistant':
       el.className = 'msg-assistant';
       el.innerHTML = markdown(ev.text);
+      // every code block gets its own Copy button
+      for (const pre of el.querySelectorAll('pre')) {
+        const code = pre.textContent;
+        const c = document.createElement('button');
+        c.className = 'pre-copy';
+        c.textContent = t('copy');
+        c.addEventListener('click', async () => { try { await navigator.clipboard.writeText(code); c.textContent = t('copied'); setTimeout(() => { c.textContent = t('copy'); }, 1500); } catch {} });
+        const wrap = document.createElement('div');
+        wrap.className = 'pre-wrap';
+        pre.replaceWith(wrap);
+        wrap.append(pre, c);
+      }
       if (ev.text.trim()) {
+        // copy the whole answer
+        const cp = document.createElement('button');
+        cp.className = 'msg-note';
+        cp.textContent = t('copy');
+        cp.addEventListener('click', async () => { try { await navigator.clipboard.writeText(ev.text); cp.textContent = t('copied'); setTimeout(() => { cp.textContent = t('copy'); }, 1500); } catch {} });
         // keep this answer as a note
         const b = document.createElement('button');
         b.className = 'msg-note';
@@ -152,7 +169,10 @@ function renderEvent(i) {
         b.addEventListener('click', async () => {
           try { await addNote({ text: ev.text, from: 'chat' }); b.textContent = t('noteAdded'); b.disabled = true; } catch (e) { showNotice(t(e.message === 'full' ? 'noteFull' : 'noteFailed')); }
         });
-        el.appendChild(b);
+        const acts = document.createElement('div');
+        acts.className = 'msg-acts';
+        acts.append(cp, b);
+        el.appendChild(acts);
       }
       break;
     case 'tool': {
