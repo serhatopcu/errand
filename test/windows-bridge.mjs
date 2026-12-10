@@ -1,7 +1,7 @@
 // Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the MIT License: see LICENSE.
 // Windows check of the installed bridge (run by .github/workflows/windows.yml after install.ps1): starts it the way
 // Chrome does (run-host.bat, length-prefixed JSON) and tries what differs on Windows. No Claude login is needed.
-import { spawn } from 'child_process';
+import { spawn, execFileSync } from 'child_process';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
@@ -86,7 +86,8 @@ try {
   check('files: a path outside the folder is seen as outside', r.ok && r.inside === false, r);
 
   // The browser tools reach the bridge through a named pipe: start the MCP server as Claude Code would and call a tool.
-  const pipes = fs.readdirSync('\\\\.\\pipe\\').filter((n) => n.startsWith('errand-bridge-'));
+  const pipes = execFileSync('powershell.exe', ['-NoProfile', '-Command', "[IO.Directory]::GetFiles('\\\\.\\pipe\\') | ForEach-Object { Split-Path $_ -Leaf }"], { encoding: 'utf8' })
+    .split(/\r?\n/).filter((n) => n.startsWith('errand-bridge-'));
   check('tools: the bridge listens on a named pipe', pipes.length >= 1, pipes);
   const mcp = spawn(process.execPath, [path.join(HOST_DIR, 'mcp.js')], { env: { ...process.env, CC_SOCK: `\\\\.\\pipe\\${pipes[pipes.length - 1]}`, CC_RUN: 'test-run' }, stdio: ['pipe', 'pipe', 'inherit'] });
   let out = '';
