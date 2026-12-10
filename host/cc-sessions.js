@@ -83,17 +83,18 @@ function summarize(s) {
 }
 
 // Sessions that are open right now (interactive or background), from Claude Code itself.
-function active(claude, env) {
+// pre: arguments that go before ours (where claude is a script: the host runs node with the script first).
+function active(claude, env, pre = []) {
   return new Promise((resolve) => {
-    execFile(claude || 'claude', ['agents', '--json'], { env: env || process.env, timeout: 10000, maxBuffer: 4 * 1024 * 1024 }, (err, out) => {
+    execFile(claude || 'claude', [...pre, 'agents', '--json'], { env: env || process.env, timeout: 10000, maxBuffer: 4 * 1024 * 1024, windowsHide: true }, (err, out) => {
       try { resolve(JSON.parse(out)); } catch { resolve([]); }
     });
   });
 }
 
 // skip: absolute directories whose sessions aren't the user's own work (Errand's agent runs in ~/.errand/work)
-async function list({ claude, env, skip = [] } = {}) {
-  const open = await active(claude, env);
+async function list({ claude, claudeArgs, env, skip = [] } = {}) {
+  const open = await active(claude, env, claudeArgs);
   const byId = new Map(open.map((a) => [a.sessionId, a]));
   const files = sessionFiles().sort((a, b) => b.mtime - a.mtime);
   const sessions = [];
@@ -132,15 +133,15 @@ function read({ id, before }) {
 }
 
 // Is this session open right now? Resuming an open one would start a second copy beside it.
-async function isActive({ id, claude, env }) {
-  return (await active(claude, env)).some((a) => a.sessionId === id);
+async function isActive({ id, claude, claudeArgs, env }) {
+  return (await active(claude, env, claudeArgs)).some((a) => a.sessionId === id);
 }
 
 // Ends an open session the way closing its terminal would (SIGTERM): Claude Code has already written the transcript,
 // so it can be resumed later. The process comes from `claude agents --json` for this id, never from the caller.
-async function stop({ id, claude, env }) {
+async function stop({ id, claude, claudeArgs, env }) {
   if (!ID_RE.test(id || '')) return { ok: false, error: 'bad session id' };
-  const a = (await active(claude, env)).find((x) => x.sessionId === id);
+  const a = (await active(claude, env, claudeArgs)).find((x) => x.sessionId === id);
   if (!a) return { ok: true, stopped: true };
   const pid = a.pid;
   if (!Number.isInteger(pid) || pid <= 1 || pid === process.pid || pid === process.ppid) return { ok: false, error: 'no process for this session' };

@@ -1,0 +1,2 @@
+# The same line endings everywhere: a checkout on Windows must not turn the shell scripts into CRLF.
+* text=auto eol=lf

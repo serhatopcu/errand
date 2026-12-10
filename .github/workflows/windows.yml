@@ -1,0 +1,51 @@
+# Checks the experimental Windows bridge on a real Windows machine: install, registration, start from Chromium,
+# the terminal tool, the named pipe. It can't log in to Claude, so no real agent run happens here.
+name: Windows bridge
+on:
+  push:
+    paths: ['host/**', 'install.ps1', 'uninstall.ps1', 'store/get-errand.ps1', 'store/build-bridge.sh', 'test/**', '.github/workflows/windows.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  bridge:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Claude Code (not logged in)
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Build the bridge download
+        shell: bash
+        run: ./store/build-bridge.sh
+      - name: Install as a user would (Windows PowerShell)
+        shell: powershell
+        run: |
+          New-Item -Path HKCU:\Software\Chromium -Force | Out-Null
+          $env:ERRAND_BRIDGE_URL = 'file:///' + ((Resolve-Path store\errand-bridge.tar.gz).Path -replace '\\', '/')
+          Get-Content store\get-errand.ps1 -Raw | Invoke-Expression
+          Get-Content $HOME\.errand\app\host\config.json
+          Get-Content $HOME\.errand\app\host\dev.errand.host.json
+          Get-Item HKCU:\Software\Google\Chrome\NativeMessagingHosts\dev.errand.host
+          if (-not (Test-Path $HOME\.errand\app\host\run-host.bat)) { exit 1 }
+      - name: Bridge
+        run: node test/windows-bridge.mjs
+      - name: Chromium starts the bridge
+        run: |
+          npm install --no-save playwright
+          npx playwright install chromium
+          node test/windows-chrome.mjs
+      - name: Bridge log
+        if: always()
+        shell: powershell
+        run: if (Test-Path $HOME\.errand\host.log) { Get-Content $HOME\.errand\host.log -Tail 60 }
+      - name: Install again (update in place), then uninstall
+        shell: powershell
+        run: |
+          $env:ERRAND_BRIDGE_URL = 'file:///' + ((Resolve-Path store\errand-bridge.tar.gz).Path -replace '\\', '/')
+          Get-Content store\get-errand.ps1 -Raw | Invoke-Expression
+          powershell -NoProfile -ExecutionPolicy Bypass -File $HOME\.errand\app\uninstall.ps1
+          if (Test-Path HKCU:\Software\Google\Chrome\NativeMessagingHosts\dev.errand.host) { exit 1 }

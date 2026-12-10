@@ -1255,5 +1255,11 @@
   },
   "termJobFailed": {
     "message": "La commande en arrière-plan s'est terminée avec une erreur (code $2) : $1"
+  },
+  "hostNotInstalledBodyWin": {
+    "message": "Errand a besoin d'un petit pont sur votre ordinateur, ainsi que de Claude Code installé et connecté. Collez ceci dans PowerShell, puis cliquez sur Réessayer (la prise en charge de Windows est expérimentale) :"
+  },
+  "srvNoTmuxWin": {
+    "message": "Cette vue nécessite tmux, qui n'existe pas sous Windows. Les sessions Claude Code que vous reprenez depuis Errand s'ouvrent à la place dans leur propre fenêtre."
   }
 }

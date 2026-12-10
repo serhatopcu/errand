@@ -1255,5 +1255,11 @@
   },
   "termJobFailed": {
     "message": "Perintah di latar belakang berakhir dengan kesalahan (kode $2): $1"
+  },
+  "hostNotInstalledBodyWin": {
+    "message": "Errand memerlukan jembatan kecil di komputer Anda, serta Claude Code yang sudah terpasang dan sudah login. Tempel ini ke PowerShell, lalu tekan Coba lagi (dukungan Windows masih eksperimental):"
+  },
+  "srvNoTmuxWin": {
+    "message": "Tampilan ini memerlukan tmux, yang tidak ada di Windows. Sesi Claude Code yang Anda lanjutkan dari Errand akan terbuka di jendelanya sendiri."
   }
 }

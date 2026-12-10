@@ -1255,5 +1255,11 @@
   },
   "termJobFailed": {
     "message": "バックグラウンドのコマンドがエラーで終了しました（コード $2）：$1"
+  },
+  "hostNotInstalledBodyWin": {
+    "message": "Errand には、お使いのコンピューター上の小さなブリッジと、インストール済みでログイン済みの Claude Code が必要です。これを PowerShell に貼り付けてから「再試行」を押してください(Windows 対応は試験的です):"
+  },
+  "srvNoTmuxWin": {
+    "message": "この表示には tmux が必要ですが、Windows にはありません。Errand から再開した Claude Code セッションは、代わりに専用のウィンドウで開きます。"
   }
 }

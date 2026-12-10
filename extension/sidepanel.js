@@ -240,7 +240,9 @@ function showNotice(text, info = false) {
   noticeTimer = setTimeout(() => { n.hidden = true; }, info ? 9000 : 5000);
 }
 
-const INSTALL_CMD = 'curl -fsSL https://aientegre.com/errand/install | bash';
+// Windows (experimental) installs with PowerShell.
+const IS_WIN = /win/i.test(navigator.userAgentData?.platform || navigator.platform || '');
+const INSTALL_CMD = IS_WIN ? 'irm https://aientegre.com/errand/install.ps1 | iex' : 'curl -fsSL https://aientegre.com/errand/install | bash';
 function renderHost() {
   const b = $('host-banner');
   if (hostState.status === 'ready' || hostState.status === 'connecting') { b.hidden = true; return; }
@@ -251,7 +253,7 @@ function renderHost() {
       + '<span class="body sh"></span><div class="install-cmd"><code class="sh"></code><button class="copy sh"></button></div><button id="retry"></button>';
     b.querySelector('strong').textContent = t('hostNotInstalledTitle');
     b.querySelector('.body.ai').textContent = t('hostInstallAi');
-    b.querySelector('.body.sh').textContent = t('hostNotInstalledBody');
+    b.querySelector('.body.sh').textContent = t(IS_WIN ? 'hostNotInstalledBodyWin' : 'hostNotInstalledBody');
     for (const [cls, text] of [['ai', t('installPrompt')], ['sh', INSTALL_CMD]]) {
       b.querySelector(`code.${cls}`).textContent = text;
       const copy = b.querySelector(`.copy.${cls}`);
@@ -1110,7 +1112,7 @@ function srvNote(text, isError) {
 }
 function srvError(r) {
   if (r.code === 'license') return t('bridgeOld');
-  if (r.code === 'no_tmux' && srvWhere === 'local') return t('srvNoTmuxLocal');
+  if (r.code === 'no_tmux' && srvWhere === 'local') return t(IS_WIN ? 'srvNoTmuxWin' : 'srvNoTmuxLocal');
   return r.code === 'no_server' ? t('srvNoServer') : t('srvError', r.error || '');
 }
 

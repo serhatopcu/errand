@@ -390,7 +390,7 @@
     "message": "İlk sürüm: yan panelde, kendi Claude Code’unuzla çalışan tarayıcı ajanı\nGörünür imleç, Agent sekme grubu, sayfada Durdur düğmesi\nSite başına izin\nSunucunuzdaki Claude Code, SSH tüneliyle tarayıcınıza görev verebilir\nTürkçe ve İngilizce"
   },
   "roadmap": {
-    "message": "Chrome Web Store’da yayın\nSayfada aynı adlı çok düğme olduğunda daha isabetli tıklama\nSayfaya gömülü çerçevelerin (iframe) içindeki öğeler\nWindows desteği ve test edilmiş Linux desteği"
+    "message": "Chrome Web Store’da yayın\nSayfada aynı adlı çok düğme olduğunda daha isabetli tıklama\nSayfaya gömülü çerçevelerin (iframe) içindeki öğeler\nTest edilmiş Windows ve Linux desteği (ikisi de şimdilik deneysel)"
   },
   "rel_1_3_1": {
     "message": "\"Güncellemelerden haberdar ol\" bağlantısı artık aientegre.com'daki kayıt sayfasını açıyor\nEklenti kaldırılınca kısa ve isteğe bağlı bir \"neden bıraktınız?\" sayfası açılıyor"
@@ -1255,5 +1255,11 @@
   },
   "termJobFailed": {
     "message": "Arka plandaki komut hatayla bitti (kod $2): $1"
+  },
+  "hostNotInstalledBodyWin": {
+    "message": "Errand'ın bilgisayarınızda küçük bir köprüye, ayrıca kurulu ve giriş yapılmış Claude Code'a ihtiyacı var. Bunu PowerShell'e yapıştırın, sonra Tekrar dene'ye basın (Windows desteği deneyseldir):"
+  },
+  "srvNoTmuxWin": {
+    "message": "Bu görünüm tmux gerektirir; Windows'ta tmux yok. Errand'dan sürdürdüğünüz Claude Code oturumları bunun yerine kendi penceresinde açılır."
   }
 }

@@ -17,16 +17,36 @@ const VERSION = '1.12.0';
 const DATA_DIR = path.join(os.homedir(), '.errand');
 const WORK_DIR = path.join(DATA_DIR, 'work');
 const LOG_FILE = path.join(DATA_DIR, 'host.log');
-const SOCK_PATH = path.join(DATA_DIR, `bridge-${process.pid}.sock`);
-const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8'));
+const WIN = process.platform === 'win32'; // experimental: no tmux, no server setup script
+// Windows has no Unix sockets for this: a named pipe, with a random part in its name.
+const SOCK_PATH = WIN ? `\\\\.\\pipe\\errand-bridge-${process.pid}-${require('crypto').randomBytes(8).toString('hex')}`
+  : path.join(DATA_DIR, `bridge-${process.pid}.sock`);
+const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8').replace(/^\uFEFF/, ''));
+// Where Claude Code is a script rather than a program (npm install on Windows): claude = node, claudeArgs = [the script].
+const CLAUDE_PRE = Array.isArray(CONFIG.claudeArgs) ? CONFIG.claudeArgs.map(String) : [];
 const REMOTE_FILE = path.join(DATA_DIR, 'remote.json'); // { port, token, ssh }, written by remote-setup.sh
 const cc = require('./cc-sessions');
 // Errand is free, the server features included: the bridge says so in `ready` (assistantsFree, proFree) so that an
 // extension can tell it from a bridge older than 1.12, which asked for a license key.
-const authEnv = () => ({ ...process.env, PATH: CONFIG.path });
+// Chrome starts the host with a minimal PATH on macOS and Linux: use the one install.sh pinned. On Windows the user's
+// own Path comes along, under whatever spelling ("Path"); the pinned folders go in front of it, as one variable.
+function withPath(env) {
+  const e = { ...env };
+  if (!WIN) { e.PATH = CONFIG.path; return e; }
+  let cur = '';
+  for (const k of Object.keys(e)) if (k.toUpperCase() === 'PATH') { cur = cur || e[k]; delete e[k]; }
+  e.PATH = [CONFIG.path, cur].filter(Boolean).join(';');
+  return e;
+}
+const authEnv = () => withPath(process.env);
+// Ends a command and what it started. On Windows kill() only ends the shell itself.
+function killTree(p, signal = 'SIGTERM') {
+  if (WIN && p.pid) { try { spawn('taskkill', ['/pid', String(p.pid), '/T', '/F'], { stdio: 'ignore', windowsHide: true }).on('error', () => {}); return; } catch {} }
+  try { p.kill(signal); } catch {}
+}
 
 fs.mkdirSync(WORK_DIR, { recursive: true });
-fs.chmodSync(DATA_DIR, 0o700); // holds the tool socket and the remote token
+try { fs.chmodSync(DATA_DIR, 0o700); } catch {} // holds the tool socket and the remote token
 try { if (fs.statSync(LOG_FILE).size > 2_000_000) fs.renameSync(LOG_FILE, LOG_FILE + '.1'); } catch {}
 
 function log(...args) {
@@ -67,7 +87,7 @@ function send(msg) {
 const toolSockets = new Map(); // tool call id -> { socket, mcpId }
 let nextCallId = 1;
 
-try { fs.unlinkSync(SOCK_PATH); } catch {}
+if (!WIN) try { fs.unlinkSync(SOCK_PATH); } catch {}
 const server = net.createServer((socket) => {
   socket.setEncoding('utf8');
   let buf = '';
@@ -199,7 +219,7 @@ function onTranslate(msg) {
     // Reading a page: Haiku, fast and cheap. What the user writes goes out in their name: Sonnet, better with idioms.
     const args = ['-p', '--model', msg.style === 'compose' ? 'sonnet' : 'haiku', '--tools', '', '--setting-sources', '', '--strict-mcp-config', '--no-session-persistence',
       '--disable-slash-commands', '--output-format', 'json', '--system-prompt', msg.style === 'compose' ? COMPOSE_PROMPT : TRANSLATE_PROMPT];
-    const p = spawn(CONFIG.claude, args, { cwd: WORK_DIR, env: claudeEnv(), stdio: ['pipe', 'pipe', 'pipe'] });
+    const p = spawn(CONFIG.claude, [...CLAUDE_PRE, ...args], { cwd: WORK_DIR, env: claudeEnv(), stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
     let out = '';
     let err = '';
     const timer = setTimeout(() => p.kill('SIGKILL'), 60000);
@@ -244,7 +264,7 @@ function onTranslateImage(msg) {
     translating++;
     const args = ['-p', '--model', 'haiku', '--tools', '', '--setting-sources', '', '--strict-mcp-config', '--no-session-persistence',
       '--disable-slash-commands', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--system-prompt', IMAGE_PROMPT];
-    const p = spawn(CONFIG.claude, args, { cwd: WORK_DIR, env: claudeEnv(), stdio: ['pipe', 'pipe', 'pipe'] });
+    const p = spawn(CONFIG.claude, [...CLAUDE_PRE, ...args], { cwd: WORK_DIR, env: claudeEnv(), stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
     let out = '';
     const timer = setTimeout(() => p.kill('SIGKILL'), 90000);
     p.stdout.on('data', (d) => { out += d; });
@@ -289,10 +309,11 @@ function ssh(cmd, input) {
     if (!target) return reject(Object.assign(new Error('no ssh target'), { code: 'no_server' }));
     const p = spawn('ssh', [
       '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=10',
-      '-o', 'ControlMaster=auto', '-o', `ControlPath=${path.join(DATA_DIR, 'ssh-%C')}`, '-o', 'ControlPersist=120',
+      // (Windows' OpenSSH can't share a connection: there every call connects anew)
+      ...(WIN ? [] : ['-o', 'ControlMaster=auto', '-o', `ControlPath=${path.join(DATA_DIR, 'ssh-%C')}`, '-o', 'ControlPersist=120']),
       // Non-interactive SSH shells often miss Homebrew / /usr/local paths.
       target, `PATH="$PATH:/usr/local/bin:/opt/homebrew/bin"; ${cmd}`,
-    ], { stdio: ['pipe', 'pipe', 'pipe'] });
+    ], { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
     let out = '';
     let err = '';
     const timer = setTimeout(() => p.kill('SIGKILL'), 20000);
@@ -310,6 +331,7 @@ function ssh(cmd, input) {
 
 // The same tmux commands on this computer (free), for sessions Errand opened here or the user's own.
 function local(cmd, input) {
+  if (WIN) return Promise.reject(Object.assign(new Error('tmux is not available on Windows'), { code: 'no_tmux' }));
   return new Promise((resolve, reject) => {
     const p = spawn('bash', ['-c', cmd], { env: authEnv(), stdio: ['pipe', 'pipe', 'pipe'] });
     let out = '';
@@ -386,7 +408,7 @@ async function onCc(msg) {
   const server = msg.where === 'server';
   try {
     if (msg.op === 'list') {
-      return reply(server ? await ccRemote('list', {}) : await cc.list({ claude: CONFIG.claude, env: authEnv(), skip: CC_SKIP }));
+      return reply(server ? await ccRemote('list', {}) : await cc.list({ claude: CONFIG.claude, claudeArgs: CLAUDE_PRE, env: authEnv(), skip: CC_SKIP }));
     }
     if (!cc.ID_RE.test(msg.id || '')) return reply({ ok: false, error: 'bad session id' });
     if (msg.op === 'read') {
@@ -399,17 +421,25 @@ async function onCc(msg) {
       const r = server ? await ccRemote('read', { id: msg.id }) : cc.read({ id: msg.id });
       if (!r.ok) return reply(r);
       if (!r.cwd) return reply({ ok: false, error: 'the session has no working folder' });
-      const open = server ? (await ccRemote('active', { id: msg.id })).active : await cc.isActive({ id: msg.id, claude: CONFIG.claude, env: authEnv() });
+      const open = server ? (await ccRemote('active', { id: msg.id })).active : await cc.isActive({ id: msg.id, claude: CONFIG.claude, claudeArgs: CLAUDE_PRE, env: authEnv() });
       if (open) return reply({ ok: false, code: 'active', error: 'the session is open right now' });
       // rc: with Remote Control on, so the session also shows in claude.ai/code and the Claude app.
       const claudeArgs = `--resume ${msg.id}${msg.rc ? ' --remote-control' : ''}`;
-      const command = `cd ${shq(r.cwd)} && claude ${claudeArgs}`;
+      const command = WIN ? `cd "${r.cwd}"; claude ${claudeArgs}` : `cd ${shq(r.cwd)} && claude ${claudeArgs}`;
       log('cc resume', { where: msg.where || 'local', id: msg.id, rc: !!msg.rc });
       if (server) {
         // In a new tmux session, so the panel's server view can show it. Same name for the same session.
         const name = `cc-${msg.id.slice(0, 8)}`;
         await ssh(`tmux has-session -t '=${name}' 2>/dev/null || tmux new-session -d -s '${name}' -c ${shq(r.cwd)} "bash -lc 'claude ${claudeArgs}'"`);
         return reply({ ok: true, tmux: name, command });
+      }
+      if (WIN) {
+        // A new Command Prompt window in the session's folder (start's first quoted argument is the window's title).
+        return new Promise((resolve) => {
+          const p = spawn('cmd.exe', ['/d', '/c', `start "Errand" cmd /k claude ${claudeArgs}`], { cwd: r.cwd, env: authEnv(), detached: true, stdio: 'ignore', windowsVerbatimArguments: true });
+          p.on('error', (e) => { log('cc resume: no window', { error: e.message }); resolve(reply({ ok: false, code: 'no_terminal', command })); });
+          p.on('spawn', () => { p.unref(); resolve(reply({ ok: true, command })); });
+        });
       }
       // With tmux here, the session runs inside it so the panel can show it and type into it too; Terminal attaches to it.
       const name = `cc-${msg.id.slice(0, 8)}`;
@@ -433,7 +463,7 @@ async function onCc(msg) {
     }
     if (msg.op === 'stop') {
       log('cc stop', { where: msg.where || 'local', id: msg.id });
-      return reply(server ? await ccRemote('stop', { id: msg.id }) : await cc.stop({ id: msg.id, claude: CONFIG.claude, env: authEnv() }));
+      return reply(server ? await ccRemote('stop', { id: msg.id }) : await cc.stop({ id: msg.id, claude: CONFIG.claude, claudeArgs: CLAUDE_PRE, env: authEnv() }));
     }
     reply({ ok: false, error: `unknown op ${msg.op}` });
   } catch (e) {
@@ -446,7 +476,7 @@ const IMAGE_TYPES = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image
 const MAX_TEXT = 300_000;
 const MAX_IMAGE = 700_000; // base64 makes it ~930 KB; the message to the extension must stay under 1 MB
 
-function expandHome(p) { return p === '~' ? os.homedir() : p.startsWith('~/') ? path.join(os.homedir(), p.slice(2)) : p; }
+function expandHome(p) { return p === '~' ? os.homedir() : p.startsWith('~/') || (WIN && p.startsWith('~\\')) ? path.join(os.homedir(), p.slice(2)) : p; }
 // Real path of p, following symlinks; for a path that doesn't exist yet, of its nearest existing parent.
 function realOf(p) {
   let cur = p;
@@ -489,7 +519,7 @@ function onShell(msg) {
   if (msg.op === 'stop') {
     const j = jobs.get(String(msg.id));
     if (!j) return reply({ ok: false, error: 'No background command with that id.' });
-    if (j.endedAt == null) { j.proc.kill('SIGTERM'); setTimeout(() => { if (j.endedAt == null) j.proc.kill('SIGKILL'); }, 3000); }
+    if (j.endedAt == null) { killTree(j.proc); setTimeout(() => { if (j.endedAt == null) killTree(j.proc, 'SIGKILL'); }, 3000); }
     return reply({ ok: true, job: jobInfo(String(msg.id), j) });
   }
   const command = String(msg.command || '');
@@ -503,7 +533,11 @@ function onShell(msg) {
   let timedOut = false;
   let p;
   try {
-    p = spawn(process.env.SHELL || '/bin/bash', ['-lc', command], { cwd, env: { ...process.env, PATH: CONFIG.path }, stdio: ['ignore', 'pipe', 'pipe'] });
+    // Windows: PowerShell, the command passed encoded so that no quoting can change it; UTF-8 output, the exit code of the last program.
+    const ps = `$ProgressPreference='SilentlyContinue';[Console]::OutputEncoding=[Text.Encoding]::UTF8\n${command}\nif ($LASTEXITCODE) { exit $LASTEXITCODE }`;
+    p = WIN
+      ? spawn('powershell.exe', ['-NoProfile', '-NonInteractive', '-EncodedCommand', Buffer.from(ps, 'utf16le').toString('base64')], { cwd, env: authEnv(), stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true })
+      : spawn(process.env.SHELL || '/bin/bash', ['-lc', command], { cwd, env: authEnv(), stdio: ['ignore', 'pipe', 'pipe'] });
   } catch (e) { return reply({ ok: false, error: e.message }); }
   if (background) {
     // Runs on after this call returns; terminal_status reads it, the panel gets a notice when it ends.
@@ -516,7 +550,7 @@ function onShell(msg) {
     const add = (d) => { j.out = (j.out + d).slice(-30000); file.write(d); };
     p.stdout.on('data', add);
     p.stderr.on('data', add);
-    const cap = setTimeout(() => { add('\n[Errand: stopped after 6 hours]\n'); p.kill('SIGKILL'); }, JOB_MAX_MS);
+    const cap = setTimeout(() => { add('\n[Errand: stopped after 6 hours]\n'); killTree(p, 'SIGKILL'); }, JOB_MAX_MS);
     const end = (code, signal, err) => {
       if (j.endedAt != null) return;
       clearTimeout(cap);
@@ -534,7 +568,7 @@ function onShell(msg) {
   const add = (d) => { out = (out + d).slice(-30000); }; // the end of the output is what matters
   p.stdout.on('data', add);
   p.stderr.on('data', add);
-  const timer = setTimeout(() => { timedOut = true; p.kill('SIGTERM'); setTimeout(() => p.kill('SIGKILL'), 2000); }, seconds * 1000);
+  const timer = setTimeout(() => { timedOut = true; killTree(p); setTimeout(() => killTree(p, 'SIGKILL'), 2000); }, seconds * 1000);
   p.on('error', (e) => { clearTimeout(timer); reply({ ok: false, error: e.message }); });
   p.on('close', (code, signal) => { clearTimeout(timer); log('shell', { cwd, code, timedOut }); reply({ ok: true, code, signal, timedOut, cwd, output: out }); });
 }
@@ -659,7 +693,7 @@ function trimIdle() {
 // With an API key in the environment Claude Code bills the API instead of the user's
 // Claude Code login; drop it unless the user opted in (install.sh --use-api-key).
 function claudeEnv() {
-  const env = { ...process.env, PATH: CONFIG.path, CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1', CLAUDE_CODE_DISABLE_CLAUDE_MDS: '1' };
+  const env = { ...withPath(process.env), CLAUDE_CODE_DISABLE_AUTO_MEMORY: '1', CLAUDE_CODE_DISABLE_CLAUDE_MDS: '1' };
   if (!CONFIG.useApiKey) {
     delete env.ANTHROPIC_API_KEY;
     delete env.ANTHROPIC_AUTH_TOKEN;
@@ -675,7 +709,7 @@ let connectorList = null; // [{ name, ok }], from `claude mcp list` (slow: it ch
 function listConnectors() {
   return new Promise((resolve) => {
     let out = '';
-    const p = spawn(CONFIG.claude, ['mcp', 'list'], { cwd: WORK_DIR, env: claudeEnv(), stdio: ['ignore', 'pipe', 'ignore'] });
+    const p = spawn(CONFIG.claude, [...CLAUDE_PRE, 'mcp', 'list'], { cwd: WORK_DIR, env: claudeEnv(), stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true });
     const timer = setTimeout(() => p.kill('SIGKILL'), 45000);
     p.stdout.on('data', (d) => { out += d; });
     p.on('error', () => { clearTimeout(timer); resolve(connectorList || []); });
@@ -727,7 +761,7 @@ function startClaude(r, runId, model, effort, resumeId, conn = { on: [], off: []
 
   log('spawn claude', { runId, model, effort, resumeId });
   r.stderrTail = '';
-  const p = spawn(CONFIG.claude, args, { cwd: WORK_DIR, env, stdio: ['pipe', 'pipe', 'pipe'] });
+  const p = spawn(CONFIG.claude, [...CLAUDE_PRE, ...args], { cwd: WORK_DIR, env, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
   r.proc = p;
   r.model = model;
   r.effort = effort;
@@ -815,7 +849,7 @@ function onClaudeEvent(r, runId, ev) {
 function onExtension(msg) {
   switch (msg.type) {
     case 'hello':
-      send({ type: 'ready', version: VERSION, busy: anyBusy(), parallel: MAX_RUNS, assistantsFree: true, proFree: true });
+      send({ type: 'ready', version: VERSION, platform: process.platform, busy: anyBusy(), parallel: MAX_RUNS, assistantsFree: true, proFree: true });
       break;
     case 'cc':
       onCc(msg);
@@ -927,7 +961,7 @@ function shutdown() {
   for (const r of runs.values()) stopClaude(r);
   try { server.close(); } catch {}
   try { remoteServer?.close(); } catch {}
-  try { fs.unlinkSync(SOCK_PATH); } catch {}
+  if (!WIN) try { fs.unlinkSync(SOCK_PATH); } catch {}
   setTimeout(() => process.exit(0), 200);
 }
 process.on('SIGTERM', shutdown);

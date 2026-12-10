@@ -58,6 +58,9 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   closed one in Terminal (osascript) or, on the server, in a `cc-<id8>` tmux session, optionally with `--remote-control` (`rc`). Server side: cc-sessions.js is piped to
   `node -` over SSH. The transcript format is Claude Code's internal one: parse defensively.
 - `install.sh`, `remote-setup.sh`, `uninstall.sh` — macOS + Linux. The public bridge tarball (`store/build-bridge.sh`) carries all three.
+- Windows (experimental since 1.12, never run on a real machine by us): `install.ps1` / `uninstall.ps1` (registry under HKCU, `run-host.bat`, `config.json` with `claudeArgs` when Claude Code is an npm script),
+  `store/get-errand.ps1` (served as `/errand/install.ps1`). In `host.js` everything Windows-specific hangs on `WIN`: a named pipe instead of the Unix socket, `withPath`, PowerShell (`-EncodedCommand`) for
+  `terminal_run`, `taskkill /T` to stop it, no local tmux, a Command Prompt window for "Continue in Terminal", `windowsHide` on every spawn. No `remote-setup` there yet. Keep the `.ps1` files plain ASCII (Windows PowerShell reads them as ANSI).
 
 ## Rules
 - Errand is free, every feature included, and there is no license code any more (removed in 1.12: `host/license.js`, the key form, the
@@ -96,7 +99,7 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   one-line copyright + MIT header; new ones get the same. The bridge tarball carries `store/bridge-NOTICE.md` as NOTICE.md, AGENTS.md and CLAUDE.md.
 
 ## Testing
-No test suite yet. Manual end-to-end: load the extension in Chromium via Playwright
+No test suite yet, except the Windows check (`test/windows-*.mjs`, run on a Windows machine by `.github/workflows/windows.yml` on every push that touches the bridge; it can't log in to Claude, so it covers install, start from Chromium, terminal, pipe). Manual end-to-end: load the extension in Chromium via Playwright
 (`--load-extension`), copy the native host manifest into the profile's `NativeMessagingHosts`, open
 `chrome-extension://<id>/sidepanel.html`, connect a `panel` port and send `{type:'send'}`; check the page state.
 Host alone: spawn `host/run-host.sh` and speak length-prefixed JSON on stdin/stdout.

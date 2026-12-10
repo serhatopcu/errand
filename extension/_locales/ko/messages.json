@@ -1255,5 +1255,11 @@
   },
   "termJobFailed": {
     "message": "백그라운드 명령이 오류로 끝났어요(코드 $2): $1"
+  },
+  "hostNotInstalledBodyWin": {
+    "message": "Errand에는 컴퓨터에 설치하는 작은 브리지와, 설치 및 로그인된 Claude Code가 필요합니다. 아래 명령을 PowerShell에 붙여 넣은 다음 다시 시도를 누르세요(Windows 지원은 실험 단계입니다):"
+  },
+  "srvNoTmuxWin": {
+    "message": "이 보기에는 tmux가 필요한데 Windows에는 tmux가 없습니다. Errand에서 이어서 여는 Claude Code 세션은 대신 별도의 창에서 열립니다."
   }
 }

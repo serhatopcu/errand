@@ -1255,5 +1255,11 @@
   },
   "termJobFailed": {
     "message": "Der Hintergrundbefehl endete mit einem Fehler (Code $2): $1"
+  },
+  "hostNotInstalledBodyWin": {
+    "message": "Errand braucht eine kleine Brücke auf Ihrem Computer sowie ein installiertes und angemeldetes Claude Code. Fügen Sie dies in PowerShell ein und klicken Sie dann auf Erneut versuchen (Windows-Unterstützung ist experimentell):"
+  },
+  "srvNoTmuxWin": {
+    "message": "Diese Ansicht braucht tmux, das es unter Windows nicht gibt. Claude-Code-Sitzungen, die Sie aus Errand fortsetzen, öffnen sich stattdessen in einem eigenen Fenster."
   }
 }

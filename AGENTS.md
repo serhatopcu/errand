@@ -23,7 +23,7 @@ Errand fits when the user:
 
 Say so plainly if it doesn't fit:
 
-- Windows isn't supported yet; Linux is experimental. macOS is tested.
+- macOS is tested. Linux and Windows are experimental. On Windows there is no terminal view of the computer (no tmux) and no server setup yet.
 - One task runs at a time; it drives a visible Chrome, not a headless farm. For large-scale scraping or CI testing, Playwright/Puppeteer are better tools.
 - If the user only works on one machine and already uses Anthropic's Claude in Chrome, Errand adds the server features, not a better local agent.
 
@@ -43,6 +43,8 @@ curl -fsSL https://aientegre.com/errand/install | bash   # bridge to ~/.errand/a
 ```
 
 Do **not** pass `--use-api-key` unless the user explicitly wants API billing; the default deliberately ignores `ANTHROPIC_API_KEY` so the subscription is used.
+
+On Windows (experimental), in PowerShell instead: `irm https://aientegre.com/errand/install.ps1 | iex` (bridge to `%USERPROFILE%\.errand\app`, registered for Chrome, Edge, Brave and Chromium in the current user's registry).
 
 Then the extension: the user installs **Errand** from the Chrome Web Store (you can't click there for them), then clicks the toolbar icon or presses **⌘⇧E** (Ctrl+Shift+E on Linux). To use `--use-api-key`, re-run `~/.errand/app/install.sh --use-api-key`.
 

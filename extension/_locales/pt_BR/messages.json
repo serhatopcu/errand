@@ -1255,5 +1255,11 @@
   },
   "termJobFailed": {
     "message": "O comando em segundo plano terminou com erro (código $2): $1"
+  },
+  "hostNotInstalledBodyWin": {
+    "message": "O Errand precisa de uma pequena ponte no seu computador, além do Claude Code instalado e com login feito. Cole isto no PowerShell e depois clique em Tentar de novo (o suporte ao Windows é experimental):"
+  },
+  "srvNoTmuxWin": {
+    "message": "Esta visualização precisa do tmux, que não existe no Windows. As sessões do Claude Code que você continua pelo Errand abrem em uma janela própria."
   }
 }

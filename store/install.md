@@ -11,7 +11,7 @@ and report each result in a sentence. Stop with a clear explanation if a step fa
 ## 1. Check the requirements
 
 ```bash
-uname -s            # Darwin (macOS) or Linux; Windows is not supported yet
+uname -s            # Darwin (macOS) or Linux; on Windows see "Windows" below
 node --version      # 18 or newer
 claude --version    # Claude Code installed
 ```
@@ -28,6 +28,20 @@ curl -fsSL https://aientegre.com/errand/install | bash
 
 It installs to `~/.errand/app`, registers the bridge for Chrome, Chromium, Brave, Edge and Arc, and is safe to re-run
 (that is also how to update). Do **not** pass `--use-api-key` unless the user explicitly wants API billing.
+
+### Windows (experimental)
+
+In PowerShell (not as administrator), after the same checks (`node --version`, `claude --version`):
+
+```powershell
+irm https://aientegre.com/errand/install.ps1 | iex
+```
+
+It installs to `%USERPROFILE%\.errand\app` and registers the bridge for Chrome, Edge, Brave and Chromium in the current
+user's registry. Windows support is new and not yet tested widely: if a step fails, show the user the exact error and
+suggest reporting it at https://github.com/serhatopcu/errand/issues. Steps 4 and 5 below don't apply on Windows yet
+(no tmux, no server setup). The log is `%USERPROFILE%\.errand\host.log`; to uninstall:
+`powershell -ExecutionPolicy Bypass -File $HOME\.errand\app\uninstall.ps1`.
 
 ## 3. The extension (the user does this)
 
