@@ -21,6 +21,7 @@
 - Usage: Settings → Usage shows how much of your plan's limits is used (the 5-hour session and the week, with when each resets), and the model menu shows the same in one line. The numbers are what Claude Code reports with each turn, so they update when you send a message in Errand; limits per model aren't reported.
 - A **+** button next to the message box: attach pictures (up to 5 MB) and text files (txt, md, csv, json…, up to 200 KB; their text goes to Claude with your message), or open your skills.
 - Chat history has its own button in the header, between Translate and New chat.
+- Page translation, fixed: after a long page, the next pages were not translated (or only on a second try), because the long page's remaining text was still in the queue. Now only what is on or near the screen is translated and the rest follows as you scroll, which also uses far less of your plan; a page you left no longer holds up the one you are on; a batch that fails is tried again by itself, and the Translate button retries what is still missing. Text inside web components (open shadow DOM) and menus opened later is translated too.
 - Permission mode next to the message box: one click switches between **Ask on each new site** and **Act without asking** (the same setting as Settings → Permissions).
 - Dark theme is darker: a near-black background with lighter cards.
 - A page that didn't load says so ("The page didn't load") instead of Chrome's raw error.

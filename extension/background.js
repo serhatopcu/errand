@@ -610,7 +610,17 @@ async function finishRemoteTask(r, stopped) {
 const TR_PARALLEL = 4;
 const TR_CACHE_MAX = 5000;
 let trBusy = 0;
-const trWaiting = [];
+const trWaiting = []; // [{ tabId, go }] batches waiting for one of the TR_PARALLEL places
+let trFront = null; // the tab the user is looking at: its batches go first
+chrome.tabs.onActivated.addListener(({ tabId }) => { trFront = tabId; });
+// The place of a finished batch goes to the next one waiting, the front tab's first.
+function trRelease() {
+  const i = trWaiting.findIndex((w) => w.tabId === trFront);
+  const next = trWaiting.splice(i < 0 ? 0 : i, 1)[0];
+  if (next) next.go(); else trBusy--;
+}
+// Is the page that asked still there and still being translated? A long page left behind must not hold up the next one.
+const trAlive = (from) => chrome.tabs.sendMessage(from.tabId, { type: 'tr_state' }, { documentId: from.documentId }).then((r) => !!r?.active, () => false);
 let trCache = null; // Map 'target|text' -> translation, kept in storage.local
 let trCacheLoad = null; // one load for all the batches that arrive at once
 let trCacheTimer = null;
@@ -630,18 +640,21 @@ function trTarget(s) {
   return code.replace('_', '-');
 }
 const trName = (code) => { try { return new Intl.DisplayNames(['en'], { type: 'language' }).of(code); } catch { return code; } };
-async function trBatch(texts) {
+async function trBatch(texts, from = null) {
   const s = await getSettings();
   const target = trTarget(s);
   const cache = await trCacheGet();
   const out = texts.map((x) => cache.get(`${target}|${x}`));
   const missing = texts.map((x, i) => [i, x]).filter(([i]) => out[i] == null);
   if (missing.length) {
-    if (trBusy >= TR_PARALLEL) await new Promise((r) => trWaiting.push(r));
-    trBusy++;
-    const r = await hostRequest('translate', { target: trName(target), segments: Object.fromEntries(missing.map(([i, x]) => [String(i), x])) });
-    trBusy--;
-    trWaiting.shift()?.();
+    if (trBusy >= TR_PARALLEL) {
+      await new Promise((go) => trWaiting.push({ tabId: from?.tabId, go }));
+      if (from && !(await trAlive(from))) { trRelease(); return { ok: false, error: 'The page is gone.' }; }
+    } else trBusy++;
+    // The bridge gives a translation 60 s (and one more try when the answer can't be read): wait longer than that.
+    const r = await hostRequest('translate', { target: trName(target), segments: Object.fromEntries(missing.map(([i, x]) => [String(i), x])) }, 150000)
+      .catch((e) => ({ ok: false, error: e.message }));
+    trRelease();
     if (!r.ok) return { ok: false, error: r.error };
     for (const [i, x] of missing) {
       const v = r.map?.[String(i)];
@@ -663,6 +676,7 @@ async function translateTab(tabId, auto = false) {
   if (!tab || !/^https?:/.test(tab.url || '')) return false;
   try { siteOf(tab.url); } catch { return false; } // browser pages and the Web Store stay untouched
   try {
+    if (!auto) trFront = tabId;
     await chrome.scripting.executeScript({ target: { tabId }, files: ['translate-page.js'] });
     await chrome.tabs.sendMessage(tabId, { type: 'tr_start', target: trTarget(await getSettings()), strings: trStrings(), auto });
     return true;
@@ -751,7 +765,8 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => {
     return true;
   }
   if (m?.type === 'tr_batch' && Array.isArray(m.texts)) {
-    trBatch(m.texts.slice(0, 80).map((x) => String(x).slice(0, 2000))).then(respond, (e) => respond({ ok: false, error: e.message }));
+    const from = sender.tab && sender.documentId ? { tabId: sender.tab.id, documentId: sender.documentId } : null;
+    trBatch(m.texts.slice(0, 80).map((x) => String(x).slice(0, 2000)), from).then(respond, (e) => respond({ ok: false, error: e.message }));
     return true;
   }
   if (m?.type === 'tr_never' && typeof m.host === 'string') {

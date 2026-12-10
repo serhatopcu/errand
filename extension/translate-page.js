@@ -1,14 +1,15 @@
 // Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the MIT License: see LICENSE.
 // Page translation, injected into a tab by the background (chrome.scripting, isolated world). Replaces the page's text
-// nodes (and a few attributes) with translations, visible part first, keeps the originals to switch back, and
-// translates text the page adds later. The background does the caching and talks to the bridge.
+// nodes (and a few attributes) with translations, keeps the originals to switch back, and translates text the page adds
+// later. Only what is on or near the screen is translated; the rest waits until the user scrolls to it, so a long page
+// doesn't spend the plan on text nobody reads or hold up the next page. The background does the caching and talks to the bridge.
 (() => {
   if (window.__errandTr) return;
   const S = (window.__errandTr = {
     active: false, showing: 'translated', target: '', strings: {}, auto: false,
-    nodes: new Map(), // text node -> { orig, done }
-    attrs: [], // [{ el, name, orig, done }]
-    pending: 0, total: 0, failed: false, observer: null, timer: null,
+    nodes: new Map(), // text node -> { orig, done, state: 'new' | 'sent' | 'done' | 'failed', tries }
+    attrs: [], // [{ el, name, orig, done, state, tries }]
+    pending: 0, total: 0, failed: false, observer: null, timer: null, io: null,
   });
   const SKIP = 'script,style,noscript,code,pre,textarea,select,option,svg,math,kbd,samp,var,template,iframe,canvas,'
     + '[translate="no"],.notranslate,[contenteditable=""],[contenteditable="true"],#errand-tr-host';
@@ -17,9 +18,16 @@
   const ours = new WeakMap(); // text node -> the value we wrote, so the observer doesn't take our own writes for page changes
 
   const worth = (s) => s.length > 1 && LETTER.test(s);
+  const isRoot = (n) => n.nodeType === Node.DOCUMENT_FRAGMENT_NODE; // an open shadow root: web components keep their text there
+  function shadowRoots(root) {
+    if (root.nodeType !== Node.ELEMENT_NODE && !isRoot(root)) return [];
+    const out = [];
+    for (const el of [root, ...root.querySelectorAll('*')]) if (el.shadowRoot) out.push(el.shadowRoot, ...shadowRoots(el.shadowRoot));
+    return out;
+  }
   function textNodes(root) {
     if (root.nodeType === Node.TEXT_NODE) return root.parentElement && !root.parentElement.closest(SKIP) && worth(root.nodeValue.trim()) ? [root] : [];
-    if (root.nodeType !== Node.ELEMENT_NODE || root.closest(SKIP)) return [];
+    if (!isRoot(root) && (root.nodeType !== Node.ELEMENT_NODE || root.closest(SKIP))) return [];
     const out = [];
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
       acceptNode: (n) => (worth(n.nodeValue.trim()) && n.parentElement && !n.parentElement.closest(SKIP) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
@@ -28,15 +36,15 @@
     return out;
   }
   function attrItems(root) {
-    if (root.nodeType !== Node.ELEMENT_NODE) return [];
-    const els = [root, ...root.querySelectorAll(ATTRS.map((a) => `[${a}]`).join(',') + ',input[type=submit],input[type=button]')];
+    if (root.nodeType !== Node.ELEMENT_NODE && !isRoot(root)) return [];
+    const els = [...(isRoot(root) ? [] : [root]), ...root.querySelectorAll(ATTRS.map((a) => `[${a}]`).join(',') + ',input[type=submit],input[type=button]')];
     const out = [];
     for (const el of els) {
       if (el.closest(SKIP)) continue;
       const names = [...ATTRS, ...(el.matches?.('input[type=submit],input[type=button]') ? ['value'] : [])];
       for (const name of names) {
         const v = el.getAttribute(name);
-        if (v && worth(v.trim()) && !S.attrs.some((a) => a.el === el && a.name === name)) out.push({ el, name, orig: v, done: null });
+        if (v && worth(v.trim()) && !S.attrs.some((a) => a.el === el && a.name === name)) out.push({ el, name, orig: v, done: null, state: 'new', tries: 0 });
       }
     }
     return out;
@@ -121,9 +129,9 @@
       if (visible) it.visible = true;
       it.targets.push(target);
     };
-    for (const n of nodes) S.nodes.set(n, { orig: n.nodeValue, done: null });
+    for (const n of nodes) S.nodes.get(n).state = 'sent';
     for (const u of units(nodes)) add(u.key, u.visible, { unit: u });
-    for (const a of attrs) { S.attrs.push(a); add(a.orig.trim(), false, { attr: a }); }
+    for (const a of attrs) { a.state = 'sent'; add(a.orig.trim(), false, { attr: a }); }
     if (!items.length) return;
     items.sort((a, b) => b.visible - a.visible);
     const batches = [];
@@ -136,6 +144,7 @@
       chars += it.text.length;
     }
     if (cur.length) batches.push(cur);
+    if (!S.pending) S.total = 0; // the count in the bar is for the part being translated now
     S.total += batches.length;
     S.pending += batches.length;
     renderBar();
@@ -143,13 +152,13 @@
       let r = null;
       try { r = await chrome.runtime.sendMessage({ type: 'tr_batch', texts: batch.map((b) => b.text) }); } catch {}
       S.pending--;
-      if (!r?.ok) { S.failed = true; renderBar(); return; }
       batch.forEach((it, i) => {
-        const tr = r.texts[i];
-        if (typeof tr !== 'string' || !tr.trim()) return;
+        const tr = r?.ok ? r.texts[i] : null;
+        if (typeof tr !== 'string' || !tr.trim()) { for (const tg of it.targets) again(tg); return; }
         for (const tg of it.targets) {
           if (tg.attr) {
             const a = tg.attr;
+            a.state = 'done';
             a.done = tr.replace(/⟦\d+⟧/g, '').trim();
             if (S.showing === 'translated' && a.el.getAttribute(a.name) === a.orig) a.el.setAttribute(a.name, a.done);
             continue;
@@ -158,6 +167,7 @@
           tg.unit.nodes.forEach((n, k) => {
             const rec = S.nodes.get(n);
             if (!rec) return;
+            rec.state = 'done';
             if (tg.unit.nodes.length === 1) rec.done = wrap(rec.orig, parts[0]);
             else rec.done = k ? parts[k] : parts[0].replace(/^\s+/, rec.orig.match(/^\s*/)[0]); // the model's own spacing between pieces
             if (S.showing === 'translated' && n.isConnected && n.nodeValue === rec.orig) set(n, rec.done);
@@ -166,6 +176,65 @@
       });
       renderBar();
     }));
+  }
+  // A batch that failed (the bridge was busy, the model's answer couldn't be read) is tried once more by itself; after that
+  // the bar says so, and the Translate button tries again.
+  function again(tg) {
+    const recs = tg.attr ? [[null, tg.attr]] : tg.unit.nodes.map((n) => [n, S.nodes.get(n)]);
+    for (const [n, rec] of recs) {
+      if (!rec || rec.state !== 'sent') continue;
+      if (++rec.tries >= 2) { rec.state = 'failed'; S.failed = true; continue; }
+      rec.state = 'new';
+      setTimeout(() => { if (S.active && rec.state === 'new') hold(n ? watchEl(n) : rec.el, n, n ? null : rec); }, 1500);
+    }
+  }
+  // ---------------------------------------------------------------- what to translate, and when
+  const waiting = new Map(); // element -> { nodes, attrs } not translated yet: watched until it comes near the screen
+  const due = new Set();
+  let dueTimer = null;
+  // The element whose position says when a text is needed: its paragraph, or its own parent inside a very tall block.
+  function watchEl(n, tall = new Map()) {
+    if (!n.isConnected) return null;
+    const b = blockOf(n);
+    if (!b) return n.parentElement;
+    if (!tall.has(b)) tall.set(b, b.getBoundingClientRect().height > innerHeight * 3);
+    return tall.get(b) ? n.parentElement : b;
+  }
+  function hold(el, node, attr) {
+    if (!el) return;
+    let w = waiting.get(el);
+    if (!w) { waiting.set(el, (w = { nodes: new Set(), attrs: [] })); S.io.observe(el); }
+    if (node) w.nodes.add(node);
+    if (attr) w.attrs.push(attr);
+  }
+  function flush() {
+    dueTimer = null;
+    if (!S.active || S.showing !== 'translated') return;
+    const nodes = [];
+    const attrs = [];
+    for (const el of due) {
+      const w = waiting.get(el);
+      if (!w) continue;
+      waiting.delete(el);
+      S.io.unobserve(el);
+      for (const n of w.nodes) if (n.isConnected && S.nodes.get(n)?.state === 'new') nodes.push(n);
+      for (const a of w.attrs) if (a.state === 'new') attrs.push(a);
+    }
+    due.clear();
+    if (nodes.length || attrs.length) translate([...new Set(nodes)], [...new Set(attrs)]);
+  }
+  const watched = new WeakSet(); // shadow roots the observer already follows
+  const OBSERVE = { childList: true, subtree: true, characterData: true };
+  function scan(roots) {
+    const all = roots.flatMap((r) => [r, ...shadowRoots(r)]);
+    for (const r of all) if (isRoot(r) && !watched.has(r)) { watched.add(r); S.observer.observe(r, OBSERVE); }
+    const tall = new Map();
+    for (const n of new Set(all.flatMap(textNodes))) {
+      if (S.nodes.has(n)) continue;
+      S.nodes.set(n, { orig: n.nodeValue, done: null, state: 'new', tries: 0 });
+      hold(watchEl(n, tall), n, null);
+    }
+    for (const a of all.flatMap(attrItems)) { S.attrs.push(a); hold(a.el, null, a); }
   }
   function showOriginal() {
     S.showing = 'original';
@@ -177,6 +246,7 @@
     S.showing = 'translated';
     for (const [n, rec] of S.nodes) if (rec.done != null && n.nodeValue === rec.orig) set(n, rec.done);
     for (const a of S.attrs) if (a.done && a.el.getAttribute(a.name) === a.orig) a.el.setAttribute(a.name, a.done);
+    flush();
     renderBar();
   }
   // Text the page adds or changes later (menus, infinite scroll, single-page apps).
@@ -195,27 +265,42 @@
       S.timer = setTimeout(() => {
         const roots = [...fresh].filter((n) => n.isConnected);
         fresh.clear();
-        const nodes = [...new Set(roots.flatMap(textNodes))].filter((n) => !S.nodes.has(n));
-        const attrs = roots.flatMap(attrItems);
-        if (nodes.length || attrs.length) translate(nodes, attrs);
+        scan(roots);
       }, 500);
     });
-    S.observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    S.observer.observe(document.body, OBSERVE);
+    S.io = new IntersectionObserver((list) => {
+      for (const e of list) if (e.isIntersecting && waiting.has(e.target)) due.add(e.target);
+      if (due.size && !dueTimer) dueTimer = setTimeout(flush, 120);
+    }, { rootMargin: '50% 0px 250% 0px' }); // half a screen above, two and a half below
   }
   function start(m) {
     S.target = m.target;
     S.strings = m.strings;
     S.auto = !!m.auto;
-    if (S.active) { if (S.showing !== 'translated') showTranslated(); renderBar(); return; }
+    if (S.active) { // the button again: show the translation, and try what failed or was missed once more
+      S.failed = false;
+      for (const [n, rec] of S.nodes) if (rec.state === 'failed') { rec.state = 'new'; rec.tries = 0; hold(watchEl(n), n, null); }
+      for (const a of S.attrs) if (a.state === 'failed') { a.state = 'new'; a.tries = 0; hold(a.el, null, a); }
+      scan([document.body]);
+      if (S.showing !== 'translated') showTranslated();
+      renderBar();
+      return;
+    }
     S.active = true;
     S.showing = 'translated';
     S.failed = false;
-    translate(textNodes(document.body), attrItems(document.body));
     watch();
+    scan([document.body]);
   }
   function stop() {
     showOriginal();
     S.observer?.disconnect();
+    S.io?.disconnect();
+    clearTimeout(dueTimer);
+    dueTimer = null;
+    waiting.clear();
+    due.clear();
     S.active = false;
     S.nodes.clear();
     S.attrs = [];

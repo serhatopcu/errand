@@ -194,7 +194,7 @@ function onTranslate(msg) {
   const target = String(msg.target || '').replace(/[^\p{L} ()-]/gu, '').slice(0, 40);
   if (!keys.length || !target) return reply({ ok: false, error: 'nothing to translate' });
   const input = `Target language: ${target}\n${JSON.stringify(Object.fromEntries(keys.map((k) => [k, segs[k].slice(0, msg.style === 'compose' ? 8000 : 2000)])))}`;
-  const run = () => {
+  const run = (second = false) => {
     translating++;
     // Reading a page: Haiku, fast and cheap. What the user writes goes out in their name: Sonnet, better with idioms.
     const args = ['-p', '--model', msg.style === 'compose' ? 'sonnet' : 'haiku', '--tools', '', '--setting-sources', '', '--strict-mcp-config', '--no-session-persistence',
@@ -209,7 +209,6 @@ function onTranslate(msg) {
     p.on('close', () => {
       clearTimeout(timer);
       translating--;
-      translateQueue.shift()?.();
       try {
         const res = JSON.parse(out);
         if (res.is_error) throw new Error(res.result || 'error');
@@ -219,9 +218,12 @@ function onTranslate(msg) {
         for (const k of keys) if (typeof got[k] === 'string') map[k] = got[k];
         reply({ ok: true, map });
       } catch (e) {
-        log('translate failed', { error: e.message, stderr: err.slice(-300) });
+        // Now and then the model's answer isn't the JSON asked for (or is empty): once more before giving up.
+        log(second ? 'translate failed' : 'translate: trying again', { error: e.message, bytes: out.length, stderr: err.slice(-300) });
+        if (!second) return run(true);
         reply({ ok: false, error: e.message });
       }
+      translateQueue.shift()?.();
     });
     p.stdin.end(input);
   };

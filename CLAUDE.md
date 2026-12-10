@@ -28,7 +28,9 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   tab; the agent's server tools always mean the server. Local sessions come from "Continue in Terminal", which runs the
   resumed session in a `cc-<id8>` tmux session when tmux is installed (Terminal attaches to it).
 - Page translation: `translate-page.js` (injected; swaps text nodes and a few attributes, keeps the originals, watches for new
-  text) asks the background (`tr_batch`), which caches in `storage.local` `trCache` and calls the host's `onTranslate`: a one-shot
+  text, walks open shadow roots; lazy: an `IntersectionObserver` sends only what is on or near the screen, the rest when it scrolls in. Don't go back to
+  translating the whole page at once: a long page then fills the queue for minutes, spends the plan and blocks the next page. The background's queue (`trBatch`) serves
+  the front tab first and drops batches of a page that is gone, `trAlive`; a failed batch is retried once by the page, an unreadable answer once by the host) asks the background (`tr_batch`), which caches in `storage.local` `trCache` and calls the host's `onTranslate`: a one-shot
   `claude -p --model haiku` with no tools and no session, at most 4 at once. A paragraph's text nodes go as one segment with ⟦n⟧
   marks and are split back. Automatic mode skips excluded sites and tabs the agent is working in.
   `translate-ui.js` (registered for every http(s) page while `translateButtons` is on) shows the Translate buttons over pictures and
