@@ -86,8 +86,8 @@ try {
   check('files: a path outside the folder is seen as outside', r.ok && r.inside === false, r);
 
   // The browser tools reach the bridge through a named pipe: start the MCP server as Claude Code would and call a tool.
-  const pipes = execFileSync('powershell.exe', ['-NoProfile', '-Command', "[IO.Directory]::GetFiles('\\\\.\\pipe\\') | ForEach-Object { Split-Path $_ -Leaf }"], { encoding: 'utf8' })
-    .split(/\r?\n/).filter((n) => n.startsWith('errand-bridge-'));
+  const pipes = execFileSync('powershell.exe', ['-NoProfile', '-Command', "[IO.Directory]::GetFiles('\\\\.\\pipe\\')"], { encoding: 'utf8' })
+    .split(/\r?\n/).map((n) => n.trim().split('\\').pop()).filter((n) => n.startsWith('errand-bridge-'));
   check('tools: the bridge listens on a named pipe', pipes.length >= 1, pipes);
   const mcp = spawn(process.execPath, [path.join(HOST_DIR, 'mcp.js')], { env: { ...process.env, CC_SOCK: `\\\\.\\pipe\\${pipes[pipes.length - 1]}`, CC_RUN: 'test-run' }, stdio: ['pipe', 'pipe', 'inherit'] });
   let out = '';
