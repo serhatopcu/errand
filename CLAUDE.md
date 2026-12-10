@@ -58,7 +58,7 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   closed one in Terminal (osascript) or, on the server, in a `cc-<id8>` tmux session, optionally with `--remote-control` (`rc`). Server side: cc-sessions.js is piped to
   `node -` over SSH. The transcript format is Claude Code's internal one: parse defensively.
 - `install.sh`, `remote-setup.sh`, `uninstall.sh` — macOS + Linux. The public bridge tarball (`store/build-bridge.sh`) carries all three.
-- Windows (experimental since 1.12, never run on a real machine by us): `install.ps1` / `uninstall.ps1` (registry under HKCU, `run-host.bat`, `config.json` with `claudeArgs` when Claude Code is an npm script),
+- Windows (experimental since 1.12; the CI check passes, nobody has run it with a logged-in Claude Code on their own PC yet): `install.ps1` / `uninstall.ps1` (registry under HKCU, `run-host.bat`, `config.json` with `claudeArgs` when Claude Code is an npm script),
   `store/get-errand.ps1` (served as `/errand/install.ps1`). In `host.js` everything Windows-specific hangs on `WIN`: a named pipe instead of the Unix socket, `withPath`, PowerShell (`-EncodedCommand`) for
   `terminal_run`, `taskkill /T` to stop it, no local tmux, a Command Prompt window for "Continue in Terminal", `windowsHide` on every spawn. No `remote-setup` there yet. Keep the `.ps1` files plain ASCII (Windows PowerShell reads them as ANSI).
 

@@ -203,7 +203,7 @@ Your computer must be awake with Chrome open; the panel doesn't need to be open.
 
 ## Requirements
 
-- macOS, or Linux or Windows 10/11 (both experimental, not yet tested), with Chrome (or Chromium, Brave, Edge, Arc) 116+
+- macOS, or Linux or Windows 10/11 (both experimental), with Chrome (or Chromium, Brave, Edge, Arc) 116+
 - Node.js 18+
 - [Claude Code](https://code.claude.com) installed and logged in (`claude` works in a terminal)
 - For the server: SSH key login (no password prompt), Claude Code + Node 18+ on the server, SSH port forwarding allowed there (the default). For the server view: tmux on the server.
@@ -256,7 +256,7 @@ Then remove the extension in `chrome://extensions`.
 - The server view types into the active pane of a tmux session; sessions outside tmux can't be reached.
 - Elements inside cross-origin iframes are not in `read_page`; Claude falls back to screenshots and coordinates.
 - Linux support (install paths, `systemd --user` tunnel) has not been tested yet; reports welcome.
-- Windows support is experimental and has not been tested on a real machine yet; reports welcome. Install with `irm https://aientegre.com/errand/install.ps1 | iex` in PowerShell. Not on Windows: the terminal view of this computer (it needs tmux) and the server setup script (`remote-setup.sh`). The agent's terminal tool runs Windows PowerShell there.
+- Windows support is experimental: checked automatically on a Windows machine (install, start from Chromium, the terminal tool, the tool pipe) but not yet with a logged-in Claude Code on someone's own Windows PC; reports welcome. Install with `irm https://aientegre.com/errand/install.ps1 | iex` in PowerShell. Not on Windows: the terminal view of this computer (it needs tmux) and the server setup script (`remote-setup.sh`). The agent's terminal tool runs Windows PowerShell there.
 
 ## Feedback
 
