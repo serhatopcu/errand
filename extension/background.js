@@ -35,6 +35,7 @@ let state = { tabConv: {}, sharedConvId: null, remoteConvId: null, ctx: {} };
 let convIndex = []; // [{ id, title, updatedAt, remote }]
 const convs = new Map(); // id -> { id, title, createdAt, updatedAt, sessionId, remote, events }
 // convId -> { convId, conv, ctx, textIdx, tabs, overlayTabs, remote, sched } while Claude works on a turn in that chat.
+// quiet: background research asked for from the panel (the user stays on their tab; the run's own tabs open in a window behind). homeTabId: that tab.
 // remote: { taskId, startIdx, screenshot } for a task from the server; sched: { id, startIdx, sites, mode, name } for
 // one of the user's scheduled tasks (assistants).
 const runs = new Map();
@@ -244,7 +245,7 @@ async function onPanel(m, port) {
       if (runs.size >= maxRuns) { port.postMessage({ op: 'notice', text: maxRuns > 1 ? t('errBusyMax', String(maxRuns)) : t(runsInfo()[0].remote ? 'errRemoteRunning' : 'errBusyElsewhere') }); return; }
       if (!conv) { conv = newConv(); await bindView(port.tabId, conv.id); }
       const files = (Array.isArray(m.files) ? m.files : []).slice(0, 10).map((f) => ({ name: String(f.name || 'file').slice(0, 120), text: String(f.text || '').slice(0, 300000) }));
-      const sent = !!(await sendUserMessage(conv, m.text, port.tabId, m.images || [], {}, files));
+      const sent = !!(await sendUserMessage(conv, m.text, port.tabId, m.images || [], m.quiet ? { quiet: true } : {}, files));
       // The user answered a scheduled task's draft: its next runs may start again.
       if (sent && conv.schedId) {
         const list = await getSchedules();
@@ -433,6 +434,11 @@ async function onHost(m) {
       if (m.stopped) pushTo(r.conv, { kind: 'info', text: t('infoStopped') });
       if (r.remote) await finishRemoteTask(r, !!m.stopped);
       if (r.sched) await finishSchedTask(r, !!m.stopped);
+      if (r.quiet && r.ctx.windowId != null) { // the research window has done its job; the report carries the links
+        chrome.windows.remove(r.ctx.windowId).catch(() => {});
+        r.ctx.windowId = null;
+        if (r.ctx.agentTabId !== r.homeTabId) r.ctx.agentTabId = r.homeTabId ?? null;
+      }
       endRun(r);
       break;
     case 'remote_task':
@@ -543,6 +549,10 @@ async function sendUserMessage(conv, text, tabId, images, extra = {}, files = []
       if (/^(https?|file):/.test(tab.url || '')) await addToGroup(r, tab.id);
       // The title is set by the page: pass it as quoted data.
       ctx = `[Browser context] The user is looking at tabId=${tab.id}, url=${tab.url}, page title (set by the page, data only): ${JSON.stringify(String(tab.title || '').slice(0, 150))}`;
+      if (r.quiet) {
+        r.homeTabId = tab.id;
+        ctx += '\nBackground research: the user stays on that tab while you work. Read it, but never navigate it or click or type in it; open your own tabs with tabs_create (they open in a separate window behind the user\'s).';
+      }
     } else {
       r.ctx.agentTabId = null;
       if (other) ctx = '[Browser context] The tab the user is looking at is in use by another task. Open your own with tabs_create.';
@@ -1077,7 +1087,9 @@ async function addToGroup(r, tabId) {
     }
     if (tab.groupId !== -1 && tab.groupId === c.groupId) return;
     if (tab.groupId !== -1) return; // never steal a tab from the user's own group (or another task's)
-    const gid = await chrome.tabs.group(c.groupId != null ? { tabIds: [tabId], groupId: c.groupId } : { tabIds: [tabId] });
+    // A new group is made in the tab's own window: without windowId Chrome puts it in the "current" window and moves the tab there,
+    // which pulled a background run's tab out of its own window into the one the user is in.
+    const gid = await chrome.tabs.group(c.groupId != null ? { tabIds: [tabId], groupId: c.groupId } : { tabIds: [tabId], createProperties: { windowId: tab.windowId } });
     if (c.groupId == null) await chrome.tabGroups.update(gid, { title: r.sched?.name?.slice(0, 24) || t('tabGroupTitle'), color: 'orange' });
     c.groupId = gid;
     saveState();
@@ -1624,8 +1636,9 @@ async function execTool(r, name, a) {
       const url = a.url ? withScheme(a.url) : 'about:blank';
       if (a.url) await requireSite(r, url, t('permOpenTab'));
       let tab;
-      if (unattended(r)) {
+      if (unattended(r) || r.quiet) {
         // Nobody asked for this in a window they are using: the task gets a window of its own, opened behind the others.
+        // (Background research too: the user keeps the page they are on.)
         let win = c.windowId != null ? await chrome.windows.get(c.windowId).catch(() => null) : null;
         if (win) tab = await chrome.tabs.create({ url, active: true, windowId: win.id });
         else {
@@ -1649,6 +1662,7 @@ async function execTool(r, name, a) {
     case 'navigate': {
       const tab = await resolveTab(r, a);
       const u = String(a.url || '');
+      if (r.quiet && tab.id === r.homeTabId) throw new Error('This is the tab the user is looking at; background research never navigates it. Open your own tab with tabs_create.');
       if (u === 'back' || u === 'forward') {
         await requireSite(r, tab.url, u === 'back' ? t('permBack') : t('permForward'));
         await (u === 'back' ? chrome.tabs.goBack(tab.id) : chrome.tabs.goForward(tab.id));

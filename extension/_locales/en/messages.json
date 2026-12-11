@@ -59,6 +59,18 @@
   "chip3": {
     "message": "Turn the prices on this page into a table"
   },
+  "chipResearch": {
+    "message": "Research this product: is there a cheaper one?"
+  },
+  "chipWatch": {
+    "message": "Tell me when the price drops"
+  },
+  "chipResearchMsg": {
+    "message": "Research the product on this page in the background: is exactly this product cheaper somewhere else, what do the reviews say, and can the seller be trusted? Give me a short report with links."
+  },
+  "chipWatchMsg": {
+    "message": "Set up an assistant that watches the price of the product on this page and tells me when it drops."
+  },
   "inputPlaceholder": {
     "message": "Give Claude a task…"
   },

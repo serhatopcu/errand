@@ -115,6 +115,10 @@ What you write can be translated too: in a text field, a small icon in its corne
 
 **Fix** sits next to every Translate: it corrects the text in its own language (spelling, special letters, punctuation, grammar, wording that doesn't flow) without changing what you say. In a field it replaces your text, or only the part you selected, and **Undo** brings yours back; on text you are reading it shows the corrected version in a card. Both are also in the right-click menu (Errand → Translate / Fix spelling and wording), for when the small buttons don't show.
 
+### Shopping
+
+On a product page the panel's first suggestions are **Research this product: is there a cheaper one?** and **Tell me when the price drops**. Research runs in the background while you stay on the page: Claude finds exactly that product (model and variant) on a price comparison site and other stores, sums up what the reviews repeat, looks at who the seller is, and gives a short report with a table of prices and links. The pages it reads open in a window of their own behind yours and close when it is done. The price watch is an assistant that checks once a day and tells you when the price falls. Errand never adds to a cart or buys; that step stays yours. Each research uses your plan like any other task, and stores that block automated visits are named in the report instead of guessed.
+
 ### 7. Notes
 
 **Menu → Notes** keeps your notes next to your work: write one in the panel (optionally with the link of the page you are on), right-click a page or selected text and choose **Add to Errand notes**, keep one of Claude's answers as a note, or just tell Claude "note this down". An assistant can write its results there too. Search, edit, copy, and download everything as a Markdown file. Notes are stored only in this browser; Claude can add a note but can't read yours. An assistant can read back the notes it wrote itself: that is how it knows the next day what it already posted, invoiced or answered.

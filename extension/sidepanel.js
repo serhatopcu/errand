@@ -48,6 +48,7 @@ async function sendView() {
   const [tab] = await chrome.tabs.query({ active: true, windowId: myWindowId });
   viewTabId = tab?.id ?? null;
   post({ type: 'view', tabId: viewTabId });
+  shopChips();
 }
 chrome.tabs.onActivated.addListener((info) => { if (info.windowId === myWindowId) sendView(); });
 
@@ -521,7 +522,24 @@ if (SpeechRec) {
 $('btn-new').addEventListener('click', () => { closeViews(); if (convId) post({ type: 'new_chat' }); input.focus(); });
 $('elsewhere-show').addEventListener('click', () => { const o = runs.find((r) => r.convId !== convId); if (o) post({ type: 'open', convId: o.convId }); });
 $('elsewhere-stop').addEventListener('click', () => { const o = runs.find((r) => r.convId !== convId); if (o) post({ type: 'stop', convId: o.convId }); });
-document.querySelectorAll('.chip').forEach((c) => c.addEventListener('click', () => send(c.textContent)));
+document.querySelectorAll('.chip:not(.shop)').forEach((c) => c.addEventListener('click', () => send(c.textContent)));
+// On a product page the first two suggestions are about shopping. The check runs in the page and stays there: the page's own
+// product markup (schema.org, Open Graph), nothing is sent anywhere.
+async function shopChips() {
+  let product = false;
+  try {
+    const [res] = viewTabId == null ? [] : await chrome.scripting.executeScript({ target: { tabId: viewTabId }, func: () => {
+      if (document.querySelector('meta[property="og:type"][content*="product" i], [itemtype*="schema.org/Product" i]')) return true;
+      return [...document.querySelectorAll('script[type="application/ld+json"]')].some((s) => /"@type"\s*:\s*(\[[^\]]*)?"Product"/.test(s.textContent));
+    } });
+    product = res?.result === true;
+  } catch {} // a page extensions can't look at
+  for (const id of ['chip-research', 'chip-watch']) $(id).hidden = !product;
+}
+chrome.tabs.onUpdated.addListener((id, ch) => { if (id === viewTabId && ch.status === 'complete') shopChips(); });
+// Research works behind: the user stays on the product page, the pages it reads open in a window of their own.
+$('chip-research').addEventListener('click', () => { if (!busy) post({ type: 'send', quiet: true, text: t('chipResearchMsg') }); });
+$('chip-watch').addEventListener('click', () => send(t('chipWatchMsg')));
 
 // image paste
 input.addEventListener('paste', (e) => {

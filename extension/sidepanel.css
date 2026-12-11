@@ -88,6 +88,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
   background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; font-size: 13px;
 }
 .chip:hover { border-color: var(--accent); }
+.chip.shop { border-color: var(--accent); color: var(--accent); }
 
 .msg-user {
   align-self: flex-end; max-width: 88%; background: var(--user-bg); padding: 8px 12px; border-radius: 14px;

@@ -59,6 +59,18 @@
   "chip3": {
     "message": "이 페이지의 가격을 표로 정리해 줘"
   },
+  "chipResearch": {
+    "message": "이 상품 조사: 더 싼 곳이 있나요?"
+  },
+  "chipWatch": {
+    "message": "가격이 내리면 알려 줘"
+  },
+  "chipResearchMsg": {
+    "message": "이 페이지의 상품을 백그라운드에서 조사해 줘. 똑같은 상품이 다른 곳에서 더 싼지, 후기는 어떤지, 판매자를 믿을 수 있는지 링크와 함께 짧게 정리해 줘."
+  },
+  "chipWatchMsg": {
+    "message": "이 페이지 상품의 가격을 지켜보다가 내리면 알려 주는 어시스턴트를 만들어 줘."
+  },
   "inputPlaceholder": {
     "message": "Claude에게 작업 맡기기…"
   },

@@ -59,6 +59,18 @@
   "chip3": {
     "message": "Bu sayfadaki fiyatları tablo yap"
   },
+  "chipResearch": {
+    "message": "Bu ürünü araştır: daha ucuzu var mı?"
+  },
+  "chipWatch": {
+    "message": "Fiyatı düşünce haber ver"
+  },
+  "chipResearchMsg": {
+    "message": "Bu sayfadaki ürünü arka planda araştır: tam olarak bu ürünün başka yerde daha ucuzu var mı, yorumlar ne diyor, satıcıya güvenilir mi? Bağlantılarıyla kısa bir rapor ver."
+  },
+  "chipWatchMsg": {
+    "message": "Bu sayfadaki ürünün fiyatını takip eden ve fiyat düşünce bana haber veren bir asistan kur."
+  },
   "inputPlaceholder": {
     "message": "Claude'a bir görev ver…"
   },

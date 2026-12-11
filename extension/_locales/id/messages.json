@@ -59,6 +59,18 @@
   "chip3": {
     "message": "Ubah harga di halaman ini menjadi tabel"
   },
+  "chipResearch": {
+    "message": "Teliti produk ini: ada yang lebih murah?"
+  },
+  "chipWatch": {
+    "message": "Beri tahu saat harganya turun"
+  },
+  "chipResearchMsg": {
+    "message": "Teliti produk di halaman ini di latar belakang: apakah produk yang persis sama lebih murah di tempat lain, apa kata ulasannya, dan apakah penjualnya bisa dipercaya? Beri saya laporan singkat dengan tautan."
+  },
+  "chipWatchMsg": {
+    "message": "Buat asisten yang memantau harga produk di halaman ini dan memberi tahu saya saat harganya turun."
+  },
   "inputPlaceholder": {
     "message": "Beri Claude sebuah tugas…"
   },

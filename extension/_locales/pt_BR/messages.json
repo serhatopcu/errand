@@ -59,6 +59,18 @@
   "chip3": {
     "message": "Transforme os preços desta página em uma tabela"
   },
+  "chipResearch": {
+    "message": "Pesquisar este produto: tem mais barato?"
+  },
+  "chipWatch": {
+    "message": "Me avise quando o preço cair"
+  },
+  "chipResearchMsg": {
+    "message": "Pesquise em segundo plano o produto desta página: este mesmo produto está mais barato em outro lugar, o que dizem as avaliações e o vendedor é confiável? Me dê um relatório curto com links."
+  },
+  "chipWatchMsg": {
+    "message": "Crie um assistente que acompanhe o preço do produto desta página e me avise quando cair."
+  },
   "inputPlaceholder": {
     "message": "Dê uma tarefa ao Claude…"
   },
