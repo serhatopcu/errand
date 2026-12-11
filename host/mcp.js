@@ -167,7 +167,7 @@ const TOOLS = [
   },
   {
     name: 'note_save',
-    description: 'Adds a note to the user\'s notes in Errand (Menu → Notes). Use it when the user asks you to note, jot down or keep something, or when your instructions say to write a result to the notes. text: the note itself, in the user\'s language, complete enough to make sense on its own later. url (optional): the page the note is about. An assistant adds one line here after each thing it did, so that its next run can skip it (see note_list). The user\'s own notes can\'t be read back.',
+    description: 'Adds a note to the user\'s notes in Errand (Menu → Notes). Use it when the user asks you to note, jot down or keep something, or when your instructions say to write a result to the notes. text: the note itself, in the user\'s language, complete enough to make sense on its own later. url (optional): the page the note is about. An assistant adds one short line here after each thing it did, always in the same pattern for the same kind of job (e.g. "Invoice | 2026-0042 | Acme Ltd | 1,250.00 TRY"), so that its next run can skip it (see note_list). The user\'s own notes can\'t be read back.',
     inputSchema: { type: 'object', properties: { text: { type: 'string' }, url: { type: 'string' }, title: { type: 'string' } }, required: ['text'] },
   },
   {
