@@ -1100,6 +1100,21 @@
   "notesRecordsNote": {
     "message": "Ces lignes sont écrites par vos assistants. Avant sa prochaine exécution, un assistant relit uniquement ses propres lignes, jamais celles d'un autre ni vos notes, et saute ce qui s'y trouve. Supprimez une ligne et il refera cette action."
   },
+  "taskRecords": {
+    "message": "Journal ($1)"
+  },
+  "taskRecordsHave": {
+    "message": "Journal : $1 lignes dans les notes, relues avant chaque exécution."
+  },
+  "taskRecordsNone": {
+    "message": "Journal : encore vide. Après chaque action, il écrit une ligne dans les notes et les relit avant l'exécution suivante."
+  },
+  "taskRecordsOpen": {
+    "message": "Afficher"
+  },
+  "notesForAll": {
+    "message": "Tout afficher"
+  },
   "noteMore": {
     "message": "Cliquez pour tout afficher"
   },

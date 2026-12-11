@@ -1100,6 +1100,21 @@
   "notesRecordsNote": {
     "message": "Estas linhas são escritas pelos seus assistentes. Antes da próxima execução, um assistente lê só as próprias linhas, nunca as de outro nem as suas notas, e pula o que já está aqui. Apague uma linha e ele fará aquilo de novo."
   },
+  "taskRecords": {
+    "message": "Registros ($1)"
+  },
+  "taskRecordsHave": {
+    "message": "Registros: $1 linhas nas notas, lidas antes de cada execução."
+  },
+  "taskRecordsNone": {
+    "message": "Registros: nenhum ainda. Depois de cada coisa que faz, ele escreve uma linha nas notas e as lê antes da próxima execução."
+  },
+  "taskRecordsOpen": {
+    "message": "Mostrar"
+  },
+  "notesForAll": {
+    "message": "Mostrar tudo"
+  },
   "noteMore": {
     "message": "Clique para mostrar tudo"
   },

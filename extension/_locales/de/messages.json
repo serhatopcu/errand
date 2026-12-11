@@ -1100,6 +1100,21 @@
   "notesRecordsNote": {
     "message": "Diese Zeilen schreiben deine Assistenten. Vor dem nächsten Lauf liest ein Assistent nur seine eigenen Zeilen, nie die eines anderen oder deine Notizen, und überspringt, was hier steht. Löschst du eine Zeile, erledigt er das noch einmal."
   },
+  "taskRecords": {
+    "message": "Protokoll ($1)"
+  },
+  "taskRecordsHave": {
+    "message": "Protokoll: $1 Zeilen in den Notizen, vor jedem Lauf gelesen."
+  },
+  "taskRecordsNone": {
+    "message": "Protokoll: noch leer. Nach jeder erledigten Sache schreibt er eine Zeile in die Notizen und liest sie vor dem nächsten Lauf."
+  },
+  "taskRecordsOpen": {
+    "message": "Anzeigen"
+  },
+  "notesForAll": {
+    "message": "Alle anzeigen"
+  },
   "noteMore": {
     "message": "Klicken, um alles anzuzeigen"
   },

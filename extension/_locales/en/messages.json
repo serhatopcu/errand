@@ -1100,6 +1100,21 @@
   "notesRecordsNote": {
     "message": "Your assistants write these lines. Before its next run an assistant reads its own lines, never another assistant's or your notes, and skips what is already here. Delete a line and it will do that item again."
   },
+  "taskRecords": {
+    "message": "Records ($1)"
+  },
+  "taskRecordsHave": {
+    "message": "Records: $1 lines in the notes, read before every run."
+  },
+  "taskRecordsNone": {
+    "message": "Records: none yet. After each thing it does, it writes one line to the notes and reads them before the next run."
+  },
+  "taskRecordsOpen": {
+    "message": "Show"
+  },
+  "notesForAll": {
+    "message": "Show all"
+  },
   "noteMore": {
     "message": "Click to show all of it"
   },

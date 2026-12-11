@@ -1100,6 +1100,21 @@
   "notesRecordsNote": {
     "message": "Baris-baris ini ditulis oleh asistenmu. Sebelum berjalan lagi, asisten hanya membaca barisnya sendiri, bukan milik asisten lain atau catatanmu, lalu melewati yang sudah ada di sini. Hapus satu baris dan ia akan mengerjakannya lagi."
   },
+  "taskRecords": {
+    "message": "Catatan ($1)"
+  },
+  "taskRecordsHave": {
+    "message": "Catatan: $1 baris di catatan, dibaca sebelum setiap kali berjalan."
+  },
+  "taskRecordsNone": {
+    "message": "Catatan: belum ada. Setelah setiap hal yang dikerjakan, ia menulis satu baris di catatan dan membacanya sebelum berjalan lagi."
+  },
+  "taskRecordsOpen": {
+    "message": "Tampilkan"
+  },
+  "notesForAll": {
+    "message": "Tampilkan semua"
+  },
   "noteMore": {
     "message": "Klik untuk menampilkan semuanya"
   },

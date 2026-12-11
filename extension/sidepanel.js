@@ -916,6 +916,10 @@ let notes = [];
 // what it did, which only that assistant reads back). Notes an assistant wrote before they carried the id count by `by`.
 let notesTab = 'mine';
 let noteScheds = []; // the assistants, for their current names
+let notesFor = null; // records tab: only this assistant's lines (opened from its card or form)
+const recordsOf = (s) => notes.filter((n) => (n.sched ? n.sched === s.id : n.from === 'agent' && n.by === s.name));
+// From an assistant's card or form: Notes → Assistant records, only its own lines.
+function showRecords(s) { notesTab = 'records'; notesFor = s.id; $('notes-search').value = ''; notesView(true); }
 const isRecord = (n) => !!n.sched || (n.from === 'agent' && !!n.by);
 const recordOwner = (n) => noteScheds.find((x) => x.id === n.sched)?.name || n.by || 'Claude';
 let noteEditing = null; // id of the note being edited
@@ -942,7 +946,11 @@ function renderNotes() {
   if ($('notes').hidden) return;
   const q = $('notes-search').value.trim().toLocaleLowerCase(locale());
   const rec = notesTab === 'records';
-  const mine = notes.filter((n) => isRecord(n) === rec);
+  const owner = rec && notesFor ? noteScheds.find((x) => x.id === notesFor) : null;
+  if (!owner) notesFor = null;
+  const mine = owner ? recordsOf(owner) : notes.filter((n) => isRecord(n) === rec);
+  $('notes-for').hidden = !owner;
+  if (owner) $('notes-for-name').textContent = owner.name;
   let shown = q ? mine.filter((n) => `${n.text}\n${n.title || ''}\n${n.url || ''}\n${rec ? recordOwner(n) : ''}`.toLocaleLowerCase(locale()).includes(q)) : mine;
   if (rec) { // one group per assistant, in the order of each one's newest line
     const order = [...new Set(shown.map(recordOwner))];
@@ -1034,10 +1042,12 @@ async function noteSubmit() {
 $('note-form').addEventListener('submit', (e) => { e.preventDefault(); noteSubmit(); });
 $('note-text').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); noteSubmit(); } });
 $('notes-search').addEventListener('input', renderNotes);
-for (const b of document.querySelectorAll('[data-notes]')) b.addEventListener('click', () => { notesTab = b.dataset.notes; noteEditing = noteArmed = null; renderNotes(); });
+for (const b of document.querySelectorAll('[data-notes]')) b.addEventListener('click', () => { notesTab = b.dataset.notes; notesFor = null; noteEditing = noteArmed = null; renderNotes(); });
+$('notes-for-all').addEventListener('click', () => { notesFor = null; renderNotes(); });
 $('notes-export').addEventListener('click', () => {
   const rec = notesTab === 'records';
-  const md = notes.filter((n) => isRecord(n) === rec).map((n) => `## ${new Date(n.createdAt).toLocaleString(locale())}${rec ? ` · ${recordOwner(n)}` : ''}\n\n${n.text}${n.url ? `\n\n${n.title ? `${n.title}\n` : ''}${n.url}` : ''}`).join('\n\n---\n\n');
+  const owner = rec && notesFor ? noteScheds.find((x) => x.id === notesFor) : null;
+  const md = (owner ? recordsOf(owner) : notes.filter((n) => isRecord(n) === rec)).map((n) => `## ${new Date(n.createdAt).toLocaleString(locale())}${rec ? ` · ${recordOwner(n)}` : ''}\n\n${n.text}${n.url ? `\n\n${n.title ? `${n.title}\n` : ''}${n.url}` : ''}`).join('\n\n---\n\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([`# ${t('notesTitle')}\n\n${md}\n`], { type: 'text/markdown' }));
   a.download = `errand-notes-${new Date().toISOString().slice(0, 10)}.md`;
@@ -1596,6 +1606,8 @@ function renderTasks() {
     add(t('taskRun'), () => { post({ type: 'schedule', op: 'run', scheduleId: s.id }); tasksView(false); });
     if (s.convId) add(t('taskOpen'), () => { post({ type: 'schedule', op: 'open', scheduleId: s.id }); tasksView(false); });
     add(t(s.enabled ? 'taskPause' : 'taskResume'), () => post({ type: 'schedule', op: 'toggle', scheduleId: s.id }));
+    const recs = recordsOf(s).length;
+    if (recs) add(t('taskRecords', String(recs)), () => showRecords(s));
     add(t('taskEdit'), () => taskForm(s));
     add(t(taskDeleteArmed === s.id ? 'taskDeleteConfirm' : 'taskDelete'), () => {
       if (taskDeleteArmed !== s.id) { taskDeleteArmed = s.id; renderTasks(); return; }
@@ -1625,6 +1637,11 @@ function taskForm(s) {
   $('task-model').innerHTML = '';
   for (const [id, name] of [['', t('taskModelDefault')], ...MODELS]) { const o = document.createElement('option'); o.value = id; o.textContent = id ? [name, settings.modelVersions?.[id]].filter(Boolean).join(' ') : name; $('task-model').appendChild(o); }
   $('task-model').value = s?.model || '';
+  const recs = s ? recordsOf(s).length : 0;
+  $('task-records').hidden = !s;
+  $('task-records-text').textContent = recs ? t('taskRecordsHave', String(recs)) : t('taskRecordsNone');
+  $('task-records-open').hidden = !recs;
+  $('task-records-open').onclick = () => showRecords(s);
   taskFormSync();
   $('task-name').focus();
 }
@@ -1676,6 +1693,7 @@ function tasksView(on) {
     settingsView(false);
     taskFormClose();
     post({ type: 'schedule', op: 'list' });
+    getNotes().then((n) => { notes = n; if (!$('tasks').hidden && taskEditing == null) renderTasks(); }); // for each card's record count
   }
 }
 for (const m of TASK_MINUTES) {

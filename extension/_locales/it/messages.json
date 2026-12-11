@@ -1100,6 +1100,21 @@
   "notesRecordsNote": {
     "message": "Queste righe le scrivono i tuoi assistenti. Prima della prossima esecuzione un assistente legge solo le proprie righe, mai quelle di un altro né le tue note, e salta ciò che è già qui. Se elimini una riga, rifarà quella cosa."
   },
+  "taskRecords": {
+    "message": "Registro ($1)"
+  },
+  "taskRecordsHave": {
+    "message": "Registro: $1 righe nelle note, lette prima di ogni esecuzione."
+  },
+  "taskRecordsNone": {
+    "message": "Registro: ancora vuoto. Dopo ogni cosa fatta scrive una riga nelle note e le legge prima dell'esecuzione successiva."
+  },
+  "taskRecordsOpen": {
+    "message": "Mostra"
+  },
+  "notesForAll": {
+    "message": "Mostra tutto"
+  },
   "noteMore": {
     "message": "Fai clic per mostrare tutto"
   },

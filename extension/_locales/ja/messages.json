@@ -1100,6 +1100,21 @@
   "notesRecordsNote": {
     "message": "これらの行はアシスタントが書きます。次の実行の前に、アシスタントは自分の行だけを読み（ほかのアシスタントの行やあなたのメモは読みません）、ここにあるものはスキップします。行を削除すると、その作業をもう一度行います。"
   },
+  "taskRecords": {
+    "message": "記録 ($1)"
+  },
+  "taskRecordsHave": {
+    "message": "記録: メモに $1 行あり、毎回の実行前に読みます。"
+  },
+  "taskRecordsNone": {
+    "message": "記録: まだありません。作業を1件終えるごとにメモへ1行書き、次の実行前に読みます。"
+  },
+  "taskRecordsOpen": {
+    "message": "表示"
+  },
+  "notesForAll": {
+    "message": "すべて表示"
+  },
   "noteMore": {
     "message": "クリックして全文を表示"
   },
