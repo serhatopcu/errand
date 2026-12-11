@@ -65,8 +65,12 @@
   const EN = { translate: 'Translate', translating: 'Translating…', failed: 'Translation failed', noText: 'No text found here.', copy: 'Copy',
     copied: 'Copied', to: 'Translation', composeTo: 'Translate what you write into', undo: 'Undo', composeTitle: 'Translate or fix what you wrote',
     fix: 'Fix', fixing: 'Fixing…', fixed: 'Corrected', fixTitle: 'Fix spelling and wording', fixNone: 'Nothing to fix' };
-  // The focused element, also inside the page's own web components (open shadow roots).
-  const deepActive = () => { let a = document.activeElement; while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement; return a; };
+  // The focused element, also inside the page's own web components: open shadow roots and closed ones (a site's search box
+  // is often in one; chrome.dom lets an extension's script look inside).
+  const shadowOf = (el) => { try { return (el && el !== host && chrome.dom?.openOrClosedShadowRoot(el)) || el?.shadowRoot || null; } catch { return el?.shadowRoot || null; } };
+  const inward = (el) => { for (let r = shadowOf(el); r?.activeElement; r = shadowOf(el)) el = r.activeElement; return el; };
+  const deepActive = () => inward(document.activeElement);
+  const targetOf = (e) => inward(e.composedPath()[0]); // an event's real target
   const str = (k) => { const v = cfg?.strings?.[k]; return v && v !== `tr${k[0].toUpperCase()}${k.slice(1)}` && !/^[a-z]+[A-Z]\w*$/.test(v) ? v : EN[k] || ''; };
 
   // ---------------------------------------------------------------- what counts as a picture or a document
@@ -282,7 +286,7 @@
   }
   document.addEventListener('focusin', (e) => {
     if (!cfg?.enabled || e.composedPath().includes(host)) return;
-    const f = editableFrom(e.composedPath()[0]); // the real target, also inside a web component
+    const f = editableFrom(targetOf(e));
     if (!f) { if (field && !cbar.hidden) return; hideCompose(); return; }
     if (f !== field) { cbar.hidden = true; cico.classList.remove('on'); }
     field = f;
@@ -297,7 +301,7 @@
       hideCompose();
     }, 150);
   });
-  document.addEventListener('input', (e) => { const el = e.composedPath()[0]; if (field && (el === field || field.contains(el))) { if (!putting) closeBar(); placeCompose(); if (undo?.field === field) { undo = null; cundo.hidden = true; } } }, true);
+  document.addEventListener('input', (e) => { const el = targetOf(e); if (field && (el === field || field.contains(el))) { if (!putting) closeBar(); placeCompose(); if (undo?.field === field) { undo = null; cundo.hidden = true; } } }, true);
   addEventListener('scroll', () => { if (field) placeCompose(); }, { passive: true, capture: true });
   addEventListener('resize', () => { if (field) placeCompose(); }, { passive: true });
   for (const b of [cico, cgo, cfix, cundo]) b.addEventListener('mousedown', (e) => e.preventDefault()); // keep the field focused
