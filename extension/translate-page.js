@@ -1,4 +1,4 @@
-// Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the MIT License: see LICENSE.
+// Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the GNU AGPL v3: see LICENSE.
 // Page translation, injected into a tab by the background (chrome.scripting, isolated world). Replaces the page's text
 // nodes (and a few attributes) with translations, keeps the originals to switch back, and translates text the page adds
 // later. Only what is on or near the screen is translated; the rest waits until the user scrolls to it, so a long page

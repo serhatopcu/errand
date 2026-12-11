@@ -241,7 +241,11 @@ Hata buldun ya da bir fikrin mi var? Burada bir issue aç ya da info@aientegre.c
 
 ## Lisans
 
-[MIT Lisansı](LICENSE) ile açık kaynak ve ücretsiz: sunucu özellikleri dahil her şey. Tek gereken Claude aboneliğin. aientegre isteyene hazır sunucu ve birebir entegrasyon hizmeti satar; Errand'ı kullanmak için ikisi de gerekmez.
+[GNU Affero Genel Kamu Lisansı v3](LICENSE) (AGPL-3.0) ile açık kaynak ve ücretsiz: sunucu özellikleri dahil her şey. Tek gereken Claude aboneliğin. aientegre isteyene hazır sunucu ve birebir entegrasyon hizmeti satar; Errand'ı kullanmak için ikisi de gerekmez.
+
+AGPL pratikte şu demek: Errand'ı özgürce kullanabilir, inceleyebilir, değiştirebilir ve paylaşabilirsin. Değiştirdiğin bir sürümü dağıtırsan ya da başkalarına hizmet olarak sunarsan, değişikliklerini aynı lisansla yayımlarsın. 11 Aralık 2026'ya kadar yayımlanan sürümler MIT Lisansı ile çıkmıştı ve o lisansla kullanılmaya devam edebilir.
+
+**Ad ve logo.** Lisans kodu kapsar; "Errand" adını, logosunu ve simgelerini kapsamaz. Bunlar Serhat Topcu'ya (aientegre) aittir. Bir çatal ya da değiştirilmiş sürüm kendi adını ve simgesini kullanır, aientegre'den geldiği ya da onun onayladığı izlenimini vermez. Bu depoya bağlantı vererek "Errand tabanlı" demek serbesttir. Ayrıntı: [TRADEMARKS.md](TRADEMARKS.md).
 
 Errand işine yaradıysa buraya bir yıldız ve Chrome Web Store'da bir puan, başkalarının da bulmasına yardım eder.
 

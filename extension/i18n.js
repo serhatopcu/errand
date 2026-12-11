@@ -1,4 +1,4 @@
-// Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the MIT License: see LICENSE.
+// Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the GNU AGPL v3: see LICENSE.
 // UI language: Chrome's own, or the one chosen in Settings (settings.language). chrome.i18n can't switch
 // language at runtime, so the panel and the background load the _locales files themselves.
 export const LANGUAGES = [

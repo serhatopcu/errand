@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the MIT License: see LICENSE.
+# Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the GNU AGPL v3: see LICENSE.
 # Installs the Errand native messaging host for Chrome-based browsers (macOS / Linux).
 # Safe to re-run (e.g. after switching Node versions).
 #

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the MIT License: see LICENSE.
+// Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the GNU AGPL v3: see LICENSE.
 // stdio MCP server started by Claude Code. Relays tool calls over a Unix socket (a named pipe on Windows)
 // to host.js, which forwards them to the browser extension.
 'use strict';

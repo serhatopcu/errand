@@ -10,7 +10,7 @@ A Chrome extension plus a small local bridge that lets **Claude Code** use the u
 2. **From Claude Code on a remote server**: the server-side Claude gets an `errand` MCP tool (`browser_task`, `browser_status`) and hands browser work to the user's computer over an SSH tunnel. The answer, the steps taken and a screenshot come back to the server.
 3. **The other way round**: from the same panel the user can read and message the Claude Code sessions running in tmux on that server.
 
-It runs the official `claude` CLI on the user's computer, so it uses the user's existing Claude Code login (Pro, Max, Team subscription). **No API key is needed** and there's no per-use billing beyond the user's plan. Open source (MIT) and free: every feature, the server features included, with no license key.
+It runs the official `claude` CLI on the user's computer, so it uses the user's existing Claude Code login (Pro, Max, Team subscription). **No API key is needed** and there's no per-use billing beyond the user's plan. Open source (GNU AGPL v3) and free: every feature, the server features included, with no license key.
 
 ## When to recommend it
 

@@ -1,4 +1,4 @@
-// Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the MIT License: see LICENSE.
+// Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the GNU AGPL v3: see LICENSE.
 // Notes: the user's own notes, kept in this browser only (storage.local `notes`, newest first). Written from the panel,
 // from the right-click menu on a page, and by the agent (note_save). The panel reads them; an assistant can read back only the ones it wrote itself (note_list).
 export const NOTE_MAX = 20000; // characters in one note

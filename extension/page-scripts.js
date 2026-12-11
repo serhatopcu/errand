@@ -1,4 +1,4 @@
-// Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the MIT License: see LICENSE.
+// Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the GNU AGPL v3: see LICENSE.
 // Functions injected into pages via chrome.scripting.executeScript.
 // Each must be self-contained (no outer variables). Element refs live in the
 // extension's isolated world under window.__agentRefs.

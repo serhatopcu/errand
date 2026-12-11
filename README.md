@@ -270,7 +270,11 @@ Found a bug or have an idea? Open an issue here, or write to info@aientegre.com.
 
 ## License
 
-Open source under the [MIT License](LICENSE), and free: every feature, the server features included. All you need is your Claude subscription. aientegre sells ready servers and a one-to-one integration service for those who want them; neither is needed to use Errand.
+Open source under the [GNU Affero General Public License v3](LICENSE) (AGPL-3.0), and free: every feature, the server features included. All you need is your Claude subscription. aientegre sells ready servers and a one-to-one integration service for those who want them; neither is needed to use Errand.
+
+What the AGPL means in practice: you can use, study, change and share Errand freely. If you distribute a changed version, or offer one to others as a service, you publish your changes under the same license. Versions published up to 11 December 2026 were released under the MIT License and stay available under it.
+
+**Name and logo.** The license covers the code, not the name "Errand" or its logo and icons; those belong to Serhat Topcu (aientegre). A fork or a changed version uses its own name and icon and doesn't suggest that it comes from or is endorsed by aientegre. Saying "based on Errand", with a link here, is fine. See [TRADEMARKS.md](TRADEMARKS.md).
 
 If Errand is useful to you, a star here and a rating on the Chrome Web Store help others find it.
 

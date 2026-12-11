@@ -1,4 +1,4 @@
-// Errand demo site. Copyright (c) 2026 Serhat Topcu (aientegre). MIT License: see LICENSE.
+// Errand demo site. Copyright (c) 2026 Serhat Topcu (aientegre). GNU AGPL v3: see LICENSE.
 // A made-up shop back office to try Errand on: orders, a bookkeeping program, customer reviews and a supplier page in German.
 // Everything lives in this browser's localStorage; "Reset demo" on the home page starts over. No real company, no real data.
 const SEED = {

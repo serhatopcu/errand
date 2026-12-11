@@ -1,4 +1,4 @@
-# Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the MIT License: see LICENSE.
+# Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the GNU AGPL v3: see LICENSE.
 # Installs the Errand native messaging host for Chrome-based browsers on Windows (experimental).
 # Safe to re-run (e.g. after updating Node or Claude Code).
 #

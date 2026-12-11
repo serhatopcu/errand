@@ -100,8 +100,8 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   Same for the file tools (`files_list/file_read/file_write/upload_file`): settings `files` off/ask/auto + `fileFolders`;
   outside those folders and every upload always ask; outside folders refused during remote tasks; the host does the I/O
   (`onFs`, realpath-checked), never a shell.
-- Open source under MIT since 1.12 (the repository is public: nothing private goes into it, see the secrets rule in the local notes). Source files start with a
-  one-line copyright + MIT header; new ones get the same. The bridge tarball carries `store/bridge-NOTICE.md` as NOTICE.md, AGENTS.md and CLAUDE.md.
+- Open source since 1.12 (the repository is public: nothing private goes into it, see the secrets rule in the local notes): MIT for what was published up to 2026-12-11, GNU AGPL v3 from then on (owner's decision; don't change the license back or add another without the owner asking).
+  The name and logo are not licensed (TRADEMARKS.md). Source files start with a one-line copyright + AGPL header; new ones get the same. The bridge tarball carries `store/bridge-NOTICE.md` as NOTICE.md, AGENTS.md and CLAUDE.md.
 
 ## Testing
 No test suite yet, except the Windows check (`test/windows-*.mjs`, run on a Windows machine by `.github/workflows/windows.yml` on every push that touches the bridge; it can't log in to Claude, so it covers install, start from Chromium, terminal, pipe). Manual end-to-end: load the extension in Chromium via Playwright

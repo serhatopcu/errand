@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the MIT License: see LICENSE.
+// Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the GNU AGPL v3: see LICENSE.
 // stdio MCP server that runs on the REMOTE SERVER. Sends tasks through the SSH tunnel
 // (127.0.0.1:port) to Errand on the user's computer; the agent does the work in
 // Chrome and the result comes back here.

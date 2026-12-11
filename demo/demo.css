@@ -1,4 +1,4 @@
-/* Errand demo site. Copyright (c) 2026 Serhat Topcu (aientegre). MIT License: see LICENSE. */
+/* Errand demo site. Copyright (c) 2026 Serhat Topcu (aientegre). GNU AGPL v3: see LICENSE. */
 :root { --bg: #f6f4ee; --card: #fff; --ink: #1f1e1c; --muted: #6f6c64; --line: #e4e0d5; --brand: #8a6a3b; --ok: #2e7d4f; --warn: #b3541e; }
 * { box-sizing: border-box; }
 body { margin: 0; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); }

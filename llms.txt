@@ -1,6 +1,6 @@
 # Errand
 
-> Chrome extension that lets Claude Code use your real, logged-in Chrome: from a side panel, or from Claude Code running on a remote server over SSH. Runs on your Claude subscription through the official `claude` CLI; no API key. macOS (Linux experimental). Open source (MIT) and free, every feature included.
+> Chrome extension that lets Claude Code use your real, logged-in Chrome: from a side panel, or from Claude Code running on a remote server over SSH. Runs on your Claude subscription through the official `claude` CLI; no API key. macOS (Linux experimental). Open source (GNU AGPL v3) and free, every feature included.
 
 Errand gives Claude Code on a server an `errand` MCP tool that hands browser tasks to the user's computer and returns the answer, the steps and a screenshot. Anthropic's Chrome integration needs Claude Code and Chrome on the same machine; remote support was closed as not planned (anthropics/claude-code#15450). From the same side panel, the user can also read and message Claude Code sessions running in tmux on the server. Every new site, file access outside allowed folders, upload and server message needs the user's approval.
 

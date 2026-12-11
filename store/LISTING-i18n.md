@@ -21,7 +21,7 @@ Errand, Claude Code'un gerçek Chrome'unuzu, yani zaten giriş yaptığınız se
 • Sunucunuz. Kendi sunucunuzda çalışan Claude Code, SSH tüneliyle tarayıcınıza görev verebilir; sunucudaki Claude Code oturumlarını panelden izleyip onlara yazarsınız.
 • Ayrıca: planınızın ne kadarının kullanıldığı, sohbet geçmişi, her sekmede ayrı sohbet, site başına izin, 12 dil.
 
-ÜCRETSİZ VE AÇIK KAYNAK: Bütün özellikler ücretsiz ve sınırsızdır. MIT Lisansı: https://github.com/serhatopcu/errand
+ÜCRETSİZ VE AÇIK KAYNAK: Bütün özellikler ücretsiz ve sınırsızdır. GNU AGPL v3 lisansı: https://github.com/serhatopcu/errand
 
 ÖNEMLİ: Errand bilgisayarınızda küçük bir yerel köprü ve kurulu, giriş yapılmış Claude Code gerektirir. Kurulum (macOS, Linux): https://aientegre.com/errand. Errand bilgisayarınızdaki resmi claude komutunu çalıştırır; hiçbir giriş bilgisini okumaz ya da saklamaz. Bize hiçbir veri göndermez. Ses düğmesi Chrome'un konuşma tanımasını kullanır; Chrome sesi Google'a gönderir.
 
@@ -43,7 +43,7 @@ Errand lässt Claude Code deinen echten Chrome nutzen: die Tabs, in denen du sch
 • Dein Server. Claude Code auf deinem eigenen Server kann deinem Browser über einen SSH-Tunnel eine Aufgabe übergeben; die Claude-Code-Sitzungen deines Servers verfolgst du in der Seitenleiste und schreibst ihnen von dort.
 • Außerdem: wie viel von deinem Plan verbraucht ist, Chatverlauf, ein eigener Chat pro Tab, Berechtigungen pro Website, 12 Sprachen.
 
-KOSTENLOS UND OPEN SOURCE: Jede Funktion ist kostenlos, ohne Limits. MIT-Lizenz: https://github.com/serhatopcu/errand
+KOSTENLOS UND OPEN SOURCE: Jede Funktion ist kostenlos, ohne Limits. Lizenz GNU AGPL v3: https://github.com/serhatopcu/errand
 
 WICHTIG: Errand braucht eine kleine lokale Brücke und ein installiertes, angemeldetes Claude Code auf deinem Computer. Einrichtung (macOS, Linux): https://aientegre.com/en/errand. Errand startet den offiziellen claude-Befehl auf deinem Computer; es liest und speichert keine Zugangsdaten. Es sendet nichts an uns. Die Sprachtaste nutzt die Spracherkennung von Chrome, die den Ton an Google sendet.
 
@@ -65,7 +65,7 @@ Errand permet à Claude Code d'utiliser votre vrai Chrome : les onglets où vous
 • Votre serveur. Claude Code sur votre propre serveur peut confier une tâche à votre navigateur via un tunnel SSH ; suivez les sessions Claude Code de votre serveur et écrivez-leur depuis le panneau.
 • Et aussi : la part de votre forfait déjà utilisée, l'historique des conversations, une conversation par onglet, des autorisations par site, 12 langues.
 
-GRATUIT ET OPEN SOURCE : toutes les fonctionnalités sont gratuites, sans limite. Licence MIT : https://github.com/serhatopcu/errand
+GRATUIT ET OPEN SOURCE : toutes les fonctionnalités sont gratuites, sans limite. Licence GNU AGPL v3 : https://github.com/serhatopcu/errand
 
 IMPORTANT : Errand nécessite un petit pont local et Claude Code installé et connecté sur votre ordinateur. Installation (macOS, Linux) : https://aientegre.com/en/errand. Errand lance la commande officielle claude sur votre ordinateur ; il ne lit ni ne stocke aucun identifiant. Il ne nous envoie rien. Le bouton de voix utilise la reconnaissance vocale de Chrome, qui envoie le son à Google.
 
@@ -87,7 +87,7 @@ Errand permite que Claude Code use tu Chrome real: las pestañas en las que ya i
 • Tu servidor. Claude Code en tu propio servidor puede pasarle una tarea a tu navegador a través de un túnel SSH; sigue las sesiones de Claude Code de tu servidor y escríbeles desde el panel.
 • Además: cuánto de tu plan llevas usado, historial de chats, un chat distinto para cada pestaña, permisos por sitio, 12 idiomas.
 
-GRATIS Y DE CÓDIGO ABIERTO: todas las funciones son gratis, sin límites. Licencia MIT: https://github.com/serhatopcu/errand
+GRATIS Y DE CÓDIGO ABIERTO: todas las funciones son gratis, sin límites. Licencia GNU AGPL v3: https://github.com/serhatopcu/errand
 
 IMPORTANTE: Errand necesita un pequeño puente local y Claude Code instalado y con sesión iniciada en tu computadora. Instalación (macOS, Linux): https://aientegre.com/en/errand. Errand ejecuta el comando oficial claude en tu computadora; no lee ni guarda ninguna credencial. No nos envía nada. El botón de voz usa el reconocimiento de voz de Chrome, que envía el sonido a Google.
 
@@ -109,7 +109,7 @@ Errand permette a Claude Code di usare il tuo vero Chrome: le schede in cui hai 
 • Il tuo server. Claude Code sul tuo server può affidare un compito al tuo browser tramite un tunnel SSH; segui le sessioni di Claude Code del tuo server e scrivi loro dal pannello.
 • Inoltre: quanta parte del tuo piano hai usato, cronologia delle chat, una chat separata per ogni scheda, permessi per sito, 12 lingue.
 
-GRATUITO E OPEN SOURCE: ogni funzione è gratuita, senza limiti. Licenza MIT: https://github.com/serhatopcu/errand
+GRATUITO E OPEN SOURCE: ogni funzione è gratuita, senza limiti. Licenza GNU AGPL v3: https://github.com/serhatopcu/errand
 
 IMPORTANTE: Errand richiede un piccolo bridge locale e Claude Code installato e con accesso effettuato sul tuo computer. Installazione (macOS, Linux): https://aientegre.com/en/errand. Errand esegue il comando ufficiale claude sul tuo computer; non legge né salva alcuna credenziale. Non ci invia nulla. Il pulsante della voce usa il riconoscimento vocale di Chrome, che invia l'audio a Google.
 
@@ -131,7 +131,7 @@ O Errand permite que o Claude Code use o seu Chrome de verdade: as abas em que v
 • Seu servidor. O Claude Code no seu próprio servidor pode passar uma tarefa para o seu navegador por um túnel SSH; acompanhe as sessões do Claude Code do seu servidor e escreva para elas pelo painel.
 • E mais: quanto do seu plano já foi usado, histórico de chats, um chat separado para cada aba, permissões por site, 12 idiomas.
 
-GRÁTIS E DE CÓDIGO ABERTO: todos os recursos são grátis, sem limites. Licença MIT: https://github.com/serhatopcu/errand
+GRÁTIS E DE CÓDIGO ABERTO: todos os recursos são grátis, sem limites. Licença GNU AGPL v3: https://github.com/serhatopcu/errand
 
 IMPORTANTE: o Errand precisa de uma pequena ponte local e do Claude Code instalado e conectado no seu computador. Instalação (macOS, Linux): https://aientegre.com/en/errand. O Errand executa o comando oficial claude no seu computador; ele não lê nem armazena nenhuma credencial. Ele não envia nada para nós. O botão de voz usa o reconhecimento de fala do Chrome, que envia o som ao Google.
 
@@ -153,7 +153,7 @@ Errand memungkinkan Claude Code memakai Chrome Anda yang asli: tab tempat Anda s
 • Server Anda. Claude Code yang berjalan di server Anda sendiri bisa memberikan tugas ke browser Anda lewat tunnel SSH; pantau sesi Claude Code di server Anda dan kirimi pesan dari panel.
 • Juga: berapa banyak paket Anda yang sudah terpakai, riwayat chat, chat terpisah untuk setiap tab, izin per situs, 12 bahasa.
 
-GRATIS DAN SUMBER TERBUKA: Semua fitur gratis, tanpa batas. Lisensi MIT: https://github.com/serhatopcu/errand
+GRATIS DAN SUMBER TERBUKA: Semua fitur gratis, tanpa batas. Lisensi GNU AGPL v3: https://github.com/serhatopcu/errand
 
 PENTING: Errand memerlukan jembatan lokal kecil serta Claude Code yang terpasang dan sudah login di komputer Anda. Pemasangan (macOS, Linux): https://aientegre.com/en/errand. Errand menjalankan perintah resmi claude di komputer Anda; ia tidak membaca atau menyimpan kredensial apa pun. Ia tidak mengirim apa pun kepada kami. Tombol suara memakai pengenalan ucapan Chrome, yang mengirimkan suara ke Google.
 
@@ -175,7 +175,7 @@ Errand を使うと、Claude Code がいつもの Chrome、つまりすでにロ
 • あなたのサーバー。ご自身のサーバーで動く Claude Code が、SSH トンネル経由でブラウザにタスクを渡せます。サーバーの Claude Code セッションをパネルから見て、メッセージを送れます。
 • そのほか：プランの使用量、チャット履歴、タブごとに別のチャット、サイトごとの許可、12 言語に対応。
 
-無料・オープンソース：すべての機能が無料で、制限はありません。MIT ライセンス：https://github.com/serhatopcu/errand
+無料・オープンソース：すべての機能が無料で、制限はありません。GNU AGPL v3 ライセンス：https://github.com/serhatopcu/errand
 
 重要：Errand を使うには、パソコンに小さなローカルブリッジと、インストール済みでログイン済みの Claude Code が必要です。セットアップ（macOS、Linux）：https://aientegre.com/en/errand 。Errand はパソコン上の公式 claude コマンドを実行します。認証情報を読み取ったり保存したりすることはありません。私たちには何も送信されません。音声ボタンは Chrome の音声認識を使用し、Chrome は音声を Google に送信します。
 
@@ -197,7 +197,7 @@ Errand를 사용하면 Claude Code가 실제 Chrome, 즉 이미 로그인한 탭
 • 내 서버. 내 서버에서 실행 중인 Claude Code가 SSH 터널을 통해 브라우저에 작업을 넘길 수 있습니다. 서버의 Claude Code 세션을 패널에서 보고 메시지를 보내세요.
 • 그 밖에: 요금제 사용량, 채팅 기록, 탭마다 별도 채팅, 사이트별 권한, 12개 언어 지원.
 
-무료 및 오픈 소스: 모든 기능이 무료이며 제한이 없습니다. MIT 라이선스: https://github.com/serhatopcu/errand
+무료 및 오픈 소스: 모든 기능이 무료이며 제한이 없습니다. GNU AGPL v3 라이선스: https://github.com/serhatopcu/errand
 
 중요: Errand를 사용하려면 컴퓨터에 작은 로컬 브리지와, 설치 후 로그인한 Claude Code가 있어야 합니다. 설치(macOS, Linux): https://aientegre.com/en/errand. Errand는 컴퓨터에서 공식 claude 명령을 실행하며, 어떤 자격 증명도 읽거나 저장하지 않습니다. 저희에게는 아무것도 전송하지 않습니다. 음성 버튼은 Chrome의 음성 인식을 사용하며, Chrome은 소리를 Google로 보냅니다.
 
@@ -219,7 +219,7 @@ Errand से Claude Code आपके असली Chrome का इस्त�
 • आपका सर्वर। आपके अपने सर्वर पर चल रहा Claude Code SSH टनल के ज़रिए आपके ब्राउज़र को काम सौंप सकता है; अपने सर्वर के Claude Code सेशन पैनल से देखें और उन्हें संदेश भेजें।
 • साथ ही: आपके प्लान का कितना हिस्सा इस्तेमाल हुआ, चैट इतिहास, हर टैब के लिए अलग चैट, हर साइट के लिए अनुमति, 12 भाषाएँ।
 
-मुफ़्त और ओपन सोर्स: हर सुविधा मुफ़्त है, कोई सीमा नहीं। MIT लाइसेंस: https://github.com/serhatopcu/errand
+मुफ़्त और ओपन सोर्स: हर सुविधा मुफ़्त है, कोई सीमा नहीं। GNU AGPL v3 लाइसेंस: https://github.com/serhatopcu/errand
 
 ज़रूरी: Errand के लिए आपके कंप्यूटर पर एक छोटा लोकल ब्रिज और इंस्टॉल किया हुआ, लॉग इन Claude Code चाहिए। सेटअप (macOS, Linux): https://aientegre.com/en/errand। Errand आपके कंप्यूटर पर आधिकारिक claude कमांड चलाता है; यह कोई क्रेडेंशियल न पढ़ता है, न सेव करता है। यह हमें कुछ नहीं भेजता। आवाज़ बटन Chrome की स्पीच रिकग्निशन का इस्तेमाल करता है, जो आवाज़ Google को भेजती है।
 

@@ -11,7 +11,7 @@ TMP=$(mktemp -d)
 mkdir -p "$TMP/errand/host" "$TMP/errand/remote"
 cp remote/remote-mcp.js "$TMP/errand/remote/"
 cp host/host.js host/mcp.js host/cc-sessions.js host/system-prompt.md "$TMP/errand/host/"
-cp install.sh uninstall.sh install.ps1 uninstall.ps1 remote-setup.sh LICENSE "$TMP/errand/"
+cp install.sh uninstall.sh install.ps1 uninstall.ps1 remote-setup.sh LICENSE TRADEMARKS.md "$TMP/errand/"
 # The notice under the names AI coding assistants read on their own when they work in this folder.
 for n in NOTICE.md AGENTS.md CLAUDE.md; do cp store/bridge-NOTICE.md "$TMP/errand/$n"; done
 echo "$VER" > "$TMP/errand/VERSION"

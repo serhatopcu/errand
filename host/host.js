@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the MIT License: see LICENSE.
+// Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the GNU AGPL v3: see LICENSE.
 // Chrome native messaging host: the bridge between the extension and the local Claude Code.
 //  - writes the user's messages to a `claude -p` (stream-json) process,
 //  - streams Claude's output back to the extension,

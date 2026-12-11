@@ -26,7 +26,7 @@ Errand lets Claude Code use your real Chrome: the tabs you are already logged in
 • Your server. Claude Code running on your own server can hand a task to your browser over an SSH tunnel; watch and message your server's Claude Code sessions from the panel.
 • Also: how much of your plan is used, chat history, a separate chat for each tab, per-site permissions, 12 languages.
 
-FREE AND OPEN SOURCE: Every feature is free, with no limits. MIT License: https://github.com/serhatopcu/errand
+FREE AND OPEN SOURCE: Every feature is free, with no limits. GNU AGPL v3 license: https://github.com/serhatopcu/errand
 
 IMPORTANT: Errand needs a small local bridge and Claude Code installed and logged in on your computer. Setup (macOS, Linux): https://aientegre.com/en/errand. Errand runs the official claude command on your computer; it does not read or store any credentials. It sends nothing to us. The voice button uses Chrome's speech recognition, which sends the sound to Google.
 

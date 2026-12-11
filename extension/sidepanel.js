@@ -1,4 +1,4 @@
-// Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the MIT License: see LICENSE.
+// Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the GNU AGPL v3: see LICENSE.
 // Side panel: chat view. All state lives in the background; the panel only renders.
 const $ = (id) => document.getElementById(id);
 import { t, setLanguage, language, locale, LANGUAGES } from './i18n.js';

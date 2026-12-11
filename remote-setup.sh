@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the MIT License: see LICENSE.
+# Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the GNU AGPL v3: see LICENSE.
 # Lets Claude Code on a remote server send tasks to Errand on this computer.
 #  1) a persistent SSH reverse tunnel from this computer to the server (launchd on macOS,
 #     systemd --user on Linux), bound to 127.0.0.1 on the server only

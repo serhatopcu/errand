@@ -1,4 +1,4 @@
-// Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the MIT License: see LICENSE.
+// Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the GNU AGPL v3: see LICENSE.
 // Background service worker: bridges the side panel and the native host, and executes browser tools.
 import { pageReadTree, pageRefRect, pageFormInput, pageText, pageViewport, pageOverlay, pageMarkFileInput } from './page-scripts.js';
 

@@ -1,6 +1,7 @@
 # Errand bridge
 
-Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the MIT License: see [LICENSE](LICENSE).
+Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the GNU AGPL v3: see [LICENSE](LICENSE).
+The name "Errand" and its logo are not covered by the license; a changed version that is published uses its own name.
 Source and issues: https://github.com/serhatopcu/errand
 
 This folder is the installed Errand bridge: the small local program that connects the Errand Chrome

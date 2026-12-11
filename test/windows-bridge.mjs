@@ -1,4 +1,4 @@
-// Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the MIT License: see LICENSE.
+// Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the GNU AGPL v3: see LICENSE.
 // Windows check of the installed bridge (run by .github/workflows/windows.yml after install.ps1): starts it the way
 // Chrome does (run-host.bat, length-prefixed JSON) and tries what differs on Windows. No Claude login is needed.
 import { spawn, execFileSync } from 'child_process';
