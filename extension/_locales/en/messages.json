@@ -1086,7 +1086,7 @@
     "message": "No note matches."
   },
   "notesNote": {
-    "message": "Stored only on this computer, in this browser profile. Claude can add a note when you ask, but can't read your notes."
+    "message": "Stored only on this computer, in this browser profile. Claude can add a note when you ask, but can't read your notes. An assistant can read back the notes it wrote itself, nothing else."
   },
   "noteMore": {
     "message": "Click to show all of it"
@@ -1111,6 +1111,9 @@
   },
   "toolNoteSave": {
     "message": "Taking a note"
+  },
+  "toolNoteList": {
+    "message": "Reading its earlier notes"
   },
   "licenseAllFree": {
     "message": "Errand is free, the server features included. Connect any server of your own below, or get a ready one from aientegre."

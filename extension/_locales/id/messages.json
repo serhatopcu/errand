@@ -1086,7 +1086,7 @@
     "message": "Tidak ada catatan yang cocok."
   },
   "notesNote": {
-    "message": "Hanya disimpan di komputer ini, di profil browser ini. Claude bisa menambahkan catatan saat kamu minta, tapi tidak bisa membaca catatanmu."
+    "message": "Hanya disimpan di komputer ini, di profil browser ini. Claude bisa menambahkan catatan saat kamu minta, tapi tidak bisa membaca catatanmu. Asisten hanya bisa membaca kembali catatan yang ditulisnya sendiri."
   },
   "noteMore": {
     "message": "Klik untuk menampilkan semuanya"
@@ -1111,6 +1111,9 @@
   },
   "toolNoteSave": {
     "message": "Mencatat"
+  },
+  "toolNoteList": {
+    "message": "Membaca catatan sebelumnya"
   },
   "licenseAllFree": {
     "message": "Errand gratis, termasuk fitur server. Hubungkan server Anda sendiri di bawah, atau dapatkan server siap pakai dari aientegre."

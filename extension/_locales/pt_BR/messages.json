@@ -1086,7 +1086,7 @@
     "message": "Nenhuma nota corresponde."
   },
   "notesNote": {
-    "message": "Salvo só neste computador, neste perfil do navegador. O Claude pode adicionar uma nota quando você pede, mas não pode ler suas notas."
+    "message": "Salvo só neste computador, neste perfil do navegador. O Claude pode adicionar uma nota quando você pede, mas não pode ler suas notas. Um assistente só pode reler as notas que ele mesmo escreveu."
   },
   "noteMore": {
     "message": "Clique para mostrar tudo"
@@ -1111,6 +1111,9 @@
   },
   "toolNoteSave": {
     "message": "Anotando"
+  },
+  "toolNoteList": {
+    "message": "Lendo as notas anteriores"
   },
   "licenseAllFree": {
     "message": "O Errand é gratuito, incluindo os recursos do servidor. Conecte abaixo um servidor seu ou obtenha um pronto da aientegre."

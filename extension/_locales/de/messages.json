@@ -1086,7 +1086,7 @@
     "message": "Keine passende Notiz."
   },
   "notesNote": {
-    "message": "Nur auf diesem Computer in diesem Browserprofil gespeichert. Claude kann eine Notiz hinzufügen, wenn du darum bittest, aber deine Notizen nicht lesen."
+    "message": "Nur auf diesem Computer in diesem Browserprofil gespeichert. Claude kann eine Notiz hinzufügen, wenn du darum bittest, aber deine Notizen nicht lesen. Ein Assistent kann nur die Notizen wieder lesen, die er selbst geschrieben hat."
   },
   "noteMore": {
     "message": "Klicken, um alles anzuzeigen"
@@ -1111,6 +1111,9 @@
   },
   "toolNoteSave": {
     "message": "Notiz wird gespeichert"
+  },
+  "toolNoteList": {
+    "message": "Frühere Notizen werden gelesen"
   },
   "licenseAllFree": {
     "message": "Errand ist kostenlos, Server-Funktionen inklusive. Verbinde unten einen eigenen Server oder hol dir einen fertigen von aientegre."

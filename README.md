@@ -115,7 +115,7 @@ What you write can be translated too: in a text field, a small icon in its corne
 
 ### 7. Notes
 
-**Menu → Notes** keeps your notes next to your work: write one in the panel (optionally with the link of the page you are on), right-click a page or selected text and choose **Add to Errand notes**, keep one of Claude's answers as a note, or just tell Claude "note this down". An assistant can write its results there too. Search, edit, copy, and download everything as a Markdown file. Notes are stored only in this browser; Claude can add a note but can't read them.
+**Menu → Notes** keeps your notes next to your work: write one in the panel (optionally with the link of the page you are on), right-click a page or selected text and choose **Add to Errand notes**, keep one of Claude's answers as a note, or just tell Claude "note this down". An assistant can write its results there too. Search, edit, copy, and download everything as a Markdown file. Notes are stored only in this browser; Claude can add a note but can't read yours. An assistant can read back the notes it wrote itself: that is how it knows the next day what it already posted, invoiced or answered.
 
 ### 8. Voice
 

@@ -1086,7 +1086,7 @@
     "message": "Ninguna nota coincide."
   },
   "notesNote": {
-    "message": "Se guarda solo en esta computadora, en este perfil del navegador. Claude puede agregar una nota cuando se lo pides, pero no puede leer tus notas."
+    "message": "Se guarda solo en esta computadora, en este perfil del navegador. Claude puede agregar una nota cuando se lo pides, pero no puede leer tus notas. Un asistente solo puede volver a leer las notas que escribió él mismo."
   },
   "noteMore": {
     "message": "Haz clic para ver todo"
@@ -1111,6 +1111,9 @@
   },
   "toolNoteSave": {
     "message": "Tomando nota"
+  },
+  "toolNoteList": {
+    "message": "Leyendo sus notas anteriores"
   },
   "licenseAllFree": {
     "message": "Errand es gratis, incluidas las funciones del servidor. Conecta abajo un servidor tuyo o consigue uno listo de aientegre."

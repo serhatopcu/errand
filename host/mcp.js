@@ -167,8 +167,13 @@ const TOOLS = [
   },
   {
     name: 'note_save',
-    description: 'Adds a note to the user\'s notes in Errand (Menu → Notes). Use it when the user asks you to note, jot down or keep something, or when your instructions say to write a result to the notes. text: the note itself, in the user\'s language, complete enough to make sense on its own later. url (optional): the page the note is about. You can\'t read the notes back.',
+    description: 'Adds a note to the user\'s notes in Errand (Menu → Notes). Use it when the user asks you to note, jot down or keep something, or when your instructions say to write a result to the notes. text: the note itself, in the user\'s language, complete enough to make sense on its own later. url (optional): the page the note is about. An assistant adds one line here after each thing it did, so that its next run can skip it (see note_list). The user\'s own notes can\'t be read back.',
     inputSchema: { type: 'object', properties: { text: { type: 'string' }, url: { type: 'string' }, title: { type: 'string' } }, required: ['text'] },
+  },
+  {
+    name: 'note_list',
+    description: 'Returns the notes this assistant saved with note_save in its earlier runs, newest first: its memory between runs. Only works in an assistant\'s run or in that assistant\'s chat; it never returns the user\'s own notes or another assistant\'s. Call it before doing something that must not be done twice (a post, an invoice, a message, a reply) and skip what is already recorded. query (optional): only the notes containing this text, e.g. an invoice number or a community name.',
+    inputSchema: { type: 'object', properties: { query: { type: 'string' } } },
   },
   {
     name: 'server_sessions',

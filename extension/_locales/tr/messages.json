@@ -1086,7 +1086,7 @@
     "message": "Eşleşen not yok."
   },
   "notesNote": {
-    "message": "Yalnızca bu bilgisayarda, bu tarayıcı profilinde saklanır. Claude sen isteyince not ekleyebilir ama notlarını okuyamaz."
+    "message": "Yalnızca bu bilgisayarda, bu tarayıcı profilinde saklanır. Claude sen isteyince not ekleyebilir ama notlarını okuyamaz. Bir asistan yalnızca kendi yazdığı notları geri okuyabilir."
   },
   "noteMore": {
     "message": "Tamamını görmek için tıkla"
@@ -1111,6 +1111,9 @@
   },
   "toolNoteSave": {
     "message": "Not alınıyor"
+  },
+  "toolNoteList": {
+    "message": "Önceki notlarına bakılıyor"
   },
   "licenseAllFree": {
     "message": "Errand ücretsiz, sunucu özellikleri dahil. Aşağıdan kendi sunucunu bağla ya da aientegre'den hazır bir sunucu al."

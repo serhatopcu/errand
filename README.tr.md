@@ -117,7 +117,7 @@ Yazdıkların da çevrilir: bir yazı alanının köşesindeki küçük simge di
 
 ### 7. Notlar
 
-**Menü → Notlar** notlarını işinin yanında tutar: panelde yaz (istersen baktığın sayfanın bağlantısıyla), bir sayfaya ya da seçtiğin metne sağ tıklayıp **Errand notlarına ekle**'yi seç, Claude'un bir yanıtını not olarak sakla ya da Claude'a "bunu not al" de. Asistanlar da sonuçlarını oraya yazabilir. Notlarda arama, düzenleme, kopyalama ve hepsini Markdown dosyası olarak indirme var. Notlar yalnızca bu tarayıcıda saklanır; Claude not ekleyebilir ama notlarını okuyamaz.
+**Menü → Notlar** notlarını işinin yanında tutar: panelde yaz (istersen baktığın sayfanın bağlantısıyla), bir sayfaya ya da seçtiğin metne sağ tıklayıp **Errand notlarına ekle**'yi seç, Claude'un bir yanıtını not olarak sakla ya da Claude'a "bunu not al" de. Asistanlar da sonuçlarını oraya yazabilir. Notlarda arama, düzenleme, kopyalama ve hepsini Markdown dosyası olarak indirme var. Notlar yalnızca bu tarayıcıda saklanır; Claude not ekleyebilir ama senin notlarını okuyamaz. Bir asistan yalnızca kendi yazdığı notları geri okuyabilir: ertesi gün neyi paylaştığını, hangi faturayı kestiğini, kime cevap verdiğini böyle bilir.
 
 ### 8. Ses
 

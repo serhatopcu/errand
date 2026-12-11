@@ -1,6 +1,6 @@
 // Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the MIT License: see LICENSE.
 // Notes: the user's own notes, kept in this browser only (storage.local `notes`, newest first). Written from the panel,
-// from the right-click menu on a page, and by the agent (note_save); only the panel reads them.
+// from the right-click menu on a page, and by the agent (note_save). The panel reads them; an assistant can read back only the ones it wrote itself (note_list).
 export const NOTE_MAX = 20000; // characters in one note
 export const NOTES_MAX = 2000; // a full list refuses new notes: an old note is never dropped to make room
 
@@ -19,8 +19,8 @@ function change(fn) {
   return run;
 }
 
-// from: 'user' (written in the panel), 'page' (right-click on a page), 'chat' (kept from an answer), 'agent' (note_save); by: the chat or assistant
-export function addNote({ text, url, title, from = 'user', by }) {
+// from: 'user' (written in the panel), 'page' (right-click on a page), 'chat' (kept from an answer), 'agent' (note_save); sched: the assistant that wrote it (its schedule id); by: the chat or assistant
+export function addNote({ text, url, title, from = 'user', by, sched }) {
   const body = String(text || '').trim().slice(0, NOTE_MAX);
   if (!body) return Promise.reject(new Error('empty'));
   return change((notes) => {
@@ -29,6 +29,7 @@ export function addNote({ text, url, title, from = 'user', by }) {
     const note = { id: crypto.randomUUID(), text: body, createdAt: now, updatedAt: now, from };
     if (/^https?:/.test(url || '')) { note.url = String(url).slice(0, 2000); note.title = String(title || '').slice(0, 200); }
     if (by) note.by = String(by).slice(0, 100);
+    if (sched) note.sched = String(sched).slice(0, 100);
     notes.unshift(note);
     return note;
   });
