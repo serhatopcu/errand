@@ -1088,6 +1088,18 @@
   "notesNote": {
     "message": "Stored only on this computer, in this browser profile. Claude can add a note when you ask, but can't read your notes. An assistant can read back the notes it wrote itself, nothing else."
   },
+  "notesTabMine": {
+    "message": "My notes"
+  },
+  "notesTabRecords": {
+    "message": "Assistant records"
+  },
+  "notesRecordsEmpty": {
+    "message": "No records yet. After each thing an assistant does (a post, an invoice, a reply) it writes one line here."
+  },
+  "notesRecordsNote": {
+    "message": "Your assistants write these lines. Before its next run an assistant reads its own lines, never another assistant's or your notes, and skips what is already here. Delete a line and it will do that item again."
+  },
   "noteMore": {
     "message": "Click to show all of it"
   },

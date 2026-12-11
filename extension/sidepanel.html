@@ -299,6 +299,10 @@
 
   <section id="notes" class="history notes" hidden>
     <div class="history-head"><strong data-i18n="notesTitle"></strong><button type="button" id="notes-export" class="link-btn" data-i18n="notesExport"></button></div>
+    <div class="cc-tabs notes-tabs" role="tablist">
+      <button type="button" class="notes-tab" data-notes="mine" data-i18n="notesTabMine"></button>
+      <button type="button" class="notes-tab" data-notes="records" data-i18n="notesTabRecords"></button>
+    </div>
     <form id="note-form" class="as-form">
       <textarea id="note-text" rows="3" maxlength="20000" data-i18n-placeholder="notePh"></textarea>
       <label class="note-page"><input type="checkbox" id="note-page"> <span data-i18n="notePage"></span></label>
@@ -307,7 +311,7 @@
     <input id="notes-search" type="search" data-i18n-placeholder="notesSearch" hidden>
     <p id="notes-empty" class="hint" data-i18n="notesEmpty"></p>
     <ul id="notes-list"></ul>
-    <p class="hint" data-i18n="notesNote"></p>
+    <p class="hint" id="notes-note" data-i18n="notesNote"></p>
   </section>
 
   <section id="history" class="history" hidden>

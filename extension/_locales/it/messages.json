@@ -1088,6 +1088,18 @@
   "notesNote": {
     "message": "Salvate solo su questo computer, in questo profilo del browser. Claude può aggiungere una nota quando glielo chiedi, ma non può leggere le tue note. Un assistente può rileggere solo le note che ha scritto lui stesso."
   },
+  "notesTabMine": {
+    "message": "Le mie note"
+  },
+  "notesTabRecords": {
+    "message": "Registro degli assistenti"
+  },
+  "notesRecordsEmpty": {
+    "message": "Ancora nessuna voce. Dopo ogni cosa fatta (un post, una fattura, una risposta) un assistente scrive qui una riga."
+  },
+  "notesRecordsNote": {
+    "message": "Queste righe le scrivono i tuoi assistenti. Prima della prossima esecuzione un assistente legge solo le proprie righe, mai quelle di un altro né le tue note, e salta ciò che è già qui. Se elimini una riga, rifarà quella cosa."
+  },
   "noteMore": {
     "message": "Fai clic per mostrare tutto"
   },

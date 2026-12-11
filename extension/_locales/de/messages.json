@@ -1088,6 +1088,18 @@
   "notesNote": {
     "message": "Nur auf diesem Computer in diesem Browserprofil gespeichert. Claude kann eine Notiz hinzufügen, wenn du darum bittest, aber deine Notizen nicht lesen. Ein Assistent kann nur die Notizen wieder lesen, die er selbst geschrieben hat."
   },
+  "notesTabMine": {
+    "message": "Meine Notizen"
+  },
+  "notesTabRecords": {
+    "message": "Assistenten-Protokoll"
+  },
+  "notesRecordsEmpty": {
+    "message": "Noch keine Einträge. Nach jeder erledigten Sache (Beitrag, Rechnung, Antwort) schreibt ein Assistent hier eine Zeile."
+  },
+  "notesRecordsNote": {
+    "message": "Diese Zeilen schreiben deine Assistenten. Vor dem nächsten Lauf liest ein Assistent nur seine eigenen Zeilen, nie die eines anderen oder deine Notizen, und überspringt, was hier steht. Löschst du eine Zeile, erledigt er das noch einmal."
+  },
   "noteMore": {
     "message": "Klicken, um alles anzuzeigen"
   },

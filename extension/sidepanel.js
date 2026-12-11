@@ -912,6 +912,12 @@ $('btn-history').addEventListener('click', () => historyView($('history').hidden
 
 // ---------------------------------------------------------------- notes (kept in this browser; see notes.js)
 let notes = [];
+// Two lists: the user's notes, and what the assistants wrote down (a note with `sched`, the assistant's id: its record of
+// what it did, which only that assistant reads back). Notes an assistant wrote before they carried the id count by `by`.
+let notesTab = 'mine';
+let noteScheds = []; // the assistants, for their current names
+const isRecord = (n) => !!n.sched || (n.from === 'agent' && !!n.by);
+const recordOwner = (n) => noteScheds.find((x) => x.id === n.sched)?.name || n.by || 'Claude';
 let noteEditing = null; // id of the note being edited
 let noteArmed = null; // id of the note whose Delete was clicked once
 function notesView(on) {
@@ -927,23 +933,41 @@ function notesView(on) {
     settingsView(false);
     noteEditing = noteArmed = null;
     loadNotes();
-    $('note-text').focus();
+    if (notesTab === 'mine') $('note-text').focus();
   }
 }
-async function loadNotes() { notes = await getNotes(); renderNotes(); }
+async function loadNotes() { notes = await getNotes(); noteScheds = (await chrome.storage.local.get('schedules')).schedules || []; renderNotes(); }
 function noteError(e) { showNotice(t(e.message === 'full' ? 'noteFull' : 'noteFailed')); }
 function renderNotes() {
   if ($('notes').hidden) return;
   const q = $('notes-search').value.trim().toLocaleLowerCase(locale());
-  const shown = q ? notes.filter((n) => `${n.text}\n${n.title || ''}\n${n.url || ''}`.toLocaleLowerCase(locale()).includes(q)) : notes;
-  $('notes-search').hidden = notes.length < 4 && !q;
-  $('notes-export').hidden = !notes.length;
+  const rec = notesTab === 'records';
+  const mine = notes.filter((n) => isRecord(n) === rec);
+  let shown = q ? mine.filter((n) => `${n.text}\n${n.title || ''}\n${n.url || ''}\n${rec ? recordOwner(n) : ''}`.toLocaleLowerCase(locale()).includes(q)) : mine;
+  if (rec) { // one group per assistant, in the order of each one's newest line
+    const order = [...new Set(shown.map(recordOwner))];
+    shown = order.flatMap((o) => shown.filter((n) => recordOwner(n) === o));
+  }
+  for (const b of document.querySelectorAll('[data-notes]')) b.classList.toggle('on', b.dataset.notes === notesTab);
+  $('note-form').hidden = rec;
+  $('notes-note').textContent = t(rec ? 'notesRecordsNote' : 'notesNote');
+  $('notes-search').hidden = mine.length < 4 && !q;
+  $('notes-export').hidden = !mine.length;
   $('notes-empty').hidden = shown.length > 0;
-  $('notes-empty').textContent = t(q ? 'notesNoMatch' : 'notesEmpty');
+  $('notes-empty').textContent = t(q ? 'notesNoMatch' : rec ? 'notesRecordsEmpty' : 'notesEmpty');
   const ul = $('notes-list');
   ul.innerHTML = '';
+  let group = null;
   for (const n of shown) {
+    if (rec && recordOwner(n) !== group) {
+      group = recordOwner(n);
+      const h = document.createElement('li');
+      h.className = 'n-group';
+      h.textContent = `${group} · ${shown.filter((x) => recordOwner(x) === group).length}`;
+      ul.appendChild(h);
+    }
     const li = document.createElement('li');
+    if (rec) li.className = 'rec';
     if (n.id === noteEditing) {
       li.innerHTML = '<textarea rows="5"></textarea><div class="task-buttons"><button class="cc-resume n-save"></button><button class="link-btn n-cancel"></button></div>';
       const ta = li.querySelector('textarea');
@@ -974,7 +998,7 @@ function renderNotes() {
       a.textContent = n.title || n.url;
     }
     const meta = [when(n.updatedAt)];
-    if (n.from === 'agent') meta.push(n.by ? `Claude · ${n.by}` : 'Claude');
+    if (n.from === 'agent' && !rec) meta.push('Claude');
     li.querySelector('.n-when').textContent = meta.join(' · ');
     const copy = li.querySelector('.n-copy');
     copy.textContent = t('copy');
@@ -1010,8 +1034,10 @@ async function noteSubmit() {
 $('note-form').addEventListener('submit', (e) => { e.preventDefault(); noteSubmit(); });
 $('note-text').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); noteSubmit(); } });
 $('notes-search').addEventListener('input', renderNotes);
+for (const b of document.querySelectorAll('[data-notes]')) b.addEventListener('click', () => { notesTab = b.dataset.notes; noteEditing = noteArmed = null; renderNotes(); });
 $('notes-export').addEventListener('click', () => {
-  const md = notes.map((n) => `## ${new Date(n.createdAt).toLocaleString(locale())}\n\n${n.text}${n.url ? `\n\n${n.title ? `${n.title}\n` : ''}${n.url}` : ''}`).join('\n\n---\n\n');
+  const rec = notesTab === 'records';
+  const md = notes.filter((n) => isRecord(n) === rec).map((n) => `## ${new Date(n.createdAt).toLocaleString(locale())}${rec ? ` · ${recordOwner(n)}` : ''}\n\n${n.text}${n.url ? `\n\n${n.title ? `${n.title}\n` : ''}${n.url}` : ''}`).join('\n\n---\n\n');
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([`# ${t('notesTitle')}\n\n${md}\n`], { type: 'text/markdown' }));
   a.download = `errand-notes-${new Date().toISOString().slice(0, 10)}.md`;

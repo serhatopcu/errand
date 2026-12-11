@@ -1088,6 +1088,18 @@
   "notesNote": {
     "message": "Stocké uniquement sur cet ordinateur, dans ce profil de navigateur. Claude peut ajouter une note quand vous le demandez, mais ne peut pas lire vos notes. Un assistant peut relire uniquement les notes qu'il a écrites lui-même."
   },
+  "notesTabMine": {
+    "message": "Mes notes"
+  },
+  "notesTabRecords": {
+    "message": "Journal des assistants"
+  },
+  "notesRecordsEmpty": {
+    "message": "Aucune entrée pour l'instant. Après chaque action (publication, facture, réponse), un assistant écrit une ligne ici."
+  },
+  "notesRecordsNote": {
+    "message": "Ces lignes sont écrites par vos assistants. Avant sa prochaine exécution, un assistant relit uniquement ses propres lignes, jamais celles d'un autre ni vos notes, et saute ce qui s'y trouve. Supprimez une ligne et il refera cette action."
+  },
   "noteMore": {
     "message": "Cliquez pour tout afficher"
   },

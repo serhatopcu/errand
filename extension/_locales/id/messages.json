@@ -1088,6 +1088,18 @@
   "notesNote": {
     "message": "Hanya disimpan di komputer ini, di profil browser ini. Claude bisa menambahkan catatan saat kamu minta, tapi tidak bisa membaca catatanmu. Asisten hanya bisa membaca kembali catatan yang ditulisnya sendiri."
   },
+  "notesTabMine": {
+    "message": "Catatan saya"
+  },
+  "notesTabRecords": {
+    "message": "Catatan asisten"
+  },
+  "notesRecordsEmpty": {
+    "message": "Belum ada catatan. Setelah setiap hal yang dikerjakan (postingan, faktur, balasan), asisten menulis satu baris di sini."
+  },
+  "notesRecordsNote": {
+    "message": "Baris-baris ini ditulis oleh asistenmu. Sebelum berjalan lagi, asisten hanya membaca barisnya sendiri, bukan milik asisten lain atau catatanmu, lalu melewati yang sudah ada di sini. Hapus satu baris dan ia akan mengerjakannya lagi."
+  },
   "noteMore": {
     "message": "Klik untuk menampilkan semuanya"
   },

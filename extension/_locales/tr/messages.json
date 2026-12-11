@@ -1088,6 +1088,18 @@
   "notesNote": {
     "message": "Yalnızca bu bilgisayarda, bu tarayıcı profilinde saklanır. Claude sen isteyince not ekleyebilir ama notlarını okuyamaz. Bir asistan yalnızca kendi yazdığı notları geri okuyabilir."
   },
+  "notesTabMine": {
+    "message": "Notlarım"
+  },
+  "notesTabRecords": {
+    "message": "Asistan kayıtları"
+  },
+  "notesRecordsEmpty": {
+    "message": "Henüz kayıt yok. Bir asistan yaptığı her işten (paylaşım, fatura, cevap) sonra buraya tek satır yazar."
+  },
+  "notesRecordsNote": {
+    "message": "Bu satırları asistanların yazar. Bir asistan sonraki çalışmasından önce yalnızca kendi satırlarını okur (başka asistanınkini ya da senin notlarını değil) ve burada olanı atlar. Bir satırı silersen o işi yeniden yapar."
+  },
   "noteMore": {
     "message": "Tamamını görmek için tıkla"
   },
