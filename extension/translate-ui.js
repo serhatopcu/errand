@@ -42,9 +42,9 @@
     .head button:hover{background:rgba(127,127,127,.2)}
     .body{padding:10px 12px;overflow:auto;flex:1;min-height:0} .body p{margin:0 0 6px} .body p:last-child{margin:0}
     .body .none{color:var(--mut)}
-    .cico{position:fixed;width:26px;height:26px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid var(--bd);
-      background:var(--bg);color:var(--fg);box-shadow:0 2px 8px rgba(0,0,0,.18);cursor:pointer}
-    .cico:hover,.cico.on{color:var(--acc)}
+    .cico{position:fixed;width:26px;height:26px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.55);
+      background:var(--acc);color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.25);cursor:pointer}
+    .cico:hover,.cico.on{background:#c4633f}
     .cbar{position:fixed;display:flex;align-items:center;gap:6px;padding:6px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);
       color:var(--fg);box-shadow:0 8px 24px rgba(0,0,0,.22)}
     .cbar select{border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);padding:4px 6px;max-width:170px}
