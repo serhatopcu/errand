@@ -983,6 +983,21 @@
   "trComposeTitle": {
     "message": "Traduire ce que vous avez écrit"
   },
+  "trFix": {
+    "message": "Corriger"
+  },
+  "trFixing": {
+    "message": "Correction…"
+  },
+  "trFixed": {
+    "message": "Texte corrigé"
+  },
+  "trFixTitle": {
+    "message": "Corriger l'orthographe et la formulation"
+  },
+  "trFixNone": {
+    "message": "Rien à corriger"
+  },
   "trComposeTo": {
     "message": "Traduire ce que j’écris en"
   },

@@ -981,7 +981,22 @@
     "message": "Geri al"
   },
   "trComposeTitle": {
-    "message": "Yazdığını çevir"
+    "message": "Yazdığını çevir ya da düzelt"
+  },
+  "trFix": {
+    "message": "Düzelt"
+  },
+  "trFixing": {
+    "message": "Düzeltiliyor…"
+  },
+  "trFixed": {
+    "message": "Düzeltilmiş hâli"
+  },
+  "trFixTitle": {
+    "message": "Yazımı ve akışı düzelt"
+  },
+  "trFixNone": {
+    "message": "Düzeltilecek bir şey yok"
   },
   "trComposeTo": {
     "message": "Yazdıklarımı şu dile çevir"

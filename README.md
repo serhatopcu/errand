@@ -113,6 +113,8 @@ Text in pictures and documents is translated on request: hover over an image, a 
 
 What you write can be translated too: in a text field, a small icon in its corner opens the language (remembered) and **Translate**; your text becomes what a native speaker would write, and **Undo** brings yours back.
 
+**Fix** sits next to every Translate: it corrects the text in its own language (spelling, special letters, punctuation, grammar, wording that doesn't flow) without changing what you say. In a field it replaces your text, or only the part you selected, and **Undo** brings yours back; on text you are reading it shows the corrected version in a card. Both are also in the right-click menu (Errand → Translate / Fix spelling and wording), for when the small buttons don't show.
+
 ### 7. Notes
 
 **Menu → Notes** keeps your notes next to your work: write one in the panel (optionally with the link of the page you are on), right-click a page or selected text and choose **Add to Errand notes**, keep one of Claude's answers as a note, or just tell Claude "note this down". An assistant can write its results there too. Search, edit, copy, and download everything as a Markdown file. Notes are stored only in this browser; Claude can add a note but can't read yours. An assistant can read back the notes it wrote itself: that is how it knows the next day what it already posted, invoiced or answered.

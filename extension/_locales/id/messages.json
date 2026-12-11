@@ -983,6 +983,21 @@
   "trComposeTitle": {
     "message": "Terjemahkan yang kamu tulis"
   },
+  "trFix": {
+    "message": "Perbaiki"
+  },
+  "trFixing": {
+    "message": "Memperbaiki…"
+  },
+  "trFixed": {
+    "message": "Sudah diperbaiki"
+  },
+  "trFixTitle": {
+    "message": "Perbaiki ejaan dan susunan kalimat"
+  },
+  "trFixNone": {
+    "message": "Tidak ada yang perlu diperbaiki"
+  },
   "trComposeTo": {
     "message": "Terjemahkan tulisanku ke"
   },

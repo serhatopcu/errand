@@ -1,6 +1,8 @@
 // Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the MIT License: see LICENSE.
 // Translate buttons on every page (Settings → Page translation): over a picture, a canvas or an embedded PDF, a "Translate"
-// button in its top-right corner; after selecting text, a small button next to it. Nothing happens until it's clicked.
+// button in its top-right corner; after selecting text, two small buttons next to it (Translate, and Fix: the same text
+// corrected in its own language); in the field being written in, an icon with the same two. The right-click menu has both
+// too. Nothing happens until one is clicked.
 // The background takes a screenshot of just that area (so any image works, whatever site it comes from) and the bridge
 // has Claude Haiku read and translate it; the result is shown on top of the image, the page itself is not changed.
 (() => {
@@ -8,9 +10,13 @@
   window.__errandTrUi = true;
   let cfg = null; // { enabled, strings }
   const ready = chrome.runtime.sendMessage({ type: 'tr_ui_init' }).then((r) => { cfg = r; }).catch(() => {});
-  chrome.runtime.onMessage.addListener((m) => { if (m?.type === 'tr_ui_config') { cfg = m.cfg; if (!cfg.enabled) hideAll(); } });
+  chrome.runtime.onMessage.addListener((m) => {
+    if (m?.type === 'tr_ui_config') { cfg = m.cfg; if (!cfg.enabled) hideAll(); }
+    if (m?.type === 'tr_menu') ready.then(() => menuAction(m.op)); // the right-click menu: works with the buttons switched off too
+  });
 
   const ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 5h9M8.5 3v2M6 5c.8 3.2 3 5.8 6 7.2M11 5c-.8 3.6-3.4 6.6-7 8"/><path d="M12.5 21l4-10 4 10M14 17.5h5"/></svg>';
+  const FIX_ICON = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.2-1L18.6 8.6a2.2 2.2 0 0 0-3.2-3.2L5 15.8z"/><path d="M13.6 7.2l3.2 3.2"/></svg>';
   const host = document.createElement('div');
   host.id = 'errand-tr-ui';
   host.style.cssText = 'all:initial;position:fixed;left:0;top:0;width:0;height:0;z-index:2147483647;';
@@ -24,6 +30,9 @@
       background:var(--bg);color:var(--fg);box-shadow:0 4px 14px rgba(0,0,0,.18);cursor:pointer;white-space:nowrap}
     .pill:hover{color:var(--acc)} .pill.icon{padding:6px;border-radius:50%} .pill.busy{cursor:default;color:var(--mut)}
     .pill svg{flex:none}
+    .selbar{position:fixed;display:flex;gap:1px;padding:3px;border-radius:999px;border:1px solid var(--bd);background:var(--bg);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+    .selbar button{display:grid;place-items:center;border:0;background:none;color:var(--fg);padding:4px;border-radius:50%;cursor:pointer}
+    .selbar button:hover{color:var(--acc);background:rgba(127,127,127,.15)}
     .card{position:fixed;display:flex;flex-direction:column;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--fg);
       box-shadow:0 10px 30px rgba(0,0,0,.25);overflow:hidden}
     .card.over{background:rgba(24,24,22,.92);color:#f5f4ef;--mut:#bdbbb4;--bd:rgba(255,255,255,.14)}
@@ -41,18 +50,22 @@
     .cbar select{border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);padding:4px 6px;max-width:170px}
     .cbar .go{border:0;border-radius:8px;background:var(--acc);color:#fff;padding:5px 11px;cursor:pointer;white-space:nowrap}
     .cbar .go:disabled{opacity:.6;cursor:default}
+    .cbar .go.alt{background:none;color:var(--fg);border:1px solid var(--bd)} .cbar .go.alt:hover{color:var(--acc)}
     .cbar .undo{border:0;background:none;color:var(--mut);padding:5px 6px;cursor:pointer;white-space:nowrap}
     .cbar .undo:hover{color:var(--fg)} .cbar .msg{color:var(--mut);padding:0 4px;white-space:nowrap}
   </style>
   <button class="pill img" hidden>${ICON}<span></span></button>
-  <button class="pill icon sel" hidden>${ICON}</button>
+  <div class="selbar" hidden><button class="st">${ICON}</button><button class="sf">${FIX_ICON}</button></div>
   <button class="cico" hidden>${ICON}</button>
-  <div class="cbar" hidden><select></select><button class="go"></button><button class="undo" hidden></button><span class="msg" hidden></span></div>`;
+  <div class="cbar" hidden><select></select><button class="go tr"></button><button class="go alt fix"></button><button class="undo" hidden></button><span class="msg" hidden></span></div>`;
   const imgPill = root.querySelector('.img');
-  const selPill = root.querySelector('.sel');
+  const selPill = root.querySelector('.selbar');
   const attach = () => { if (!host.isConnected) document.documentElement.appendChild(host); };
   const EN = { translate: 'Translate', translating: 'Translating…', failed: 'Translation failed', noText: 'No text found here.', copy: 'Copy',
-    copied: 'Copied', to: 'Translation', composeTo: 'Translate what you write into', undo: 'Undo', composeTitle: 'Translate what you wrote' };
+    copied: 'Copied', to: 'Translation', composeTo: 'Translate what you write into', undo: 'Undo', composeTitle: 'Translate or fix what you wrote',
+    fix: 'Fix', fixing: 'Fixing…', fixed: 'Corrected', fixTitle: 'Fix spelling and wording', fixNone: 'Nothing to fix' };
+  // The focused element, also inside the page's own web components (open shadow roots).
+  const deepActive = () => { let a = document.activeElement; while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement; return a; };
   const str = (k) => { const v = cfg?.strings?.[k]; return v && v !== `tr${k[0].toUpperCase()}${k.slice(1)}` && !/^[a-z]+[A-Z]\w*$/.test(v) ? v : EN[k] || ''; };
 
   // ---------------------------------------------------------------- what counts as a picture or a document
@@ -151,21 +164,47 @@
       attach();
       const r = s.range.getBoundingClientRect();
       selPill.hidden = false;
-      selPill.style.left = `${Math.max(4, Math.min(innerWidth - 36, r.right + 4))}px`;
+      selPill.querySelector('.st').title = str('translate');
+      selPill.querySelector('.sf').title = str('fixTitle');
+      selPill.style.left = `${Math.max(4, Math.min(innerWidth - 66, r.right + 4))}px`;
       selPill.style.top = `${Math.max(4, Math.min(innerHeight - 36, r.bottom + 6))}px`;
     }, 10);
   });
   document.addEventListener('selectionchange', () => { if (!selPill.hidden && !getSelection()?.toString().trim()) selPill.hidden = true; });
   selPill.addEventListener('mousedown', (e) => e.preventDefault()); // keep the selection
-  selPill.addEventListener('click', async () => {
-    const s = selRange;
-    if (!s) return;
-    selPill.hidden = true;
-    const card = showCard(null, null, str('translating'), s.range.getBoundingClientRect());
+  // Text that is read, not written: the result goes into a card next to it (the page is not changed).
+  async function selectionRun(op, s) {
+    const fix = op === 'fix';
+    const card = showCard(null, null, str(fix ? 'fixing' : 'translating'), s.range.getBoundingClientRect(), fix ? str('fixed') : '');
     let res = null;
-    try { res = await chrome.runtime.sendMessage({ type: 'tr_text', text: s.text }); } catch {}
-    fillCard(card, res?.ok ? [res.text] : null, res?.ok ? '' : str('failed'));
-  });
+    try { res = await chrome.runtime.sendMessage({ type: fix ? 'tr_fix' : 'tr_text', text: s.text }); } catch {}
+    fillCard(card, res?.ok ? String(res.text || '').split('\n') : null, res?.ok ? '' : str('failed'));
+  }
+  for (const [cls, op] of [['.st', 'translate'], ['.sf', 'fix']]) {
+    selPill.querySelector(cls).addEventListener('click', () => {
+      const s = selRange;
+      if (!s) return;
+      selPill.hidden = true;
+      selectionRun(op, s);
+    });
+  }
+  // From the right-click menu: the field being written in (its selected part, or all of it), else the selected text.
+  function menuAction(op) {
+    const f = editableFrom(deepActive(), true);
+    const sel = getSelection();
+    if (f && (isText(f) || !sel || sel.isCollapsed || (f.contains(sel.anchorNode) && f.contains(sel.focusNode)))) {
+      field = f;
+      attach();
+      openBar(true);
+      return composeRun(op);
+    }
+    if (!sel || sel.isCollapsed || !sel.rangeCount) return;
+    const text = sel.toString().trim().slice(0, 4000);
+    if (text.length < 2) return;
+    attach();
+    selPill.hidden = true;
+    selectionRun(op, { text, range: sel.getRangeAt(0).cloneRange() });
+  }
 
   // ---------------------------------------------------------------- translating what the user writes in a field
   // A small icon in the corner of the focused field; it opens a bar: the language (remembered) and Translate. The text
@@ -173,18 +212,19 @@
   const cico = root.querySelector('.cico');
   const cbar = root.querySelector('.cbar');
   const csel = cbar.querySelector('select');
-  const cgo = cbar.querySelector('.go');
+  const cgo = cbar.querySelector('.tr');
+  const cfix = cbar.querySelector('.fix');
   const cundo = cbar.querySelector('.undo');
   const cmsg = cbar.querySelector('.msg');
   let field = null; // the field the icon belongs to
   let undo = null; // { field, before } after a translation
   const EDITABLE = 'textarea,input[type=text],input[type=search],input:not([type]),[contenteditable=""],[contenteditable="true"],[role=textbox][contenteditable]';
-  function editableFrom(el) {
+  function editableFrom(el, anySize) { // anySize: asked for by name (the menu), so a small field counts too
     const f = el?.closest?.(EDITABLE);
     if (!f || f.closest('#errand-tr-ui') || f.matches('[readonly],[disabled]')) return null;
     if (f.isContentEditable && f.parentElement?.isContentEditable) { let top = f; while (top.parentElement?.isContentEditable) top = top.parentElement; return top; }
     const r = f.getBoundingClientRect();
-    return r.width >= 160 && r.height >= 24 ? f : null;
+    return anySize || (r.width >= 160 && r.height >= 24) ? f : null;
   }
   const isText = (f) => f.tagName === 'TEXTAREA' || f.tagName === 'INPUT';
   function fieldText(f) {
@@ -196,8 +236,12 @@
     if (s?.rangeCount && !s.isCollapsed && f.contains(s.anchorNode) && f.contains(s.focusNode)) return { text: s.toString(), part: true };
     return { text: f.innerText, part: false };
   }
-  function putText(f, text, part) {
+  // keep: the selected part as it was when the request started (the user may have clicked elsewhere meanwhile)
+  function putText(f, text, part, keep) {
     f.focus();
+    if (part && keep) {
+      if (keep.range) { const s = getSelection(); s.removeAllRanges(); s.addRange(keep.range); } else f.setSelectionRange(keep.a, keep.b);
+    }
     if (isText(f)) {
       if (!part) f.select();
       if (!document.execCommand('insertText', false, text)) { // the editor refused: set the value the way frameworks notice
@@ -233,7 +277,7 @@
   }
   document.addEventListener('focusin', (e) => {
     if (!cfg?.enabled || e.composedPath().includes(host)) return;
-    const f = editableFrom(e.target);
+    const f = editableFrom(e.composedPath()[0]); // the real target, also inside a web component
     if (!f) { if (field && !cbar.hidden) return; hideCompose(); return; }
     if (f !== field) { cbar.hidden = true; cico.classList.remove('on'); }
     field = f;
@@ -243,51 +287,65 @@
   });
   document.addEventListener('focusout', () => {
     setTimeout(() => {
-      const a = document.activeElement;
-      if (a === host || (field && (a === field || field.contains(a)))) return; // into our bar, or still in the field
+      const a = deepActive();
+      if (a === host || document.activeElement === host || (field && (a === field || field.contains(a)))) return; // into our bar, or still in the field
       hideCompose();
     }, 150);
   });
-  document.addEventListener('input', (e) => { if (field && (e.target === field || field.contains(e.target))) { placeCompose(); if (undo?.field === field) { undo = null; cundo.hidden = true; } } }, true);
+  document.addEventListener('input', (e) => { const el = e.composedPath()[0]; if (field && (el === field || field.contains(el))) { placeCompose(); if (undo?.field === field) { undo = null; cundo.hidden = true; } } }, true);
   addEventListener('scroll', () => { if (field) placeCompose(); }, { passive: true, capture: true });
   addEventListener('resize', () => { if (field) placeCompose(); }, { passive: true });
-  for (const b of [cico, cgo, cundo]) b.addEventListener('mousedown', (e) => e.preventDefault()); // keep the field focused
-  cico.addEventListener('click', () => {
+  for (const b of [cico, cgo, cfix, cundo]) b.addEventListener('mousedown', (e) => e.preventDefault()); // keep the field focused
+  function openBar(show) {
     if (!field) return;
     fillLangs();
     csel.value = cfg?.composeTo || 'en';
     cgo.textContent = str('translate');
+    cfix.textContent = str('fix');
+    cfix.title = str('fixTitle');
     cundo.textContent = str('undo');
     cmsg.hidden = true;
     cundo.hidden = !(undo && undo.field === field);
-    cbar.hidden = !cbar.hidden;
-    cico.classList.toggle('on', !cbar.hidden);
+    cbar.hidden = !show;
+    cico.classList.toggle('on', show);
     placeCompose();
-  });
+  }
+  cico.addEventListener('click', () => openBar(cbar.hidden));
   csel.addEventListener('change', () => {
     if (cfg) cfg.composeTo = csel.value;
     chrome.runtime.sendMessage({ type: 'tr_compose_lang', lang: csel.value }).catch(() => {});
     field?.focus();
   });
-  cgo.addEventListener('click', async () => {
+  // op 'translate': into the chosen language; 'fix': the same language, corrected. Either replaces the text in the field.
+  async function composeRun(op) {
     const f = field;
-    if (!f) return;
+    if (!f || cgo.disabled) return;
+    const fix = op === 'fix';
+    const say = (k) => { cmsg.hidden = false; cmsg.textContent = str(k); placeCompose(); };
     const { text, part } = fieldText(f);
-    if (!text.trim()) { cmsg.hidden = false; cmsg.textContent = str('noText'); placeCompose(); return; }
-    cgo.disabled = true;
-    cgo.textContent = str('translating');
+    if (!text.trim()) return say('noText');
+    const keep = !part ? null : isText(f) ? { a: f.selectionStart, b: f.selectionEnd } : { range: getSelection().getRangeAt(0).cloneRange() };
+    cgo.disabled = cfix.disabled = true;
+    cmsg.hidden = true;
+    (fix ? cfix : cgo).textContent = str(fix ? 'fixing' : 'translating');
+    placeCompose();
     let r = null;
-    try { r = await chrome.runtime.sendMessage({ type: 'tr_compose', text, to: csel.value }); } catch {}
-    cgo.disabled = false;
+    try { r = await chrome.runtime.sendMessage(fix ? { type: 'tr_fix', text } : { type: 'tr_compose', text, to: csel.value }); } catch {}
+    cgo.disabled = cfix.disabled = false;
     cgo.textContent = str('translate');
-    if (!r?.ok || !r.text?.trim()) { cmsg.hidden = false; cmsg.textContent = str('failed'); placeCompose(); return; }
+    cfix.textContent = str('fix');
+    if (!r?.ok || !r.text?.trim()) return say('failed');
+    if (fix && r.text.trim() === text.trim()) return say('fixNone');
+    if (!f.isConnected) return;
     const before = isText(f) ? f.value : f.innerText;
-    putText(f, r.text, part);
+    putText(f, r.text, part, keep);
     undo = { field: f, before };
     cundo.hidden = false;
     cmsg.hidden = true;
     placeCompose();
-  });
+  }
+  cgo.addEventListener('click', () => composeRun('translate'));
+  cfix.addEventListener('click', () => composeRun('fix'));
   cundo.addEventListener('click', () => {
     if (!undo || undo.field !== field) return;
     putText(field, undo.before, false);
@@ -298,12 +356,12 @@
 
   // ---------------------------------------------------------------- the card with the translation
   let cards = [];
-  function showCard(el, lines, note, anchor) {
+  function showCard(el, lines, note, anchor, title) {
     attach();
     const card = document.createElement('div');
     card.className = `card${el ? ' over' : ''}`;
     card.innerHTML = '<div class="head"><b>Errand</b><span></span><button class="copy"></button><button class="close" aria-label="×">×</button></div><div class="body"></div>';
-    card.querySelector('.head span').textContent = str('to');
+    card.querySelector('.head span').textContent = title || str('to');
     card.querySelector('.copy').textContent = str('copy');
     card.querySelector('.close').addEventListener('click', () => close(card));
     card.querySelector('.copy').addEventListener('click', async (e) => {

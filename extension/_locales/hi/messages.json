@@ -983,6 +983,21 @@
   "trComposeTitle": {
     "message": "लिखा हुआ अनुवाद करें"
   },
+  "trFix": {
+    "message": "सुधारें"
+  },
+  "trFixing": {
+    "message": "सुधारा जा रहा है…"
+  },
+  "trFixed": {
+    "message": "सुधारा हुआ"
+  },
+  "trFixTitle": {
+    "message": "वर्तनी और वाक्य सुधारें"
+  },
+  "trFixNone": {
+    "message": "सुधारने को कुछ नहीं"
+  },
   "trComposeTo": {
     "message": "मैं जो लिखूँ उसका अनुवाद इस भाषा में"
   },

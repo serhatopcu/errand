@@ -115,6 +115,8 @@ Resim ve belgelerdeki yazılar istenince çevrilir: bir resmin, grafiğin ya da 
 
 Yazdıkların da çevrilir: bir yazı alanının köşesindeki küçük simge dili (hatırlanır) ve **Çevir**'i açar; metnin, o dili konuşan birinin yazacağı hâle gelir, **Geri al** seninkini geri getirir.
 
+**Düzelt** her Çevir'in yanında durur: metni kendi dilinde düzeltir (yazım, özel harfler, noktalama, dil bilgisi, akmayan ifadeler), söylediğini değiştirmez. Yazı alanında metnini ya da yalnızca seçtiğin kısmı değiştirir, **Geri al** seninkini geri getirir; okuduğun bir metinde düzeltilmiş hâlini bir kartta gösterir. İkisi de sağ tık menüsünde de var (Errand → Çevir / Yazımı ve akışı düzelt); küçük düğmeler görünmediğinde oradan kullanırsın.
+
 ### 7. Notlar
 
 **Menü → Notlar** notlarını işinin yanında tutar: panelde yaz (istersen baktığın sayfanın bağlantısıyla), bir sayfaya ya da seçtiğin metne sağ tıklayıp **Errand notlarına ekle**'yi seç, Claude'un bir yanıtını not olarak sakla ya da Claude'a "bunu not al" de. Asistanlar da sonuçlarını oraya yazabilir. Notlarda arama, düzenleme, kopyalama ve hepsini Markdown dosyası olarak indirme var. Notlar yalnızca bu tarayıcıda saklanır; Claude not ekleyebilir ama senin notlarını okuyamaz. Bir asistan yalnızca kendi yazdığı notları geri okuyabilir: ertesi gün neyi paylaştığını, hangi faturayı kestiğini, kime cevap verdiğini böyle bilir.

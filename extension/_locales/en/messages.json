@@ -981,7 +981,22 @@
     "message": "Undo"
   },
   "trComposeTitle": {
-    "message": "Translate what you wrote"
+    "message": "Translate or fix what you wrote"
+  },
+  "trFix": {
+    "message": "Fix"
+  },
+  "trFixing": {
+    "message": "Fixing…"
+  },
+  "trFixed": {
+    "message": "Corrected"
+  },
+  "trFixTitle": {
+    "message": "Fix spelling and wording"
+  },
+  "trFixNone": {
+    "message": "Nothing to fix"
   },
   "trComposeTo": {
     "message": "Translate what I write into"

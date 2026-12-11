@@ -36,7 +36,9 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   `translate-ui.js` (registered for every http(s) page while `translateButtons` is on) shows the Translate buttons over pictures and
   next to selected text; a picture is cut from `captureVisibleTab` (`trCapture`) and read by Haiku in the host (`onTranslateImage`).
   It also puts a small icon on the focused text field (translate what the user wrote, `tr_compose` → host `style: 'compose'`, Sonnet rather than Haiku,
-  replaced via `execCommand('insertText')` so the editor's undo and events work). Its UI lives in a closed shadow root: declare `[hidden]{display:none!important}` there, author styles beat the attribute.
+  replaced via `execCommand('insertText')` so the editor's undo and events work). **Fix** sits next to every Translate there (the selection's buttons, the field's bar): the same text corrected in its own language
+  (`tr_fix` → host `style: 'fix'`, Haiku, `FIX_PROMPT`, no target language); in a field it replaces the text (Undo in the bar), on text that is only read it shows a card. The right-click menu has both
+  (`tr-translate`, `tr-fix`, always there, also with the buttons off: the background injects `translate-ui.js` into that frame and sends `tr_menu`). Fields inside open shadow roots count (`composedPath()[0]`, `deepActive`). Its UI lives in a closed shadow root: declare `[hidden]{display:none!important}` there, author styles beat the attribute.
 - Options page (where Menu → Settings goes; the panel itself no longer shows settings): `options.html` redirects to `sidepanel.html?full=1`; `FULL` in `sidepanel.js` + `body.full` in the CSS lay the same settings out for a whole tab
   (sections always listed, one always open). Don't build a second settings UI.
 - Usage: Claude Code's `rate_limit_event` (stream-json) carries the plan's windows (`five_hour`, `seven_day`: utilization, resetsAt); the host forwards it (`usage`),

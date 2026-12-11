@@ -983,6 +983,21 @@
   "trComposeTitle": {
     "message": "書いた文章を翻訳"
   },
+  "trFix": {
+    "message": "校正"
+  },
+  "trFixing": {
+    "message": "校正中…"
+  },
+  "trFixed": {
+    "message": "校正結果"
+  },
+  "trFixTitle": {
+    "message": "表記と言い回しを校正"
+  },
+  "trFixNone": {
+    "message": "直すところはありません"
+  },
   "trComposeTo": {
     "message": "書いた文章の翻訳先"
   },

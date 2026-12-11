@@ -707,7 +707,8 @@ async function trUiConfig() {
   return { enabled: s.translateButtons !== false, composeTo: s.composeTo || 'en', langs: TR_LANGS,
     uiLang: s.language && s.language !== 'auto' ? s.language : chrome.i18n.getUILanguage(),
     strings: { translate: t('trButtonShort'), translating: t('trTranslating'), failed: t('trFailed'), noText: t('trNoText'), copy: t('copy'),
-      copied: t('copied'), to: t('trTo1', label), undo: t('trUndo'), composeTitle: t('trComposeTitle') } };
+      copied: t('copied'), to: t('trTo1', label), undo: t('trUndo'), composeTitle: t('trComposeTitle'),
+      fix: t('trFix'), fixing: t('trFixing'), fixed: t('trFixed'), fixTitle: t('trFixTitle'), fixNone: t('trFixNone') } };
 }
 async function syncTrUi() {
   const on = (await getSettings()).translateButtons !== false;
@@ -756,6 +757,11 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => {
   if (m?.type === 'tr_compose' && typeof m.text === 'string') {
     const to = TR_LANGS.includes(m.to) ? m.to : 'en';
     hostRequest('translate', { target: trName(to), style: 'compose', segments: { 1: m.text.slice(0, 8000) } }, 60000)
+      .then((r) => respond(r.ok && typeof r.map?.['1'] === 'string' ? { ok: true, text: r.map['1'] } : { ok: false, error: r.error }));
+    return true;
+  }
+  if (m?.type === 'tr_fix' && typeof m.text === 'string') { // the same text, corrected in its own language (Haiku)
+    hostRequest('translate', { style: 'fix', segments: { 1: m.text.slice(0, 8000) } }, 60000)
       .then((r) => respond(r.ok && typeof r.map?.['1'] === 'string' ? { ok: true, text: r.map['1'] } : { ok: false, error: r.error }));
     return true;
   }
@@ -1212,14 +1218,27 @@ async function terminalJob(r, name, a) {
 }
 
 // ---------------------------------------------------------------- notes (notes.js; the panel shows them)
-// Right-click on a page: keep the selected text, or the page itself, as a note.
+// Right-click on a page: keep the selected text, or the page itself, as a note; translate or fix the selected text or what is
+// being written in a field (the same as the buttons of translate-ui.js, for when those don't show).
 function syncNoteMenu() {
   chrome.contextMenus.removeAll(() => {
+    const pages = ['http://*/*', 'https://*/*'];
+    chrome.contextMenus.create({ id: 'tr-translate', title: t('trButtonShort'), contexts: ['selection', 'editable'], documentUrlPatterns: pages });
+    chrome.contextMenus.create({ id: 'tr-fix', title: t('trFixTitle'), contexts: ['selection', 'editable'], documentUrlPatterns: pages });
     chrome.contextMenus.create({ id: 'note-sel', title: t('ctxNoteSel'), contexts: ['selection'] });
     chrome.contextMenus.create({ id: 'note-page', title: t('ctxNotePage'), contexts: ['page'], documentUrlPatterns: ['http://*/*', 'https://*/*'] });
   });
 }
 chrome.contextMenus.onClicked.addListener(async (info, tab) => {
+  if ((info.menuItemId === 'tr-translate' || info.menuItemId === 'tr-fix') && tab?.id != null) {
+    // The page's own script does it (it knows the selection and the field); put it there first if the buttons are off or this is a frame.
+    const target = { tabId: tab.id, frameIds: [info.frameId || 0] };
+    try {
+      await chrome.scripting.executeScript({ target, files: ['translate-ui.js'] });
+      await chrome.tabs.sendMessage(tab.id, { type: 'tr_menu', op: info.menuItemId === 'tr-fix' ? 'fix' : 'translate' }, { frameId: info.frameId || 0 });
+    } catch {} // a page Chrome doesn't let extensions into
+    return;
+  }
   if (info.menuItemId !== 'note-sel' && info.menuItemId !== 'note-page') return;
   await stateReady;
   let text = info.menuItemId === 'note-sel' ? info.selectionText : (tab?.title || info.pageUrl);

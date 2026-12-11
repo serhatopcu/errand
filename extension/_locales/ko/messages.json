@@ -983,6 +983,21 @@
   "trComposeTitle": {
     "message": "쓴 글 번역"
   },
+  "trFix": {
+    "message": "교정"
+  },
+  "trFixing": {
+    "message": "교정 중…"
+  },
+  "trFixed": {
+    "message": "교정된 글"
+  },
+  "trFixTitle": {
+    "message": "맞춤법과 표현 교정"
+  },
+  "trFixNone": {
+    "message": "고칠 곳이 없어요"
+  },
   "trComposeTo": {
     "message": "내가 쓰는 글을 번역할 언어"
   },
