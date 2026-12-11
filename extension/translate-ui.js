@@ -220,6 +220,9 @@
   const cmsg = cbar.querySelector('.msg');
   let field = null; // the field the icon belongs to
   let undo = null; // { field, before } after a translation
+  let putting = false; // our own insertText is not the user typing
+  // The bar lies over the text, so it goes away as soon as the user carries on: typing, a click anywhere else, Escape.
+  const closeBar = () => { if (!cbar.hidden) { cbar.hidden = true; cico.classList.remove('on'); } };
   const EDITABLE = 'textarea,input[type=text],input[type=search],input:not([type]),[contenteditable=""],[contenteditable="true"],[role=textbox][contenteditable]';
   function editableFrom(el, anySize) { // anySize: asked for by name (the menu), so a small field counts too
     const f = el?.closest?.(EDITABLE);
@@ -294,7 +297,7 @@
       hideCompose();
     }, 150);
   });
-  document.addEventListener('input', (e) => { const el = e.composedPath()[0]; if (field && (el === field || field.contains(el))) { placeCompose(); if (undo?.field === field) { undo = null; cundo.hidden = true; } } }, true);
+  document.addEventListener('input', (e) => { const el = e.composedPath()[0]; if (field && (el === field || field.contains(el))) { if (!putting) closeBar(); placeCompose(); if (undo?.field === field) { undo = null; cundo.hidden = true; } } }, true);
   addEventListener('scroll', () => { if (field) placeCompose(); }, { passive: true, capture: true });
   addEventListener('resize', () => { if (field) placeCompose(); }, { passive: true });
   for (const b of [cico, cgo, cfix, cundo]) b.addEventListener('mousedown', (e) => e.preventDefault()); // keep the field focused
@@ -340,7 +343,8 @@
     if (fix && r.text.trim() === text.trim()) return say('fixNone');
     if (!f.isConnected) return;
     const before = isText(f) ? f.value : f.innerText;
-    putText(f, r.text, part, keep);
+    putting = true;
+    try { putText(f, r.text, part, keep); } finally { putting = false; }
     undo = { field: f, before };
     cundo.hidden = false;
     cmsg.hidden = true;
@@ -350,7 +354,8 @@
   cfix.addEventListener('click', () => composeRun('fix'));
   cundo.addEventListener('click', () => {
     if (!undo || undo.field !== field) return;
-    putText(field, undo.before, false);
+    putting = true;
+    try { putText(field, undo.before, false); } finally { putting = false; }
     undo = null;
     cundo.hidden = true;
     placeCompose();
@@ -423,10 +428,11 @@
   }
   addEventListener('scroll', () => { for (const c of cards) if (c.el) place(c); else close(c.card); }, { passive: true, capture: true });
   addEventListener('resize', () => cards.forEach(place), { passive: true });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && cards.length) close(cards[cards.length - 1].card); });
+  document.addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; closeBar(); if (cards.length) close(cards[cards.length - 1].card); }, true);
   document.addEventListener('mousedown', (e) => {
     if (e.composedPath().includes(host)) return;
+    closeBar();
     for (const c of [...cards]) if (!c.el) close(c.card); // a selection's card closes on a click elsewhere
-  });
+  }, true);
   ready.then(() => { if (!cfg?.enabled) hideAll(); });
 })();
