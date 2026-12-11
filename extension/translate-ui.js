@@ -50,6 +50,7 @@
     .cbar select{border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--fg);padding:4px 6px;max-width:170px}
     .cbar .go{border:0;border-radius:8px;background:var(--acc);color:#fff;padding:5px 11px;cursor:pointer;white-space:nowrap}
     .cbar .go:disabled{opacity:.6;cursor:default}
+    .cbar .sep{width:1px;align-self:stretch;background:var(--bd);margin:0 2px}
     .cbar .go.alt{background:none;color:var(--fg);border:1px solid var(--bd)} .cbar .go.alt:hover{color:var(--acc)}
     .cbar .undo{border:0;background:none;color:var(--mut);padding:5px 6px;cursor:pointer;white-space:nowrap}
     .cbar .undo:hover{color:var(--fg)} .cbar .msg{color:var(--mut);padding:0 4px;white-space:nowrap}
@@ -57,7 +58,7 @@
   <button class="pill img" hidden>${ICON}<span></span></button>
   <div class="selbar" hidden><button class="st">${ICON}</button><button class="sf">${FIX_ICON}</button></div>
   <button class="cico" hidden>${ICON}</button>
-  <div class="cbar" hidden><select></select><button class="go tr"></button><button class="go alt fix"></button><button class="undo" hidden></button><span class="msg" hidden></span></div>`;
+  <div class="cbar" hidden><button class="go alt fix"></button><span class="sep"></span><select></select><button class="go tr"></button><button class="undo" hidden></button><span class="msg" hidden></span></div>`;
   const imgPill = root.querySelector('.img');
   const selPill = root.querySelector('.selbar');
   const attach = () => { if (!host.isConnected) document.documentElement.appendChild(host); };
@@ -208,6 +209,7 @@
 
   // ---------------------------------------------------------------- translating what the user writes in a field
   // A small icon in the corner of the focused field; it opens a bar: the language (remembered) and Translate. The text
+  // Fix comes first and apart: it has no language (the text stays in its own); the language belongs to Translate only.
   // (or the selected part of it) is replaced through the editor's own insertText, so the page's undo and events still work.
   const cico = root.querySelector('.cico');
   const cbar = root.querySelector('.cbar');
