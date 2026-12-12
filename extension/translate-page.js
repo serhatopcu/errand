@@ -253,6 +253,8 @@
   const fresh = new Set();
   function watch() {
     S.observer = new MutationObserver((list) => {
+      // A single-page app went to another page in the same document: the user asked for that one page, not the site.
+      if (S.active && !S.auto && pageKey() !== S.page) { stop(); return; }
       if (!S.active || S.showing !== 'translated') return;
       for (const m of list) {
         if (m.type === 'characterData') {
@@ -274,7 +276,9 @@
       if (due.size && !dueTimer) dueTimer = setTimeout(flush, 120);
     }, { rootMargin: '50% 0px 250% 0px' }); // half a screen above, two and a half below
   }
+  const pageKey = () => location.pathname + location.search;
   function start(m) {
+    S.page = pageKey();
     S.target = m.target;
     S.strings = m.strings;
     S.auto = !!m.auto;
