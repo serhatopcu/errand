@@ -856,10 +856,65 @@ function onClaudeEvent(r, runId, ev) {
   }
 }
 
+// The panel's Update button: fetch the public bridge and put it in place of this one, as the install command does, then
+// leave so that the extension starts the new one. Only for a copy installed in ~/.errand/app (never a checkout), only when
+// the user presses the button, and not on Windows (its files are in use while Chrome runs).
+const APP_DIR = path.join(DATA_DIR, 'app');
+const CAN_UPDATE = !WIN && __dirname === path.join(APP_DIR, 'host');
+const BRIDGE_URL = process.env.ERRAND_BRIDGE_URL || 'https://aientegre.com/errand/errand-bridge.tar.gz'; // the same override as the install script
+const verCmp = (a, b) => { const [x, y] = [a, b].map((v) => String(v).split('.').map(Number)); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
+let updating = false;
+async function onUpdate(msg) {
+  const reply = (o) => send({ type: 'update_result', reqId: msg.reqId, ...o });
+  if (!CAN_UPDATE) return reply({ ok: false, code: 'manual', error: 'This bridge was not installed with the install command.' });
+  if (anyBusy() || updating) return reply({ ok: false, code: 'busy', error: 'A task is running.' });
+  updating = true;
+  const run = (cmd, args) => new Promise((resolve, reject) => execFile(cmd, args, { timeout: 60000, env: withPath(process.env) },
+    (e, _out, err) => (e ? reject(new Error(String(err || e.message).trim().slice(-300))) : resolve())));
+  const tmp = fs.mkdtempSync(path.join(DATA_DIR, 'update-')); // next to the app folder, so that a rename is enough
+  const old = `${APP_DIR}.old`;
+  try {
+    const res = await fetch(BRIDGE_URL, { redirect: 'error', signal: AbortSignal.timeout(60000) });
+    if (!res.ok) throw new Error(`The download failed (${res.status}).`);
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (buf.length > 20e6) throw new Error('The download looks wrong.');
+    fs.writeFileSync(path.join(tmp, 'bridge.tar.gz'), buf);
+    fs.mkdirSync(path.join(tmp, 'x'));
+    await run('tar', ['-xzf', path.join(tmp, 'bridge.tar.gz'), '-C', path.join(tmp, 'x')]);
+    const fresh = path.join(tmp, 'x', 'errand');
+    const version = fs.existsSync(path.join(fresh, 'VERSION')) ? fs.readFileSync(path.join(fresh, 'VERSION'), 'utf8').trim() : '';
+    if (!/^\d+\.\d+\.\d+$/.test(version) || !fs.existsSync(path.join(fresh, 'host', 'host.js'))) throw new Error('The download looks wrong.');
+    if (verCmp(version, VERSION) <= 0) { reply({ ok: false, code: 'none', version }); return; }
+    fs.rmSync(old, { recursive: true, force: true });
+    fs.renameSync(APP_DIR, old);
+    try {
+      fs.renameSync(fresh, APP_DIR);
+      await run('bash', [path.join(APP_DIR, 'install.sh'), ...(CONFIG.useApiKey ? ['--use-api-key'] : [])]);
+    } catch (e) { // back to the bridge that was working
+      fs.rmSync(APP_DIR, { recursive: true, force: true });
+      fs.renameSync(old, APP_DIR);
+      throw e;
+    }
+    fs.rmSync(old, { recursive: true, force: true });
+    log('bridge updated', VERSION, '->', version);
+    reply({ ok: true, version });
+    setTimeout(shutdown, 300);
+  } catch (e) {
+    log('bridge update failed', e.message);
+    reply({ ok: false, error: e.message });
+  } finally {
+    updating = false;
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+}
+
 function onExtension(msg) {
   switch (msg.type) {
     case 'hello':
-      send({ type: 'ready', version: VERSION, platform: process.platform, busy: anyBusy(), parallel: MAX_RUNS, assistantsFree: true, proFree: true });
+      send({ type: 'ready', version: VERSION, platform: process.platform, busy: anyBusy(), parallel: MAX_RUNS, assistantsFree: true, proFree: true, canUpdate: CAN_UPDATE });
+      break;
+    case 'update':
+      onUpdate(msg);
       break;
     case 'cc':
       onCc(msg);

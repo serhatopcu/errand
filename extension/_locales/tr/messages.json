@@ -1318,5 +1318,35 @@
   },
   "srvNoTmuxWin": {
     "message": "Bu görünüm tmux gerektirir; Windows'ta tmux yok. Errand'dan sürdürdüğünüz Claude Code oturumları bunun yerine kendi penceresinde açılır."
+  },
+  "bridgeUpdateTitle": {
+    "message": "Bu bilgisayardaki köprünün güncellenmesi gerekiyor"
+  },
+  "bridgeUpdateBody": {
+    "message": "Güncellenene kadar bazı yeni özellikler çalışmaz. Birkaç saniye sürer, başka hiçbir şey değişmez."
+  },
+  "bridgeUpdateCmd": {
+    "message": "Güncellenene kadar bazı yeni özellikler çalışmaz. Bu komutu terminalde çalıştır, sonra Chrome'u yeniden başlat:"
+  },
+  "bridgeUpdateBtn": {
+    "message": "Güncelle"
+  },
+  "bridgeUpdating": {
+    "message": "Güncelleniyor…"
+  },
+  "bridgeUpdateLater": {
+    "message": "Sonra"
+  },
+  "bridgeUpdated": {
+    "message": "Köprü güncellendi ($1)."
+  },
+  "bridgeUpdateBusy": {
+    "message": "Çalışan bir iş var. Bitince güncelle."
+  },
+  "bridgeUpdateNone": {
+    "message": "Yeni köprü henüz indirilebilir değil. Daha sonra yeniden dene."
+  },
+  "bridgeUpdateFailed": {
+    "message": "Güncelleme olmadı; köprü olduğu gibi duruyor. $1"
   }
 }

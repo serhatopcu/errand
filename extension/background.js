@@ -40,6 +40,13 @@ const convs = new Map(); // id -> { id, title, createdAt, updatedAt, sessionId, 
 // one of the user's scheduled tasks (assistants).
 const runs = new Map();
 let maxRuns = 1; // how many the bridge runs at once; a bridge from before 1.12 runs one
+// The bridge version this extension's features need. Raise it only in a release that changes host/: a bridge below it
+// gets the "update the bridge" banner in the panel (one click when the bridge can update itself, the install command otherwise).
+const BRIDGE_WANTS = '1.12.0';
+const verCmp = (a, b) => { const [x, y] = [a, b].map((v) => String(v || '0').split('.').map(Number)); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
+let bridgeVersion = '';
+let bridgeCanUpdate = false; // a bridge that can replace itself (1.12+, installed with the install command, not Windows)
+let bridgeUpdating = false;
 let bridgeOld = false; // a bridge from before 1.12 asked for a license key for assistants and server features: it must be updated
 const unattended = (r) => !!(r && (r.remote || r.sched)); // nobody is necessarily watching: no approval cards to wait for
 const ctxOf = (convId) => (state.ctx[convId] ||= { agentTabId: null, groupId: null, windowId: null });
@@ -290,6 +297,14 @@ async function onPanel(m, port) {
       if ('chatScope' in m.patch) await refreshPanels();
       return;
     }
+    case 'bridge_update': { // the banner's Update button: the bridge downloads the new version and restarts
+      if (runs.size) { port.postMessage({ op: 'bridge_update', ok: false, code: 'busy' }); return; }
+      bridgeUpdating = true;
+      const r = await hostRequest('update', {}, 150000);
+      if (!r.ok) bridgeUpdating = false;
+      port.postMessage({ op: 'bridge_update', ok: !!r.ok, code: r.code, error: r.error, version: r.version });
+      return;
+    }
     case 'retry_host':
       host = null; connectHost();
       return;
@@ -342,7 +357,10 @@ let nextTmuxReq = 1;
 let host = null;
 let hostStatus = 'disconnected';
 let hostError = '';
-function hostInfo() { return { status: hostStatus, error: hostError, parallel: maxRuns, bridgeOld }; }
+function hostInfo() {
+  return { status: hostStatus, error: hostError, parallel: maxRuns, bridgeOld, version: bridgeVersion, canUpdate: bridgeCanUpdate,
+    behind: hostStatus === 'ready' && (bridgeOld || verCmp(bridgeVersion, BRIDGE_WANTS) < 0) };
+}
 function setHostStatus(s, err = '') { hostStatus = s; hostError = err; broadcast({ op: 'host', host: hostInfo() }); }
 
 function connectHost() {
@@ -360,6 +378,12 @@ function connectHost() {
   port.onDisconnect.addListener(() => {
     const err = chrome.runtime.lastError?.message || 'Connection closed';
     if (host === port) host = null;
+    if (bridgeUpdating) { // the bridge replaced itself and left: start the new one right away
+      bridgeUpdating = false;
+      setHostStatus('connecting');
+      setTimeout(() => { if (!host) connectHost(); }, 500);
+      return;
+    }
     setHostStatus(/not found|forbidden|not allowed/i.test(err) ? 'not_installed' : 'error', err);
     denyPerms();
     for (const r of [...runs.values()]) { // a task from the server fails there when the tunnel connection closes
@@ -394,6 +418,8 @@ async function onHost(m) {
       reconnectDelay = 2000;
       maxRuns = Math.max(1, m.parallel | 0);
       bridgeOld = !m.proFree;
+      bridgeVersion = String(m.version || '');
+      bridgeCanUpdate = !!m.canUpdate;
       if (!bridgeOld) loadConnectors(false); // refresh the list in the background (it takes a few seconds)
       setHostStatus('ready');
       break;
@@ -477,6 +503,7 @@ async function onHost(m) {
       break;
     }
     case 'translate_result':
+    case 'update_result':
     case 'shell_result':
     case 'connectors_result':
     case 'skills_result':

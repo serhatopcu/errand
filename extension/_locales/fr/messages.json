@@ -1318,5 +1318,35 @@
   },
   "srvNoTmuxWin": {
     "message": "Cette vue nécessite tmux, qui n'existe pas sous Windows. Les sessions Claude Code que vous reprenez depuis Errand s'ouvrent à la place dans leur propre fenêtre."
+  },
+  "bridgeUpdateTitle": {
+    "message": "Le pont de cet ordinateur doit être mis à jour"
+  },
+  "bridgeUpdateBody": {
+    "message": "Certaines nouveautés ne fonctionnent pas avant la mise à jour. Cela prend quelques secondes et rien d'autre ne change."
+  },
+  "bridgeUpdateCmd": {
+    "message": "Certaines nouveautés ne fonctionnent pas avant la mise à jour. Lancez cette commande dans le terminal, puis redémarrez Chrome :"
+  },
+  "bridgeUpdateBtn": {
+    "message": "Mettre à jour"
+  },
+  "bridgeUpdating": {
+    "message": "Mise à jour…"
+  },
+  "bridgeUpdateLater": {
+    "message": "Plus tard"
+  },
+  "bridgeUpdated": {
+    "message": "Le pont est à jour ($1)."
+  },
+  "bridgeUpdateBusy": {
+    "message": "Une tâche est en cours. Mettez à jour quand elle est terminée."
+  },
+  "bridgeUpdateNone": {
+    "message": "Le nouveau pont n'est pas encore disponible. Réessayez plus tard."
+  },
+  "bridgeUpdateFailed": {
+    "message": "La mise à jour a échoué ; le pont est inchangé. $1"
   }
 }

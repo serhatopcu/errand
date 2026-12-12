@@ -456,6 +456,9 @@ body.settings-on > #server, body.settings-on > #cc, body.settings-on > #tasks { 
 .tr-sheet-body { padding: 12px 14px; overflow: auto; }
 .tr-sheet-body p { margin: 0 0 6px; }
 .banner .body.sh { display: block; margin-top: 10px; }
+.banner .bridge-actions { display: flex; gap: 8px; }
+.banner button.plain { background: none; color: var(--text-2, var(--text)); border: 1px solid var(--border); }
+.banner button:disabled { opacity: .6; }
 
 .srvpack { display: grid; gap: 8px; justify-items: start; }
 .srvpack .btn-primary { display: inline-block; padding: 7px 14px; border-radius: 8px; background: var(--accent, #d97757); color: #fff; text-decoration: none; font-weight: 600; font-size: 13px; }

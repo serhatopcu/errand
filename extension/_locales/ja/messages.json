@@ -1318,5 +1318,35 @@
   },
   "srvNoTmuxWin": {
     "message": "この表示には tmux が必要ですが、Windows にはありません。Errand から再開した Claude Code セッションは、代わりに専用のウィンドウで開きます。"
+  },
+  "bridgeUpdateTitle": {
+    "message": "このコンピューターのブリッジを更新する必要があります"
+  },
+  "bridgeUpdateBody": {
+    "message": "更新するまで一部の新機能は動きません。数秒で終わり、ほかは何も変わりません。"
+  },
+  "bridgeUpdateCmd": {
+    "message": "更新するまで一部の新機能は動きません。ターミナルでこのコマンドを実行し、Chrome を再起動してください:"
+  },
+  "bridgeUpdateBtn": {
+    "message": "更新"
+  },
+  "bridgeUpdating": {
+    "message": "更新中…"
+  },
+  "bridgeUpdateLater": {
+    "message": "あとで"
+  },
+  "bridgeUpdated": {
+    "message": "ブリッジを更新しました ($1)。"
+  },
+  "bridgeUpdateBusy": {
+    "message": "タスクが実行中です。終わってから更新してください。"
+  },
+  "bridgeUpdateNone": {
+    "message": "新しいブリッジはまだダウンロードできません。あとでもう一度お試しください。"
+  },
+  "bridgeUpdateFailed": {
+    "message": "更新できませんでした。ブリッジは元のままです。$1"
   }
 }

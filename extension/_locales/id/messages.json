@@ -1318,5 +1318,35 @@
   },
   "srvNoTmuxWin": {
     "message": "Tampilan ini memerlukan tmux, yang tidak ada di Windows. Sesi Claude Code yang Anda lanjutkan dari Errand akan terbuka di jendelanya sendiri."
+  },
+  "bridgeUpdateTitle": {
+    "message": "Bridge di komputer ini perlu diperbarui"
+  },
+  "bridgeUpdateBody": {
+    "message": "Beberapa fitur baru belum berfungsi sampai diperbarui. Hanya beberapa detik dan tidak ada hal lain yang berubah."
+  },
+  "bridgeUpdateCmd": {
+    "message": "Beberapa fitur baru belum berfungsi sampai diperbarui. Jalankan perintah ini di terminal, lalu mulai ulang Chrome:"
+  },
+  "bridgeUpdateBtn": {
+    "message": "Perbarui"
+  },
+  "bridgeUpdating": {
+    "message": "Memperbarui…"
+  },
+  "bridgeUpdateLater": {
+    "message": "Nanti"
+  },
+  "bridgeUpdated": {
+    "message": "Bridge sudah diperbarui ($1)."
+  },
+  "bridgeUpdateBusy": {
+    "message": "Ada tugas yang sedang berjalan. Perbarui setelah selesai."
+  },
+  "bridgeUpdateNone": {
+    "message": "Bridge baru belum tersedia untuk diunduh. Coba lagi nanti."
+  },
+  "bridgeUpdateFailed": {
+    "message": "Pembaruan gagal; bridge tidak berubah. $1"
   }
 }

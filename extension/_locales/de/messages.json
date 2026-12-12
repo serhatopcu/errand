@@ -1318,5 +1318,35 @@
   },
   "srvNoTmuxWin": {
     "message": "Diese Ansicht braucht tmux, das es unter Windows nicht gibt. Claude-Code-Sitzungen, die Sie aus Errand fortsetzen, öffnen sich stattdessen in einem eigenen Fenster."
+  },
+  "bridgeUpdateTitle": {
+    "message": "Die Brücke auf diesem Computer braucht ein Update"
+  },
+  "bridgeUpdateBody": {
+    "message": "Einige neue Funktionen gehen erst nach dem Update. Es dauert ein paar Sekunden, sonst ändert sich nichts."
+  },
+  "bridgeUpdateCmd": {
+    "message": "Einige neue Funktionen gehen erst nach dem Update. Führe diesen Befehl im Terminal aus und starte Chrome neu:"
+  },
+  "bridgeUpdateBtn": {
+    "message": "Aktualisieren"
+  },
+  "bridgeUpdating": {
+    "message": "Wird aktualisiert…"
+  },
+  "bridgeUpdateLater": {
+    "message": "Später"
+  },
+  "bridgeUpdated": {
+    "message": "Die Brücke ist aktualisiert ($1)."
+  },
+  "bridgeUpdateBusy": {
+    "message": "Eine Aufgabe läuft. Aktualisiere, wenn sie fertig ist."
+  },
+  "bridgeUpdateNone": {
+    "message": "Die neue Brücke steht noch nicht zum Download bereit. Versuche es später noch einmal."
+  },
+  "bridgeUpdateFailed": {
+    "message": "Das Update hat nicht geklappt; die Brücke ist unverändert. $1"
   }
 }

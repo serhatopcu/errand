@@ -1318,5 +1318,35 @@
   },
   "srvNoTmuxWin": {
     "message": "Questa vista richiede tmux, che su Windows non esiste. Le sessioni di Claude Code che riprendi da Errand si aprono invece in una finestra propria."
+  },
+  "bridgeUpdateTitle": {
+    "message": "Il bridge su questo computer va aggiornato"
+  },
+  "bridgeUpdateBody": {
+    "message": "Alcune nuove funzioni non vanno finché non lo aggiorni. Bastano pochi secondi e non cambia nient'altro."
+  },
+  "bridgeUpdateCmd": {
+    "message": "Alcune nuove funzioni non vanno finché non lo aggiorni. Esegui questo comando nel terminale, poi riavvia Chrome:"
+  },
+  "bridgeUpdateBtn": {
+    "message": "Aggiorna"
+  },
+  "bridgeUpdating": {
+    "message": "Aggiornamento…"
+  },
+  "bridgeUpdateLater": {
+    "message": "Più tardi"
+  },
+  "bridgeUpdated": {
+    "message": "Il bridge è aggiornato ($1)."
+  },
+  "bridgeUpdateBusy": {
+    "message": "C'è un'attività in corso. Aggiorna quando è finita."
+  },
+  "bridgeUpdateNone": {
+    "message": "Il nuovo bridge non è ancora disponibile. Riprova più tardi."
+  },
+  "bridgeUpdateFailed": {
+    "message": "L'aggiornamento non è riuscito; il bridge è invariato. $1"
   }
 }

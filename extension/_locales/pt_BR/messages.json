@@ -1318,5 +1318,35 @@
   },
   "srvNoTmuxWin": {
     "message": "Esta visualização precisa do tmux, que não existe no Windows. As sessões do Claude Code que você continua pelo Errand abrem em uma janela própria."
+  },
+  "bridgeUpdateTitle": {
+    "message": "A ponte neste computador precisa ser atualizada"
+  },
+  "bridgeUpdateBody": {
+    "message": "Alguns recursos novos não funcionam até a atualização. Leva alguns segundos e nada mais muda."
+  },
+  "bridgeUpdateCmd": {
+    "message": "Alguns recursos novos não funcionam até a atualização. Execute este comando no terminal e reinicie o Chrome:"
+  },
+  "bridgeUpdateBtn": {
+    "message": "Atualizar"
+  },
+  "bridgeUpdating": {
+    "message": "Atualizando…"
+  },
+  "bridgeUpdateLater": {
+    "message": "Depois"
+  },
+  "bridgeUpdated": {
+    "message": "A ponte foi atualizada ($1)."
+  },
+  "bridgeUpdateBusy": {
+    "message": "Há uma tarefa em andamento. Atualize quando ela terminar."
+  },
+  "bridgeUpdateNone": {
+    "message": "A nova ponte ainda não está disponível. Tente de novo mais tarde."
+  },
+  "bridgeUpdateFailed": {
+    "message": "A atualização não funcionou; a ponte continua igual. $1"
   }
 }

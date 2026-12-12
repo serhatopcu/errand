@@ -75,6 +75,9 @@ function onMessage(m) {
     case 'activity':
       $('activity-text').textContent = m.text;
       break;
+    case 'bridge_update':
+      onBridgeUpdate(m);
+      break;
     case 'host':
       hostState = m.host; renderHost(); renderLicense(); if (settings) setValues(); if (taskEditing === null) renderTasks();
       break;
@@ -244,8 +247,43 @@ function showNotice(text, info = false) {
 // Windows (experimental) installs with PowerShell.
 const IS_WIN = /win/i.test(navigator.userAgentData?.platform || navigator.platform || '');
 const INSTALL_CMD = IS_WIN ? 'irm https://aientegre.com/errand/install.ps1 | iex' : 'curl -fsSL https://aientegre.com/errand/install | bash';
+// The bridge on this computer is older than this extension needs: one click when it can update itself, the install
+// command otherwise (Windows, a bridge from before 1.12, a copy run from a checkout).
+let bridgeLater = false; // "Later": hidden until the panel is opened again
+let bridgeBusy = false;
+function renderBridgeUpdate(b) {
+  b.hidden = false;
+  const auto = !!hostState.canUpdate;
+  b.innerHTML = '<strong></strong><br><span class="body"></span>'
+    + (auto ? '' : '<div class="install-cmd"><code></code><button class="copy"></button></div>')
+    + '<div class="bridge-actions">' + (auto ? '<button id="bridge-update"></button>' : '') + '<button id="bridge-later" class="plain"></button></div>';
+  b.querySelector('strong').textContent = t('bridgeUpdateTitle');
+  b.querySelector('.body').textContent = t(auto ? 'bridgeUpdateBody' : 'bridgeUpdateCmd');
+  if (auto) {
+    const go = b.querySelector('#bridge-update');
+    go.textContent = t(bridgeBusy ? 'bridgeUpdating' : 'bridgeUpdateBtn');
+    go.disabled = bridgeBusy;
+    go.addEventListener('click', () => { bridgeBusy = true; renderHost(); post({ type: 'bridge_update' }); });
+  } else {
+    b.querySelector('code').textContent = INSTALL_CMD;
+    const copy = b.querySelector('.copy');
+    copy.textContent = t('copy');
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(INSTALL_CMD); copy.textContent = t('copied'); } catch {}
+    });
+  }
+  b.querySelector('#bridge-later').textContent = t('bridgeUpdateLater');
+  b.querySelector('#bridge-later').addEventListener('click', () => { bridgeLater = true; renderHost(); });
+}
+function onBridgeUpdate(m) {
+  bridgeBusy = false;
+  renderHost();
+  if (m.ok) showNotice(t('bridgeUpdated', m.version || ''), true);
+  else showNotice(m.code === 'busy' ? t('bridgeUpdateBusy') : m.code === 'none' ? t('bridgeUpdateNone') : t('bridgeUpdateFailed', m.error || ''));
+}
 function renderHost() {
   const b = $('host-banner');
+  if (hostState.status === 'ready' && hostState.behind && !bridgeLater) { renderBridgeUpdate(b); return; }
   if (hostState.status === 'ready' || hostState.status === 'connecting') { b.hidden = true; return; }
   b.hidden = false;
   if (hostState.status === 'not_installed') {

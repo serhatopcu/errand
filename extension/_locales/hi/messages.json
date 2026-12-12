@@ -1318,5 +1318,35 @@
   },
   "srvNoTmuxWin": {
     "message": "इस दृश्य के लिए tmux चाहिए, जो Windows में नहीं है। Errand से जारी किए गए Claude Code सत्र इसके बजाय अपनी अलग विंडो में खुलते हैं।"
+  },
+  "bridgeUpdateTitle": {
+    "message": "इस कंप्यूटर के ब्रिज को अपडेट करना होगा"
+  },
+  "bridgeUpdateBody": {
+    "message": "अपडेट होने तक कुछ नई सुविधाएँ काम नहीं करेंगी। इसमें कुछ सेकंड लगते हैं और बाकी कुछ नहीं बदलता।"
+  },
+  "bridgeUpdateCmd": {
+    "message": "अपडेट होने तक कुछ नई सुविधाएँ काम नहीं करेंगी। टर्मिनल में यह कमांड चलाएँ, फिर Chrome दोबारा खोलें:"
+  },
+  "bridgeUpdateBtn": {
+    "message": "अपडेट करें"
+  },
+  "bridgeUpdating": {
+    "message": "अपडेट हो रहा है…"
+  },
+  "bridgeUpdateLater": {
+    "message": "बाद में"
+  },
+  "bridgeUpdated": {
+    "message": "ब्रिज अपडेट हो गया ($1)।"
+  },
+  "bridgeUpdateBusy": {
+    "message": "एक काम चल रहा है। पूरा होने पर अपडेट करें।"
+  },
+  "bridgeUpdateNone": {
+    "message": "नया ब्रिज अभी डाउनलोड के लिए उपलब्ध नहीं है। बाद में फिर कोशिश करें।"
+  },
+  "bridgeUpdateFailed": {
+    "message": "अपडेट नहीं हो पाया; ब्रिज जैसा था वैसा है। $1"
   }
 }

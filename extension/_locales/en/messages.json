@@ -1318,5 +1318,35 @@
   },
   "srvNoTmuxWin": {
     "message": "This view needs tmux, which Windows doesn't have. Claude Code sessions you continue from Errand open in their own window instead."
+  },
+  "bridgeUpdateTitle": {
+    "message": "The bridge on this computer needs an update"
+  },
+  "bridgeUpdateBody": {
+    "message": "Some new features don't work until it is updated. It takes a few seconds and nothing else changes."
+  },
+  "bridgeUpdateCmd": {
+    "message": "Some new features don't work until it is updated. Run this command in the terminal, then restart Chrome:"
+  },
+  "bridgeUpdateBtn": {
+    "message": "Update"
+  },
+  "bridgeUpdating": {
+    "message": "Updating…"
+  },
+  "bridgeUpdateLater": {
+    "message": "Later"
+  },
+  "bridgeUpdated": {
+    "message": "The bridge is updated ($1)."
+  },
+  "bridgeUpdateBusy": {
+    "message": "A task is running. Update when it is finished."
+  },
+  "bridgeUpdateNone": {
+    "message": "The new bridge isn't available for download yet. Try again later."
+  },
+  "bridgeUpdateFailed": {
+    "message": "The update didn't work; the bridge is unchanged. $1"
   }
 }
