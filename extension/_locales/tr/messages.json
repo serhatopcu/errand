@@ -1348,5 +1348,8 @@
   },
   "bridgeUpdateFailed": {
     "message": "Güncelleme olmadı; köprü olduğu gibi duruyor. $1"
+  },
+  "rel_1_13_0": {
+    "message": "Çevir'in yanında Düzelt: yazdığın ya da seçtiğin metin kendi dilinde düzeltilir, sağ tık menüsünden de. Asistanlar yaptıklarını hatırlar: her işlem için Menü → Notlar → Asistan kayıtları altına kısa bir satır yazar, sonraki çalışmada okur; aynı şey iki kez paylaşılmaz ya da faturalanmaz. Alışveriş: ürün sayfasında “Bu ürünü araştır” aynı ürünü arka planda başka yerlerde arar, fiyatları ve yorumların ne dediğini bildirir; “Fiyat düşünce haber ver” bir asistan kurar. Sepete eklemez, satın almaz. Çevir düğmesi artık bütün siteyi değil tek sayfayı çevirir. Bilgisayardaki köprü eklentinin ihtiyacından eskiyse panel bunu Güncelle düğmesiyle söyler. Mağaza güncellemeleri Chrome'u yeniden başlatmadan gelir. Windows deneysel olarak destekleniyor. Lisans artık GNU AGPL v3; ad ve logo lisansa dahil değil."
   }
 }

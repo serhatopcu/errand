@@ -42,7 +42,7 @@ const runs = new Map();
 let maxRuns = 1; // how many the bridge runs at once; a bridge from before 1.12 runs one
 // The bridge version this extension's features need. Raise it only in a release that changes host/: a bridge below it
 // gets the "update the bridge" banner in the panel (one click when the bridge can update itself, the install command otherwise).
-const BRIDGE_WANTS = '1.12.0';
+const BRIDGE_WANTS = '1.13.0';
 const verCmp = (a, b) => { const [x, y] = [a, b].map((v) => String(v || '0').split('.').map(Number)); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
 let bridgeVersion = '';
 let bridgeCanUpdate = false; // a bridge that can replace itself (1.12+, installed with the install command, not Windows)
@@ -216,12 +216,19 @@ function endRun(r) {
   for (const tabId of r.tabs) if (dbg.has(tabId) && !runOfTab(tabId)) { dbg.delete(tabId); chrome.debugger.detach({ tabId }).catch(() => {}); }
   saveState();
   castRuns();
+  applyUpdate();
 }
 function stopRun(r) {
   if (!r) return;
   denyPerms(r.convId);
   hostPost({ type: 'stop', runId: r.convId });
 }
+
+// A new version from the store: Chrome installs it only when the extension is idle, and the bridge connection keeps the
+// worker awake, so without this an update waited for the next browser restart. Restart once no job runs and no panel is open.
+let updateWaiting = false;
+function applyUpdate() { if (updateWaiting && !runs.size && !panels.size) chrome.runtime.reload(); }
+chrome.runtime.onUpdateAvailable.addListener(() => { updateWaiting = true; applyUpdate(); });
 
 chrome.runtime.onMessage.addListener((m, sender) => { // the Stop button on the page's border
   if (m?.type === 'agent_stop') stopRun(runOfTab(sender.tab?.id) || (runs.size === 1 ? [...runs.values()][0] : null));
@@ -234,6 +241,7 @@ chrome.runtime.onConnect.addListener(async (port) => {
   panels.add(port);
   port.onDisconnect.addListener(() => {
     panels.delete(port);
+    applyUpdate();
     for (const [id, r] of tmuxRequests) if (r.port === port) tmuxRequests.delete(id);
   });
   port.onMessage.addListener((m) => onPanel(m, port).catch((e) => port.postMessage({ op: 'notice', text: e.message })));

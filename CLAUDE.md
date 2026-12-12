@@ -79,6 +79,7 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
 - Bridge updates: the store updates the extension, nothing updates the bridge. `BRIDGE_WANTS` in `background.js` is the bridge version this extension needs (raise it only in a release that changes `host/`); a bridge below it gets a banner in the panel
   (`renderBridgeUpdate`): **Update** when the host says `canUpdate` in `ready` (installed in `~/.errand/app`, not Windows; `onUpdate` in `host.js` downloads the public tarball, swaps the folder, runs `install.sh`, exits, and the extension reconnects), the install command otherwise.
   Only the user's click starts it: never make the bridge update itself silently.
+  The extension side: `onUpdateAvailable` → `applyUpdate` reloads the extension for a store update once no job runs and no panel is open (the native port keeps the worker awake, so Chrome never found it idle).
 - Each release: bump `manifest.json` and `host.js` VERSION, add a `rel_x_y_z` key (en + tr) and a `RELEASES` entry in
   `sidepanel.js`, and a section in `CHANGELOG.md`. Keep the `roadmap` key and CHANGELOG's Planned list in sync.
 - Never let the agent operate on `chrome://` / Web Store pages; keep `requireSite` in front of every page tool. `file://` is never
