@@ -1351,5 +1351,8 @@
   },
   "rel_1_13_0": {
     "message": "Fix, next to Translate: the text you wrote or selected is corrected in its own language, also from the right-click menu. Assistants remember what they did: one short line per action under Menu → Notes → Assistant records, read back at the next run so nothing is posted or invoiced twice. Shopping: on a product page, “Research this product” looks for the same product elsewhere in the background and reports prices and what reviews say; “Tell me when the price drops” sets up an assistant. It never adds to a cart or buys. The translate button now translates one page, not the whole site. When the bridge on your computer is older than the extension needs, the panel says so with an Update button. Store updates arrive without restarting Chrome. Windows is supported as an experiment. The license is now the GNU AGPL v3; the name and logo are not part of it."
+  },
+  "srvImageLimit": {
+    "message": "Up to 4 pictures, 5 MB each."
   }
 }

@@ -1348,5 +1348,8 @@
   },
   "bridgeUpdateFailed": {
     "message": "Pembaruan gagal; bridge tidak berubah. $1"
+  },
+  "srvImageLimit": {
+    "message": "Paling banyak 4 gambar, masing-masing 5 MB."
   }
 }

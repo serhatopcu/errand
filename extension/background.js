@@ -330,7 +330,7 @@ async function onPanel(m, port) {
     case 'tmux': {
       // Terminal view: the host runs the tmux command here or over SSH and answers this panel only.
       const reqId = nextTmuxReq++;
-      hostPost({ type: 'tmux', reqId, op: m.op, where: m.where === 'local' ? 'local' : 'server', session: m.session, text: m.text, key: m.key });
+      hostPost({ type: 'tmux', reqId, op: m.op, where: m.where === 'local' ? 'local' : 'server', session: m.session, text: m.text, key: m.key, images: m.op === 'send' ? m.images : undefined });
       if (host) tmuxRequests.set(reqId, { port, id: m.id });
       else port.postMessage({ op: 'tmux', id: m.id, ok: false, error: hostError });
       return;

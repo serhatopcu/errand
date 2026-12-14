@@ -305,6 +305,7 @@ function onTranslateImage(msg) {
 
 // --- tmux sessions on the server: the panel reads them and types into them over SSH ---
 const SESSION_RE = /^[A-Za-z0-9_.-]{1,64}$/;
+const TMUX_IMG = { 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp', 'image/gif': 'gif' };
 // Keys the panel may press: enough to answer Claude Code's menus (arrows, Tab, Space, option numbers).
 const TMUX_KEYS = new Set(['Escape', 'Enter', 'Up', 'Down', 'Left', 'Right', 'Tab', 'BTab', 'Space', '1', '2', '3', '4', '5', '6', '7', '8', '9']);
 
@@ -383,11 +384,24 @@ async function onTmux(msg) {
     }
     if (msg.op === 'send') {
       // Control characters (escape sequences) could end the bracketed paste early and act as key presses.
-      const text = String(msg.text || '').replace(/\r\n?/g, '\n').replace(/[\x00-\x08\x0b-\x1f\x7f-\x9f]/g, '');
+      let text = String(msg.text || '').replace(/\r\n?/g, '\n').replace(/[\x00-\x08\x0b-\x1f\x7f-\x9f]/g, '');
+      // Pictures pasted in the panel: saved on the computer the session runs on, and their paths go in front of the message
+      // (Claude Code reads a picture from its path). Files older than a week are cleared on the way.
+      const paths = [];
+      const images = (Array.isArray(msg.images) ? msg.images : []).slice(0, 4);
+      for (const [i, img] of images.entries()) {
+        const ext = TMUX_IMG[img?.mediaType];
+        const data = Buffer.from(String(img?.data || ''), 'base64');
+        if (!ext || !data.length || data.length > 5 * 1024 * 1024) return reply({ ok: false, error: 'bad image' });
+        const name = `errand-${Date.now()}-${i + 1}.${ext}`;
+        const dir = here ? '$HOME/.errand/uploads' : '$HOME/.errand-uploads';
+        paths.push((await run(`d="${dir}"; mkdir -p "$d" && chmod 700 "$d" && find "$d" -type f -mtime +7 -delete; cat > "$d/${name}" && printf %s "$d/${name}"`, data)).trim());
+      }
+      if (paths.length) text = `${paths.join(' ')} ${text}`.trim();
       if (!text.trim()) return reply({ ok: false, error: 'empty message' });
       // Bracketed paste keeps a multi-line message in one piece; Enter then submits it.
       const buf = `errand-${process.pid}-${Date.now()}`;
-      log('tmux send', { where: here ? 'local' : 'server', session: msg.session, chars: text.length });
+      log('tmux send', { where: here ? 'local' : 'server', session: msg.session, chars: text.length, images: paths.length });
       await run(`tmux load-buffer -b ${buf} - && tmux paste-buffer -p -d -b ${buf} -t '${target}' && sleep 0.4 && tmux send-keys -t '${target}' Enter`, text);
       return reply({ ok: true });
     }

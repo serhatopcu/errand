@@ -1348,5 +1348,8 @@
   },
   "bridgeUpdateFailed": {
     "message": "अपडेट नहीं हो पाया; ब्रिज जैसा था वैसा है। $1"
+  },
+  "srvImageLimit": {
+    "message": "अधिकतम 4 तस्वीरें, हर एक 5 MB तक।"
   }
 }

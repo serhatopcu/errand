@@ -1348,5 +1348,8 @@
   },
   "bridgeUpdateFailed": {
     "message": "업데이트하지 못했습니다. 브리지는 그대로입니다. $1"
+  },
+  "srvImageLimit": {
+    "message": "사진은 최대 4장, 각 5MB까지입니다."
   }
 }

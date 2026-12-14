@@ -16,6 +16,7 @@
 - Page translation, fixed: after a long page, the next pages were not translated (or only on a second try), because the long page's remaining text was still in the queue. Now only what is on or near the screen is translated and the rest follows as you scroll, which also uses far less of your plan; a page you left no longer holds up the one you are on; a batch that fails is tried again by itself, and the Translate button retries what is still missing. Text inside web components (open shadow DOM) and menus opened later is translated too.
 - Store updates arrive sooner: Chrome installs a new version only when the extension is idle, and Errand's connection to the bridge kept it awake, so an update waited for the next browser restart. Now Errand restarts itself for the update as soon as no job is running and no panel is open.
 - Claude knows what Errand is: asked who made the extension or what it can do, it answers (made by aientegre, free and open source, not an Anthropic product) instead of trying to read the extension's own pages.
+- Terminal view: paste a picture into the message box and it goes with the message. The bridge saves it on the computer the session runs on (the server: `~/.errand-uploads`, this computer: `~/.errand/uploads`; cleared after a week) and puts its path in front of your text, which Claude Code reads as a picture. Up to 4 pictures, 5 MB each.
 - Needs the 1.13 bridge for Fix, assistant records and the Update button; the panel tells you when the bridge on your computer is older.
 
 ## 1.12.0 · 2026-12-09

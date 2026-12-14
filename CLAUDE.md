@@ -24,7 +24,7 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
 - `remote/remote-mcp.js` — runs on the server; `browser_task` / `browser_status` over the SSH tunnel.
 - Terminal view (panel → tmux, tabs "This computer" / "Server"): `host.js` `onTmux` runs `tmux` locally (`where: 'local'`,
   free) or over SSH (target `ssh` in `~/.errand/remote.json`, shared ControlMaster socket in `~/.errand`).
-  Session names and keys are whitelisted; text goes in via stdin + bracketed paste. Only the panel can use the local
+  Session names and keys are whitelisted; text goes in via stdin + bracketed paste. Pictures pasted in that view's box are written by the host next to the session (`~/.errand-uploads` on the server, `~/.errand/uploads` here) and their paths go in front of the text. Only the panel can use the local
   tab; the agent's server tools always mean the server. Local sessions come from "Continue in Terminal", which runs the
   resumed session in a `cc-<id8>` tmux session when tmux is installed (Terminal attaches to it).
 - Page translation: `translate-page.js` (injected; swaps text nodes and a few attributes, keeps the originals, watches for new

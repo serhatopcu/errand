@@ -1348,5 +1348,8 @@
   },
   "bridgeUpdateFailed": {
     "message": "Das Update hat nicht geklappt; die Brücke ist unverändert. $1"
+  },
+  "srvImageLimit": {
+    "message": "Höchstens 4 Bilder, je 5 MB."
   }
 }

@@ -1348,5 +1348,8 @@
   },
   "bridgeUpdateFailed": {
     "message": "La mise à jour a échoué ; le pont est inchangé. $1"
+  },
+  "srvImageLimit": {
+    "message": "4 images au plus, 5 Mo chacune."
   }
 }

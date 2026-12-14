@@ -1348,5 +1348,8 @@
   },
   "bridgeUpdateFailed": {
     "message": "更新できませんでした。ブリッジは元のままです。$1"
+  },
+  "srvImageLimit": {
+    "message": "画像は 4 枚まで、各 5 MB までです。"
   }
 }

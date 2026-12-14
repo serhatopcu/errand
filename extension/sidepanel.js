@@ -1346,16 +1346,44 @@ async function srvKey(key) {
   setTimeout(() => srvRead(true), 400);
 }
 
+// Pictures pasted into the message box: the bridge saves them next to the session and puts their paths in the message.
+let srvImages = [];
+function renderSrvImages() {
+  const box = $('srv-attachments');
+  box.hidden = !srvImages.length;
+  box.innerHTML = '';
+  srvImages.forEach((a, i) => {
+    const d = document.createElement('div');
+    d.className = 'thumb';
+    d.innerHTML = '<img alt=""><button type="button">×</button>';
+    d.querySelector('img').src = a.url;
+    d.querySelector('button').setAttribute('aria-label', t('remove'));
+    d.querySelector('button').addEventListener('click', () => { srvImages.splice(i, 1); renderSrvImages(); });
+    box.appendChild(d);
+  });
+}
+srvInput.addEventListener('paste', (e) => {
+  for (const item of e.clipboardData.items) {
+    if (!/^image\/(png|jpeg|webp|gif)$/.test(item.type)) continue;
+    e.preventDefault();
+    const file = item.getAsFile();
+    if (file.size > 5 * 1024 * 1024 || srvImages.length >= 4) { srvNote(t('srvImageLimit'), true); continue; }
+    const reader = new FileReader();
+    reader.onload = () => { srvImages.push({ mediaType: file.type, data: reader.result.split(',')[1], url: reader.result }); renderSrvImages(); };
+    reader.readAsDataURL(file);
+  }
+});
 async function srvSend() {
   const text = srvInput.value;
-  if (!text.trim() || !srvSession) return;
+  if ((!text.trim() && !srvImages.length) || !srvSession) return;
   // A lone digit answers a menu ("1. …", "2. …"): press the key instead of pasting text + Enter.
-  if (/^\s*[1-9]\s*$/.test(text)) { srvInput.value = ''; return srvKey(text.trim()); }
+  if (!srvImages.length && /^\s*[1-9]\s*$/.test(text)) { srvInput.value = ''; return srvKey(text.trim()); }
   $('srv-send').disabled = true;
-  const r = await tmux({ op: 'send', session: srvSession, text });
+  const r = await tmux({ op: 'send', session: srvSession, text, images: srvImages.map((a) => ({ mediaType: a.mediaType, data: a.data })) });
   $('srv-send').disabled = false;
   if (!r.ok) { srvNote(srvError(r), true); return; }
   srvInput.value = '';
+  srvImages = []; renderSrvImages();
   srvNote(t('srvSent', srvSession));
   setTimeout(() => srvRead(true), 800);
 }
