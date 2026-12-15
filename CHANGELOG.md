@@ -18,6 +18,7 @@
 - Claude knows what Errand is: asked who made the extension or what it can do, it answers (made by aientegre, free and open source) instead of trying to read the extension's own pages.
 - Terminal view: paste a picture into the message box and it goes with the message. The bridge saves it on the computer the session runs on (the server: `~/.errand-uploads`, this computer: `~/.errand/uploads`; cleared after a week) and puts its path in front of your text, which Claude Code reads as a picture. Up to 4 pictures, 5 MB each.
 - Usage on the toolbar icon: when no job is running, Errand's icon shows how much of your plan's session limit (5 hours) is used; hover for the weekly limit, the reset times and when the figure was last updated. It comes from Claude Code on your computer (no session key, no claude.ai cookie) and updates with every message you send in Errand. Settings → Usage turns it off.
+- New store name: Errand – Claude Professional Agent.
 - Needs the 1.13 bridge for Fix, assistant records and the Update button; the panel tells you when the bridge on your computer is older.
 
 ## 1.12.0 · 2026-12-09
