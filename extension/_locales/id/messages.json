@@ -27,7 +27,7 @@
     "message": "Tanya di setiap situs baru"
   },
   "modeAuto": {
-    "message": "Bertindak tanpa bertanya"
+    "message": "Jangan tanya di situs"
   },
   "modeAskHint": {
     "message": "Claude bertanya sebelum membaca atau bertindak di sebuah situs untuk pertama kalinya."
@@ -1359,7 +1359,7 @@
     "message": "Tampilkan batas sesi pada ikon bilah alat"
   },
   "noConfirm": {
-    "message": "Jangan tanya saya"
+    "message": "Jangan pernah tanya"
   },
   "noConfirmHint": {
     "message": "Claude bekerja di situs mana pun dan menyimpan asisten serta skill tanpa bertanya, dan tidak berhenti untuk bertanya \"lanjut?\". Ia tetap bertanya sebelum membayar, menghapus permanen, atau mengganti kata sandi; asisten yang berjalan sendiri mengikuti pengaturannya sendiri."

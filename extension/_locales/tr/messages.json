@@ -27,7 +27,7 @@
     "message": "Her yeni sitede sor"
   },
   "modeAuto": {
-    "message": "Sormadan uygula"
+    "message": "Sitelerde sorma"
   },
   "modeAskHint": {
     "message": "Claude yeni bir sitede okuma ya da işlem yapmadan önce izin ister."
@@ -1362,7 +1362,7 @@
     "message": "Oturum sınırını araç çubuğundaki simgede göster"
   },
   "noConfirm": {
-    "message": "Bana sorma"
+    "message": "Hiç sorma"
   },
   "noConfirmHint": {
     "message": "Claude her sitede sormadan çalışır, asistanları ve becerileri sormadan kaydeder, \"devam edeyim mi?\" diye durmaz. Ödeme, kalıcı silme ve şifre değişikliğinden önce yine sorar; kendi başına çalışan asistanlar kendi ayarına uyar."

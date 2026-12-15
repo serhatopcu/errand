@@ -622,7 +622,7 @@ async function sendUserMessage(conv, text, tabId, images, extra = {}, files = []
       if (other) ctx = '[Browser context] The tab the user is looking at is in use by another task. Open your own with tabs_create.';
     }
   }
-  if (settings.noConfirm && !sched && !remote) ctx += '\n[The user turned on "Don\'t ask me" in Errand\'s settings: see Safety.]';
+  if (settings.noConfirm && !sched && !remote) ctx += '\n[The user chose "Never ask" as the permission mode in Errand\'s settings: see Safety.]';
   const on = settings.connectorsOn || [];
   const connectors = bridgeOld ? [] : ((await getConnectors()) || []).filter((c) => c.ok);
   pushTo(conv, { kind: 'user', text, images: images.length, files: files.length ? files.map((f) => f.name) : undefined, remote: !!remote });

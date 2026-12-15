@@ -347,7 +347,6 @@ function renderTranslate() {
   $('set-tr-auto').checked = !!settings.translateAuto;
   $('set-tr-buttons').checked = settings.translateButtons !== false;
   $('set-usage-badge').checked = settings.usageBadge !== false;
-  $('set-no-confirm').checked = !!settings.noConfirm;
   const ul = $('tr-skip-list');
   ul.innerHTML = '';
   for (const d of settings.translateSkip || []) {
@@ -363,7 +362,6 @@ $('set-tr-to').addEventListener('change', (e) => post({ type: 'settings', patch:
 $('set-tr-auto').addEventListener('change', (e) => post({ type: 'settings', patch: { translateAuto: e.target.checked } }));
 $('set-compose-to').addEventListener('change', (e) => post({ type: 'settings', patch: { composeTo: e.target.value } }));
 $('set-tr-buttons').addEventListener('change', (e) => post({ type: 'settings', patch: { translateButtons: e.target.checked } }));
-$('set-no-confirm').addEventListener('change', (e) => post({ type: 'settings', patch: { noConfirm: e.target.checked } }));
 $('set-usage-badge').addEventListener('change', (e) => post({ type: 'settings', patch: { usageBadge: e.target.checked } }));
 // A page the translation script can't enter (a PDF in Chrome's viewer): the translation of what's on the screen.
 function trSheet(m) {
@@ -392,7 +390,7 @@ $('tr-skip-add').addEventListener('submit', (e) => {
 $('btn-translate').addEventListener('click', () => post({ type: 'translate' }));
 
 function renderSettings() {
-  $('set-mode').value = settings.mode;
+  $('set-mode').value = permMode();
   $('set-scope').value = settings.chatScope || 'tab';
   $('set-lang').value = settings.language || 'auto';
   $('set-server').checked = settings.serverAccess !== false;
@@ -413,7 +411,7 @@ function renderSettings() {
   renderModelPick();
   renderTranslate();
   setValues();
-  $('mode-hint').textContent = settings.mode === 'ask' ? t('modeAskHint') : t('modeAutoHint');
+  $('mode-hint').textContent = t(MODE_HINTS[permMode()]);
   renderModePick();
   const ul = $('site-list');
   ul.innerHTML = '';
@@ -878,23 +876,29 @@ function renderUsage() {
   $('usage-note').textContent = live.length ? t('usageNote', new Date(usage.at).toLocaleString(locale(), { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' })) : t('usageNone');
 }
 // Permission mode next to the message box: the same setting as Settings → Permissions, one click away.
+// One choice for the user, two settings underneath: mode (site questions) and noConfirm (no questions at all).
+const MODE_PATCH = { ask: { mode: 'ask', noConfirm: false }, auto: { mode: 'auto', noConfirm: false }, free: { mode: 'auto', noConfirm: true } };
+const MODE_NAMES = { ask: 'modeAsk', auto: 'modeAuto', free: 'noConfirm' };
+const MODE_HINTS = { ask: 'modeAskHint', auto: 'modeAutoHint', free: 'noConfirmHint' };
+function permMode() { return settings.noConfirm ? 'free' : settings.mode === 'auto' ? 'auto' : 'ask'; }
 function renderModePick() {
-  const auto = settings.mode === 'auto';
+  const auto = permMode() !== 'ask';
   $('mode-btn').classList.toggle('auto', auto);
-  $('mode-btn').title = `${t('permMode')}: ${t(auto ? 'modeAuto' : 'modeAsk')}`;
+  $('mode-btn').title = `${t('permMode')}: ${t(MODE_NAMES[permMode()])}`;
   $('mode-btn').setAttribute('aria-label', $('mode-btn').title);
   const menu = $('mode-menu');
   menu.innerHTML = '<div class="sec"></div>';
   menu.querySelector('.sec').textContent = t('permMode');
-  for (const [mode, name, hint] of [['ask', 'modeAsk', 'modeAskHint'], ['auto', 'modeAuto', 'modeAutoHint']]) {
+  for (const mode of ['ask', 'auto', 'free']) {
+    const [name, hint] = [MODE_NAMES[mode], MODE_HINTS[mode]];
     const b = document.createElement('button');
     b.type = 'button';
     b.setAttribute('role', 'menuitemradio');
-    b.setAttribute('aria-checked', String(settings.mode === mode));
+    b.setAttribute('aria-checked', String(permMode() === mode));
     b.innerHTML = '<span class="name"></span><span class="check">✓</span><span class="desc"></span>';
     b.querySelector('.name').textContent = t(name);
     b.querySelector('.desc').textContent = t(hint);
-    b.addEventListener('click', () => { post({ type: 'settings', patch: { mode } }); closeModeMenu(); });
+    b.addEventListener('click', () => { post({ type: 'settings', patch: MODE_PATCH[mode] }); closeModeMenu(); });
     menu.appendChild(b);
   }
 }
@@ -923,7 +927,7 @@ $('model-btn').addEventListener('click', (e) => {
 });
 document.addEventListener('click', (e) => { if (!$('model-menu').hidden && !e.target.closest('.model-pick')) closeModelMenu(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('model-menu').hidden) { closeModelMenu(); $('model-btn').focus(); } });
-$('set-mode').addEventListener('change', (e) => post({ type: 'settings', patch: { mode: e.target.value } }));
+$('set-mode').addEventListener('change', (e) => post({ type: 'settings', patch: MODE_PATCH[e.target.value] }));
 {
   const sel = $('set-lang');
   sel.append(new Option(t('languageAuto'), 'auto'), ...LANGUAGES.map(([code, name]) => new Option(name, code)));

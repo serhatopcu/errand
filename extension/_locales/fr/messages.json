@@ -27,7 +27,7 @@
     "message": "Demander pour chaque nouveau site"
   },
   "modeAuto": {
-    "message": "Agir sans demander"
+    "message": "Ne pas demander pour les sites"
   },
   "modeAskHint": {
     "message": "Claude demande avant de lire un site ou d’y agir pour la première fois."
@@ -1359,7 +1359,7 @@
     "message": "Afficher la limite de session sur l'icône de la barre d'outils"
   },
   "noConfirm": {
-    "message": "Ne pas me demander"
+    "message": "Ne jamais demander"
   },
   "noConfirmHint": {
     "message": "Claude travaille sur tous les sites et enregistre assistants et compétences sans demander, sans s'arrêter pour « je continue ? ». Il demande toujours avant de payer, de supprimer définitivement ou de changer un mot de passe ; les assistants qui tournent seuls gardent leur propre réglage."

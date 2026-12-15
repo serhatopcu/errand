@@ -27,7 +27,7 @@
     "message": "Bei jeder neuen Website fragen"
   },
   "modeAuto": {
-    "message": "Ohne Nachfrage handeln"
+    "message": "Auf Websites nicht fragen"
   },
   "modeAskHint": {
     "message": "Claude fragt, bevor es eine Website zum ersten Mal liest oder dort etwas tut."
@@ -1359,7 +1359,7 @@
     "message": "Sitzungslimit auf dem Symbol in der Symbolleiste zeigen"
   },
   "noConfirm": {
-    "message": "Nicht nachfragen"
+    "message": "Nie fragen"
   },
   "noConfirmHint": {
     "message": "Claude arbeitet auf jeder Website und speichert Assistenten und Skills ohne Nachfrage und hält nicht für „Soll ich weitermachen?“ an. Vor Zahlungen, endgültigem Löschen oder einer Passwortänderung fragt er weiterhin; selbstständig laufende Assistenten behalten ihre eigene Einstellung."

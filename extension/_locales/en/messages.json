@@ -27,7 +27,7 @@
     "message": "Ask on each new site"
   },
   "modeAuto": {
-    "message": "Act without asking"
+    "message": "Don't ask on sites"
   },
   "modeAskHint": {
     "message": "Claude asks before reading or acting on a site for the first time."
@@ -1362,7 +1362,7 @@
     "message": "Show the session limit on the toolbar icon"
   },
   "noConfirm": {
-    "message": "Don't ask me"
+    "message": "Never ask"
   },
   "noConfirmHint": {
     "message": "Claude works on any site and saves assistants and skills without asking, and doesn't stop to ask \"shall I continue?\". It still asks before paying, deleting for good or changing a password, and assistants running on their own keep their own setting."

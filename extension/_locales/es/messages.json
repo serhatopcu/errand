@@ -27,7 +27,7 @@
     "message": "Preguntar en cada sitio nuevo"
   },
   "modeAuto": {
-    "message": "Actuar sin preguntar"
+    "message": "No preguntar en los sitios"
   },
   "modeAskHint": {
     "message": "Claude pregunta antes de leer o actuar en un sitio por primera vez."
@@ -1359,7 +1359,7 @@
     "message": "Mostrar el límite de sesión en el icono de la barra de herramientas"
   },
   "noConfirm": {
-    "message": "No preguntarme"
+    "message": "No preguntar nunca"
   },
   "noConfirmHint": {
     "message": "Claude trabaja en cualquier sitio y guarda asistentes y habilidades sin preguntar, y no se detiene a preguntar «¿sigo?». Sigue preguntando antes de pagar, borrar definitivamente o cambiar una contraseña; los asistentes que funcionan solos conservan su propio ajuste."

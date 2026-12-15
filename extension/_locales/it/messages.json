@@ -27,7 +27,7 @@
     "message": "Chiedi su ogni nuovo sito"
   },
   "modeAuto": {
-    "message": "Agisci senza chiedere"
+    "message": "Non chiedere sui siti"
   },
   "modeAskHint": {
     "message": "Claude chiede prima di leggere o agire su un sito per la prima volta."
@@ -1359,7 +1359,7 @@
     "message": "Mostra il limite di sessione sull'icona nella barra degli strumenti"
   },
   "noConfirm": {
-    "message": "Non chiedermelo"
+    "message": "Non chiedere mai"
   },
   "noConfirmHint": {
     "message": "Claude lavora su qualsiasi sito e salva assistenti e skill senza chiedere, e non si ferma per «continuo?». Chiede comunque prima di pagare, eliminare definitivamente o cambiare una password; gli assistenti che lavorano da soli mantengono la propria impostazione."
