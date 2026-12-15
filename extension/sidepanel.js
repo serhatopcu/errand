@@ -753,13 +753,13 @@ $('main-menu').addEventListener('click', () => menuOpen(false));
 document.addEventListener('click', (e) => { if (!$('main-menu').hidden && !$('main-menu').contains(e.target)) menuOpen(false); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !$('main-menu').hidden) { menuOpen(false); $('btn-menu').focus(); } });
 function closeViews() {
-  historyView(false); tasksView(false); ccView(false); serverView(false); aboutView(false); settingsView(false);
+  historyView(false); tasksView(false); notesView(false); ccView(false); serverView(false); aboutView(false); settingsView(false);
   if (FULL) settingsView(true);
 }
 // Inside a settings page the arrow goes back to the list of sections, elsewhere back to the chat.
 $('btn-back').addEventListener('click', () => (!$('settings').hidden && $('set-home').hidden ? setPage(null) : closeViews()));
 new MutationObserver(() => {
-  $('btn-back').hidden = !/\b(history|tasks|cc|server|about|settings)-on\b/.test(document.body.className);
+  $('btn-back').hidden = !/\b(history|tasks|notes|cc|server|about|settings)-on\b/.test(document.body.className);
 }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
 // ---------------------------------------------------------------- skills (settings)
