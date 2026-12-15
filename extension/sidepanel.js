@@ -444,6 +444,7 @@ function inline(s) {
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>')
+    .replace(/\[([^\]]+)\]\(errand:([a-z]+)\)/g, '<a href="#" class="errand-link" data-errand="$2">$1</a>') // a place in Errand itself (ERRAND_LINKS)
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
     .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
 }
@@ -715,6 +716,19 @@ async function openSettings(page = '') {
   if (tab) { await chrome.tabs.update(tab.id, page ? { active: true, url: url + page } : { active: true }); chrome.windows.update(tab.windowId, { focused: true }).catch(() => {}); } else chrome.tabs.create({ url: url + page });
 }
 $('btn-settings').addEventListener('click', () => { menuOpen(false); openSettings(); });
+// Links Claude puts in an answer to a place in Errand: [Permissions](errand:permissions). The names are listed in the system prompt.
+const ERRAND_LINKS = {
+  settings: () => openSettings(), general: () => openSettings('general'), usage: () => openSettings('usage'), permissions: () => openSettings('permissions'),
+  translate: () => openSettings('translate'), files: () => openSettings('files'), server: () => openSettings('pro'), skills: () => openSettings('skills'),
+  about: () => aboutView(true), assistants: () => tasksView(true), notes: () => notesView(true), history: () => historyView(true),
+  terminal: () => serverView(true), sessions: () => ccView(true),
+};
+log.addEventListener('click', (e) => {
+  const a = e.target.closest?.('a.errand-link');
+  if (!a) return;
+  e.preventDefault();
+  ERRAND_LINKS[a.dataset.errand]?.();
+});
 document.querySelectorAll('.set-row[data-page]').forEach((b) => b.addEventListener('click', () => setPage(b.dataset.page)));
 document.querySelectorAll('.set-back').forEach((b) => b.addEventListener('click', () => setPage(null)));
 $('set-about').addEventListener('click', () => aboutView(true));

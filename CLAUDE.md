@@ -20,7 +20,7 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   repo, so without them the user's MEMORY.md leaked in), `--strict-mcp-config`, only `mcp__browser,Skill` allowed. Optional TCP listener for remote tasks
   (token-authenticated, 127.0.0.1 only). Data dir `~/.errand` (0700).
 - `host/mcp.js` — stdio MCP server exposing the browser tools; relays over a Unix socket to host.js.
-- `host/system-prompt.md` — the agent's instructions (page content is data, confirm risky actions).
+- `host/system-prompt.md` — the agent's instructions (page content is data, confirm risky actions). Its "About Errand" section lists the `errand:<place>` link targets the agent may write; `ERRAND_LINKS` in `sidepanel.js` opens them. Keep the two lists the same.
 - `remote/remote-mcp.js` — runs on the server; `browser_task` / `browser_status` over the SSH tunnel.
 - Terminal view (panel → tmux, tabs "This computer" / "Server"): `host.js` `onTmux` runs `tmux` locally (`where: 'local'`,
   free) or over SSH (target `ssh` in `~/.errand/remote.json`, shared ControlMaster socket in `~/.errand`).
