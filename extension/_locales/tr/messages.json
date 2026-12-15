@@ -1378,5 +1378,8 @@
   },
   "rel_1_13_2": {
     "message": "Düzeltildi: İngilizce yazılan soruya bilgisayarın diliyle cevap gelebiliyordu; Claude artık yazdığınız dilde cevap verir. Notlar'da geri oku var, Yeni sohbet de Notlar görünümünden çıkar."
+  },
+  "rel_1_13_3": {
+    "message": "Yeni simge: Errand turuncusu üstünde beyaz noktalar, araç çubuğunda daha kolay seçilir."
   }
 }

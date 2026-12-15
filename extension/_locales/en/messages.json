@@ -1378,5 +1378,8 @@
   },
   "rel_1_13_2": {
     "message": "Fixed: a question written in English could be answered in your computer's language; Claude now replies in the language you write in. Notes has the back arrow, and New chat leaves the Notes view."
+  },
+  "rel_1_13_3": {
+    "message": "New icon: white dots on Errand orange, easier to spot in the toolbar."
   }
 }

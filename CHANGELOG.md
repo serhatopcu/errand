@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.13.3 · 2026-12-16
+- New icon: white dots on Errand orange instead of the dark tile, easier to spot in the toolbar.
+- No bridge change: the 1.13.1 bridge is enough.
+
 ## 1.13.2 · 2026-12-15
 - Fixed: a question written in English could be answered in the computer's language. Claude is now told the panel's language and replies in the language you write in.
 - Fixed: the Notes view had no back arrow, and New chat didn't leave it.

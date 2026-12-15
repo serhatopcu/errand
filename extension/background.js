@@ -231,10 +231,10 @@ async function syncBadge() {
   const p = (w) => `${Math.round(w.used * 100)}%`;
   if (runs.size) {
     chrome.action.setBadgeText({ text: runs.size > 1 ? String(runs.size) : '…' });
-    chrome.action.setBadgeBackgroundColor({ color: '#d97757' });
+    chrome.action.setBadgeBackgroundColor({ color: '#262624' }); // not the icon's own orange: it would vanish on it
   } else {
     chrome.action.setBadgeText({ text: five ? p(five) : '' });
-    chrome.action.setBadgeBackgroundColor({ color: !five || five.used < 0.8 ? '#6b6a66' : five.used < 0.95 ? '#d97757' : '#c0392b' });
+    chrome.action.setBadgeBackgroundColor({ color: !five || five.used < 0.8 ? '#6b6a66' : five.used < 0.95 ? '#b45309' : '#c0392b' });
   }
   chrome.action.setBadgeTextColor?.({ color: '#ffffff' });
   const when = (sec) => { const d = new Date(sec * 1000); return d.toLocaleString(locale(), d.toDateString() === new Date().toDateString() ? { hour: '2-digit', minute: '2-digit' } : { weekday: 'long', hour: '2-digit', minute: '2-digit' }); };
