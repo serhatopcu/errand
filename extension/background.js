@@ -44,7 +44,7 @@ const runs = new Map();
 let maxRuns = 1; // how many the bridge runs at once; a bridge from before 1.12 runs one
 // The bridge version this extension's features need. Raise it only in a release that changes host/: a bridge below it
 // gets the "update the bridge" banner in the panel (one click when the bridge can update itself, the install command otherwise).
-const BRIDGE_WANTS = '1.13.0';
+const BRIDGE_WANTS = '1.13.1';
 const verCmp = (a, b) => { const [x, y] = [a, b].map((v) => String(v || '0').split('.').map(Number)); for (let i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); return 0; };
 let bridgeVersion = '';
 let bridgeCanUpdate = false; // a bridge that can replace itself (1.12+, installed with the install command, not Windows)

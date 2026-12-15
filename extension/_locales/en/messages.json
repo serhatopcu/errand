@@ -1372,5 +1372,8 @@
   },
   "infoSkillSaved": {
     "message": "Skill \"$1\" saved (Settings → Skills)."
+  },
+  "rel_1_13_1": {
+    "message": "Claude usage on the toolbar icon: how much of your plan's session limit is used, with the weekly limit and reset times when you hover (Settings → Usage turns it off). Permission mode has a third choice, “Never ask”: no site questions, no save cards, no “shall I continue?”; payments, permanent deletion and password changes still ask. Say hello or ask what Errand can do, and Claude answers with a short list whose links open that place in Errand. Every tab in a job's tab group now shows the same chat. Fixed an error on XML pages. New name: Errand – Claude Professional Agent."
   }
 }
