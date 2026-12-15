@@ -24,7 +24,8 @@ Errand lets Claude Code use your real Chrome: the tabs you are already logged in
 • Connectors. Use the connectors of your Claude account (Gmail, Google Drive, Calendar, Canva and others) next to the browser. Each one is off until you switch it on.
 • Files and terminal. Save results to a folder, fill forms from documents, upload files to web forms, in the folders you allow. If you turn it on, Claude can also run commands on your computer, with your approval.
 • Your server. Claude Code running on your own server can hand a task to your browser over an SSH tunnel; watch and message your server's Claude Code sessions from the panel.
-• Also: how much of your plan is used, chat history, a separate chat for each tab, per-site permissions, 12 languages.
+• Claude usage. The toolbar icon shows how much of your plan's session limit is used; the panel adds the weekly limit and when each one resets. No session key and no claude.ai cookie: the figures come from Claude Code on your computer.
+• Also: chat history, a separate chat for each tab, per-site permissions, 12 languages.
 
 FREE AND OPEN SOURCE: Every feature is free, with no limits. GNU AGPL v3 license: https://github.com/serhatopcu/errand
 

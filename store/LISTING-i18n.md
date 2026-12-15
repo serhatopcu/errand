@@ -19,7 +19,8 @@ Errand, Claude Code'un gerçek Chrome'unuzu, yani zaten giriş yaptığınız se
 • Bağlayıcılar. Claude hesabınızdaki bağlayıcıları (Gmail, Google Drive, Takvim, Canva ve diğerleri) tarayıcının yanında kullanın. Siz açana kadar her biri kapalıdır.
 • Dosyalar ve terminal. Sonuçları bir klasöre kaydedin, formları belgelerden doldurun, web formlarına dosya yükleyin; yalnızca izin verdiğiniz klasörlerde. Açarsanız Claude bilgisayarınızda komut da çalıştırabilir, onayınızla.
 • Sunucunuz. Kendi sunucunuzda çalışan Claude Code, SSH tüneliyle tarayıcınıza görev verebilir; sunucudaki Claude Code oturumlarını panelden izleyip onlara yazarsınız.
-• Ayrıca: planınızın ne kadarının kullanıldığı, sohbet geçmişi, her sekmede ayrı sohbet, site başına izin, 12 dil.
+• Claude kullanımı. Araç çubuğundaki simge, planınızın oturum sınırının ne kadarının kullanıldığını gösterir; panelde haftalık sınır ve sınırların ne zaman sıfırlanacağı da yazar. Oturum anahtarı ya da claude.ai çerezi gerekmez: rakamlar bilgisayarınızdaki Claude Code'dan gelir.
+• Ayrıca: sohbet geçmişi, her sekmede ayrı sohbet, site başına izin, 12 dil.
 
 ÜCRETSİZ VE AÇIK KAYNAK: Bütün özellikler ücretsiz ve sınırsızdır. GNU AGPL v3 lisansı: https://github.com/serhatopcu/errand
 
@@ -41,7 +42,8 @@ Errand lässt Claude Code deinen echten Chrome nutzen: die Tabs, in denen du sch
 • Konnektoren. Nutze die Konnektoren deines Claude-Kontos (Gmail, Google Drive, Kalender, Canva und weitere) neben dem Browser. Jeder ist aus, bis du ihn einschaltest.
 • Dateien und Terminal. Ergebnisse in einem Ordner speichern, Formulare aus Dokumenten ausfüllen, Dateien in Webformulare hochladen, in den Ordnern, die du freigibst. Wenn du es einschaltest, kann Claude auch Befehle auf deinem Computer ausführen, mit deiner Zustimmung.
 • Dein Server. Claude Code auf deinem eigenen Server kann deinem Browser über einen SSH-Tunnel eine Aufgabe übergeben; die Claude-Code-Sitzungen deines Servers verfolgst du in der Seitenleiste und schreibst ihnen von dort.
-• Außerdem: wie viel von deinem Plan verbraucht ist, Chatverlauf, ein eigener Chat pro Tab, Berechtigungen pro Website, 12 Sprachen.
+• Claude-Nutzung. Das Symbol in der Symbolleiste zeigt, wie viel vom Sitzungslimit deines Plans verbraucht ist; im Panel stehen auch das Wochenlimit und wann beide zurückgesetzt werden. Kein Session-Key und kein claude.ai-Cookie: Die Zahlen kommen von Claude Code auf deinem Computer.
+• Außerdem: Chatverlauf, ein eigener Chat pro Tab, Berechtigungen pro Website, 12 Sprachen.
 
 KOSTENLOS UND OPEN SOURCE: Jede Funktion ist kostenlos, ohne Limits. Lizenz GNU AGPL v3: https://github.com/serhatopcu/errand
 
@@ -63,7 +65,8 @@ Errand permet à Claude Code d'utiliser votre vrai Chrome : les onglets où vous
 • Connecteurs. Utilisez les connecteurs de votre compte Claude (Gmail, Google Drive, Agenda, Canva et d'autres) à côté du navigateur. Chacun reste désactivé tant que vous ne l'activez pas.
 • Fichiers et terminal. Enregistrez des résultats dans un dossier, remplissez des formulaires à partir de documents, joignez des fichiers à des formulaires web, dans les dossiers que vous autorisez. Si vous l'activez, Claude peut aussi exécuter des commandes sur votre ordinateur, avec votre accord.
 • Votre serveur. Claude Code sur votre propre serveur peut confier une tâche à votre navigateur via un tunnel SSH ; suivez les sessions Claude Code de votre serveur et écrivez-leur depuis le panneau.
-• Et aussi : la part de votre forfait déjà utilisée, l'historique des conversations, une conversation par onglet, des autorisations par site, 12 langues.
+• Utilisation de Claude. L'icône de la barre d'outils montre la part de la limite de session de votre forfait déjà utilisée ; le panneau ajoute la limite hebdomadaire et l'heure de remise à zéro. Ni clé de session ni cookie claude.ai : les chiffres viennent de Claude Code sur votre ordinateur.
+• Et aussi : l'historique des conversations, une conversation par onglet, des autorisations par site, 12 langues.
 
 GRATUIT ET OPEN SOURCE : toutes les fonctionnalités sont gratuites, sans limite. Licence GNU AGPL v3 : https://github.com/serhatopcu/errand
 
@@ -85,7 +88,8 @@ Errand permite que Claude Code use tu Chrome real: las pestañas en las que ya i
 • Conectores. Usa los conectores de tu cuenta de Claude (Gmail, Google Drive, Calendario, Canva y otros) junto al navegador. Cada uno está apagado hasta que lo enciendes.
 • Archivos y terminal. Guarda resultados en una carpeta, completa formularios a partir de documentos, sube archivos a formularios web, en las carpetas que permitas. Si lo activas, Claude también puede ejecutar comandos en tu computadora, con tu aprobación.
 • Tu servidor. Claude Code en tu propio servidor puede pasarle una tarea a tu navegador a través de un túnel SSH; sigue las sesiones de Claude Code de tu servidor y escríbeles desde el panel.
-• Además: cuánto de tu plan llevas usado, historial de chats, un chat distinto para cada pestaña, permisos por sitio, 12 idiomas.
+• Uso de Claude. El icono de la barra de herramientas muestra cuánto del límite de sesión de tu plan llevas usado; el panel añade el límite semanal y cuándo se reinicia cada uno. Sin clave de sesión ni cookie de claude.ai: las cifras vienen de Claude Code en tu ordenador.
+• Además: historial de chats, un chat distinto para cada pestaña, permisos por sitio, 12 idiomas.
 
 GRATIS Y DE CÓDIGO ABIERTO: todas las funciones son gratis, sin límites. Licencia GNU AGPL v3: https://github.com/serhatopcu/errand
 
@@ -107,7 +111,8 @@ Errand permette a Claude Code di usare il tuo vero Chrome: le schede in cui hai 
 • Connettori. Usa i connettori del tuo account Claude (Gmail, Google Drive, Calendario, Canva e altri) accanto al browser. Ognuno resta disattivato finché non lo attivi.
 • File e terminale. Salva i risultati in una cartella, compila moduli a partire da documenti, carica file nei moduli web, nelle cartelle che autorizzi. Se lo attivi, Claude può anche eseguire comandi sul tuo computer, con la tua approvazione.
 • Il tuo server. Claude Code sul tuo server può affidare un compito al tuo browser tramite un tunnel SSH; segui le sessioni di Claude Code del tuo server e scrivi loro dal pannello.
-• Inoltre: quanta parte del tuo piano hai usato, cronologia delle chat, una chat separata per ogni scheda, permessi per sito, 12 lingue.
+• Utilizzo di Claude. L'icona nella barra degli strumenti mostra quanta parte del limite di sessione del tuo piano hai usato; il pannello aggiunge il limite settimanale e quando si azzerano. Nessuna chiave di sessione e nessun cookie di claude.ai: i dati arrivano da Claude Code sul tuo computer.
+• Inoltre: cronologia delle chat, una chat separata per ogni scheda, permessi per sito, 12 lingue.
 
 GRATUITO E OPEN SOURCE: ogni funzione è gratuita, senza limiti. Licenza GNU AGPL v3: https://github.com/serhatopcu/errand
 
@@ -129,7 +134,8 @@ O Errand permite que o Claude Code use o seu Chrome de verdade: as abas em que v
 • Conectores. Use os conectores da sua conta Claude (Gmail, Google Drive, Agenda, Canva e outros) ao lado do navegador. Cada um fica desligado até você ligar.
 • Arquivos e terminal. Salve resultados em uma pasta, preencha formulários a partir de documentos, envie arquivos em formulários da web, nas pastas que você permitir. Se você ativar, o Claude também pode executar comandos no seu computador, com a sua aprovação.
 • Seu servidor. O Claude Code no seu próprio servidor pode passar uma tarefa para o seu navegador por um túnel SSH; acompanhe as sessões do Claude Code do seu servidor e escreva para elas pelo painel.
-• E mais: quanto do seu plano já foi usado, histórico de chats, um chat separado para cada aba, permissões por site, 12 idiomas.
+• Uso do Claude. O ícone da barra de ferramentas mostra quanto do limite de sessão do seu plano já foi usado; o painel traz também o limite semanal e quando cada um é zerado. Sem chave de sessão e sem cookie do claude.ai: os números vêm do Claude Code no seu computador.
+• E mais: histórico de chats, um chat separado para cada aba, permissões por site, 12 idiomas.
 
 GRÁTIS E DE CÓDIGO ABERTO: todos os recursos são grátis, sem limites. Licença GNU AGPL v3: https://github.com/serhatopcu/errand
 
@@ -151,7 +157,8 @@ Errand memungkinkan Claude Code memakai Chrome Anda yang asli: tab tempat Anda s
 • Konektor. Pakai konektor akun Claude Anda (Gmail, Google Drive, Kalender, Canva, dan lainnya) di samping browser. Masing-masing nonaktif sampai Anda menyalakannya.
 • File dan terminal. Simpan hasil ke folder, isi formulir dari dokumen, unggah file ke formulir web, di folder yang Anda izinkan. Jika Anda mengaktifkannya, Claude juga bisa menjalankan perintah di komputer Anda, dengan persetujuan Anda.
 • Server Anda. Claude Code yang berjalan di server Anda sendiri bisa memberikan tugas ke browser Anda lewat tunnel SSH; pantau sesi Claude Code di server Anda dan kirimi pesan dari panel.
-• Juga: berapa banyak paket Anda yang sudah terpakai, riwayat chat, chat terpisah untuk setiap tab, izin per situs, 12 bahasa.
+• Pemakaian Claude. Ikon di bilah alat menunjukkan berapa banyak batas sesi paket Anda yang sudah terpakai; panel juga menampilkan batas mingguan dan kapan masing-masing diatur ulang. Tanpa session key dan tanpa cookie claude.ai: angkanya berasal dari Claude Code di komputer Anda.
+• Juga: riwayat chat, chat terpisah untuk setiap tab, izin per situs, 12 bahasa.
 
 GRATIS DAN SUMBER TERBUKA: Semua fitur gratis, tanpa batas. Lisensi GNU AGPL v3: https://github.com/serhatopcu/errand
 
@@ -173,7 +180,8 @@ Errand を使うと、Claude Code がいつもの Chrome、つまりすでにロ
 • コネクタ。Claude アカウントのコネクタ（Gmail、Google Drive、カレンダー、Canva など）をブラウザと併せて使えます。どれもオンにするまではオフです。
 • ファイルとターミナル。結果をフォルダーに保存、書類からフォームに入力、ウェブフォームへのファイルのアップロード。許可したフォルダー内で行います。オンにすれば、Claude は承認のうえでパソコン上のコマンドも実行できます。
 • あなたのサーバー。ご自身のサーバーで動く Claude Code が、SSH トンネル経由でブラウザにタスクを渡せます。サーバーの Claude Code セッションをパネルから見て、メッセージを送れます。
-• そのほか：プランの使用量、チャット履歴、タブごとに別のチャット、サイトごとの許可、12 言語に対応。
+• Claude の使用量。ツールバーのアイコンに、プランのセッション上限の使用率が表示されます。パネルでは週間上限と、それぞれのリセット時刻も確認できます。セッションキーも claude.ai の Cookie も不要で、数値はお使いのコンピューターの Claude Code から取得します。
+• そのほか：チャット履歴、タブごとに別のチャット、サイトごとの許可、12 言語に対応。
 
 無料・オープンソース：すべての機能が無料で、制限はありません。GNU AGPL v3 ライセンス：https://github.com/serhatopcu/errand
 
@@ -195,7 +203,8 @@ Errand를 사용하면 Claude Code가 실제 Chrome, 즉 이미 로그인한 탭
 • 커넥터. Claude 계정의 커넥터(Gmail, Google Drive, 캘린더, Canva 등)를 브라우저와 함께 사용하세요. 직접 켜기 전까지는 모두 꺼져 있습니다.
 • 파일과 터미널. 결과를 폴더에 저장하고, 문서로 양식을 채우고, 웹 양식에 파일을 업로드합니다. 허용한 폴더에서만 처리합니다. 기능을 켜면 Claude가 승인을 받아 컴퓨터에서 명령도 실행할 수 있습니다.
 • 내 서버. 내 서버에서 실행 중인 Claude Code가 SSH 터널을 통해 브라우저에 작업을 넘길 수 있습니다. 서버의 Claude Code 세션을 패널에서 보고 메시지를 보내세요.
-• 그 밖에: 요금제 사용량, 채팅 기록, 탭마다 별도 채팅, 사이트별 권한, 12개 언어 지원.
+• Claude 사용량. 도구 모음 아이콘에 요금제 세션 한도의 사용률이 표시되고, 패널에서는 주간 한도와 각 한도의 초기화 시각도 볼 수 있습니다. 세션 키나 claude.ai 쿠키가 필요 없으며, 수치는 내 컴퓨터의 Claude Code에서 가져옵니다.
+• 그 밖에: 채팅 기록, 탭마다 별도 채팅, 사이트별 권한, 12개 언어 지원.
 
 무료 및 오픈 소스: 모든 기능이 무료이며 제한이 없습니다. GNU AGPL v3 라이선스: https://github.com/serhatopcu/errand
 
@@ -217,7 +226,8 @@ Errand से Claude Code आपके असली Chrome का इस्त�
 • कनेक्टर। अपने Claude खाते के कनेक्टर (Gmail, Google Drive, कैलेंडर, Canva और अन्य) ब्राउज़र के साथ इस्तेमाल करें। हर कनेक्टर तब तक बंद रहता है जब तक आप उसे चालू नहीं करते।
 • फ़ाइलें और टर्मिनल। नतीजे किसी फ़ोल्डर में सेव करें, दस्तावेज़ों से फ़ॉर्म भरें, वेब फ़ॉर्म में फ़ाइलें अपलोड करें, उन फ़ोल्डरों में जिनकी आप अनुमति दें। अगर आप इसे चालू करें, तो Claude आपकी मंज़ूरी से आपके कंप्यूटर पर कमांड भी चला सकता है।
 • आपका सर्वर। आपके अपने सर्वर पर चल रहा Claude Code SSH टनल के ज़रिए आपके ब्राउज़र को काम सौंप सकता है; अपने सर्वर के Claude Code सेशन पैनल से देखें और उन्हें संदेश भेजें।
-• साथ ही: आपके प्लान का कितना हिस्सा इस्तेमाल हुआ, चैट इतिहास, हर टैब के लिए अलग चैट, हर साइट के लिए अनुमति, 12 भाषाएँ।
+• Claude उपयोग। टूलबार आइकन दिखाता है कि आपके प्लान की सेशन सीमा का कितना हिस्सा इस्तेमाल हुआ; पैनल में साप्ताहिक सीमा और दोनों के रीसेट होने का समय भी दिखता है। न सेशन की, न claude.ai कुकी: आँकड़े आपके कंप्यूटर के Claude Code से आते हैं।
+• साथ ही: चैट इतिहास, हर टैब के लिए अलग चैट, हर साइट के लिए अनुमति, 12 भाषाएँ।
 
 मुफ़्त और ओपन सोर्स: हर सुविधा मुफ़्त है, कोई सीमा नहीं। GNU AGPL v3 लाइसेंस: https://github.com/serhatopcu/errand
 

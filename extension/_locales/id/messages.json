@@ -6,7 +6,7 @@
     "message": "Errand"
   },
   "extDescription": {
-    "message": "Claude Code di tab Chrome Anda yang asli, dari panel samping atau server Anda. Memakai langganan Claude Anda, tanpa API key."
+    "message": "Claude Code di tab Chrome asli Anda: agen, asisten, terjemahan, batas pemakaian Claude. Tanpa API key."
   },
   "commandOpen": {
     "message": "Buka panel samping"
@@ -1351,5 +1351,11 @@
   },
   "srvImageLimit": {
     "message": "Paling banyak 4 gambar, masing-masing 5 MB."
+  },
+  "usageUpdated": {
+    "message": "Diperbarui: $1"
+  },
+  "usageBadge": {
+    "message": "Tampilkan batas sesi pada ikon bilah alat"
   }
 }

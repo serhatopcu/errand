@@ -42,7 +42,7 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
 - Options page (where Menu → Settings goes; the panel itself no longer shows settings): `options.html` redirects to `sidepanel.html?full=1`; `FULL` in `sidepanel.js` + `body.full` in the CSS lay the same settings out for a whole tab
   (sections always listed, one always open). Don't build a second settings UI.
 - Usage: Claude Code's `rate_limit_event` (stream-json) carries the plan's windows (`five_hour`, `seven_day`: utilization, resetsAt); the host forwards it (`usage`),
-  the background keeps the last one in `storage.local` `usage`, the panel draws it (Settings → Usage, model menu). Never call Anthropic's usage API with the user's token.
+  the background keeps the last one in `storage.local` `usage`, the panel draws it (Settings → Usage, model menu) and `syncBadge` puts the session percentage on the toolbar icon while no job runs (setting `usageBadge`). Never call Anthropic's usage API with the user's token.
 - Voice (`sidepanel.js`, `mic.html`): the composer's microphone button uses Chrome's `webkitSpeechRecognition` and only fills the box (never sends).
   A side panel can't show the microphone prompt, so on `not-allowed` the panel opens `mic.html` in a tab, which asks once with `getUserMedia`.
 - Shopping (`host/system-prompt.md` "Shopping"): on a product page (the page's own schema.org / Open Graph product markup, checked by the panel in the page, `shopChips`) the empty chat offers "Research this product" and "Tell me when the price drops".

@@ -6,7 +6,7 @@
     "message": "Errand"
   },
   "extDescription": {
-    "message": "サイドパネルやサーバーから、いつもの Chrome タブで Claude Code を使えます。Claude のサブスクリプションで動作し、API キーは不要です。"
+    "message": "いつもの Chrome タブで Claude Code:エージェント、アシスタント、翻訳、Claude の使用量上限の表示。Claude のサブスクリプションで動作、API キー不要。"
   },
   "commandOpen": {
     "message": "サイドパネルを開く"
@@ -1351,5 +1351,11 @@
   },
   "srvImageLimit": {
     "message": "画像は 4 枚まで、各 5 MB までです。"
+  },
+  "usageUpdated": {
+    "message": "更新: $1"
+  },
+  "usageBadge": {
+    "message": "ツールバーのアイコンにセッション上限を表示"
   }
 }

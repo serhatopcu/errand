@@ -6,7 +6,7 @@
     "message": "Errand"
   },
   "extDescription": {
-    "message": "사이드 패널이나 서버에서 실제 Chrome 탭으로 Claude Code를 사용하세요. API 키 없이 Claude 구독으로 작동합니다."
+    "message": "실제 Chrome 탭에서 쓰는 Claude Code: 에이전트, 어시스턴트, 번역, Claude 사용량 한도 표시. API 키 없이 Claude 구독으로 작동합니다."
   },
   "commandOpen": {
     "message": "사이드 패널 열기"
@@ -1351,5 +1351,11 @@
   },
   "srvImageLimit": {
     "message": "사진은 최대 4장, 각 5MB까지입니다."
+  },
+  "usageUpdated": {
+    "message": "업데이트: $1"
+  },
+  "usageBadge": {
+    "message": "도구 모음 아이콘에 세션 한도 표시"
   }
 }

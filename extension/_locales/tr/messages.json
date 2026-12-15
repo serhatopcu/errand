@@ -6,7 +6,7 @@
     "message": "Errand"
   },
   "extDescription": {
-    "message": "Claude Code gerçek Chrome sekmelerinde, yan panelden ya da sunucundan. Claude aboneliğinle çalışır, API anahtarı gerekmez."
+    "message": "Claude Code gerçek Chrome sekmelerinde: ajan, asistanlar, çeviri, Claude kullanım sınırları. Claude aboneliğinle, API anahtarsız."
   },
   "commandOpen": {
     "message": "Yan paneli aç"
@@ -1354,5 +1354,11 @@
   },
   "srvImageLimit": {
     "message": "En çok 4 resim, her biri 5 MB."
+  },
+  "usageUpdated": {
+    "message": "Güncellendi: $1"
+  },
+  "usageBadge": {
+    "message": "Oturum sınırını araç çubuğundaki simgede göster"
   }
 }

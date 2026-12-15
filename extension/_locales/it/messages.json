@@ -6,7 +6,7 @@
     "message": "Errand"
   },
   "extDescription": {
-    "message": "Claude Code nelle tue vere schede di Chrome, dal pannello laterale o dal server. Usa il tuo abbonamento Claude, senza chiave API."
+    "message": "Claude Code nelle tue vere schede Chrome: agente, assistenti, traduzione, limiti d'uso di Claude. Senza chiave API."
   },
   "commandOpen": {
     "message": "Apri il pannello laterale"
@@ -1351,5 +1351,11 @@
   },
   "srvImageLimit": {
     "message": "Al massimo 4 immagini, 5 MB ciascuna."
+  },
+  "usageUpdated": {
+    "message": "Aggiornato: $1"
+  },
+  "usageBadge": {
+    "message": "Mostra il limite di sessione sull'icona nella barra degli strumenti"
   }
 }

@@ -6,7 +6,7 @@
     "message": "Errand"
   },
   "extDescription": {
-    "message": "Claude Code dans vos vrais onglets Chrome, via le panneau latéral ou votre serveur. Avec votre abonnement Claude, sans clé API."
+    "message": "Claude Code dans vos vrais onglets Chrome : agent, assistants, traduction, limites d'usage Claude. Sans clé API."
   },
   "commandOpen": {
     "message": "Ouvrir le panneau latéral"
@@ -1351,5 +1351,11 @@
   },
   "srvImageLimit": {
     "message": "4 images au plus, 5 Mo chacune."
+  },
+  "usageUpdated": {
+    "message": "Mis à jour : $1"
+  },
+  "usageBadge": {
+    "message": "Afficher la limite de session sur l'icône de la barre d'outils"
   }
 }

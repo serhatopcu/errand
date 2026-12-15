@@ -6,7 +6,7 @@
     "message": "Errand"
   },
   "extDescription": {
-    "message": "साइड पैनल या अपने सर्वर से, आपके असली Chrome टैब में Claude Code। आपकी Claude सदस्यता से चलता है, API कुंजी की ज़रूरत नहीं।"
+    "message": "आपके असली Chrome टैब में Claude Code: एजेंट, असिस्टेंट, अनुवाद, Claude उपयोग सीमाएँ। आपकी Claude सदस्यता से, API कुंजी के बिना।"
   },
   "commandOpen": {
     "message": "साइड पैनल खोलें"
@@ -1351,5 +1351,11 @@
   },
   "srvImageLimit": {
     "message": "अधिकतम 4 तस्वीरें, हर एक 5 MB तक।"
+  },
+  "usageUpdated": {
+    "message": "अपडेट: $1"
+  },
+  "usageBadge": {
+    "message": "टूलबार आइकन पर सेशन सीमा दिखाएँ"
   }
 }

@@ -9,6 +9,7 @@ const DEFAULT_SETTINGS = {
   translateTo: '', translateAuto: false, translateSkip: [], // page translation; translateTo '' = the panel's language
   translateButtons: true, // a Translate button over pictures and next to selected text
   composeTo: 'en', // the language what the user writes in a field is translated into
+  usageBadge: true, // the session limit's percentage on the toolbar icon
 };
 const MAX_CONVS = 100; // conversations kept in history
 const MAX_SAVED_EVENTS = 400; // per conversation, on disk
@@ -160,6 +161,7 @@ async function setSettings(patch) {
   await chrome.storage.local.set({ settings: s });
   if ('language' in patch) { await setLanguage(s.language); syncNoteMenu(); }
   if (['translateButtons', 'translateTo', 'language', 'composeTo'].some((k) => k in patch)) syncTrUi();
+  if ('usageBadge' in patch || 'language' in patch) syncBadge();
   broadcast({ op: 'settings', settings: s });
   return s;
 }
@@ -199,9 +201,35 @@ function updateEvent(idx, conv) {
 }
 function castRuns() {
   broadcast({ op: 'runs', runs: runsInfo() });
-  chrome.action.setBadgeText({ text: runs.size > 1 ? String(runs.size) : runs.size ? '…' : '' });
-  chrome.action.setBadgeBackgroundColor({ color: '#d97757' });
+  syncBadge();
 }
+// The toolbar icon: the number of running jobs while there are any; otherwise how much of the plan's session limit is
+// used, as Claude Code last reported it (setting usageBadge; the tooltip has the weekly limit, the reset times and its age).
+async function syncBadge() {
+  const s = await getSettings();
+  const u = s.usageBadge === false ? null : (await chrome.storage.local.get('usage')).usage;
+  const live = (k) => { const w = u?.windows?.[k]; return w && (!w.resetsAt || w.resetsAt * 1000 > Date.now()) ? w : null; };
+  const five = live('five_hour');
+  const week = live('seven_day');
+  const p = (w) => `${Math.round(w.used * 100)}%`;
+  if (runs.size) {
+    chrome.action.setBadgeText({ text: runs.size > 1 ? String(runs.size) : '…' });
+    chrome.action.setBadgeBackgroundColor({ color: '#d97757' });
+  } else {
+    chrome.action.setBadgeText({ text: five ? p(five) : '' });
+    chrome.action.setBadgeBackgroundColor({ color: !five || five.used < 0.8 ? '#6b6a66' : five.used < 0.95 ? '#d97757' : '#c0392b' });
+  }
+  chrome.action.setBadgeTextColor?.({ color: '#ffffff' });
+  const when = (sec) => { const d = new Date(sec * 1000); return d.toLocaleString(locale(), d.toDateString() === new Date().toDateString() ? { hour: '2-digit', minute: '2-digit' } : { weekday: 'long', hour: '2-digit', minute: '2-digit' }); };
+  const row = (name, w) => `${t(name)}: ${p(w)}${w.resetsAt ? ` · ${t('usageResets', when(w.resetsAt))}` : ''}`;
+  const lines = ['Errand', five && row('usageSession', five), week && row('usageWeek', week), (five || week) && t('usageUpdated', new Date(u.at).toLocaleString(locale(), { hour: '2-digit', minute: '2-digit', day: 'numeric', month: 'short' }))].filter(Boolean);
+  chrome.action.setTitle({ title: lines.length > 1 ? lines.join('\n') : t('extName') });
+  // the figure goes away by itself when the session window ends
+  if (five?.resetsAt) chrome.alarms.create('usage-badge', { when: five.resetsAt * 1000 + 1000 }); else chrome.alarms.clear('usage-badge');
+}
+chrome.alarms.onAlarm.addListener((a) => { if (a.name === 'usage-badge') stateReady.then(syncBadge); });
+chrome.storage.onChanged.addListener((ch, area) => { if (area === 'local' && ch.usage) syncBadge(); });
+stateReady.then(syncBadge); // the badge is gone after a browser restart
 function startRun(conv, extra = {}) {
   const r = { convId: conv.id, conv, ctx: ctxOf(conv.id), textIdx: null, tabs: new Set(), overlayTabs: new Set(), remote: null, sched: null, ...extra };
   runs.set(conv.id, r);

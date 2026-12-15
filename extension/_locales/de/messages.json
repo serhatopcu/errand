@@ -6,7 +6,7 @@
     "message": "Errand"
   },
   "extDescription": {
-    "message": "Claude Code in deinen echten Chrome-Tabs, per Seitenleiste oder vom Server. Nutzt dein Claude-Abo, kein API-Schlüssel nötig."
+    "message": "Claude Code in deinen echten Chrome-Tabs: Agent, Assistenten, Übersetzung, Claude-Nutzungslimits. Mit deinem Abo, ohne API-Key."
   },
   "commandOpen": {
     "message": "Seitenleiste öffnen"
@@ -1351,5 +1351,11 @@
   },
   "srvImageLimit": {
     "message": "Höchstens 4 Bilder, je 5 MB."
+  },
+  "usageUpdated": {
+    "message": "Stand: $1"
+  },
+  "usageBadge": {
+    "message": "Sitzungslimit auf dem Symbol in der Symbolleiste zeigen"
   }
 }

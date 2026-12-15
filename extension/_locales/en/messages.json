@@ -6,7 +6,7 @@
     "message": "Errand"
   },
   "extDescription": {
-    "message": "Claude Code in your real Chrome tabs, from the side panel or your server. Uses your Claude subscription, no API key."
+    "message": "Claude Code in your real Chrome tabs: agent, assistants, translation, Claude usage limits. Uses your Claude plan, no API key."
   },
   "commandOpen": {
     "message": "Open the side panel"
@@ -1354,5 +1354,11 @@
   },
   "srvImageLimit": {
     "message": "Up to 4 pictures, 5 MB each."
+  },
+  "usageUpdated": {
+    "message": "Updated $1"
+  },
+  "usageBadge": {
+    "message": "Show the session limit on the toolbar icon"
   }
 }
