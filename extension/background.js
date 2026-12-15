@@ -33,7 +33,7 @@ chrome.runtime.onStartup.addListener(() => chrome.sidePanel.setPanelBehavior({ o
 // panel's history survives restarts. Which tab shows which conversation lives in storage.session
 // (tab ids don't survive a restart). Several conversations can run at once: the host drives one Claude Code each.
 // state.ctx: per conversation, the tab it works in, its tab group and (for tasks nobody watches) its own window.
-let state = { tabConv: {}, sharedConvId: null, remoteConvId: null, ctx: {} };
+let state = { tabConv: {}, sharedConvId: null, remoteConvId: null, ctx: {}, groupView: {} };
 let convIndex = []; // [{ id, title, updatedAt, remote }]
 const convs = new Map(); // id -> { id, title, createdAt, updatedAt, sessionId, remote, events }
 // convId -> { convId, conv, ctx, textIdx, tabs, overlayTabs, remote, sched } while Claude works on a turn in that chat.
@@ -55,8 +55,8 @@ const ctxOf = (convId) => (state.ctx[convId] ||= { agentTabId: null, groupId: nu
 const stateReady = Promise.all([
   chrome.storage.session.get('state').then((r) => {
     if (!r.state) return;
-    const { tabConv, sharedConvId, remoteConvId, ctx } = r.state;
-    state = { ...state, tabConv: tabConv || {}, sharedConvId, remoteConvId, ctx: ctx || {} };
+    const { tabConv, sharedConvId, remoteConvId, ctx, groupView } = r.state;
+    state = { ...state, tabConv: tabConv || {}, sharedConvId, remoteConvId, ctx: ctx || {}, groupView: groupView || {} };
   }),
   chrome.storage.local.get('convIndex').then((r) => { convIndex = r.convIndex || []; }),
   chrome.storage.local.get('settings').then((r) => setLanguage(r.settings?.language)),
@@ -120,13 +120,26 @@ async function deleteConvs(ids) {
 }
 
 // The conversation a panel shows: per tab, or one shared conversation (settings.chatScope).
+// A chat's tab group is one place: every tab in it (the agent's, or one the user dragged in) shows that group's chat.
+// groupView: the chat the user chose for the group since (New chat, one from the history; null = an empty new chat).
+async function agentGroupOf(tabId) {
+  if (tabId == null) return null;
+  const gid = (await chrome.tabs.get(tabId).catch(() => null))?.groupId ?? -1;
+  if (gid === -1) return null;
+  const owner = Object.keys(state.ctx).find((id) => state.ctx[id].groupId === gid);
+  return owner || gid in state.groupView ? { gid, convId: gid in state.groupView ? state.groupView[gid] : owner } : null;
+}
 async function viewConvId(tabId) {
   const s = await getSettings();
-  return s.chatScope === 'shared' ? state.sharedConvId : state.tabConv[tabId] ?? null;
+  if (s.chatScope === 'shared') return state.sharedConvId;
+  const g = await agentGroupOf(tabId);
+  return g ? g.convId : state.tabConv[tabId] ?? null;
 }
 async function bindView(tabId, convId) {
   const s = await getSettings();
+  const g = s.chatScope === 'shared' ? null : await agentGroupOf(tabId);
   if (s.chatScope === 'shared') state.sharedConvId = convId;
+  else if (g) state.groupView[g.gid] = convId ?? null;
   else if (tabId != null) { if (convId) state.tabConv[tabId] = convId; else delete state.tabConv[tabId]; }
   saveState();
   await refreshPanels();
@@ -143,6 +156,9 @@ chrome.tabs.onRemoved.addListener((tabId) => {
   for (const r of runs.values()) r.tabs.delete(tabId);
   if (state.tabConv[tabId]) { delete state.tabConv[tabId]; saveState(); }
 });
+// A tab moved into or out of a group shows that place's chat at once.
+chrome.tabs.onUpdated.addListener((_id, info) => { if ('groupId' in info) stateReady.then(refreshPanels); });
+chrome.tabGroups.onRemoved.addListener((g) => { if (g.id in state.groupView) { delete state.groupView[g.id]; saveState(); } });
 function agentKnows(r, tabId) { return tabId != null && (tabId === r.ctx.agentTabId || state.tabConv[tabId] === r.convId); }
 // The run that works in this tab, if any.
 function runOfTab(tabId) { return tabId == null ? null : [...runs.values()].find((r) => r.tabs.has(tabId) || agentKnows(r, tabId)) || null; }

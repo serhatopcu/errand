@@ -8,7 +8,7 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   `page-scripts.js`: functions injected into pages (must be self-contained). `sidepanel.*`: chat UI.
   `_locales/{en,tr}`: every user-facing string. The `key` in `manifest.json` pins the ID `hppflfijmbcajkpdjimalpcmnijhghhh`.
 - Conversations: `background.js` keeps one record per chat in `storage.local` (`convIndex` + `conv:<id>`), and
-  which tab shows which chat in `storage.session` (`tabConv`). Up to three chats run at once (`runs`: convId → run, with its
+  which tab shows which chat in `storage.session` (`tabConv`; a tab inside a chat's tab group shows that group's chat instead: `agentGroupOf`, `groupView`). Up to three chats run at once (`runs`: convId → run, with its
   own tab, tab group, window and `remote`/`sched` task; `state.ctx` keeps those per chat). Everything a tool does takes the run
   (`r`) as its first argument: never read "the current run" from a global. The host keeps one Claude Code per running chat
   (`runs` in `host.js`, `runId` = the chat's id, passed to that process's `mcp.js` as `CC_RUN`) and tags every event with
