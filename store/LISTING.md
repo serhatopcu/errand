@@ -12,24 +12,55 @@ Package: `./store/build.sh` → `store/errand-<version>.zip` (the manifest `key`
 
 **Description (English):**
 
-Errand lets Claude Code use your real Chrome: the tabs you are already logged in to. Free and open source; all you need is your Claude subscription.
+Claude works in your real Chrome: the tabs you are already signed in to. With your Claude subscription, no API key.
 
-• Side panel agent. Give Claude a task; it reads the page, clicks, types and reports back. A visible pointer shows every action and an on-page Stop button ends the task.
-• Assistants. Describe a job in one sentence ("for each new order, issue an invoice in my accounting program, every morning at 9"). Claude does it once with you, then saves it as an assistant that runs on a schedule, only on the sites you list. Each assistant can use its own model.
-• Several jobs at once. Up to three chats and assistants work at the same time, in background tabs, while you keep using your browser.
-• Page translation. Whole pages, text inside pictures and PDFs, and what you write in a text field.
-• Skills. Show Claude once how you do something on a site and save it as a skill; it follows those steps from then on.
-• Notes. Right-click a page or selected text, or tell Claude "note this down".
-• Voice. Speak your task instead of typing it.
-• Connectors. Use the connectors of your Claude account (Gmail, Google Drive, Calendar, Canva and others) next to the browser. Each one is off until you switch it on.
-• Files and terminal. Save results to a folder, fill forms from documents, upload files to web forms, in the folders you allow. If you turn it on, Claude can also run commands on your computer, with your approval.
-• Your server. Claude Code running on your own server can hand a task to your browser over an SSH tunnel; watch and message your server's Claude Code sessions from the panel.
-• Claude usage. The toolbar icon shows how much of your plan's session limit is used; the panel adds the weekly limit and when each one resets. No session key and no claude.ai cookie: the figures come from Claude Code on your computer.
-• Also: chat history, a separate chat for each tab, per-site permissions, 12 languages.
+AGENT
+Give Claude a task. It reads the page, clicks, types and reports back.
 
-FREE AND OPEN SOURCE: Every feature is free, with no limits. GNU AGPL v3 license: https://github.com/serhatopcu/errand
+ASSISTANTS
+Describe a job once. It runs on schedule, only on the sites you list.
 
-IMPORTANT: Errand needs a small local bridge and Claude Code installed and logged in on your computer. Setup (macOS, Linux): https://aientegre.com/en/errand. Errand runs the official claude command on your computer; it does not read or store any credentials. It sends nothing to us. The voice button uses Chrome's speech recognition, which sends the sound to Google.
+THREE JOBS AT ONCE
+Work goes on in background tabs. You keep browsing.
+
+TRANSLATE
+Pages, pictures, PDFs, and what you write.
+
+FIX
+Spelling and wording corrected, in the text's own language.
+
+SHOPPING
+Researches the product and compares prices. Never buys.
+
+CLAUDE USAGE
+Your plan's limits on the toolbar icon. No session key needed.
+
+NOTES
+Save with a right-click. Assistants record what they did.
+
+SKILLS
+Show it once. Claude repeats it.
+
+CONNECTORS
+Gmail, Drive, Calendar, Canva, next to the browser.
+
+FILES AND TERMINAL
+Only in the folders you allow, with your approval.
+
+YOUR SERVER
+Claude Code on your server uses your browser.
+
+VOICE
+Say it instead of typing.
+
+FREE AND OPEN SOURCE
+Every feature, no limits. GNU AGPL v3: https://github.com/serhatopcu/errand
+
+REQUIRES
+Claude Code on your computer and a small bridge (macOS, Linux; Windows is experimental). Setup: https://aientegre.com/en/errand
+
+PRIVACY
+Nothing is sent to us. No password or login is read or stored. The voice button uses Chrome's speech recognition, which sends the sound to Google.
 
 Made by aientegre. Not affiliated with or endorsed by Anthropic; Claude is a trademark of Anthropic.
 
