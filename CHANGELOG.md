@@ -21,6 +21,7 @@
 - New store name: Errand – Claude Professional Agent.
 - **Never ask** (Settings → Permissions → Permission mode, and the mode button next to the message box): a third choice after "Ask on every new site" and "Don't ask on sites", for people who don't want to be asked. With it on, Claude works on any site without the site question, saves the assistant or skill you asked for without the save card (a line in the chat says it was saved), and doesn't stop to ask whether to continue or to post what you told it to post. It still asks before a payment, a permanent deletion or a password change, the terminal, files and server messages keep their own settings, and assistants running by themselves keep theirs. Off by default.
 - Claude shows you around: say hello or ask what Errand can do and it answers with a short list, each line linking to the place in Errand (Assistants, Notes, a settings page); when you complain about a behaviour it names the setting that changes it and links to it. The links open that page directly.
+- Fixed: an error on XML pages (a sitemap, a feed): the Translate buttons tried to set themselves up there. They now leave such pages alone.
 - Needs the 1.13 bridge for Fix, assistant records and the Update button; the panel tells you when the bridge on your computer is older.
 
 ## 1.12.0 · 2026-12-09

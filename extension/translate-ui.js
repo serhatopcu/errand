@@ -7,6 +7,7 @@
 // has Claude Haiku read and translate it; the result is shown on top of the image, the page itself is not changed.
 (() => {
   if (window.__errandTrUi) return;
+  if (!(document.documentElement instanceof HTMLElement)) return; // an XML document (a sitemap, a feed): elements made there have no style
   window.__errandTrUi = true;
   let cfg = null; // { enabled, strings }
   const ready = chrome.runtime.sendMessage({ type: 'tr_ui_init' }).then((r) => { cfg = r; }).catch(() => {});
