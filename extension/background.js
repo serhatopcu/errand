@@ -639,6 +639,8 @@ async function sendUserMessage(conv, text, tabId, images, extra = {}, files = []
     }
   }
   if (settings.noConfirm && !sched && !remote) ctx += '\n[The user chose "Never ask" as the permission mode in Errand\'s settings: see Safety.]';
+  // Without this the model sometimes answers an English question in the computer's language.
+  if (!sched && !remote) ctx += `${ctx ? '\n' : ''}[Errand's interface language: ${settings.language && settings.language !== 'auto' ? settings.language : chrome.i18n.getUILanguage()}. Reply in the language the user writes in.]`;
   const on = settings.connectorsOn || [];
   const connectors = bridgeOld ? [] : ((await getConnectors()) || []).filter((c) => c.ok);
   pushTo(conv, { kind: 'user', text, images: images.length, files: files.length ? files.map((f) => f.name) : undefined, remote: !!remote });
