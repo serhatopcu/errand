@@ -1357,5 +1357,17 @@
   },
   "usageBadge": {
     "message": "Mostra il limite di sessione sull'icona nella barra degli strumenti"
+  },
+  "noConfirm": {
+    "message": "Non chiedermelo"
+  },
+  "noConfirmHint": {
+    "message": "Claude lavora su qualsiasi sito e salva assistenti e skill senza chiedere, e non si ferma per «continuo?». Chiede comunque prima di pagare, eliminare definitivamente o cambiare una password; gli assistenti che lavorano da soli mantengono la propria impostazione."
+  },
+  "infoAssistantSaved": {
+    "message": "Assistente «$1» salvato (Menu → Assistenti)."
+  },
+  "infoSkillSaved": {
+    "message": "Skill «$1» salvata (Impostazioni → Skill)."
   }
 }

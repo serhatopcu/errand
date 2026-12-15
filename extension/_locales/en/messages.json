@@ -1360,5 +1360,17 @@
   },
   "usageBadge": {
     "message": "Show the session limit on the toolbar icon"
+  },
+  "noConfirm": {
+    "message": "Don't ask me"
+  },
+  "noConfirmHint": {
+    "message": "Claude works on any site and saves assistants and skills without asking, and doesn't stop to ask \"shall I continue?\". It still asks before paying, deleting for good or changing a password, and assistants running on their own keep their own setting."
+  },
+  "infoAssistantSaved": {
+    "message": "Assistant \"$1\" saved (Menu → Assistants)."
+  },
+  "infoSkillSaved": {
+    "message": "Skill \"$1\" saved (Settings → Skills)."
   }
 }

@@ -9,6 +9,7 @@ const DEFAULT_SETTINGS = {
   translateTo: '', translateAuto: false, translateSkip: [], // page translation; translateTo '' = the panel's language
   translateButtons: true, // a Translate button over pictures and next to selected text
   composeTo: 'en', // the language what the user writes in a field is translated into
+  noConfirm: false, // the user's master switch: no site questions and no save cards in their own chats (never in unattended runs)
   usageBadge: true, // the session limit's percentage on the toolbar icon
 };
 const MAX_CONVS = 100; // conversations kept in history
@@ -621,6 +622,7 @@ async function sendUserMessage(conv, text, tabId, images, extra = {}, files = []
       if (other) ctx = '[Browser context] The tab the user is looking at is in use by another task. Open your own with tabs_create.';
     }
   }
+  if (settings.noConfirm && !sched && !remote) ctx += '\n[The user turned on "Don\'t ask me" in Errand\'s settings: see Safety.]';
   const on = settings.connectorsOn || [];
   const connectors = bridgeOld ? [] : ((await getConnectors()) || []).filter((c) => c.ok);
   pushTo(conv, { kind: 'user', text, images: images.length, files: files.length ? files.map((f) => f.name) : undefined, remote: !!remote });
@@ -1112,7 +1114,7 @@ async function siteAllowed(r, url) {
   try { domain = siteOf(url); } catch { return false; }
   if (r.sched) return schedSiteOk(r, domain);
   const s = await getSettings();
-  return domain !== 'file://' && (s.mode === 'auto' || s.allowedSites.includes(domain));
+  return domain !== 'file://' && (s.mode === 'auto' || (s.noConfirm && !unattended(r)) || s.allowedSites.includes(domain));
 }
 async function requireSite(r, url, label) {
   const domain = siteOf(url);
@@ -1131,7 +1133,7 @@ async function requireSite(r, url, label) {
     if (schedSiteOk(r, domain)) return;
     throw new Error(`This scheduled task may only use ${r.sched.sites.join(', ')}; ${domain} is not one of them. Do not look for a workaround; say which site you needed.`);
   }
-  if (s.mode === 'auto' || s.allowedSites.includes(domain)) return;
+  if (s.mode === 'auto' || (s.noConfirm && !unattended(r)) || s.allowedSites.includes(domain)) return;
   const d = await askPermission(r, domain, label);
   if (d === 'deny') throw new Error(`The user denied this action on ${domain}. Do not look for a workaround; ask the user what they want to do.`);
 }
@@ -1376,10 +1378,12 @@ async function listOwnNotes(r, a) {
 async function saveSkill(r, a) {
   if (unattended(r)) throw new Error('Skills cannot be saved during scheduled tasks or tasks sent from the server.');
   const conv = r.conv;
-  if (![...panels].some((p) => p.convId === conv.id)) throw new Error('The user is not looking at this chat, so they cannot approve this. Ask them to open it.');
+  const free = (await getSettings()).noConfirm; // the user's "don't ask me" switch: saved without the card, with a line in the chat
+  if (!free && ![...panels].some((p) => p.convId === conv.id)) throw new Error('The user is not looking at this chat, so they cannot approve this. Ask them to open it.');
   const name = String(a.name || '').toLowerCase().trim();
   const body = `---\nname: ${name}\ndescription: ${String(a.description || '').trim()}\n---\n\n${String(a.instructions || '').trim()}`;
-  const d = await askApproval(r, { title: t('skillPermTitle', name), label: t('skillPermBody'), body, buttons: ['once', 'deny'], labels: { once: 'skillPermSave' } });
+  const d = free ? 'once' : await askApproval(r, { title: t('skillPermTitle', name), label: t('skillPermBody'), body, buttons: ['once', 'deny'], labels: { once: 'skillPermSave' } });
+  if (free) pushTo(conv, { kind: 'info', text: t('infoSkillSaved', name) });
   if (d === 'deny') throw new Error('The user did not want this skill saved. Ask them what to change.');
   const res = await hostRequest('skills', { op: 'save', name, description: a.description, body: a.instructions });
   if (!res.ok) throw new Error(res.error);
@@ -1399,7 +1403,8 @@ function whenLabel(w) {
 async function saveAssistant(r, a) {
   if (unattended(r)) throw new Error('Assistants cannot be saved during scheduled tasks or tasks sent from the server.');
   const conv = r.conv;
-  if (![...panels].some((p) => p.convId === conv.id)) throw new Error('The user is not looking at this chat, so they cannot approve this. Ask them to open it.');
+  const free = (await getSettings()).noConfirm;
+  if (!free && ![...panels].some((p) => p.convId === conv.id)) throw new Error('The user is not looking at this chat, so they cannot approve this. Ask them to open it.');
   let list = await getSchedules();
   const name = String(a.name || '').trim();
   const old = list.find((s) => s.name.toLowerCase() === name.toLowerCase());
@@ -1407,7 +1412,8 @@ async function saveAssistant(r, a) {
   if (!s.name || !s.text) throw new Error('An assistant needs a name and instructions.');
   if (!s.sites.length) throw new Error('List the sites the assistant works on, as domains (e.g. ["trendyol.com", "bizimhesap.com"]; "localhost" or an IP address for a program on this computer or network). It can use no other site.');
   const body = `${t('assistantWhen', whenLabel(s.when))}\n${t('assistantSites', s.sites.join(', '))}\n\n${s.text}`;
-  const d = await askApproval(r, { title: t(old ? 'assistantPermUpdate' : 'assistantPermTitle', s.name), label: t('assistantPermBody'), body, buttons: ['once', 'deny'], labels: { once: 'assistantPermSave' } });
+  const d = free ? 'once' : await askApproval(r, { title: t(old ? 'assistantPermUpdate' : 'assistantPermTitle', s.name), label: t('assistantPermBody'), body, buttons: ['once', 'deny'], labels: { once: 'assistantPermSave' } });
+  if (free) pushTo(conv, { kind: 'info', text: t('infoAssistantSaved', s.name) });
   if (d === 'deny') throw new Error('The user did not want this assistant saved. Ask them what to change.');
   list = await getSchedules();
   list = old ? list.map((x) => (x.id === s.id ? s : x)) : [...list, s];

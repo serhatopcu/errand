@@ -1360,5 +1360,17 @@
   },
   "usageBadge": {
     "message": "Oturum sınırını araç çubuğundaki simgede göster"
+  },
+  "noConfirm": {
+    "message": "Bana sorma"
+  },
+  "noConfirmHint": {
+    "message": "Claude her sitede sormadan çalışır, asistanları ve becerileri sormadan kaydeder, \"devam edeyim mi?\" diye durmaz. Ödeme, kalıcı silme ve şifre değişikliğinden önce yine sorar; kendi başına çalışan asistanlar kendi ayarına uyar."
+  },
+  "infoAssistantSaved": {
+    "message": "\"$1\" asistanı kaydedildi (Menü → Asistanlar)."
+  },
+  "infoSkillSaved": {
+    "message": "\"$1\" becerisi kaydedildi (Ayarlar → Beceriler)."
   }
 }

@@ -1357,5 +1357,17 @@
   },
   "usageBadge": {
     "message": "Afficher la limite de session sur l'icône de la barre d'outils"
+  },
+  "noConfirm": {
+    "message": "Ne pas me demander"
+  },
+  "noConfirmHint": {
+    "message": "Claude travaille sur tous les sites et enregistre assistants et compétences sans demander, sans s'arrêter pour « je continue ? ». Il demande toujours avant de payer, de supprimer définitivement ou de changer un mot de passe ; les assistants qui tournent seuls gardent leur propre réglage."
+  },
+  "infoAssistantSaved": {
+    "message": "Assistant « $1 » enregistré (Menu → Assistants)."
+  },
+  "infoSkillSaved": {
+    "message": "Compétence « $1 » enregistrée (Réglages → Compétences)."
   }
 }

@@ -1357,5 +1357,17 @@
   },
   "usageBadge": {
     "message": "Mostrar el límite de sesión en el ícono de la barra de herramientas"
+  },
+  "noConfirm": {
+    "message": "No preguntarme"
+  },
+  "noConfirmHint": {
+    "message": "Claude trabaja en cualquier sitio y guarda asistentes y habilidades sin preguntar, y no se detiene a preguntar «¿sigo?». Sigue preguntando antes de pagar, borrar definitivamente o cambiar una contraseña; los asistentes que funcionan solos conservan su propio ajuste."
+  },
+  "infoAssistantSaved": {
+    "message": "Asistente «$1» guardado (Menú → Asistentes)."
+  },
+  "infoSkillSaved": {
+    "message": "Habilidad «$1» guardada (Ajustes → Habilidades)."
   }
 }

@@ -1357,5 +1357,17 @@
   },
   "usageBadge": {
     "message": "Mostrar o limite da sessão no ícone da barra de ferramentas"
+  },
+  "noConfirm": {
+    "message": "Não me perguntar"
+  },
+  "noConfirmHint": {
+    "message": "O Claude trabalha em qualquer site e salva assistentes e habilidades sem perguntar, e não para para perguntar “posso continuar?”. Ele ainda pergunta antes de pagar, excluir de vez ou trocar uma senha; os assistentes que rodam sozinhos mantêm a própria configuração."
+  },
+  "infoAssistantSaved": {
+    "message": "Assistente “$1” salvo (Menu → Assistentes)."
+  },
+  "infoSkillSaved": {
+    "message": "Habilidade “$1” salva (Configurações → Habilidades)."
   }
 }

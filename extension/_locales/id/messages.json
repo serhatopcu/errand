@@ -1357,5 +1357,17 @@
   },
   "usageBadge": {
     "message": "Tampilkan batas sesi pada ikon bilah alat"
+  },
+  "noConfirm": {
+    "message": "Jangan tanya saya"
+  },
+  "noConfirmHint": {
+    "message": "Claude bekerja di situs mana pun dan menyimpan asisten serta skill tanpa bertanya, dan tidak berhenti untuk bertanya \"lanjut?\". Ia tetap bertanya sebelum membayar, menghapus permanen, atau mengganti kata sandi; asisten yang berjalan sendiri mengikuti pengaturannya sendiri."
+  },
+  "infoAssistantSaved": {
+    "message": "Asisten \"$1\" disimpan (Menu → Asisten)."
+  },
+  "infoSkillSaved": {
+    "message": "Skill \"$1\" disimpan (Setelan → Skill)."
   }
 }

@@ -1357,5 +1357,17 @@
   },
   "usageBadge": {
     "message": "Sitzungslimit auf dem Symbol in der Symbolleiste zeigen"
+  },
+  "noConfirm": {
+    "message": "Nicht nachfragen"
+  },
+  "noConfirmHint": {
+    "message": "Claude arbeitet auf jeder Website und speichert Assistenten und Skills ohne Nachfrage und hält nicht für „Soll ich weitermachen?“ an. Vor Zahlungen, endgültigem Löschen oder einer Passwortänderung fragt er weiterhin; selbstständig laufende Assistenten behalten ihre eigene Einstellung."
+  },
+  "infoAssistantSaved": {
+    "message": "Assistent „$1“ gespeichert (Menü → Assistenten)."
+  },
+  "infoSkillSaved": {
+    "message": "Skill „$1“ gespeichert (Einstellungen → Skills)."
   }
 }
