@@ -1375,5 +1375,8 @@
   },
   "rel_1_13_1": {
     "message": "Araç çubuğundaki simgede Claude kullanımı: plan oturum sınırının ne kadarı kullanıldı; üzerine gelince haftalık sınır ve sıfırlanma saatleri (Ayarlar → Kullanım'dan kapatılır). İzin kipinde üçüncü seçenek, “Hiç sorma”: site sorusu, kaydetme kartı ve “devam edeyim mi?” yok; ödeme, kalıcı silme ve şifre değişikliğinde yine sorar. Merhaba de ya da Errand'ın neler yapabildiğini sor: Claude, linkleri Errand'ın o bölümünü açan kısa bir listeyle cevap verir. Bir işin sekme grubundaki bütün sekmeler artık aynı sohbeti gösterir. XML sayfalarındaki hata düzeltildi. Yeni ad: Errand – Claude Profesyonel Agent."
+  },
+  "rel_1_13_2": {
+    "message": "Düzeltildi: İngilizce yazılan soruya bilgisayarın diliyle cevap gelebiliyordu; Claude artık yazdığınız dilde cevap verir. Notlar'da geri oku var, Yeni sohbet de Notlar görünümünden çıkar."
   }
 }

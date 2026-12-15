@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.13.2 · 2026-12-15
+- Fixed: a question written in English could be answered in the computer's language. Claude is now told the panel's language and replies in the language you write in.
+- Fixed: the Notes view had no back arrow, and New chat didn't leave it.
+- No bridge change: the 1.13.1 bridge is enough.
+
 ## 1.13.1 · 2026-12-15
 - Usage on the toolbar icon: when no job is running, Errand's icon shows how much of your plan's session limit (5 hours) is used; hover for the weekly limit, the reset times and when the figure was last updated. It comes from Claude Code on your computer (no session key, no claude.ai cookie) and updates with every message you send in Errand. Settings → Usage turns it off.
 - New store name: Errand – Claude Professional Agent.
