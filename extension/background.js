@@ -732,6 +732,14 @@ function trTarget(s) {
   const code = s.translateTo || (s.language && s.language !== 'auto' ? s.language : chrome.i18n.getUILanguage());
   return code.replace('_', '-');
 }
+// The same words as the source, only reordered or corrected: not a translation (an unchanged text is fine: already in that language).
+function trUntranslated(src, out) {
+  if (!out || out.trim() === src.trim()) return false;
+  const words = (x) => x.toLowerCase().match(/[\p{L}\p{N}']+/gu) || [];
+  const had = new Set(words(src));
+  const w = words(out);
+  return w.length >= 4 && w.filter((x) => had.has(x)).length / w.length >= 0.6;
+}
 const trName = (code) => { try { return new Intl.DisplayNames(['en'], { type: 'language' }).of(code); } catch { return code; } };
 async function trBatch(texts, from = null) {
   const s = await getSettings();
@@ -860,7 +868,17 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => {
   }
   if (m?.type === 'tr_compose_lang' && TR_LANGS.includes(m.lang)) { setSettings({ composeTo: m.lang }).then(() => respond(true)); return true; }
   if (m?.type === 'tr_text' && typeof m.text === 'string') {
-    trBatch([m.text.slice(0, 4000)]).then((r) => respond(r.ok ? { ok: true, text: r.texts[0] || '' } : r));
+    const text = m.text.slice(0, 4000);
+    (async () => {
+      let r = await trBatch([text]);
+      // Now and then the answer is the text reworded in its own language, not translated (a typo invites a "fix"),
+      // and the cache would keep it: forget it and ask once more.
+      if (r.ok && trUntranslated(text, r.texts[0])) {
+        (await trCacheGet()).delete(`${trTarget(await getSettings())}|${text}`);
+        r = await trBatch([text]);
+      }
+      return r;
+    })().then((r) => respond(r.ok ? { ok: true, text: r.texts[0] || '' } : r), (e) => respond({ ok: false, error: e.message }));
     return true;
   }
   if (m?.type === 'tr_batch' && Array.isArray(m.texts)) {

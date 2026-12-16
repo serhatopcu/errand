@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.13.4 · 2026-12-17
+- Fixed: translating selected text now and then gave back the same text corrected in its own language instead of a translation (more often when it had a typo), and the cache kept that answer. The extension now notices such an answer, forgets it and translates once more; the 1.13.4 bridge also tells the translator plainly that a text with typos is still to be translated (in a test: 1 in 5 before, 0 in 10 after).
+- Optional bridge update: the extension's own check works with the 1.13.1 bridge too.
+
 ## 1.13.3 · 2026-12-16
 - New icon: white dots on Errand orange instead of the dark tile, easier to spot in the toolbar.
 - No bridge change: the 1.13.1 bridge is enough.

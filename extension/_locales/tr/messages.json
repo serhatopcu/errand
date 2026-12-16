@@ -1381,5 +1381,8 @@
   },
   "rel_1_13_3": {
     "message": "Yeni simge: Errand turuncusu üstünde beyaz noktalar, araç çubuğunda daha kolay seçilir."
+  },
+  "rel_1_13_4": {
+    "message": "Düzeltildi: seçili metni çevirirken arada bir çeviri yerine aynı metnin kendi dilinde düzeltilmiş hâli gelebiliyordu (özellikle yazım hatası varsa) ve öyle kalıyordu. Errand artık bunu fark edip yeniden çevirir."
   }
 }

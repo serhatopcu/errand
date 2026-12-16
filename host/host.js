@@ -13,7 +13,7 @@ const net = require('net');
 const os = require('os');
 const path = require('path');
 
-const VERSION = '1.13.3';
+const VERSION = '1.13.4';
 const DATA_DIR = path.join(os.homedir(), '.errand');
 const WORK_DIR = path.join(DATA_DIR, 'work');
 const LOG_FILE = path.join(DATA_DIR, 'host.log');
@@ -193,6 +193,8 @@ const TRANSLATE_PARALLEL = 4;
 const TRANSLATE_PROMPT = `You translate web page text. The user message is a JSON object of numbered text segments from one page, in page order.
 Translate every value into the target language named on the first line. Keep each segment's meaning, tone and any numbers,
 prices, product codes, URLs, e-mail addresses and brand names. Use the neighbouring segments as context, but translate each one on its own.
+Every segment that isn't in the target language comes back in the target language, also when it has typos, slang or broken grammar:
+never reply with the same text corrected or reworded in its own language.
 A segment already in the target language, or that is only a name, code or symbol, stays as it is.
 Some segments contain marks like ⟦1⟧ ⟦2⟧ that separate pieces of one sentence (links, bold text). Keep every mark exactly once, each
 before the words that translate the piece it started, even if the word order changes.

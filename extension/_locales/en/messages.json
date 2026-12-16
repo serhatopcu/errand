@@ -1381,5 +1381,8 @@
   },
   "rel_1_13_3": {
     "message": "New icon: white dots on Errand orange, easier to spot in the toolbar."
+  },
+  "rel_1_13_4": {
+    "message": "Fixed: translating selected text could now and then give back the same text corrected in its own language instead of a translation (more often when it had a typo), and it stayed that way. Errand now notices and translates it again."
   }
 }
