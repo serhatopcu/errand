@@ -49,3 +49,30 @@ jobs:
           Get-Content store\get-errand.ps1 -Raw | Invoke-Expression
           powershell -NoProfile -ExecutionPolicy Bypass -File $HOME\.errand\app\uninstall.ps1
           if (Test-Path HKCU:\Software\Google\Chrome\NativeMessagingHosts\dev.errand.host) { exit 1 }
+
+  # The command users actually paste, against the live site (run by hand: Actions → Windows bridge → Run workflow).
+  live-install:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Claude Code (not logged in)
+        run: npm install -g @anthropic-ai/claude-code
+      - name: irm | iex from aientegre.com (Windows PowerShell 5.1)
+        shell: powershell
+        run: |
+          (irm https://aientegre.com/errand/install.ps1).GetType().FullName
+          irm https://aientegre.com/errand/install.ps1 | iex
+          Get-Content $HOME\.errand\app\VERSION
+          if (-not (Test-Path $HOME\.errand\app\host\run-host.bat)) { exit 1 }
+          Get-Item HKCU:\Software\Google\Chrome\NativeMessagingHosts\dev.errand.host
+      - name: irm | iex again (PowerShell 7), then uninstall
+        shell: pwsh
+        run: |
+          (irm https://aientegre.com/errand/install.ps1).GetType().FullName
+          irm https://aientegre.com/errand/install.ps1 | iex
+          if (-not (Test-Path $HOME\.errand\app\host\run-host.bat)) { exit 1 }
+          powershell -NoProfile -ExecutionPolicy Bypass -File $HOME\.errand\app\uninstall.ps1
