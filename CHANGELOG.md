@@ -2,7 +2,8 @@
 
 ## 1.13.4 · 2026-12-17
 - Fixed: translating selected text now and then gave back the same text corrected in its own language instead of a translation (more often when it had a typo), and the cache kept that answer. The extension now notices such an answer, forgets it and translates once more; the 1.13.4 bridge also tells the translator plainly that a text with typos is still to be translated (in a test: 1 in 5 before, 0 in 10 after).
-- Uploading a file to a website no longer asks every time: with "Don't ask in these folders" (Settings → Files) or "Never ask", a file inside your chosen folders is uploaded in your own chats with a line in the chat instead of a card. Outside those folders, hidden files (.env, .ssh…) and assistants running by themselves still ask.
+- Uploading a file to a website no longer asks every time: with "Don't ask in these folders" (Settings → Files) or "Never ask", a file inside your chosen folders is uploaded in your own chats with a line in the chat instead of a card. "Don't ask in these folders" also covers jobs sent from Claude Code in your terminal, which had no one to show the card to and waited. Outside those folders and for hidden files (.env, .ssh…) it still asks.
+- Claude Code sessions: a session that is open and runs in Errand's terminal (opened with "Continue in Terminal") now has **Write here**, which shows it in the panel's terminal view, where what you type goes to it. A session someone started in a plain Terminal window can't be typed into from outside; the panel now says how to reopen it so it can.
 - Optional bridge update: the extension's own check works with the 1.13.1 bridge too.
 
 ## 1.13.3 · 2026-12-16

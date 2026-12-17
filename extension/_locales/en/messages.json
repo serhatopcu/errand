@@ -672,7 +672,7 @@
     "message": "Continue on the server"
   },
   "ccActiveNote": {
-    "message": "This session is open right now. Switch to its terminal to continue: opening it here would start a second copy."
+    "message": "This session is open right now. Switch to its terminal to continue: opening it here would start a second copy. To write to it from Errand, end it here and open it again with “Continue in Terminal”: the conversation is kept."
   },
   "ccResumedLocal": {
     "message": "Opened in Terminal."
@@ -1383,9 +1383,15 @@
     "message": "New icon: white dots on Errand orange, easier to spot in the toolbar."
   },
   "rel_1_13_4": {
-    "message": "Fixed: translating selected text could now and then give back the same text corrected in its own language instead of a translation (more often when it had a typo), and it stayed that way. Errand now notices and translates it again. Uploading a file from your chosen folders no longer asks every time when you chose “Don’t ask in these folders” or “Never ask”."
+    "message": "Fixed: translating selected text could now and then give back the same text corrected in its own language instead of a translation (more often when it had a typo), and it stayed that way. Errand now notices and translates it again. Uploading a file from your chosen folders no longer asks every time when you chose “Don’t ask in these folders” or “Never ask”. An open Claude Code session that runs in Errand's terminal has “Write here”: type to it from the panel."
   },
   "infoUploaded": {
     "message": "Uploaded $1 to $2 without asking: it is in a folder you allowed in Settings."
+  },
+  "ccWriteHere": {
+    "message": "Write here"
+  },
+  "ccInTmuxNote": {
+    "message": "This session is open and runs in Errand's terminal: “Write here” shows it, and what you type goes to it."
   }
 }

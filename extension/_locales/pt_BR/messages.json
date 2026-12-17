@@ -672,7 +672,7 @@
     "message": "Continuar no servidor"
   },
   "ccActiveNote": {
-    "message": "Esta sessão está aberta agora. Vá para o terminal dela para continuar: abrir aqui iniciaria uma segunda cópia."
+    "message": "Esta sessão está aberta agora. Vá para o terminal dela para continuar: abrir aqui iniciaria uma segunda cópia. Para escrever nela pelo Errand, encerre-a aqui e abra de novo com “Continuar no Terminal”: a conversa é mantida."
   },
   "ccResumedLocal": {
     "message": "Aberta no Terminal."
@@ -1372,5 +1372,11 @@
   },
   "infoUploaded": {
     "message": "$1 foi enviado para $2 sem perguntar: está em uma pasta permitida nas Configurações."
+  },
+  "ccWriteHere": {
+    "message": "Escrever aqui"
+  },
+  "ccInTmuxNote": {
+    "message": "Esta sessão está aberta e roda no terminal do Errand: “Escrever aqui” a mostra, e o que você digitar vai para ela."
   }
 }

@@ -1539,7 +1539,8 @@ async function ccShow(s) {
   $('cc-resume-rc').disabled = !!s.active;
   $('cc-resume-rc').title = t('ccResumeRcHint');
   ccStopButton(s);
-  ccNote('cc-detail-note', s.active ? t('ccActiveNote') : '');
+  ccNote('cc-detail-note', ccActiveText(s));
+  if (s.active) ccTmuxCheck(s, where);
   $('cc-cmd').textContent = `cd '${s.cwd.replace(/'/g, "'\\''")}' && claude --resume ${s.id}`;
   $('cc-cmd-copy').textContent = t('copy');
   await ccPage(true);
@@ -1553,7 +1554,7 @@ async function ccPage(first) {
   $('cc-more').disabled = false;
   if (ccOpen !== s) return;
   if (!r.ok) { ccNote('cc-detail-note', ccError(r), true); return; }
-  if (first) ccNote('cc-detail-note', s.active ? t('ccActiveNote') : '');
+  if (first) ccNote('cc-detail-note', ccActiveText(s));
   ccBefore = r.more || 0;
   $('cc-more').hidden = !ccBefore;
   const box = $('cc-msgs');
@@ -1572,10 +1573,24 @@ async function ccPage(first) {
   if (first) box.scrollTop = box.scrollHeight;
   else box.scrollTop = box.scrollHeight - oldHeight; // keep the reader where they were
 }
+const ccActiveText = (s) => (!s.active ? '' : t(s.tmux ? 'ccInTmuxNote' : 'ccActiveNote'));
+// An open session that runs in a tmux session of Errand's ("Continue in Terminal" starts it in `cc-<id8>`): the panel
+// can type into it, so the first button opens it in the terminal view instead of being greyed out.
+async function ccTmuxCheck(s, where) {
+  const name = `cc-${s.id.slice(0, 8)}`;
+  const r = await tmux({ op: 'list', where });
+  if (ccOpen !== s || !r.ok || !r.sessions?.some((x) => x.name === name)) return;
+  s.tmux = name;
+  const b = $('cc-resume');
+  b.disabled = false;
+  b.textContent = t('ccWriteHere');
+  ccNote('cc-detail-note', ccActiveText(s));
+}
 // rc: with Remote Control, so it also shows in claude.ai/code and the Claude app.
 async function ccResume(rc) {
   const s = ccOpen;
   if (!s) return;
+  if (!rc && s.active && s.tmux) { srvSetWhere(ccWhere); srvSession = s.tmux; serverView(true); return; }
   const buttons = [$('cc-resume'), $('cc-resume-rc')];
   buttons.forEach((b) => { b.disabled = true; });
   const r = await ccReq({ op: 'resume', where: ccWhere, sessionId: s.id, rc });
@@ -1612,7 +1627,9 @@ async function ccStop() {
   if (ccOpen !== s) return;
   if (!r.ok) { ccStopButton(s); ccNote('cc-detail-note', r.code === 'still_running' ? t('ccStopFailed') : ccError(r), true); return; }
   delete s.active;
+  delete s.tmux;
   ccStopButton(s);
+  $('cc-resume').textContent = t(ccWhere === 'server' ? 'ccResumeServer' : 'ccResumeLocal');
   $('cc-resume').disabled = false;
   $('cc-resume-rc').disabled = false;
   ccNote('cc-detail-note', t('ccStopped'));

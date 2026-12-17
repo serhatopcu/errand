@@ -60,7 +60,7 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   sentence in a fresh chat (`send` with `fresh`). `when: { type: 'manual' }` has no alarm. A schedule's `model` ('' = the panel's choice at run time) goes to the host with its runs.
 - Claude Code sessions view (panel → `host.js` `onCc` → `host/cc-sessions.js`): lists `~/.claude/projects/*/*.jsonl` (head + tail
   only: transcripts reach hundreds of MB) plus `claude agents --json` for the open ones; reads a transcript in 3 MB pages; reopens a
-  closed one in Terminal (osascript) or, on the server, in a `cc-<id8>` tmux session, optionally with `--remote-control` (`rc`). Server side: cc-sessions.js is piped to
+  closed one in Terminal (osascript; inside a local `cc-<id8>` tmux session when tmux is installed) or, on the server, in a `cc-<id8>` tmux session, optionally with `--remote-control` (`rc`). An open one that runs in such a tmux session gets "Write here" (`ccTmuxCheck`: the terminal view on it); one open in a plain Terminal can't be typed into. Server side: cc-sessions.js is piped to
   `node -` over SSH. The transcript format is Claude Code's internal one: parse defensively.
 - `install.sh`, `remote-setup.sh`, `uninstall.sh` — macOS + Linux. The public bridge tarball (`store/build-bridge.sh`) carries all three.
 - Windows (experimental since 1.12; the CI check passes, nobody has run it with a logged-in Claude Code on their own PC yet): `install.ps1` / `uninstall.ps1` (registry under HKCU, `run-host.bat`, `config.json` with `claudeArgs` when Claude Code is an npm script),
@@ -103,7 +103,7 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   exception is the server-session tools (`server_sessions/read/send`): reading needs the user's OK per session per chat,
   every send shows the exact text and needs its own OK (auto mode doesn't skip it), and they refuse during remote tasks.
   Same for the file tools (`files_list/file_read/file_write/upload_file`): settings `files` off/ask/auto + `fileFolders`;
-  outside those folders always ask; an upload asks too, except a file inside them in the user's own chat with `files: auto` or Never ask (owner's decision, 1.13.4: an info line instead); outside folders refused during remote tasks; the host does the I/O
+  outside those folders always ask; an upload asks too, except a file inside them with `files: auto` (unattended runs too) or with Never ask in the user's own chat (owner's decision, 1.13.4: an info line instead); outside folders refused during remote tasks; the host does the I/O
   (`onFs`, realpath-checked), never a shell.
 - Open source since 1.12 (the repository is public: nothing private goes into it, see the secrets rule in the local notes): MIT for what was published up to 2026-12-11, GNU AGPL v3 from then on (owner's decision; don't change the license back or add another without the owner asking).
   The name and logo are not licensed (TRADEMARKS.md). Source files start with a one-line copyright + AGPL header; new ones get the same. The bridge tarball carries `store/bridge-NOTICE.md` as NOTICE.md, AGENTS.md and CLAUDE.md.

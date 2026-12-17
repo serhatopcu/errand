@@ -672,7 +672,7 @@
     "message": "Sunucuda devam et"
   },
   "ccActiveNote": {
-    "message": "Bu oturum şu an açık. Devam etmek için onun terminaline geç: buradan açmak ikinci bir kopyasını başlatır."
+    "message": "Bu oturum şu an açık. Devam etmek için onun terminaline geç: buradan açmak ikinci bir kopyasını başlatır. Errand'dan yazabilmek için burada sonlandırın ve “Terminal'de devam et” ile yeniden açın: konuşma kaybolmaz."
   },
   "ccResumedLocal": {
     "message": "Terminal'de açıldı."
@@ -1383,9 +1383,15 @@
     "message": "Yeni simge: Errand turuncusu üstünde beyaz noktalar, araç çubuğunda daha kolay seçilir."
   },
   "rel_1_13_4": {
-    "message": "Düzeltildi: seçili metni çevirirken arada bir çeviri yerine aynı metnin kendi dilinde düzeltilmiş hâli gelebiliyordu (özellikle yazım hatası varsa) ve öyle kalıyordu. Errand artık bunu fark edip yeniden çevirir. “Bu klasörlerde sorma” ya da “Hiç sorma” seçiliyse, izin verdiğiniz klasörlerdeki dosyaları siteye yüklerken artık her seferinde sormaz."
+    "message": "Düzeltildi: seçili metni çevirirken arada bir çeviri yerine aynı metnin kendi dilinde düzeltilmiş hâli gelebiliyordu (özellikle yazım hatası varsa) ve öyle kalıyordu. Errand artık bunu fark edip yeniden çevirir. “Bu klasörlerde sorma” ya da “Hiç sorma” seçiliyse, izin verdiğiniz klasörlerdeki dosyaları siteye yüklerken artık her seferinde sormaz. Errand'ın terminalinde çalışan açık bir Claude Code oturumunda “Buradan yaz” var: panelden ona yazabilirsiniz."
   },
   "infoUploaded": {
     "message": "$1, sormadan $2 sitesine yüklendi: Ayarlarda izin verdiğiniz bir klasörde."
+  },
+  "ccWriteHere": {
+    "message": "Buradan yaz"
+  },
+  "ccInTmuxNote": {
+    "message": "Bu oturum açık ve Errand'ın terminalinde çalışıyor: “Buradan yaz” onu gösterir, yazdığınız ona gider."
   }
 }

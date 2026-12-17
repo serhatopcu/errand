@@ -672,7 +672,7 @@
     "message": "Auf dem Server fortsetzen"
   },
   "ccActiveNote": {
-    "message": "Diese Sitzung ist gerade offen. Wechsle zu ihrem Terminal, um weiterzumachen: Hier geöffnet würde eine zweite Kopie starten."
+    "message": "Diese Sitzung ist gerade offen. Wechsle zu ihrem Terminal, um weiterzumachen: Hier geöffnet würde eine zweite Kopie starten. Um ihr aus Errand zu schreiben, beende sie hier und öffne sie mit „Im Terminal fortsetzen“ neu: Das Gespräch bleibt erhalten."
   },
   "ccResumedLocal": {
     "message": "Im Terminal geöffnet."
@@ -1372,5 +1372,11 @@
   },
   "infoUploaded": {
     "message": "$1 ohne Rückfrage auf $2 hochgeladen: Die Datei liegt in einem Ordner, den du in den Einstellungen erlaubt hast."
+  },
+  "ccWriteHere": {
+    "message": "Hier schreiben"
+  },
+  "ccInTmuxNote": {
+    "message": "Diese Sitzung ist offen und läuft im Terminal von Errand: „Hier schreiben“ zeigt sie, und was du tippst, geht an sie."
   }
 }

@@ -672,7 +672,7 @@
     "message": "Lanjutkan di server"
   },
   "ccActiveNote": {
-    "message": "Sesi ini sedang terbuka. Pindah ke terminalnya untuk melanjutkan: membukanya di sini akan memulai salinan kedua."
+    "message": "Sesi ini sedang terbuka. Pindah ke terminalnya untuk melanjutkan: membukanya di sini akan memulai salinan kedua. Agar bisa menulis ke sesi ini dari Errand, akhiri di sini lalu buka lagi dengan “Lanjutkan di Terminal”: percakapannya tetap ada."
   },
   "ccResumedLocal": {
     "message": "Dibuka di Terminal."
@@ -1372,5 +1372,11 @@
   },
   "infoUploaded": {
     "message": "$1 diunggah ke $2 tanpa bertanya: file ada di folder yang Anda izinkan di Setelan."
+  },
+  "ccWriteHere": {
+    "message": "Tulis di sini"
+  },
+  "ccInTmuxNote": {
+    "message": "Sesi ini terbuka dan berjalan di terminal Errand: “Tulis di sini” menampilkannya, dan yang Anda ketik masuk ke sesi itu."
   }
 }
