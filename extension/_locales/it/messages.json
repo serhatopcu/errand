@@ -498,7 +498,7 @@
     "message": "Disattivato"
   },
   "filesHint": {
-    "message": "Claude può usare le cartelle qui sotto. Fuori da queste, e prima di caricare qualsiasi file su un sito web, chiede sempre."
+    "message": "Claude può usare le cartelle qui sotto. Al di fuori chiede sempre. Chiede anche prima di caricare un file su un sito, a meno che tu abbia scelto «Non chiedere in queste cartelle» (o «Non chiedere mai») e il file sia lì."
   },
   "folderPlaceholder": {
     "message": "Aggiungi una cartella, ad es. ~/Desktop/Invoices"
@@ -1369,5 +1369,8 @@
   },
   "infoSkillSaved": {
     "message": "Skill «$1» salvata (Impostazioni → Skill)."
+  },
+  "infoUploaded": {
+    "message": "$1 caricato su $2 senza chiedere: si trova in una cartella consentita nelle Impostazioni."
   }
 }

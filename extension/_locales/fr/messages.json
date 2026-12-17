@@ -498,7 +498,7 @@
     "message": "Désactivé"
   },
   "filesHint": {
-    "message": "Claude peut utiliser les dossiers ci-dessous. En dehors, et avant d’envoyer un fichier sur un site web, il demande toujours."
+    "message": "Claude peut utiliser les dossiers ci-dessous. En dehors, il demande toujours. Il demande aussi avant d’envoyer un fichier sur un site, sauf si vous avez choisi « Ne pas demander dans ces dossiers » (ou « Ne jamais demander ») et que le fichier s’y trouve."
   },
   "folderPlaceholder": {
     "message": "Ajouter un dossier, ex. ~/Desktop/Invoices"
@@ -1369,5 +1369,8 @@
   },
   "infoSkillSaved": {
     "message": "Compétence « $1 » enregistrée (Réglages → Compétences)."
+  },
+  "infoUploaded": {
+    "message": "$1 envoyé sur $2 sans demander : il se trouve dans un dossier autorisé dans les paramètres."
   }
 }

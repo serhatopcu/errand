@@ -498,7 +498,7 @@
     "message": "Nonaktif"
   },
   "filesHint": {
-    "message": "Claude dapat memakai folder di bawah ini. Di luar folder itu, dan sebelum mengunggah file apa pun ke situs web, Claude selalu bertanya."
+    "message": "Claude dapat memakai folder di bawah. Di luar folder itu Claude selalu bertanya. Claude juga bertanya sebelum mengunggah file ke situs web, kecuali Anda memilih “Jangan tanya di folder ini” (atau “Jangan pernah tanya”) dan file ada di sana."
   },
   "folderPlaceholder": {
     "message": "Tambahkan folder, misalnya ~/Desktop/Invoices"
@@ -1369,5 +1369,8 @@
   },
   "infoSkillSaved": {
     "message": "Skill \"$1\" disimpan (Setelan → Skill)."
+  },
+  "infoUploaded": {
+    "message": "$1 diunggah ke $2 tanpa bertanya: file ada di folder yang Anda izinkan di Setelan."
   }
 }

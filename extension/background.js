@@ -1462,7 +1462,8 @@ async function saveAssistant(r, a) {
 // ---------------------------------------------------------------- files on this computer (through the host)
 // Settings decide: 'off', 'ask' (default: a card for every access) or 'auto' (no card inside the chosen folders).
 // Outside the chosen folders every access asks, whatever the setting; during tasks from the server it's refused.
-// Uploading a file to a website always asks.
+// Uploading a file to a website asks, except a file inside the chosen folders in the user's own chat when they chose
+// "Don't ask in these folders" or "Never ask" (owner's decision, 1.13.4: a card for every upload was too much).
 const FILE_TITLES = { list: 'filePermList', read: 'filePermRead', write: 'filePermWrite' };
 async function fileAccess(r, op, rawPath, extra = {}) {
   const s = await getSettings();
@@ -1475,7 +1476,9 @@ async function fileAccess(r, op, rawPath, extra = {}) {
   const chatOK = conv?.fileOK?.includes(st.folder);
   // Hidden files and folders (.zshrc, .ssh, .env…) always ask, even inside the chosen folders.
   const hidden = st.real.split(/[\\/]/).some((part) => part.startsWith('.') && part.length > 1);
-  if (upload || !st.inside || hidden || (s.files === 'ask' && !chatOK)) {
+  const quietUpload = upload && st.inside && !hidden && !unattended(r) && (s.files === 'auto' || s.noConfirm);
+  if (quietUpload) pushTo(conv, { kind: 'info', text: t('infoUploaded', st.real, extra.domain) });
+  else if (upload || !st.inside || hidden || (s.files === 'ask' && !chatOK)) {
     if (!conv || ![...panels].some((p) => p.convId === conv.id)) {
       throw new Error('This needs the user\'s approval, but they are not looking at this chat. Ask them to open it in the side panel.');
     }

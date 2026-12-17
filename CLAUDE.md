@@ -103,7 +103,7 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   exception is the server-session tools (`server_sessions/read/send`): reading needs the user's OK per session per chat,
   every send shows the exact text and needs its own OK (auto mode doesn't skip it), and they refuse during remote tasks.
   Same for the file tools (`files_list/file_read/file_write/upload_file`): settings `files` off/ask/auto + `fileFolders`;
-  outside those folders and every upload always ask; outside folders refused during remote tasks; the host does the I/O
+  outside those folders always ask; an upload asks too, except a file inside them in the user's own chat with `files: auto` or Never ask (owner's decision, 1.13.4: an info line instead); outside folders refused during remote tasks; the host does the I/O
   (`onFs`, realpath-checked), never a shell.
 - Open source since 1.12 (the repository is public: nothing private goes into it, see the secrets rule in the local notes): MIT for what was published up to 2026-12-11, GNU AGPL v3 from then on (owner's decision; don't change the license back or add another without the owner asking).
   The name and logo are not licensed (TRADEMARKS.md). Source files start with a one-line copyright + AGPL header; new ones get the same. The bridge tarball carries `store/bridge-NOTICE.md` as NOTICE.md, AGENTS.md and CLAUDE.md.

@@ -498,7 +498,7 @@
     "message": "Off"
   },
   "filesHint": {
-    "message": "Claude can use the folders below. Outside them, and before uploading any file to a website, it always asks."
+    "message": "Claude can use the folders below. Outside them it always asks. Uploading a file to a website asks too, unless you chose “Don’t ask in these folders” (or “Never ask”) and the file is in one of them."
   },
   "folderPlaceholder": {
     "message": "Add a folder, e.g. ~/Desktop/Invoices"
@@ -1383,6 +1383,9 @@
     "message": "New icon: white dots on Errand orange, easier to spot in the toolbar."
   },
   "rel_1_13_4": {
-    "message": "Fixed: translating selected text could now and then give back the same text corrected in its own language instead of a translation (more often when it had a typo), and it stayed that way. Errand now notices and translates it again."
+    "message": "Fixed: translating selected text could now and then give back the same text corrected in its own language instead of a translation (more often when it had a typo), and it stayed that way. Errand now notices and translates it again. Uploading a file from your chosen folders no longer asks every time when you chose “Don’t ask in these folders” or “Never ask”."
+  },
+  "infoUploaded": {
+    "message": "Uploaded $1 to $2 without asking: it is in a folder you allowed in Settings."
   }
 }

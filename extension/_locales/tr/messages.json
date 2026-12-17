@@ -498,7 +498,7 @@
     "message": "Kapalı"
   },
   "filesHint": {
-    "message": "Claude aşağıdaki klasörleri kullanabilir. Bunların dışındaki her dosya için ve bir siteye dosya yüklemeden önce her zaman sorar."
+    "message": "Claude aşağıdaki klasörleri kullanabilir. Bunların dışındaki her dosya için her zaman sorar. Bir siteye dosya yüklemeden önce de sorar; “Bu klasörlerde sorma” (ya da “Hiç sorma”) seçiliyse ve dosya bu klasörlerdeyse sormaz."
   },
   "folderPlaceholder": {
     "message": "Klasör ekle, ör. ~/Desktop/Faturalar"
@@ -1383,6 +1383,9 @@
     "message": "Yeni simge: Errand turuncusu üstünde beyaz noktalar, araç çubuğunda daha kolay seçilir."
   },
   "rel_1_13_4": {
-    "message": "Düzeltildi: seçili metni çevirirken arada bir çeviri yerine aynı metnin kendi dilinde düzeltilmiş hâli gelebiliyordu (özellikle yazım hatası varsa) ve öyle kalıyordu. Errand artık bunu fark edip yeniden çevirir."
+    "message": "Düzeltildi: seçili metni çevirirken arada bir çeviri yerine aynı metnin kendi dilinde düzeltilmiş hâli gelebiliyordu (özellikle yazım hatası varsa) ve öyle kalıyordu. Errand artık bunu fark edip yeniden çevirir. “Bu klasörlerde sorma” ya da “Hiç sorma” seçiliyse, izin verdiğiniz klasörlerdeki dosyaları siteye yüklerken artık her seferinde sormaz."
+  },
+  "infoUploaded": {
+    "message": "$1, sormadan $2 sitesine yüklendi: Ayarlarda izin verdiğiniz bir klasörde."
   }
 }

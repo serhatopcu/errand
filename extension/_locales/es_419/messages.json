@@ -498,7 +498,7 @@
     "message": "Desactivado"
   },
   "filesHint": {
-    "message": "Claude puede usar las carpetas de abajo. Fuera de ellas, y antes de subir cualquier archivo a un sitio web, siempre pregunta."
+    "message": "Claude puede usar las carpetas de abajo. Fuera de ellas siempre pregunta. También pregunta antes de subir un archivo a un sitio web, salvo que hayas elegido «No preguntar en estas carpetas» (o «No preguntar nunca») y el archivo esté en una de ellas."
   },
   "folderPlaceholder": {
     "message": "Agrega una carpeta, p. ej. ~/Desktop/Invoices"
@@ -1369,5 +1369,8 @@
   },
   "infoSkillSaved": {
     "message": "Habilidad «$1» guardada (Ajustes → Habilidades)."
+  },
+  "infoUploaded": {
+    "message": "$1 se subió a $2 sin preguntar: está en una carpeta que permitiste en Configuración."
   }
 }

@@ -498,7 +498,7 @@
     "message": "Aus"
   },
   "filesHint": {
-    "message": "Claude kann die Ordner unten nutzen. Außerhalb davon und vor jedem Hochladen einer Datei auf eine Website fragt es immer."
+    "message": "Claude kann die Ordner unten verwenden. Außerhalb davon fragt es immer. Vor dem Hochladen einer Datei auf eine Website fragt es ebenfalls, außer du hast „In diesen Ordnern nicht fragen“ (oder „Nie fragen“) gewählt und die Datei liegt darin."
   },
   "folderPlaceholder": {
     "message": "Ordner hinzufügen, z. B. ~/Desktop/Invoices"
@@ -1369,5 +1369,8 @@
   },
   "infoSkillSaved": {
     "message": "Skill „$1“ gespeichert (Einstellungen → Skills)."
+  },
+  "infoUploaded": {
+    "message": "$1 ohne Rückfrage auf $2 hochgeladen: Die Datei liegt in einem Ordner, den du in den Einstellungen erlaubt hast."
   }
 }

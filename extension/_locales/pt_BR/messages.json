@@ -498,7 +498,7 @@
     "message": "Desativado"
   },
   "filesHint": {
-    "message": "O Claude pode usar as pastas abaixo. Fora delas, e antes de enviar qualquer arquivo para um site, ele sempre pergunta."
+    "message": "O Claude pode usar as pastas abaixo. Fora delas, sempre pergunta. Também pergunta antes de enviar um arquivo para um site, a menos que você tenha escolhido “Não perguntar nestas pastas” (ou “Nunca perguntar”) e o arquivo esteja nelas."
   },
   "folderPlaceholder": {
     "message": "Adicione uma pasta, ex.: ~/Desktop/Invoices"
@@ -1369,5 +1369,8 @@
   },
   "infoSkillSaved": {
     "message": "Habilidade “$1” salva (Configurações → Habilidades)."
+  },
+  "infoUploaded": {
+    "message": "$1 foi enviado para $2 sem perguntar: está em uma pasta permitida nas Configurações."
   }
 }
