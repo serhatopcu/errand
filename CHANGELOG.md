@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.13.6 · 2026-12-23
+- Translated pictures look like the picture: instead of a card on top of it, each translated line is drawn on the picture in place of the original text, on the colour around it and in the text's own colour, sized to fit (like Google Lens). Hover a line, or use **Show original** in the small bar in the corner, to see the original; **Copy** copies all the lines. Only the part of the picture that was on the screen is translated, and the drawing follows the picture when you scroll.
+- Pictures are now read by Sonnet when the translation model is Automatic (page text stays Haiku, what you write stays Sonnet): it finds where the text is more exactly. Errand always asks Claude Code for the newest Haiku, Sonnet or Opus.
+- Optional bridge update: the in-place view and Sonnet for pictures need the 1.13.6 bridge; with an older one, translated pictures keep showing the card as before. Everything else works with the 1.13.1 bridge.
+
 ## 1.13.5 · 2026-12-23
 - Fixed: after Claude Code was updated or reinstalled into another folder (Homebrew → npm, a new Node version), translation, chats and everything else failed, because the bridge kept looking for it in the old place. The 1.13.5 bridge now looks for it again in the usual places when it is gone, uses it and remembers the new place.
 - Settings → Translation → **Translation model**: Automatic (Haiku for reading pages, Sonnet for what you write, as before), or Haiku, Sonnet or Opus for all translation. A better model translates better and uses more of your plan. Switching model translates pages afresh instead of reusing the old model's cached translations.

@@ -4,7 +4,9 @@
 // corrected in its own language); in the field being written in, an icon with the same two. The right-click menu has both
 // too. Nothing happens until one is clicked.
 // The background takes a screenshot of just that area (so any image works, whatever site it comes from) and the bridge
-// has Claude Haiku read and translate it; the result is shown on top of the image, the page itself is not changed.
+// has Claude read and translate it, with where each piece of text is; each translation is then drawn over its original on
+// the picture (like Google Lens), in the picture's own colours. The page itself is not changed. A bridge older than 1.13.6
+// gives no positions: then the lines are shown in a card over the picture.
 (() => {
   if (window.__errandTrUi) return;
   if (!(document.documentElement instanceof HTMLElement)) return; // an XML document (a sitemap, a feed): elements made there have no style
@@ -55,6 +57,17 @@
     .cbar .go.alt{background:none;color:var(--fg);border:1px solid var(--bd)} .cbar .go.alt:hover{color:var(--acc)}
     .cbar .undo{border:0;background:none;color:var(--mut);padding:5px 6px;cursor:pointer;white-space:nowrap}
     .cbar .undo:hover{color:var(--fg)} .cbar .msg{color:var(--mut);padding:0 4px;white-space:nowrap}
+    .lens{position:fixed;pointer-events:none;overflow:hidden}
+    .lens .blk{position:absolute;display:flex;align-items:center;overflow:hidden;pointer-events:auto;border-radius:3px;
+      box-shadow:0 0 3px 1px var(--bgc);transition:opacity .12s;cursor:default}
+    .lens .blk>div{width:100%;overflow-wrap:normal;word-break:normal;hyphens:auto}
+    .lens .blk:hover,.lens.orig .blk{opacity:0}
+    .lbar{position:absolute;right:6px;top:6px;display:flex;align-items:center;gap:2px;padding:2px 3px 2px 9px;border-radius:999px;pointer-events:auto;
+      background:rgba(24,24,22,.82);color:#f5f4ef;box-shadow:0 2px 10px rgba(0,0,0,.3);backdrop-filter:blur(6px);opacity:.92}
+    .lbar:hover{opacity:1}
+    .lbar *{font-size:12px;line-height:1.3} .lbar b{color:var(--acc);font-weight:600;margin-right:3px}
+    .lbar button{border:0;background:none;color:inherit;cursor:pointer;padding:3px 8px;border-radius:999px;white-space:nowrap}
+    .lbar button:hover{background:rgba(255,255,255,.16)}
   </style>
   <button class="pill img" hidden>${ICON}<span></span></button>
   <div class="selbar" hidden><button class="st">${ICON}</button><button class="sf">${FIX_ICON}</button></div>
@@ -65,7 +78,8 @@
   const attach = () => { if (!host.isConnected) document.documentElement.appendChild(host); };
   const EN = { translate: 'Translate', translating: 'Translating…', failed: 'Translation failed', noText: 'No text found here.', copy: 'Copy',
     copied: 'Copied', to: 'Translation', composeTo: 'Translate what you write into', undo: 'Undo', composeTitle: 'Translate or fix what you wrote',
-    fix: 'Fix', fixing: 'Fixing…', fixed: 'Corrected', fixTitle: 'Fix spelling and wording', fixNone: 'Nothing to fix' };
+    fix: 'Fix', fixing: 'Fixing…', fixed: 'Corrected', fixTitle: 'Fix spelling and wording', fixNone: 'Nothing to fix',
+    showOriginal: 'Show original', showTranslated: 'Show translation' };
   // The focused element, also inside the page's own web components: open shadow roots and closed ones (a site's search box
   // is often in one; chrome.dom lets an extension's script look inside).
   const shadowOf = (el) => { try { return (el && el !== host && chrome.dom?.openOrClosedShadowRoot(el)) || el?.shadowRoot || null; } catch { return el?.shadowRoot || null; } };
@@ -108,7 +122,8 @@
       if (imgPill.classList.contains('busy')) return;
       const path = e.composedPath();
       if (path.includes(host)) { clearTimeout(hideTimer); return; }
-      const el = visualAt(e.clientX, e.clientY);
+      let el = visualAt(e.clientX, e.clientY);
+      if (el && cards.some((c) => c.lens && c.el === el)) el = null; // already translated in place: its own bar is there
       if (el) {
         clearTimeout(hideTimer);
         if (el !== over || imgPill.hidden) {
@@ -129,12 +144,15 @@
   imgPill.addEventListener('click', async () => {
     const el = over;
     if (!el || imgPill.classList.contains('busy')) return;
-    const r = el.getBoundingClientRect();
-    const rect = { x: Math.max(0, r.left), y: Math.max(0, r.top), w: Math.min(innerWidth, r.right) - Math.max(0, r.left), h: Math.min(innerHeight, r.bottom) - Math.max(0, r.top), vw: innerWidth };
-    if (rect.w < 20 || rect.h < 20) return;
     // Our own buttons and cards must not end up in the screenshot.
     host.style.visibility = 'hidden';
     await frame();
+    // Only the part on the screen is captured; the boxes are relative to it, so remember it as a part of the picture
+    // (fractions of its rect): the drawing then follows the picture when the page scrolls or the window is resized.
+    const r = el.getBoundingClientRect();
+    const rect = { x: Math.max(0, r.left), y: Math.max(0, r.top), w: Math.min(innerWidth, r.right) - Math.max(0, r.left), h: Math.min(innerHeight, r.bottom) - Math.max(0, r.top), vw: innerWidth };
+    if (rect.w < 20 || rect.h < 20 || r.width < 1 || r.height < 1) { host.style.visibility = ''; return; }
+    const part = { fx: (rect.x - r.left) / r.width, fy: (rect.y - r.top) / r.height, fw: rect.w / r.width, fh: rect.h / r.height };
     let cap = null;
     try { cap = await chrome.runtime.sendMessage({ type: 'tr_capture', rect, dpr: devicePixelRatio }); } catch {}
     host.style.visibility = '';
@@ -147,6 +165,9 @@
     imgPill.querySelector('span').textContent = str('translate');
     imgPill.hidden = true;
     if (!res?.ok) return showCard(el, null, str('failed'));
+    if (res.lines.length && Array.isArray(res.boxes) && res.boxes.some(okBox)) {
+      try { return await showLens(el, part, cap.image, res.lines, res.boxes); } catch {} // can't draw it: the card below
+    }
     showCard(el, res.lines, res.lines.length ? '' : str('noText'));
   });
 
@@ -366,6 +387,172 @@
     placeCompose();
   });
 
+  // ---------------------------------------------------------------- the translation drawn on the picture
+  // Each line becomes a block over the place of its original text, in the colour around it (sampled from the screenshot
+  // that was translated) and in the original text's colour when that reads well, else black or white. The font is sized so
+  // the text fills the box. Hovering a block, or "Show original" in the corner, shows the picture as it is.
+  const okBox = (b) => Array.isArray(b) && b.length === 4 && b.every((v) => typeof v === 'number' && v >= 0 && v <= 1000) && b[2] > b[0] && b[3] > b[1];
+  async function decodeJpeg(b64) {
+    const bin = atob(b64);
+    const u = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+    const bmp = await createImageBitmap(new Blob([u], { type: 'image/jpeg' }));
+    const cv = document.createElement('canvas');
+    cv.width = bmp.width;
+    cv.height = bmp.height;
+    const g = cv.getContext('2d', { willReadFrequently: true });
+    g.drawImage(bmp, 0, 0);
+    bmp.close?.();
+    return { w: cv.width, h: cv.height, px: g.getImageData(0, 0, cv.width, cv.height).data };
+  }
+  const median = (a) => { if (!a.length) return 0; a.sort((x, y) => x - y); return a[a.length >> 1]; };
+  const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+  const contrast = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
+  // The colours for one box (in image pixels): the background (median of a ring just outside it; top and bottom apart, so a
+  // gradient stays a gradient) and the text's colour (the pixels inside that differ most from it).
+  function colours(img, [x0, y0, x1, y1], [ix0, iy0, ix1, iy1]) {
+    const at = (x, y) => { x = Math.max(0, Math.min(img.w - 1, Math.round(x))); y = Math.max(0, Math.min(img.h - 1, Math.round(y))); const i = (y * img.w + x) * 4; return [img.px[i], img.px[i + 1], img.px[i + 2]]; };
+    const ring = (ys) => { const c = [[], [], []]; const step = Math.max(1, (x1 - x0) / 40);
+      for (const y of ys) for (let x = x0 - 3; x <= x1 + 3; x += step) at(x, y).forEach((v, k) => c[k].push(v));
+      return c; };
+    const sides = [[], [], []]; const vstep = Math.max(1, (y1 - y0) / 16);
+    for (let y = y0; y <= y1; y += vstep) for (const x of [x0 - 3, x0 - 5, x1 + 3, x1 + 5]) at(x, y).forEach((v, k) => sides[k].push(v));
+    const top = ring([y0 - 3, y0 - 5]), bot = ring([y1 + 3, y1 + 5]);
+    const mid = Math.round(sides[0].length / 2);
+    const t = [0, 1, 2].map((k) => median([...top[k], ...sides[k].slice(0, mid)]));
+    const b = [0, 1, 2].map((k) => median([...bot[k], ...sides[k].slice(mid)]));
+    const bg = t.map((v, k) => Math.round((v + b[k]) / 2));
+    // inside: the letters are the pixels far from the background; the farthest third of them (not the anti-aliased edges)
+    // give their colour, and how much of the box they cover tells bold from regular
+    const far = [];
+    let n = 0;
+    const sx = Math.max(1, (ix1 - ix0) / 80), sy = Math.max(1, (iy1 - iy0) / 24);
+    for (let y = iy0; y < iy1; y += sy) for (let x = ix0; x < ix1; x += sx) {
+      n++;
+      const p = at(x, y); const d = Math.abs(p[0] - bg[0]) + Math.abs(p[1] - bg[1]) + Math.abs(p[2] - bg[2]);
+      if (d > 120) far.push([d, p]);
+    }
+    far.sort((a, z) => z[0] - a[0]);
+    const core = far.slice(0, Math.max(1, Math.ceil(far.length / 3))).map((f) => f[1]);
+    let fg = far.length > 6 ? [0, 1, 2].map((k) => median(core.map((p) => p[k]))) : null;
+    if (!fg || contrast(fg, bg) < 2.5) fg = lum(bg) > 0.4 ? [17, 17, 17] : [255, 255, 255];
+    return { top: t, bot: b, bg, fg, bold: n > 0 && far.length / n > 0.38 };
+  }
+  // A block is a little larger than the letters, so ascenders, descenders and anti-aliasing are covered too and a box the
+  // model drew a bit tight still hides its text. h: the box's height; k: pixels per CSS pixel. Returns [vertical, horizontal].
+  const pad = (h, k) => [Math.min(h * 0.16, 6 * k) + 2 * k, Math.min(h * 0.2, 10 * k) + 2 * k];
+  async function showLens(el, part, image, lines, boxes) {
+    const img = await decodeJpeg(image);
+    const cssW = part.fw * el.getBoundingClientRect().width; // the captured part's width on the page, to convert pixels
+    attach();
+    const card = document.createElement('div');
+    card.className = 'lens';
+    const blocks = [];
+    lines.forEach((text, i) => {
+      const b = boxes[i];
+      if (!okBox(b) || !text.trim()) return;
+      const blk = document.createElement('div');
+      blk.className = 'blk';
+      // the colours are read just outside the block (pad: see layoutLens), in the image's pixels
+      const ib = [b[0] * img.w / 1000, b[1] * img.h / 1000, b[2] * img.w / 1000, b[3] * img.h / 1000];
+      const [py, px] = pad(ib[3] - ib[1], img.w / Math.max(1, cssW));
+      const c = colours(img, [ib[0] - px, ib[1] - py, ib[2] + px, ib[3] + py].map(Math.round), ib.map(Math.round));
+      const rgb = (a) => `rgb(${a.join(',')})`;
+      blk.style.background = `linear-gradient(${rgb(c.top)},${rgb(c.bot)})`;
+      blk.style.setProperty('--bgc', rgb(c.bg));
+      blk.style.color = rgb(c.fg);
+      const t = document.createElement('div');
+      t.textContent = text;
+      blk.appendChild(t);
+      card.appendChild(blk);
+      blocks.push({ blk, t, b, bold: c.bold });
+    });
+    const bar = document.createElement('div');
+    bar.className = 'lbar';
+    bar.innerHTML = '<b>Errand</b><button class="tog"></button><button class="copy"></button><button class="close" aria-label="×">×</button>';
+    const tog = bar.querySelector('.tog');
+    tog.textContent = str('showOriginal');
+    tog.addEventListener('click', () => { const o = card.classList.toggle('orig'); tog.textContent = str(o ? 'showTranslated' : 'showOriginal'); });
+    bar.querySelector('.copy').textContent = str('copy');
+    bar.querySelector('.copy').addEventListener('click', async (e) => {
+      try { await navigator.clipboard.writeText(lines.join('\n')); e.target.textContent = str('copied'); } catch {}
+    });
+    bar.querySelector('.close').addEventListener('click', () => close(card));
+    card.appendChild(bar);
+    root.appendChild(card);
+    const c = { card, el, lens: { part, blocks, src: el.currentSrc || el.src || '', w: 0, h: 0, key: '' } };
+    cards.push(c);
+    place(c);
+    watchLenses();
+    return card;
+  }
+  // The largest font size at which the text, wrapped, fits the box; below 9px the block grows instead.
+  // tight: the height of the original letters (the font is never larger than that: a line of capitals is about 0.7 of its
+  // font size, one with descenders about 1.0, so this is close to the original size and never far above it)
+  function fitBlock({ blk, t, bold }, w, h, tight) {
+    t.style.cssText = `font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-weight:${bold ? 700 : 500};line-height:1.12;text-align:left;margin:0`;
+    blk.style.height = `${h}px`;
+    const fits = (s) => { t.style.fontSize = `${s}px`; return t.scrollWidth <= w + 0.5 && t.offsetHeight <= h + 0.5; };
+    const best = (wrap) => {
+      t.style.whiteSpace = wrap ? 'normal' : 'nowrap';
+      let lo = 9, hi = Math.max(9, Math.min(200, h / 1.12, tight * 1.05));
+      if (!fits(lo)) return 0;
+      for (let i = 0; i < 9; i++) { const m = (lo + hi) / 2; if (fits(m)) lo = m; else hi = m; }
+      return lo;
+    };
+    // One line if that is not much smaller than wrapped (a label, a button stays one line); a paragraph wraps.
+    const one = best(false), many = best(true);
+    if (!one && !many) { t.style.whiteSpace = 'normal'; t.style.fontSize = '9px'; blk.style.height = 'auto'; blk.style.minHeight = `${h}px`; return; }
+    const single = one >= many * 0.75;
+    t.style.whiteSpace = single ? 'nowrap' : 'normal';
+    t.style.fontSize = `${single ? one : many}px`;
+    if (single || t.offsetHeight < many * 1.12 * 1.6) t.style.textAlign = 'center'; // one line: centred in its place
+  }
+  function layoutLens(c, w, h) {
+    for (const k of c.lens.blocks) {
+      const [py, px] = pad(((k.b[3] - k.b[1]) * h) / 1000, 1);
+      const x0 = (k.b[0] * w) / 1000 - px, x1 = (k.b[2] * w) / 1000 + px;
+      const y0 = (k.b[1] * h) / 1000 - py, y1 = (k.b[3] * h) / 1000 + py;
+      k.blk.style.left = `${x0}px`;
+      k.blk.style.top = `${y0}px`;
+      k.blk.style.width = `${x1 - x0}px`;
+      const inset = Math.max(1, px - 3); // the text starts about where the original did; the block's edge covers the rest
+      k.blk.style.padding = `0 ${inset}px`;
+      fitBlock(k, x1 - x0 - 2 * inset, y1 - y0, ((k.b[3] - k.b[1]) * h) / 1000);
+    }
+    // The bar goes in the first corner where it covers no text (top right, top left, bottom right, bottom left).
+    const bar = c.card.querySelector('.lbar');
+    const bw = bar.offsetWidth, bh = bar.offsetHeight;
+    const hits = (x, y) => c.lens.blocks.some(({ blk }) => { const l = blk.offsetLeft, tp = blk.offsetTop;
+      return x < l + blk.offsetWidth && x + bw > l && y < tp + blk.offsetHeight && y + bh > tp; });
+    const spots = [[w - bw - 6, 6], [6, 6], [w - bw - 6, h - bh - 6], [6, h - bh - 6]];
+    const [bx, by] = spots.find(([x, y]) => !hits(x, y)) || spots[0];
+    // anchored on its own side, so it stays inside when its text changes (Show original ↔ Show translation)
+    Object.assign(bar.style, bx > w / 2 ? { left: 'auto', right: '6px' } : { left: '6px', right: 'auto' });
+    c.lens.bar = { el: bar, y: Math.max(0, by), h: bh };
+  }
+  // A bar at the top stays on the screen while the top of the picture is scrolled out of it (and the rest is still there).
+  function placeBar(c, y, h) {
+    const b = c.lens.bar;
+    if (!b) return;
+    const top = b.y < h / 2 ? Math.max(b.y, Math.min(h - b.h - 6, 6 - y)) : Math.min(b.y, Math.max(6, innerHeight - 6 - b.h - y));
+    b.el.style.top = `${top}px`;
+  }
+  // While a picture has its translation drawn on it, follow it every frame (layout can move it without a scroll event),
+  // and take the drawing away when the picture goes or shows another image.
+  let lensFrame = 0;
+  function watchLenses() {
+    if (lensFrame) return;
+    const tick = () => {
+      lensFrame = 0;
+      const lenses = cards.filter((c) => c.lens);
+      if (!lenses.length) return;
+      for (const c of lenses) place(c);
+      lensFrame = requestAnimationFrame(tick);
+    };
+    lensFrame = requestAnimationFrame(tick);
+  }
+
   // ---------------------------------------------------------------- the card with the translation
   let cards = [];
   function showCard(el, lines, note, anchor, title) {
@@ -402,7 +589,23 @@
   // Over the picture, following it as the page scrolls; for a selection, just below it.
   function place(c) {
     const { card } = c;
-    if (c.el) {
+    if (c.lens) {
+      const el = c.el;
+      if (!el.isConnected || (c.lens.src && (el.currentSrc || el.src || '') !== c.lens.src)) return close(card);
+      const r = el.getBoundingClientRect();
+      const { part } = c.lens;
+      const x = r.left + part.fx * r.width, y = r.top + part.fy * r.height, w = part.fw * r.width, h = part.fh * r.height;
+      const key = `${x},${y},${w},${h}`;
+      if (key === c.lens.key) return;
+      c.lens.key = key;
+      card.style.left = `${x}px`;
+      card.style.top = `${y}px`;
+      card.style.width = `${w}px`;
+      card.style.height = `${h}px`;
+      card.hidden = w < 4 || h < 4;
+      if (Math.abs(w - c.lens.w) > 0.5 || Math.abs(h - c.lens.h) > 0.5) { c.lens.w = w; c.lens.h = h; layoutLens(c, w, h); }
+      placeBar(c, y, h);
+    } else if (c.el) {
       if (!c.el.isConnected) return close(card);
       const r = c.el.getBoundingClientRect();
       const w = Math.max(260, Math.min(r.width, innerWidth - 8));

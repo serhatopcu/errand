@@ -9,7 +9,7 @@ const DEFAULT_SETTINGS = {
   translateTo: '', translateAuto: false, translateSkip: [], // page translation; translateTo '' = the panel's language
   translateButtons: true, // a Translate button over pictures and next to selected text
   composeTo: 'en', // the language what the user writes in a field is translated into
-  trModel: '', // the model for all translation: '' = Haiku for reading, Sonnet for what the user writes; or 'haiku' | 'sonnet' | 'opus'
+  trModel: '', // the model for all translation: '' = Haiku for page text, Sonnet for pictures and what the user writes; or 'haiku' | 'sonnet' | 'opus'
   noConfirm: false, // the user's master switch: no site questions and no save cards in their own chats (never in unattended runs)
   usageBadge: true, // the session limit's percentage on the toolbar icon
 };
@@ -813,7 +813,8 @@ async function trUiConfig() {
     uiLang: s.language && s.language !== 'auto' ? s.language : chrome.i18n.getUILanguage(),
     strings: { translate: t('trButtonShort'), translating: t('trTranslating'), failed: t('trFailed'), noText: t('trNoText'), copy: t('copy'),
       copied: t('copied'), to: t('trTo1', label), undo: t('trUndo'), composeTitle: t('trComposeTitle'),
-      fix: t('trFix'), fixing: t('trFixing'), fixed: t('trFixed'), fixTitle: t('trFixTitle'), fixNone: t('trFixNone') } };
+      fix: t('trFix'), fixing: t('trFixing'), fixed: t('trFixed'), fixTitle: t('trFixTitle'), fixNone: t('trFixNone'),
+      showOriginal: t('trShowOriginal'), showTranslated: t('trShowTranslated') } };
 }
 async function syncTrUi() {
   const on = (await getSettings()).translateButtons !== false;
@@ -856,7 +857,8 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => {
     return true;
   }
   if (m?.type === 'tr_image' && typeof m.image === 'string') {
-    trImage(m.image).then((r) => respond(r.ok ? { ok: true, lines: r.lines || [] } : { ok: false, error: r.error }));
+    // boxes (1.13.6 bridge): where each line sits in the picture, so the page can draw it in place
+    trImage(m.image).then((r) => respond(r.ok ? { ok: true, lines: r.lines || [], boxes: Array.isArray(r.boxes) ? r.boxes : null } : { ok: false, error: r.error }));
     return true;
   }
   if (m?.type === 'tr_compose' && typeof m.text === 'string') {

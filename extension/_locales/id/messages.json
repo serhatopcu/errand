@@ -1386,6 +1386,6 @@
     "message": "Haiku cepat dan hemat kuota paket Anda; Sonnet dan Opus menerjemahkan lebih baik tetapi memakai lebih banyak."
   },
   "trModelAuto": {
-    "message": "Otomatis (Haiku saat membaca, Sonnet untuk tulisan Anda)"
+    "message": "Otomatis (Haiku untuk teks halaman, Sonnet untuk gambar dan tulisan Anda)"
   }
 }

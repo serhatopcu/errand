@@ -1386,6 +1386,6 @@
     "message": "Haiku ist schnell und schont dein Kontingent; Sonnet und Opus übersetzen besser, verbrauchen aber mehr."
   },
   "trModelAuto": {
-    "message": "Automatisch (Haiku beim Lesen, Sonnet für deine Texte)"
+    "message": "Automatisch (Haiku für Seitentext, Sonnet für Bilder und deine Texte)"
   }
 }

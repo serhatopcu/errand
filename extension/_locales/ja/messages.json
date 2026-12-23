@@ -1386,6 +1386,6 @@
     "message": "Haiku は速く、プランの使用量も少なめです。Sonnet と Opus はより上手に翻訳しますが、使用量が増えます。"
   },
   "trModelAuto": {
-    "message": "自動（読むときは Haiku、書くときは Sonnet）"
+    "message": "自動（ページの文章は Haiku、画像と自分で書いた文章は Sonnet）"
   }
 }

@@ -1401,9 +1401,12 @@
     "message": "Haiku is fast and light on your plan; Sonnet and Opus translate better but use more of it."
   },
   "trModelAuto": {
-    "message": "Automatic (Haiku for reading, Sonnet for what you write)"
+    "message": "Automatic (Haiku for page text, Sonnet for pictures and what you write)"
   },
   "rel_1_13_5": {
     "message": "Translation works again after Claude Code moves (an update or reinstall), and Settings → Translation lets you choose the translation model."
+  },
+  "rel_1_13_6": {
+    "message": "Translated pictures now show the translation on the picture itself, in place of the original text and in its colours (hover a line or use Show original to see the original); pictures are read by Sonnet by default. Needs the 1.13.6 bridge; an older one keeps the card."
   }
 }

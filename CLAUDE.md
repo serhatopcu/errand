@@ -34,7 +34,10 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   `claude -p --model haiku` with no tools and no session, at most 4 at once (Settings → Translation model, `trModel`: '' keeps Haiku/Sonnet as described, or one of haiku/sonnet/opus for all translation; the cache key carries the model). A paragraph's text nodes go as one segment with ⟦n⟧
   marks and are split back. Automatic mode skips excluded sites and tabs the agent is working in.
   `translate-ui.js` (registered for every http(s) page while `translateButtons` is on) shows the Translate buttons over pictures and
-  next to selected text; a picture is cut from `captureVisibleTab` (`trCapture`) and read by Haiku in the host (`onTranslateImage`).
+  next to selected text; a picture is cut from `captureVisibleTab` (`trCapture`) and read by Sonnet in the host (`onTranslateImage`; Automatic = Sonnet; aliases only, never a full model ID, so Claude Code picks the newest).
+  The host asks for each line's box in the image's own pixels (the message gives the JPEG's size: far more exact than a 0-1000 scale) and replies `lines` + `boxes` (0-1000, null if unusable);
+  `showLens` draws each line over its original (colours sampled from the screenshot, font fitted to the box, hover or Show original for the original), following the picture every frame.
+  No `boxes` (a bridge older than 1.13.6) → the old card.
   It also puts a small icon on the focused text field (translate what the user wrote, `tr_compose` → host `style: 'compose'`, Sonnet rather than Haiku,
   replaced via `execCommand('insertText')` so the editor's undo and events work). **Fix** sits next to every Translate there (the selection's buttons, the field's bar): the same text corrected in its own language
   (`tr_fix` → host `style: 'fix'`, Haiku, `FIX_PROMPT`, no target language); in a field it replaces the text (Undo in the bar), on text that is only read it shows a card. The right-click menu has both

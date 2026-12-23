@@ -1386,6 +1386,6 @@
     "message": "Haiku é rápido e gasta pouco do seu plano; Sonnet e Opus traduzem melhor, mas gastam mais."
   },
   "trModelAuto": {
-    "message": "Automático (Haiku para ler, Sonnet para o que você escreve)"
+    "message": "Automático (Haiku para o texto da página, Sonnet para imagens e o que você escreve)"
   }
 }

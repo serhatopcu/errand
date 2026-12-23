@@ -1401,9 +1401,12 @@
     "message": "Haiku hızlıdır ve planınızdan az harcar; Sonnet ve Opus daha iyi çevirir ama daha çok harcar."
   },
   "trModelAuto": {
-    "message": "Otomatik (okurken Haiku, yazdıklarınızda Sonnet)"
+    "message": "Otomatik (sayfa yazısında Haiku, resimlerde ve yazdıklarınızda Sonnet)"
   },
   "rel_1_13_5": {
     "message": "Claude Code güncellenip başka klasöre taşındığında çeviri artık durmuyor; Ayarlar → Çeviri'den çeviri modelini seçebilirsiniz."
+  },
+  "rel_1_13_6": {
+    "message": "Çevrilen resimlerde çeviri artık resmin üzerinde, orijinal yazının yerinde ve onun renklerinde görünüyor (orijinali görmek için satırın üzerine gelin ya da Orijinali göster'e basın); resimleri varsayılan olarak Sonnet okuyor. 1.13.6 köprüsü gerekir; eski köprüde kart görünmeye devam eder."
   }
 }
