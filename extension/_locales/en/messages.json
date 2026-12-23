@@ -1393,5 +1393,17 @@
   },
   "ccInTmuxNote": {
     "message": "This session is open and runs in Errand's terminal: “Write here” shows it, and what you type goes to it."
+  },
+  "trModel": {
+    "message": "Translation model"
+  },
+  "trModelHint": {
+    "message": "Haiku is fast and light on your plan; Sonnet and Opus translate better but use more of it."
+  },
+  "trModelAuto": {
+    "message": "Automatic (Haiku for reading, Sonnet for what you write)"
+  },
+  "rel_1_13_5": {
+    "message": "Translation works again after Claude Code moves (an update or reinstall), and Settings → Translation lets you choose the translation model."
   }
 }

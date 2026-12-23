@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.13.5 · 2026-12-23
+- Fixed: after Claude Code was updated or reinstalled into another folder (Homebrew → npm, a new Node version), translation, chats and everything else failed, because the bridge kept looking for it in the old place. The 1.13.5 bridge now looks for it again in the usual places when it is gone, uses it and remembers the new place.
+- Settings → Translation → **Translation model**: Automatic (Haiku for reading pages, Sonnet for what you write, as before), or Haiku, Sonnet or Opus for all translation. A better model translates better and uses more of your plan. Switching model translates pages afresh instead of reusing the old model's cached translations.
+- Optional bridge update: the model choice needs the 1.13.5 bridge (an older one keeps the automatic choice); everything else works with the 1.13.1 bridge.
+
 ## 1.13.4 · 2026-12-17
 - Fixed: translating selected text now and then gave back the same text corrected in its own language instead of a translation (more often when it had a typo), and the cache kept that answer. The extension now notices such an answer, forgets it and translates once more; the 1.13.4 bridge also tells the translator plainly that a text with typos is still to be translated (in a test: 1 in 5 before, 0 in 10 after).
 - Uploading a file to a website no longer asks every time: with "Don't ask in these folders" (Settings → Files) or "Never ask", a file inside your chosen folders is uploaded in your own chats with a line in the chat instead of a card. "Don't ask in these folders" also covers jobs sent from Claude Code in your terminal, which had no one to show the card to and waited. Outside those folders and for hidden files (.env, .ssh…) it still asks.

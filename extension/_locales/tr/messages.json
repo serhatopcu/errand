@@ -1393,5 +1393,17 @@
   },
   "ccInTmuxNote": {
     "message": "Bu oturum açık ve Errand'ın terminalinde çalışıyor: “Buradan yaz” onu gösterir, yazdığınız ona gider."
+  },
+  "trModel": {
+    "message": "Çeviri modeli"
+  },
+  "trModelHint": {
+    "message": "Haiku hızlıdır ve planınızdan az harcar; Sonnet ve Opus daha iyi çevirir ama daha çok harcar."
+  },
+  "trModelAuto": {
+    "message": "Otomatik (okurken Haiku, yazdıklarınızda Sonnet)"
+  },
+  "rel_1_13_5": {
+    "message": "Claude Code güncellenip başka klasöre taşındığında çeviri artık durmuyor; Ayarlar → Çeviri'den çeviri modelini seçebilirsiniz."
   }
 }

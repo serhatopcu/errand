@@ -31,7 +31,7 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   text, walks open shadow roots; lazy: an `IntersectionObserver` sends only what is on or near the screen, the rest when it scrolls in. Don't go back to
   translating the whole page at once: a long page then fills the queue for minutes, spends the plan and blocks the next page. The background's queue (`trBatch`) serves
   the front tab first and drops batches of a page that is gone, `trAlive`; a failed batch is retried once by the page, an unreadable answer once by the host) asks the background (`tr_batch`), which caches in `storage.local` `trCache` and calls the host's `onTranslate`: a one-shot
-  `claude -p --model haiku` with no tools and no session, at most 4 at once. A paragraph's text nodes go as one segment with ⟦n⟧
+  `claude -p --model haiku` with no tools and no session, at most 4 at once (Settings → Translation model, `trModel`: '' keeps Haiku/Sonnet as described, or one of haiku/sonnet/opus for all translation; the cache key carries the model). A paragraph's text nodes go as one segment with ⟦n⟧
   marks and are split back. Automatic mode skips excluded sites and tabs the agent is working in.
   `translate-ui.js` (registered for every http(s) page while `translateButtons` is on) shows the Translate buttons over pictures and
   next to selected text; a picture is cut from `captureVisibleTab` (`trCapture`) and read by Haiku in the host (`onTranslateImage`).
@@ -62,6 +62,7 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   only: transcripts reach hundreds of MB) plus `claude agents --json` for the open ones; reads a transcript in 3 MB pages; reopens a
   closed one in Terminal (osascript; inside a local `cc-<id8>` tmux session when tmux is installed) or, on the server, in a `cc-<id8>` tmux session, optionally with `--remote-control` (`rc`). An open one that runs in such a tmux session gets "Write here" (`ccTmuxCheck`: the terminal view on it); one open in a plain Terminal can't be typed into. Server side: cc-sessions.js is piped to
   `node -` over SSH. The transcript format is Claude Code's internal one: parse defensively.
+- Claude Code's path is pinned in `host/config.json` by install.sh; `claudeBin()` in `host.js` looks for it again (PATH, ~/.local/bin, Homebrew, nvm) when it's gone after an update and rewrites config.json. Spawn through `claudeBin()`, never `CONFIG.claude`.
 - `install.sh`, `remote-setup.sh`, `uninstall.sh` — macOS + Linux. The public bridge tarball (`store/build-bridge.sh`) carries all three.
 - Windows (experimental since 1.12; the CI check passes, nobody has run it with a logged-in Claude Code on their own PC yet): `install.ps1` / `uninstall.ps1` (registry under HKCU, `run-host.bat`, `config.json` with `claudeArgs` when Claude Code is an npm script),
   `store/get-errand.ps1` (served as `/errand/install.ps1`). In `host.js` everything Windows-specific hangs on `WIN`: a named pipe instead of the Unix socket, `withPath`, PowerShell (`-EncodedCommand`) for

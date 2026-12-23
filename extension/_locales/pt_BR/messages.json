@@ -1378,5 +1378,14 @@
   },
   "ccInTmuxNote": {
     "message": "Esta sessão está aberta e roda no terminal do Errand: “Escrever aqui” a mostra, e o que você digitar vai para ela."
+  },
+  "trModel": {
+    "message": "Modelo de tradução"
+  },
+  "trModelHint": {
+    "message": "Haiku é rápido e gasta pouco do seu plano; Sonnet e Opus traduzem melhor, mas gastam mais."
+  },
+  "trModelAuto": {
+    "message": "Automático (Haiku para ler, Sonnet para o que você escreve)"
   }
 }

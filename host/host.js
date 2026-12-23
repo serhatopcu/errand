@@ -13,7 +13,7 @@ const net = require('net');
 const os = require('os');
 const path = require('path');
 
-const VERSION = '1.13.4';
+const VERSION = '1.13.5';
 const DATA_DIR = path.join(os.homedir(), '.errand');
 const WORK_DIR = path.join(DATA_DIR, 'work');
 const LOG_FILE = path.join(DATA_DIR, 'host.log');
@@ -24,6 +24,28 @@ const SOCK_PATH = WIN ? `\\\\.\\pipe\\errand-bridge-${process.pid}-${require('cr
 const CONFIG = JSON.parse(fs.readFileSync(path.join(__dirname, 'config.json'), 'utf8').replace(/^\uFEFF/, ''));
 // Where Claude Code is a script rather than a program (npm install on Windows): claude = node, claudeArgs = [the script].
 const CLAUDE_PRE = Array.isArray(CONFIG.claudeArgs) ? CONFIG.claudeArgs.map(String) : [];
+// Claude Code moves when it is updated or reinstalled (Homebrew → npm, a new nvm Node, the native installer). If the program
+// install.sh pinned is gone, look for it again in the usual places, use it and write it into config.json.
+function claudeBin() {
+  if (WIN || CLAUDE_PRE.length || fs.existsSync(CONFIG.claude)) return CONFIG.claude;
+  const home = os.homedir();
+  const dirs = [...String(CONFIG.path || '').split(path.delimiter), ...String(process.env.PATH || '').split(path.delimiter),
+    path.join(home, '.local', 'bin'), path.join(home, '.claude', 'local'), '/opt/homebrew/bin', '/usr/local/bin'];
+  try {
+    const nvm = path.join(home, '.nvm', 'versions', 'node');
+    const num = (v) => v.replace(/^v/, '').split('.').map(Number);
+    const newer = (a, b) => { const x = num(a); const y = num(b); for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return (y[i] || 0) - (x[i] || 0); return 0; };
+    for (const v of fs.readdirSync(nvm).sort(newer)) dirs.push(path.join(nvm, v, 'bin'));
+  } catch {}
+  const found = dirs.filter(Boolean).map((d) => path.join(d, 'claude')).find((f) => { try { fs.accessSync(f, fs.constants.X_OK); return true; } catch { return false; } });
+  if (!found) return CONFIG.claude;
+  log('claude moved', { from: CONFIG.claude, to: found });
+  CONFIG.claude = found;
+  const dir = path.dirname(found);
+  if (!String(CONFIG.path || '').split(':').includes(dir)) CONFIG.path = [dir, CONFIG.path].filter(Boolean).join(':');
+  try { fs.writeFileSync(path.join(__dirname, 'config.json'), JSON.stringify(CONFIG, null, 2) + '\n'); } catch (e) { log('config.json not updated', { error: e.message }); }
+  return found;
+}
 const REMOTE_FILE = path.join(DATA_DIR, 'remote.json'); // { port, token, ssh }, written by remote-setup.sh
 const cc = require('./cc-sessions');
 // Errand is free, the server features included: the bridge says so in `ready` (assistantsFree, proFree) so that an
@@ -229,9 +251,10 @@ function onTranslate(msg) {
   const run = (second = false) => {
     translating++;
     // Reading a page: Haiku, fast and cheap. What the user writes goes out in their name: Sonnet, better with idioms.
-    const args = ['-p', '--model', msg.style === 'compose' ? 'sonnet' : 'haiku', '--tools', '', '--setting-sources', '', '--strict-mcp-config', '--no-session-persistence',
+    // Unless the user picked one model for all translation in Settings (trModel).
+    const args = ['-p', '--model', trModel(msg) || (msg.style === 'compose' ? 'sonnet' : 'haiku'), '--tools', '', '--setting-sources', '', '--strict-mcp-config', '--no-session-persistence',
       '--disable-slash-commands', '--output-format', 'json', '--system-prompt', fix ? FIX_PROMPT : msg.style === 'compose' ? COMPOSE_PROMPT : TRANSLATE_PROMPT];
-    const p = spawn(CONFIG.claude, [...CLAUDE_PRE, ...args], { cwd: WORK_DIR, env: claudeEnv(), stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
+    const p = spawn(claudeBin(), [...CLAUDE_PRE, ...args], { cwd: WORK_DIR, env: claudeEnv(), stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
     let out = '';
     let err = '';
     const timer = setTimeout(() => p.kill('SIGKILL'), 60000);
@@ -262,6 +285,8 @@ function onTranslate(msg) {
   if (translating < TRANSLATE_PARALLEL) run(); else translateQueue.push(run);
 }
 
+const trModel = (msg) => (['haiku', 'sonnet', 'opus'].includes(msg.model) ? msg.model : '');
+
 // An image (a picture, a chart, a document page) the user asked to translate: Haiku reads its text and translates it.
 const IMAGE_PROMPT = `You translate the text in an image from a web page. Read every piece of text in the image in reading order
 (top to bottom, left to right) and translate it into the target language named in the message. Keep numbers, prices, codes and
@@ -274,9 +299,9 @@ function onTranslateImage(msg) {
   if (!target || !/^[A-Za-z0-9+/=]+$/.test(data) || data.length > 6_000_000) return reply({ ok: false, error: 'bad image' });
   const run = () => {
     translating++;
-    const args = ['-p', '--model', 'haiku', '--tools', '', '--setting-sources', '', '--strict-mcp-config', '--no-session-persistence',
+    const args = ['-p', '--model', trModel(msg) || 'haiku', '--tools', '', '--setting-sources', '', '--strict-mcp-config', '--no-session-persistence',
       '--disable-slash-commands', '--input-format', 'stream-json', '--output-format', 'stream-json', '--verbose', '--system-prompt', IMAGE_PROMPT];
-    const p = spawn(CONFIG.claude, [...CLAUDE_PRE, ...args], { cwd: WORK_DIR, env: claudeEnv(), stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
+    const p = spawn(claudeBin(), [...CLAUDE_PRE, ...args], { cwd: WORK_DIR, env: claudeEnv(), stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
     let out = '';
     const timer = setTimeout(() => p.kill('SIGKILL'), 90000);
     p.stdout.on('data', (d) => { out += d; });
@@ -434,7 +459,7 @@ async function onCc(msg) {
   const server = msg.where === 'server';
   try {
     if (msg.op === 'list') {
-      return reply(server ? await ccRemote('list', {}) : await cc.list({ claude: CONFIG.claude, claudeArgs: CLAUDE_PRE, env: authEnv(), skip: CC_SKIP }));
+      return reply(server ? await ccRemote('list', {}) : await cc.list({ claude: claudeBin(), claudeArgs: CLAUDE_PRE, env: authEnv(), skip: CC_SKIP }));
     }
     if (!cc.ID_RE.test(msg.id || '')) return reply({ ok: false, error: 'bad session id' });
     if (msg.op === 'read') {
@@ -447,7 +472,7 @@ async function onCc(msg) {
       const r = server ? await ccRemote('read', { id: msg.id }) : cc.read({ id: msg.id });
       if (!r.ok) return reply(r);
       if (!r.cwd) return reply({ ok: false, error: 'the session has no working folder' });
-      const open = server ? (await ccRemote('active', { id: msg.id })).active : await cc.isActive({ id: msg.id, claude: CONFIG.claude, claudeArgs: CLAUDE_PRE, env: authEnv() });
+      const open = server ? (await ccRemote('active', { id: msg.id })).active : await cc.isActive({ id: msg.id, claude: claudeBin(), claudeArgs: CLAUDE_PRE, env: authEnv() });
       if (open) return reply({ ok: false, code: 'active', error: 'the session is open right now' });
       // rc: with Remote Control on, so the session also shows in claude.ai/code and the Claude app.
       const claudeArgs = `--resume ${msg.id}${msg.rc ? ' --remote-control' : ''}`;
@@ -472,7 +497,7 @@ async function onCc(msg) {
       const tmuxHere = await hasLocalTmux();
       if (tmuxHere) {
         // The tmux server may have been started elsewhere with another PATH: give claude its own.
-        const run = `PATH=${shq(CONFIG.path)} exec ${shq(CONFIG.claude)} ${claudeArgs}`;
+        const run = `PATH=${shq(CONFIG.path)} exec ${shq(claudeBin())} ${claudeArgs}`;
         await local(`tmux has-session -t '=${name}' 2>/dev/null || tmux new-session -d -s '${name}' -c ${shq(r.cwd)} -x 120 -y 40 ${shq(run)}`);
       }
       const inTmux = tmuxHere ? { tmux: name, where: 'local' } : {};
@@ -489,7 +514,7 @@ async function onCc(msg) {
     }
     if (msg.op === 'stop') {
       log('cc stop', { where: msg.where || 'local', id: msg.id });
-      return reply(server ? await ccRemote('stop', { id: msg.id }) : await cc.stop({ id: msg.id, claude: CONFIG.claude, claudeArgs: CLAUDE_PRE, env: authEnv() }));
+      return reply(server ? await ccRemote('stop', { id: msg.id }) : await cc.stop({ id: msg.id, claude: claudeBin(), claudeArgs: CLAUDE_PRE, env: authEnv() }));
     }
     reply({ ok: false, error: `unknown op ${msg.op}` });
   } catch (e) {
@@ -735,7 +760,7 @@ let connectorList = null; // [{ name, ok }], from `claude mcp list` (slow: it ch
 function listConnectors() {
   return new Promise((resolve) => {
     let out = '';
-    const p = spawn(CONFIG.claude, [...CLAUDE_PRE, 'mcp', 'list'], { cwd: WORK_DIR, env: claudeEnv(), stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true });
+    const p = spawn(claudeBin(), [...CLAUDE_PRE, 'mcp', 'list'], { cwd: WORK_DIR, env: claudeEnv(), stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true });
     const timer = setTimeout(() => p.kill('SIGKILL'), 45000);
     p.stdout.on('data', (d) => { out += d; });
     p.on('error', () => { clearTimeout(timer); resolve(connectorList || []); });
@@ -787,7 +812,7 @@ function startClaude(r, runId, model, effort, resumeId, conn = { on: [], off: []
 
   log('spawn claude', { runId, model, effort, resumeId });
   r.stderrTail = '';
-  const p = spawn(CONFIG.claude, [...CLAUDE_PRE, ...args], { cwd: WORK_DIR, env, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
+  const p = spawn(claudeBin(), [...CLAUDE_PRE, ...args], { cwd: WORK_DIR, env, stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true });
   r.proc = p;
   r.model = model;
   r.effort = effort;

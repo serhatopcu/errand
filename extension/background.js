@@ -9,6 +9,7 @@ const DEFAULT_SETTINGS = {
   translateTo: '', translateAuto: false, translateSkip: [], // page translation; translateTo '' = the panel's language
   translateButtons: true, // a Translate button over pictures and next to selected text
   composeTo: 'en', // the language what the user writes in a field is translated into
+  trModel: '', // the model for all translation: '' = Haiku for reading, Sonnet for what the user writes; or 'haiku' | 'sonnet' | 'opus'
   noConfirm: false, // the user's master switch: no site questions and no save cards in their own chats (never in unattended runs)
   usageBadge: true, // the session limit's percentage on the toolbar icon
 };
@@ -740,12 +741,15 @@ function trUntranslated(src, out) {
   const w = words(out);
   return w.length >= 4 && w.filter((x) => had.has(x)).length / w.length >= 0.6;
 }
+const trModelOf = (s) => (['haiku', 'sonnet', 'opus'].includes(s.trModel) ? s.trModel : '');
 const trName = (code) => { try { return new Intl.DisplayNames(['en'], { type: 'language' }).of(code); } catch { return code; } };
 async function trBatch(texts, from = null) {
   const s = await getSettings();
   const target = trTarget(s);
+  const model = trModelOf(s);
+  const key = model ? `${target}@${model}` : target; // another model: its own translations, not the old ones from the cache
   const cache = await trCacheGet();
-  const out = texts.map((x) => cache.get(`${target}|${x}`));
+  const out = texts.map((x) => cache.get(`${key}|${x}`));
   const missing = texts.map((x, i) => [i, x]).filter(([i]) => out[i] == null);
   if (missing.length) {
     if (trBusy >= TR_PARALLEL) {
@@ -753,7 +757,7 @@ async function trBatch(texts, from = null) {
       if (from && !(await trAlive(from))) { trRelease(); return { ok: false, error: 'The page is gone.' }; }
     } else trBusy++;
     // The bridge gives a translation 60 s (and one more try when the answer can't be read): wait longer than that.
-    const r = await hostRequest('translate', { target: trName(target), segments: Object.fromEntries(missing.map(([i, x]) => [String(i), x])) }, 150000)
+    const r = await hostRequest('translate', { target: trName(target), model, segments: Object.fromEntries(missing.map(([i, x]) => [String(i), x])) }, 150000)
       .catch((e) => ({ ok: false, error: e.message }));
     trRelease();
     if (!r.ok) return { ok: false, error: r.error };
@@ -761,8 +765,8 @@ async function trBatch(texts, from = null) {
       const v = r.map?.[String(i)];
       if (typeof v !== 'string') continue;
       out[i] = v;
-      cache.delete(`${target}|${x}`);
-      cache.set(`${target}|${x}`, v);
+      cache.delete(`${key}|${x}`);
+      cache.set(`${key}|${x}`, v);
     }
     trCacheSave();
   }
@@ -841,7 +845,7 @@ async function trCapture(windowId, rect, dpr) {
 }
 async function trImage(image) {
   const s = await getSettings();
-  return hostRequest('translate_image', { target: trName(trTarget(s)), image }, 120000);
+  return hostRequest('translate_image', { target: trName(trTarget(s)), model: trModelOf(s), image }, 120000);
 }
 
 chrome.runtime.onMessage.addListener((m, sender, respond) => {
@@ -857,12 +861,12 @@ chrome.runtime.onMessage.addListener((m, sender, respond) => {
   }
   if (m?.type === 'tr_compose' && typeof m.text === 'string') {
     const to = TR_LANGS.includes(m.to) ? m.to : 'en';
-    hostRequest('translate', { target: trName(to), style: 'compose', segments: { 1: m.text.slice(0, 8000) } }, 60000)
+    getSettings().then((s) => hostRequest('translate', { target: trName(to), style: 'compose', model: trModelOf(s), segments: { 1: m.text.slice(0, 8000) } }, 60000))
       .then((r) => respond(r.ok && typeof r.map?.['1'] === 'string' ? { ok: true, text: r.map['1'] } : { ok: false, error: r.error }));
     return true;
   }
   if (m?.type === 'tr_fix' && typeof m.text === 'string') { // the same text, corrected in its own language (Haiku)
-    hostRequest('translate', { style: 'fix', segments: { 1: m.text.slice(0, 8000) } }, 60000)
+    getSettings().then((s) => hostRequest('translate', { style: 'fix', model: trModelOf(s), segments: { 1: m.text.slice(0, 8000) } }, 60000))
       .then((r) => respond(r.ok && typeof r.map?.['1'] === 'string' ? { ok: true, text: r.map['1'] } : { ok: false, error: r.error }));
     return true;
   }

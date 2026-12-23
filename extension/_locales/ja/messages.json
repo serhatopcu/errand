@@ -1378,5 +1378,14 @@
   },
   "ccInTmuxNote": {
     "message": "このセッションは開いていて、Errand のターミナルで動いています。「ここで書く」で表示され、入力した内容がそのまま届きます。"
+  },
+  "trModel": {
+    "message": "翻訳モデル"
+  },
+  "trModelHint": {
+    "message": "Haiku は速く、プランの使用量も少なめです。Sonnet と Opus はより上手に翻訳しますが、使用量が増えます。"
+  },
+  "trModelAuto": {
+    "message": "自動（読むときは Haiku、書くときは Sonnet）"
   }
 }

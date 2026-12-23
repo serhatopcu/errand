@@ -1378,5 +1378,14 @@
   },
   "ccInTmuxNote": {
     "message": "Sesi ini terbuka dan berjalan di terminal Errand: “Tulis di sini” menampilkannya, dan yang Anda ketik masuk ke sesi itu."
+  },
+  "trModel": {
+    "message": "Model terjemahan"
+  },
+  "trModelHint": {
+    "message": "Haiku cepat dan hemat kuota paket Anda; Sonnet dan Opus menerjemahkan lebih baik tetapi memakai lebih banyak."
+  },
+  "trModelAuto": {
+    "message": "Otomatis (Haiku saat membaca, Sonnet untuk tulisan Anda)"
   }
 }

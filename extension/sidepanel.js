@@ -344,6 +344,7 @@ function renderTranslate() {
     for (const c of ['en', ...TR_LANGS.filter((x) => x !== 'en')]) cs.appendChild(new Option(names.of(c), c));
   }
   cs.value = settings.composeTo || 'en';
+  $('set-tr-model').value = settings.trModel || '';
   $('set-tr-auto').checked = !!settings.translateAuto;
   $('set-tr-buttons').checked = settings.translateButtons !== false;
   $('set-usage-badge').checked = settings.usageBadge !== false;
@@ -360,6 +361,7 @@ function renderTranslate() {
 }
 $('set-tr-to').addEventListener('change', (e) => post({ type: 'settings', patch: { translateTo: e.target.value } }));
 $('set-tr-auto').addEventListener('change', (e) => post({ type: 'settings', patch: { translateAuto: e.target.checked } }));
+$('set-tr-model').addEventListener('change', (e) => post({ type: 'settings', patch: { trModel: e.target.value } }));
 $('set-compose-to').addEventListener('change', (e) => post({ type: 'settings', patch: { composeTo: e.target.value } }));
 $('set-tr-buttons').addEventListener('change', (e) => post({ type: 'settings', patch: { translateButtons: e.target.checked } }));
 $('set-usage-badge').addEventListener('change', (e) => post({ type: 'settings', patch: { usageBadge: e.target.checked } }));
@@ -1137,7 +1139,7 @@ chrome.storage.onChanged.addListener((ch, area) => { if (area === 'local' && ch.
 $('btn-notes').addEventListener('click', () => notesView($('notes').hidden));
 
 // ---------------------------------------------------------------- about: who made it, what's new, what's next
-const RELEASES = [['1.13.4', '2026-12-17'], ['1.13.3', '2026-12-16'], ['1.13.2', '2026-12-15'], ['1.13.1', '2026-12-15'], ['1.13.0', '2026-12-12'], ['1.12.0', '2026-12-09'], ['1.11.0', '2026-12-08'], ['1.10.0', '2026-12-08'], ['1.9.0', '2026-12-06'], ['1.8.3', '2026-12-06'], ['1.8.2', '2026-12-06'], ['1.8.1', '2026-12-06'], ['1.8.0', '2026-12-06'], ['1.7.1', '2026-12-06'], ['1.7.0', '2026-12-04'], ['1.6.1', '2026-12-04'], ['1.6.0', '2026-12-03'], ['1.5.0', '2026-12-03'], ['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
+const RELEASES = [['1.13.5', '2026-12-23'], ['1.13.4', '2026-12-17'], ['1.13.3', '2026-12-16'], ['1.13.2', '2026-12-15'], ['1.13.1', '2026-12-15'], ['1.13.0', '2026-12-12'], ['1.12.0', '2026-12-09'], ['1.11.0', '2026-12-08'], ['1.10.0', '2026-12-08'], ['1.9.0', '2026-12-06'], ['1.8.3', '2026-12-06'], ['1.8.2', '2026-12-06'], ['1.8.1', '2026-12-06'], ['1.8.0', '2026-12-06'], ['1.7.1', '2026-12-06'], ['1.7.0', '2026-12-04'], ['1.6.1', '2026-12-04'], ['1.6.0', '2026-12-03'], ['1.5.0', '2026-12-03'], ['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
 const LINKS = {
   aientegre: 'https://aientegre.com/?utm_source=errand&utm_medium=extension',
   updates: language() === 'tr' ? 'https://aientegre.com/errand#guncellemeler' : 'https://aientegre.com/en/errand#updates',

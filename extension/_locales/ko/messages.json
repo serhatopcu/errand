@@ -1378,5 +1378,14 @@
   },
   "ccInTmuxNote": {
     "message": "이 세션은 열려 있고 Errand의 터미널에서 실행 중이에요. “여기서 쓰기”를 누르면 보이고, 입력한 내용이 그 세션으로 가요."
+  },
+  "trModel": {
+    "message": "번역 모델"
+  },
+  "trModelHint": {
+    "message": "Haiku는 빠르고 요금제 사용량이 적습니다. Sonnet과 Opus는 더 잘 번역하지만 더 많이 사용합니다."
+  },
+  "trModelAuto": {
+    "message": "자동 (읽을 때 Haiku, 쓸 때 Sonnet)"
   }
 }
