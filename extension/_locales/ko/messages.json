@@ -117,13 +117,10 @@
     "message": "복사됨"
   },
   "hostNotInstalledTitle": {
-    "message": "브리지가 설치되지 않았어요."
-  },
-  "hostNotInstalledBody": {
-    "message": "Errand를 쓰려면 컴퓨터에 작은 브리지와, 설치 후 로그인한 Claude Code가 필요해요. 이 명령을 터미널(macOS 또는 Linux)에 붙여넣은 다음 다시 시도를 누르세요:"
+    "message": "한 단계 남았어요: 이 컴퓨터에 Errand 설정하기"
   },
   "hostErrorTitle": {
-    "message": "브리지에 연결할 수 없어요."
+    "message": "Errand 도우미가 응답하지 않았어요."
   },
   "retry": {
     "message": "다시 시도"
@@ -132,7 +129,7 @@
     "message": "서버에서 보낸 작업이 실행 중이에요. 끝날 때까지 기다리거나 중지하세요."
   },
   "errHostLost": {
-    "message": "브리지 연결이 끊겼어요: $1"
+    "message": "Errand 도우미와 연결이 끊겼어요: $1"
   },
   "errClaudeExited": {
     "message": "Claude Code가 예기치 않게 종료됐어요. $1"
@@ -144,7 +141,7 @@
     "message": "Claude가 아직 이전 작업을 하고 있어요."
   },
   "errNotInstalled": {
-    "message": "브리지가 설치되지 않았어요. 패널 상단의 안내를 따라 주세요."
+    "message": "이 컴퓨터에 아직 Errand가 설정되지 않았어요. 패널 상단의 안내를 따라 주세요."
   },
   "infoStopped": {
     "message": "중지됨."
@@ -864,13 +861,13 @@
     "message": "예약된 작업 \"$1\""
   },
   "schedNotStarted": {
-    "message": "시작할 수 없어요: 브리지가 준비되지 않았어요."
+    "message": "시작할 수 없어요: Errand 도우미가 준비되지 않았어요."
   },
   "schedNothing": {
     "message": "할 일이 없어요."
   },
   "schedLost": {
-    "message": "작업 중에 브리지가 멈췄어요."
+    "message": "작업 중에 Errand 도우미가 멈췄어요."
   },
   "notifSchedDone": {
     "message": "$1: 완료"
@@ -976,12 +973,6 @@
   },
   "close": {
     "message": "닫기"
-  },
-  "hostInstallAi": {
-    "message": "가장 쉬운 방법: 이것을 Claude Code에 붙여넣으면 Errand를 설치해 줍니다:"
-  },
-  "installPrompt": {
-    "message": "Errand를 설치해 줘: https://aientegre.com/errand/install.txt 의 안내를 따라 줘"
   },
   "serverAiHint": {
     "message": "또는 Claude Code에 맡기세요: 이 컴퓨터의 Claude Code에 붙여넣고 user@server를 내 서버로 바꾸세요:"
@@ -1173,7 +1164,7 @@
     "message": "Errand는 서버 기능까지 모두 무료예요. 아래에서 내 서버를 연결하거나 aientegre에서 준비된 서버를 받으세요."
   },
   "bridgeOld": {
-    "message": "이 컴퓨터의 Errand 브리지가 이전 버전입니다. 업데이트하세요: aientegre.com/en/errand 의 설치 명령을 다시 실행한 다음 Chrome을 다시 시작하세요."
+    "message": "이 컴퓨터의 Errand 도우미가 이전 버전입니다. 업데이트하세요: aientegre.com/en/errand 의 설치 명령을 다시 실행한 다음 Chrome을 다시 시작하세요."
   },
   "voiceStart": {
     "message": "입력 대신 말하기"
@@ -1313,14 +1304,11 @@
   "termJobFailed": {
     "message": "백그라운드 명령이 오류로 끝났어요(코드 $2): $1"
   },
-  "hostNotInstalledBodyWin": {
-    "message": "Errand에는 컴퓨터에 설치하는 작은 브리지와, 설치 및 로그인된 Claude Code가 필요합니다. 아래 명령을 PowerShell에 붙여 넣은 다음 다시 시도를 누르세요(Windows 지원은 실험 단계입니다):"
-  },
   "srvNoTmuxWin": {
     "message": "이 보기에는 tmux가 필요한데 Windows에는 tmux가 없습니다. Errand에서 이어서 여는 Claude Code 세션은 대신 별도의 창에서 열립니다."
   },
   "bridgeUpdateTitle": {
-    "message": "이 컴퓨터의 브리지를 업데이트해야 합니다"
+    "message": "이 컴퓨터의 Errand 도우미를 업데이트해야 합니다"
   },
   "bridgeUpdateBody": {
     "message": "업데이트하기 전에는 일부 새 기능이 작동하지 않습니다. 몇 초면 끝나고 다른 것은 바뀌지 않습니다."
@@ -1338,16 +1326,16 @@
     "message": "나중에"
   },
   "bridgeUpdated": {
-    "message": "브리지를 업데이트했습니다 ($1)."
+    "message": "Errand 도우미를 업데이트했습니다 ($1)."
   },
   "bridgeUpdateBusy": {
     "message": "작업이 실행 중입니다. 끝난 뒤 업데이트하세요."
   },
   "bridgeUpdateNone": {
-    "message": "새 브리지를 아직 내려받을 수 없습니다. 나중에 다시 시도하세요."
+    "message": "새 도우미를 아직 내려받을 수 없습니다. 나중에 다시 시도하세요."
   },
   "bridgeUpdateFailed": {
-    "message": "업데이트하지 못했습니다. 브리지는 그대로입니다. $1"
+    "message": "업데이트하지 못했습니다. 도우미는 그대로입니다. $1"
   },
   "srvImageLimit": {
     "message": "사진은 최대 4장, 각 5MB까지입니다."
@@ -1387,5 +1375,179 @@
   },
   "trModelAuto": {
     "message": "자동 (페이지 텍스트는 Haiku, 이미지와 직접 쓴 글은 Sonnet)"
+  },
+  "setupBannerBody": {
+    "message": "Errand를 쓰려면 이 컴퓨터에 작은 무료 도우미가 필요해요. 2분 정도 걸리고, 단계마다 보여 드려요."
+  },
+  "setupShowMe": {
+    "message": "방법 보기"
+  },
+  "setupForTech": {
+    "message": "터미널을 써 봤다면 이것을 붙여넣으세요:"
+  },
+  "setupAlmostBody": {
+    "message": "설정 페이지를 열어 남은 한 단계를 확인하세요."
+  },
+  "wPageTitle": {
+    "message": "Errand 설정"
+  },
+  "wTitle": {
+    "message": "Errand에 오신 것을 환영해요"
+  },
+  "wLead": {
+    "message": "Errand를 쓰면 Claude가 이 브라우저에서 대신 일해 줘요. 남은 건 하나예요: Errand를 내 Claude와 연결해 주는, 이 컴퓨터의 작은 무료 도우미예요. 2분 정도 걸려요."
+  },
+  "wChecking": {
+    "message": "이 컴퓨터를 확인하는 중…"
+  },
+  "wStNoneTitle": {
+    "message": "아직 설정되지 않았어요"
+  },
+  "wStNoneBody": {
+    "message": "아래 단계를 따라 하세요. 다 끝나면 이 페이지가 알아서 알아차리니 새로고침할 필요가 없어요."
+  },
+  "wStErrorTitle": {
+    "message": "Errand 도우미가 시작되지 않았어요"
+  },
+  "wStErrorBody": {
+    "message": "아래 단계를 한 번 더 해 보세요. 그러면 고쳐져요. 그래도 안 되면 컴퓨터를 다시 시작하고 다시 해 보세요."
+  },
+  "wStNoClaudeTitle": {
+    "message": "거의 다 됐어요: Claude Code가 없어요"
+  },
+  "wStNoClaudeBody": {
+    "message": "Errand 도우미는 설치됐지만, 이 컴퓨터에 Claude Code(내 Claude 요금제로 일을 처리하는 Anthropic의 무료 프로그램)가 없어요. $1을 열고 이 줄을 붙여넣은 다음 Enter를 누르세요:"
+  },
+  "wStLoginTitle": {
+    "message": "거의 다 됐어요: Claude에 로그인하세요"
+  },
+  "wStLoginBody": {
+    "message": "Claude Code는 설치됐지만 아직 Claude 계정에 로그인하지 않았어요. $1을 열고 이 줄을 붙여넣은 다음 Enter를 누르고, 열리는 브라우저에서 로그인하세요:"
+  },
+  "wStUnsupportedTitle": {
+    "message": "이 기기에서는 Errand를 쓸 수 없어요"
+  },
+  "wStUnsupportedBody": {
+    "message": "Errand에는 Claude Code가 실행되는 Mac, Windows 또는 Linux 컴퓨터가 필요해요. 그런 컴퓨터의 Chrome에 Errand를 설치하세요."
+  },
+  "wReadyTitle": {
+    "message": "Errand 준비 완료"
+  },
+  "wReadyBody": {
+    "message": "모두 설정됐어요. Errand를 열고 Claude에게 할 일을 말해 보세요."
+  },
+  "wOpen": {
+    "message": "Errand 열기"
+  },
+  "wOpenHint": {
+    "message": "브라우저 오른쪽 위의 Errand 아이콘을 클릭하세요."
+  },
+  "wPinTitle": {
+    "message": "나중에 Errand를 찾는 곳"
+  },
+  "wPinBody": {
+    "message": "Errand 아이콘은 브라우저 오른쪽 위 도구 모음에 있어요. 보이지 않나요? 퍼즐 조각 (1)을 클릭한 다음 Errand 옆의 핀 (2)을 클릭하세요. 그러면 아이콘이 도구 모음에 계속 남아 있어요."
+  },
+  "wDetails": {
+    "message": "자세히"
+  },
+  "wHowTitle": {
+    "message": "설정 방법"
+  },
+  "wTabTerm": {
+    "message": "$1로"
+  },
+  "wRecommended": {
+    "message": "추천"
+  },
+  "wTabApp": {
+    "message": "Claude 앱으로"
+  },
+  "wT1Title": {
+    "message": "$1 열기"
+  },
+  "wT1BodyMac": {
+    "message": "⌘(Command)와 스페이스 바를 함께 누르고 Terminal을 입력한 다음 Enter를 누르세요."
+  },
+  "wT1BodyWin": {
+    "message": "Windows 키를 누르고 PowerShell을 입력한 다음 Enter를 누르세요."
+  },
+  "wT1BodyLinux": {
+    "message": "Ctrl+Alt+T를 누르거나 앱 목록에서 Terminal을 여세요."
+  },
+  "wT2Title": {
+    "message": "이 줄 복사하기"
+  },
+  "wT2Body": {
+    "message": "복사를 클릭하세요. 이 줄을 이해할 필요는 없어요. Errand 도우미를 내려받아 설치하고, Claude Code가 없으면 그것도 설치해요."
+  },
+  "wT3Title": {
+    "message": "붙여넣고 Enter 누르기"
+  },
+  "wT3BodyMac": {
+    "message": "Terminal 창을 클릭하고 ⌘V를 눌러 붙여넣은 다음 Enter를 누르세요."
+  },
+  "wT3BodyWin": {
+    "message": "PowerShell 창을 클릭하고 Ctrl+V를 눌러(또는 마우스 오른쪽 버튼을 클릭해) 붙여넣은 다음 Enter를 누르세요."
+  },
+  "wT3BodyLinux": {
+    "message": "Terminal 창을 클릭하고 Ctrl+Shift+V를 눌러 붙여넣은 다음 Enter를 누르세요."
+  },
+  "wT4Title": {
+    "message": "안내에 따라 하기"
+  },
+  "wT4Body": {
+    "message": "단계마다 쉬운 말로 알려 줘요. Claude Code에 아직 로그인하지 않았다면 브라우저가 열려요. Claude 계정으로 로그인하세요. 'All set'이 표시되면 이 페이지가 저절로 '준비 완료'로 바뀌어요."
+  },
+  "wA1Title": {
+    "message": "Claude 앱을 열고 Code 클릭하기"
+  },
+  "wA1Body": {
+    "message": "Code는 왼쪽 사이드바 맨 위에 있어요."
+  },
+  "wA1Link": {
+    "message": "이 컴퓨터에 Claude 앱이 없나요? 무료로 내려받기"
+  },
+  "wA2Title": {
+    "message": "Local, 폴더, Manual 선택하기"
+  },
+  "wA2Body": {
+    "message": "메시지 입력란 아래에서 실행 위치를 Local (2)로 설정하고, 폴더 버튼을 클릭해 Open folder… (3; 아무 폴더나 괜찮아요. 문서 폴더도 돼요)를 선택한 다음, 모드를 Manual (4)로 설정하세요. Auto는 안 돼요: Auto에서는 Claude가 설치 프로그램을 실행하지 않을 수 있어요."
+  },
+  "wA3Title": {
+    "message": "이 문장을 붙여넣고 보내기"
+  },
+  "wA3Body": {
+    "message": "복사해서 메시지 입력란에 붙여넣고 Enter를 누르세요."
+  },
+  "wAppPrompt": {
+    "message": "이 컴퓨터에 Errand를 설치해 줘: https://aientegre.com/errand/install.txt 의 안내를 따라서 거기 나온 설치 명령을 실행해 줘."
+  },
+  "wA4Title": {
+    "message": "Claude가 물어보면 단계마다 승인하기"
+  },
+  "wA4Body": {
+    "message": "Claude는 명령을 실행하기 전에 매번 물어봐요. 승인하세요. Claude Code에 로그인해야 하면 이 페이지가 방법을 보여 줘요. 모두 끝나면 페이지가 저절로 '준비 완료'로 바뀌어요."
+  },
+  "wWinNote": {
+    "message": "Windows용 Errand는 새로 나왔어요. 잘 안 되는 게 있으면 알려 주세요. 고쳐 드릴게요:"
+  },
+  "wWhyTitle": {
+    "message": "Errand에 왜 도우미가 필요한가요?"
+  },
+  "wWhyBody": {
+    "message": "Chrome은 확장 프로그램이 컴퓨터에서 프로그램을 실행하지 못하게 해요. Errand의 일은 내 Claude 요금제로 실행되는 Anthropic의 프로그램 Claude Code가 하는데, 이 프로그램은 Chrome에 등록된 작은 도우미만 실행할 수 있어요. 도우미는 무료이고 오픈 소스예요."
+  },
+  "wNeed": {
+    "message": "Pro나 Max 같은 Claude 유료 요금제가 필요해요. 무료 요금제에는 Claude Code가 포함되지 않아요. Errand 자체는 무료예요."
+  },
+  "wHelp": {
+    "message": "도움말 및 가이드"
+  },
+  "wReport": {
+    "message": "문제 신고"
+  },
+  "rel_1_13_7": {
+    "message": "이제 처음 설정이 간단해요: Errand를 설치하면 단계별 그림이 있는 설정 페이지가 열리고, 모두 작동하면 저절로 '준비 완료'로 바뀌어요. 설치 명령은 이제 Claude Code(와 Node.js)가 없으면 함께 설치하고 Claude 로그인도 시작하며, Claude Code가 없거나 로그아웃되어 있으면 패널이 남은 일을 알려 줘요."
   }
 }

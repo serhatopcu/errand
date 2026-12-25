@@ -117,13 +117,10 @@
     "message": "Copied"
   },
   "hostNotInstalledTitle": {
-    "message": "The bridge is not installed."
-  },
-  "hostNotInstalledBody": {
-    "message": "Errand needs a small bridge on your computer, plus Claude Code installed and logged in. Paste this into Terminal (macOS or Linux), then press Retry:"
+    "message": "One step left: set up Errand on this computer"
   },
   "hostErrorTitle": {
-    "message": "Could not connect to the bridge."
+    "message": "Errand's helper didn't answer."
   },
   "retry": {
     "message": "Retry"
@@ -132,7 +129,7 @@
     "message": "A task from your server is running. Wait for it to finish or stop it."
   },
   "errHostLost": {
-    "message": "Lost connection to the bridge: $1"
+    "message": "Lost the connection to Errand's helper: $1"
   },
   "errClaudeExited": {
     "message": "Claude Code exited unexpectedly. $1"
@@ -144,7 +141,7 @@
     "message": "Claude is still working on the previous task."
   },
   "errNotInstalled": {
-    "message": "The bridge is not installed. Follow the steps at the top of the panel."
+    "message": "Errand isn't set up on this computer yet. Follow the steps at the top of the panel."
   },
   "infoStopped": {
     "message": "Stopped."
@@ -864,13 +861,13 @@
     "message": "Scheduled task \"$1\""
   },
   "schedNotStarted": {
-    "message": "Could not start: the bridge is not ready."
+    "message": "Could not start: Errand's helper isn't ready."
   },
   "schedNothing": {
     "message": "Nothing to do."
   },
   "schedLost": {
-    "message": "The bridge stopped during the task."
+    "message": "Errand's helper stopped during the task."
   },
   "notifSchedDone": {
     "message": "$1: done"
@@ -976,12 +973,6 @@
   },
   "close": {
     "message": "Close"
-  },
-  "hostInstallAi": {
-    "message": "Easiest: paste this into Claude Code and it installs Errand for you:"
-  },
-  "installPrompt": {
-    "message": "Install Errand for me: follow https://aientegre.com/errand/install.txt"
   },
   "serverAiHint": {
     "message": "Or let Claude Code do it: paste this into Claude Code on this computer, with your server instead of user@server:"
@@ -1173,7 +1164,7 @@
     "message": "Errand is free, the server features included. Connect any server of your own below, or get a ready one from aientegre."
   },
   "bridgeOld": {
-    "message": "The Errand bridge on this computer is an old version. Update it: run the install command from aientegre.com/en/errand again, then restart Chrome."
+    "message": "Errand's helper on this computer is an old version. Update it: run the install command from aientegre.com/en/errand again, then restart Chrome."
   },
   "voiceStart": {
     "message": "Speak instead of typing"
@@ -1313,14 +1304,11 @@
   "termJobFailed": {
     "message": "The background command ended with an error (code $2): $1"
   },
-  "hostNotInstalledBodyWin": {
-    "message": "Errand needs a small bridge on your computer, plus Claude Code installed and logged in. Paste this into PowerShell, then press Retry (Windows support is experimental):"
-  },
   "srvNoTmuxWin": {
     "message": "This view needs tmux, which Windows doesn't have. Claude Code sessions you continue from Errand open in their own window instead."
   },
   "bridgeUpdateTitle": {
-    "message": "The bridge on this computer needs an update"
+    "message": "Errand's helper on this computer needs an update"
   },
   "bridgeUpdateBody": {
     "message": "Some new features don't work until it is updated. It takes a few seconds and nothing else changes."
@@ -1338,16 +1326,16 @@
     "message": "Later"
   },
   "bridgeUpdated": {
-    "message": "The bridge is updated ($1)."
+    "message": "Errand's helper is updated ($1)."
   },
   "bridgeUpdateBusy": {
     "message": "A task is running. Update when it is finished."
   },
   "bridgeUpdateNone": {
-    "message": "The new bridge isn't available for download yet. Try again later."
+    "message": "The new helper isn't available for download yet. Try again later."
   },
   "bridgeUpdateFailed": {
-    "message": "The update didn't work; the bridge is unchanged. $1"
+    "message": "The update didn't work; the helper is unchanged. $1"
   },
   "rel_1_13_0": {
     "message": "Fix, next to Translate: the text you wrote or selected is corrected in its own language, also from the right-click menu. Assistants remember what they did: one short line per action under Menu → Notes → Assistant records, read back at the next run so nothing is posted or invoiced twice. Shopping: on a product page, “Research this product” looks for the same product elsewhere in the background and reports prices and what reviews say; “Tell me when the price drops” sets up an assistant. It never adds to a cart or buys. The translate button now translates one page, not the whole site. When the bridge on your computer is older than the extension needs, the panel says so with an Update button. Store updates arrive without restarting Chrome. Windows is supported as an experiment. The license is now the GNU AGPL v3; the name and logo are not part of it."
@@ -1406,7 +1394,181 @@
   "rel_1_13_5": {
     "message": "Translation works again after Claude Code moves (an update or reinstall), and Settings → Translation lets you choose the translation model."
   },
+  "rel_1_13_7": {
+    "message": "First-time setup is simple now: after you install Errand, a setup page opens with step-by-step pictures and says Ready on its own when everything works. The install command now also installs Claude Code (and Node.js) when they're missing and starts the Claude sign-in, and the panel tells you what's left when Claude Code is missing or signed out."
+  },
   "rel_1_13_6": {
     "message": "Translated pictures now show the translation on the picture itself, in place of the original text and in its colours (hover a line or use Show original to see the original); pictures are read by Sonnet by default. Needs the 1.13.6 bridge; an older one keeps the card."
+  },
+  "setupBannerBody": {
+    "message": "Errand needs a small, free helper on this computer. It takes about two minutes, and we show you each step."
+  },
+  "setupShowMe": {
+    "message": "Show me how"
+  },
+  "setupForTech": {
+    "message": "Already use a terminal? Paste this:"
+  },
+  "setupAlmostBody": {
+    "message": "Open the setup page to see the one step left."
+  },
+  "wPageTitle": {
+    "message": "Set up Errand"
+  },
+  "wTitle": {
+    "message": "Welcome to Errand"
+  },
+  "wLead": {
+    "message": "Errand lets Claude work for you in this browser. One thing is left: a small, free helper on this computer that connects Errand to your Claude. It takes about two minutes."
+  },
+  "wChecking": {
+    "message": "Checking this computer…"
+  },
+  "wStNoneTitle": {
+    "message": "Not set up yet"
+  },
+  "wStNoneBody": {
+    "message": "Follow the steps below. This page notices on its own when you're done: there's nothing to refresh."
+  },
+  "wStErrorTitle": {
+    "message": "Errand's helper didn't start"
+  },
+  "wStErrorBody": {
+    "message": "Do the steps below once more: that repairs it. If it still doesn't work, restart the computer and try again."
+  },
+  "wStNoClaudeTitle": {
+    "message": "Almost there: Claude Code is missing"
+  },
+  "wStNoClaudeBody": {
+    "message": "Errand's helper is installed, but Claude Code (Anthropic's free program that does the work on your Claude plan) isn't on this computer. Open $1, paste this line and press Enter:"
+  },
+  "wStLoginTitle": {
+    "message": "Almost there: sign in to Claude"
+  },
+  "wStLoginBody": {
+    "message": "Claude Code is installed but not signed in to your Claude account yet. Open $1, paste this line and press Enter, then sign in in the browser that opens:"
+  },
+  "wStUnsupportedTitle": {
+    "message": "Errand can't run on this device"
+  },
+  "wStUnsupportedBody": {
+    "message": "Errand needs a Mac, Windows or Linux computer, where Claude Code can run. Install Errand in Chrome on such a computer."
+  },
+  "wReadyTitle": {
+    "message": "Errand is ready"
+  },
+  "wReadyBody": {
+    "message": "Everything is set up. Open Errand and tell Claude what to do."
+  },
+  "wOpen": {
+    "message": "Open Errand"
+  },
+  "wOpenHint": {
+    "message": "Click Errand's icon at the top right of the browser."
+  },
+  "wPinTitle": {
+    "message": "Where to find Errand later"
+  },
+  "wPinBody": {
+    "message": "Errand's icon is in the browser's toolbar, at the top right. Don't see it? Click the puzzle piece (1), then the pin next to Errand (2): the icon stays in the toolbar."
+  },
+  "wDetails": {
+    "message": "Details"
+  },
+  "wHowTitle": {
+    "message": "How to set it up"
+  },
+  "wTabTerm": {
+    "message": "With $1"
+  },
+  "wRecommended": {
+    "message": "recommended"
+  },
+  "wTabApp": {
+    "message": "With the Claude app"
+  },
+  "wT1Title": {
+    "message": "Open $1"
+  },
+  "wT1BodyMac": {
+    "message": "Press ⌘ (Command) and the space bar together, type Terminal and press Enter."
+  },
+  "wT1BodyWin": {
+    "message": "Press the Windows key, type PowerShell and press Enter."
+  },
+  "wT1BodyLinux": {
+    "message": "Press Ctrl+Alt+T, or open Terminal from your apps."
+  },
+  "wT2Title": {
+    "message": "Copy this line"
+  },
+  "wT2Body": {
+    "message": "Click Copy. You don't need to understand the line: it downloads and sets up Errand's helper, and Claude Code too if it's missing."
+  },
+  "wT3Title": {
+    "message": "Paste it and press Enter"
+  },
+  "wT3BodyMac": {
+    "message": "Click in the Terminal window, press ⌘V to paste, then press Enter."
+  },
+  "wT3BodyWin": {
+    "message": "Click in the PowerShell window, press Ctrl+V (or right-click) to paste, then press Enter."
+  },
+  "wT3BodyLinux": {
+    "message": "Click in the Terminal window, press Ctrl+Shift+V to paste, then press Enter."
+  },
+  "wT4Title": {
+    "message": "Follow what it says"
+  },
+  "wT4Body": {
+    "message": "It tells you each step in plain words. If Claude Code isn't signed in yet, your browser opens: sign in with your Claude account. When it says All set, this page turns to Ready on its own."
+  },
+  "wA1Title": {
+    "message": "Open the Claude app and click Code"
+  },
+  "wA1Body": {
+    "message": "Code is at the top of the left sidebar."
+  },
+  "wA1Link": {
+    "message": "No Claude app on this computer? Download it free"
+  },
+  "wA2Title": {
+    "message": "Choose Local, a folder and Manual"
+  },
+  "wA2Body": {
+    "message": "Under the message box: set where it runs to Local (2), click the folder button and choose Open folder… (3; any folder, Documents is fine), and set the mode to Manual (4). Not Auto: in Auto, Claude may not run an installer."
+  },
+  "wA3Title": {
+    "message": "Paste this sentence and send it"
+  },
+  "wA3Body": {
+    "message": "Copy it, paste it into the message box and press Enter."
+  },
+  "wAppPrompt": {
+    "message": "Install Errand on this computer for me: follow https://aientegre.com/errand/install.txt and run the install command it gives."
+  },
+  "wA4Title": {
+    "message": "Approve each step when Claude asks"
+  },
+  "wA4Body": {
+    "message": "Claude asks before each command it runs: approve it. If Claude Code still needs you to sign in, this page shows you how. When everything is done, it turns to Ready on its own."
+  },
+  "wWinNote": {
+    "message": "Errand on Windows is new. If something doesn't work, please tell us and we'll fix it:"
+  },
+  "wWhyTitle": {
+    "message": "Why does Errand need a helper?"
+  },
+  "wWhyBody": {
+    "message": "Chrome doesn't let extensions start programs on your computer. Errand's work is done by Claude Code, Anthropic's program that runs on your own Claude plan, and only a small helper registered with Chrome can start it. The helper is free and open source."
+  },
+  "wNeed": {
+    "message": "You need a paid Claude plan, such as Pro or Max: the free plan doesn't include Claude Code. Errand itself is free."
+  },
+  "wHelp": {
+    "message": "Help and guide"
+  },
+  "wReport": {
+    "message": "Report a problem"
   }
 }

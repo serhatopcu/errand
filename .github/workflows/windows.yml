@@ -7,6 +7,8 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+env:
+  ERRAND_NO_LOGIN: '1' # the installer never starts the Claude sign-in here (it would wait for a browser)
 jobs:
   bridge:
     runs-on: windows-latest
@@ -49,6 +51,21 @@ jobs:
           Get-Content store\get-errand.ps1 -Raw | Invoke-Expression
           powershell -NoProfile -ExecutionPolicy Bypass -File $HOME\.errand\app\uninstall.ps1
           if (Test-Path HKCU:\Software\Google\Chrome\NativeMessagingHosts\dev.errand.host) { exit 1 }
+      - name: A computer without Node.js and Claude Code (the installer gets them from nodejs.org and claude.ai)
+        shell: powershell
+        run: |
+          # For this step only, every folder with node or claude in it leaves PATH.
+          $env:Path = ($env:Path -split ';' | Where-Object { $_ -and -not (Test-Path (Join-Path $_ 'node.exe')) -and -not (Test-Path (Join-Path $_ 'claude.cmd')) -and -not (Test-Path (Join-Path $_ 'claude.exe')) }) -join ';'
+          if (Get-Command node -ErrorAction SilentlyContinue) { throw 'node is still on PATH' }
+          if (Get-Command claude -ErrorAction SilentlyContinue) { throw 'claude is still on PATH' }
+          $env:ERRAND_BRIDGE_URL = 'file:///' + ((Resolve-Path store\errand-bridge.tar.gz).Path -replace '\\', '/')
+          Get-Content store\get-errand.ps1 -Raw | Invoke-Expression
+          $c = Get-Content $HOME\.errand\app\host\config.json -Raw | ConvertFrom-Json
+          $c | Format-List
+          if ($c.node -ne (Join-Path $HOME '.errand\node\node.exe')) { throw "node is $($c.node)" }
+          if ($c.claude -ne (Join-Path $HOME '.local\bin\claude.exe')) { throw "claude is $($c.claude)" }
+          & $c.node test\windows-bridge.mjs
+          if ($LASTEXITCODE -ne 0) { exit 1 }
 
   # The command users actually paste, against the live site (run by hand: Actions → Windows bridge → Run workflow).
   live-install:

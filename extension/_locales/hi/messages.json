@@ -117,13 +117,10 @@
     "message": "कॉपी हो गया"
   },
   "hostNotInstalledTitle": {
-    "message": "ब्रिज इंस्टॉल नहीं है।"
-  },
-  "hostNotInstalledBody": {
-    "message": "Errand को आपके कंप्यूटर पर एक छोटे ब्रिज और इंस्टॉल किए हुए, लॉग इन Claude Code की ज़रूरत है। इसे टर्मिनल (macOS या Linux) में पेस्ट करें, फिर फिर से कोशिश करें दबाएँ:"
+    "message": "बस एक कदम बाकी: इस कंप्यूटर पर Errand सेट अप करें"
   },
   "hostErrorTitle": {
-    "message": "ब्रिज से कनेक्ट नहीं हो सका।"
+    "message": "Errand हेल्पर ने जवाब नहीं दिया।"
   },
   "retry": {
     "message": "फिर से कोशिश करें"
@@ -132,7 +129,7 @@
     "message": "आपके सर्वर से आया एक काम चल रहा है। उसके पूरा होने तक इंतज़ार करें या उसे रोकें।"
   },
   "errHostLost": {
-    "message": "ब्रिज से कनेक्शन टूट गया: $1"
+    "message": "Errand हेल्पर से कनेक्शन टूट गया: $1"
   },
   "errClaudeExited": {
     "message": "Claude Code अचानक बंद हो गया। $1"
@@ -144,7 +141,7 @@
     "message": "Claude अभी पिछले काम पर लगा है।"
   },
   "errNotInstalled": {
-    "message": "ब्रिज इंस्टॉल नहीं है। पैनल के ऊपर दिए गए चरण अपनाएँ।"
+    "message": "इस कंप्यूटर पर Errand अभी सेट अप नहीं हुआ है। पैनल के ऊपर दिए गए कदम अपनाएँ।"
   },
   "infoStopped": {
     "message": "रोक दिया गया।"
@@ -864,13 +861,13 @@
     "message": "शेड्यूल किया गया काम \"$1\""
   },
   "schedNotStarted": {
-    "message": "शुरू नहीं हो सका: ब्रिज तैयार नहीं है।"
+    "message": "शुरू नहीं हो सका: Errand हेल्पर तैयार नहीं है।"
   },
   "schedNothing": {
     "message": "करने को कुछ नहीं।"
   },
   "schedLost": {
-    "message": "काम के दौरान ब्रिज रुक गया।"
+    "message": "काम के दौरान Errand हेल्पर रुक गया।"
   },
   "notifSchedDone": {
     "message": "$1: हो गया"
@@ -976,12 +973,6 @@
   },
   "close": {
     "message": "बंद करें"
-  },
-  "hostInstallAi": {
-    "message": "सबसे आसान: इसे Claude Code में चिपकाएँ, वह आपके लिए Errand इंस्टॉल कर देगा:"
-  },
-  "installPrompt": {
-    "message": "मेरे लिए Errand इंस्टॉल करो: https://aientegre.com/errand/install.txt के निर्देश मानो"
   },
   "serverAiHint": {
     "message": "या Claude Code से करवाएँ: इसे इस कंप्यूटर के Claude Code में चिपकाएँ, user@server की जगह अपना सर्वर लिखें:"
@@ -1173,7 +1164,7 @@
     "message": "Errand मुफ़्त है, सर्वर सुविधाओं समेत। नीचे अपना कोई भी सर्वर जोड़ें, या aientegre से तैयार सर्वर लें।"
   },
   "bridgeOld": {
-    "message": "इस कंप्यूटर पर Errand ब्रिज पुराना संस्करण है। इसे अपडेट करें: aientegre.com/en/errand से इंस्टॉल कमांड दोबारा चलाएँ, फिर Chrome को रीस्टार्ट करें।"
+    "message": "इस कंप्यूटर पर Errand हेल्पर पुराना संस्करण है। इसे अपडेट करें: aientegre.com/en/errand से इंस्टॉल कमांड दोबारा चलाएँ, फिर Chrome को रीस्टार्ट करें।"
   },
   "voiceStart": {
     "message": "टाइप करने के बजाय बोलें"
@@ -1313,14 +1304,11 @@
   "termJobFailed": {
     "message": "बैकग्राउंड कमांड त्रुटि के साथ खत्म हुई (कोड $2): $1"
   },
-  "hostNotInstalledBodyWin": {
-    "message": "Errand को आपके कंप्यूटर पर एक छोटे ब्रिज की ज़रूरत है, साथ ही इंस्टॉल और लॉग-इन किया हुआ Claude Code चाहिए। इसे PowerShell में पेस्ट करें, फिर फिर से कोशिश करें दबाएँ (Windows समर्थन प्रायोगिक है):"
-  },
   "srvNoTmuxWin": {
     "message": "इस दृश्य के लिए tmux चाहिए, जो Windows में नहीं है। Errand से जारी किए गए Claude Code सत्र इसके बजाय अपनी अलग विंडो में खुलते हैं।"
   },
   "bridgeUpdateTitle": {
-    "message": "इस कंप्यूटर के ब्रिज को अपडेट करना होगा"
+    "message": "इस कंप्यूटर पर Errand हेल्पर को अपडेट करना होगा"
   },
   "bridgeUpdateBody": {
     "message": "अपडेट होने तक कुछ नई सुविधाएँ काम नहीं करेंगी। इसमें कुछ सेकंड लगते हैं और बाकी कुछ नहीं बदलता।"
@@ -1338,16 +1326,16 @@
     "message": "बाद में"
   },
   "bridgeUpdated": {
-    "message": "ब्रिज अपडेट हो गया ($1)।"
+    "message": "Errand हेल्पर अपडेट हो गया ($1)।"
   },
   "bridgeUpdateBusy": {
     "message": "एक काम चल रहा है। पूरा होने पर अपडेट करें।"
   },
   "bridgeUpdateNone": {
-    "message": "नया ब्रिज अभी डाउनलोड के लिए उपलब्ध नहीं है। बाद में फिर कोशिश करें।"
+    "message": "नया हेल्पर अभी डाउनलोड के लिए उपलब्ध नहीं है। बाद में फिर कोशिश करें।"
   },
   "bridgeUpdateFailed": {
-    "message": "अपडेट नहीं हो पाया; ब्रिज जैसा था वैसा है। $1"
+    "message": "अपडेट नहीं हो पाया; हेल्पर जैसा था वैसा ही है। $1"
   },
   "srvImageLimit": {
     "message": "अधिकतम 4 तस्वीरें, हर एक 5 MB तक।"
@@ -1387,5 +1375,179 @@
   },
   "trModelAuto": {
     "message": "स्वचालित (पेज के टेक्स्ट के लिए Haiku, तस्वीरों और आपके लिखे के लिए Sonnet)"
+  },
+  "setupBannerBody": {
+    "message": "Errand को इस कंप्यूटर पर एक छोटे, मुफ़्त हेल्पर की ज़रूरत है। इसमें करीब दो मिनट लगते हैं, और हम हर कदम दिखाते हैं।"
+  },
+  "setupShowMe": {
+    "message": "मुझे तरीका दिखाएँ"
+  },
+  "setupForTech": {
+    "message": "पहले से टर्मिनल इस्तेमाल करते हैं? इसे पेस्ट करें:"
+  },
+  "setupAlmostBody": {
+    "message": "बचा हुआ एक कदम देखने के लिए सेटअप पेज खोलें।"
+  },
+  "wPageTitle": {
+    "message": "Errand सेट अप करें"
+  },
+  "wTitle": {
+    "message": "Errand में आपका स्वागत है"
+  },
+  "wLead": {
+    "message": "Errand से Claude इस ब्राउज़र में आपके लिए काम करता है। बस एक चीज़ बाकी है: इस कंप्यूटर पर एक छोटा, मुफ़्त हेल्पर, जो Errand को आपके Claude से जोड़ता है। इसमें करीब दो मिनट लगते हैं।"
+  },
+  "wChecking": {
+    "message": "इस कंप्यूटर की जाँच हो रही है…"
+  },
+  "wStNoneTitle": {
+    "message": "अभी सेट अप नहीं हुआ"
+  },
+  "wStNoneBody": {
+    "message": "नीचे दिए गए कदम अपनाएँ। आपका काम पूरा होते ही यह पेज अपने आप पहचान लेगा: कुछ भी रीफ़्रेश करने की ज़रूरत नहीं।"
+  },
+  "wStErrorTitle": {
+    "message": "Errand हेल्पर शुरू नहीं हुआ"
+  },
+  "wStErrorBody": {
+    "message": "नीचे दिए गए कदम एक बार फिर करें: इससे यह ठीक हो जाता है। फिर भी काम न करे, तो कंप्यूटर रीस्टार्ट करके दोबारा कोशिश करें।"
+  },
+  "wStNoClaudeTitle": {
+    "message": "बस थोड़ा बाकी: Claude Code नहीं है"
+  },
+  "wStNoClaudeBody": {
+    "message": "Errand हेल्पर इंस्टॉल है, लेकिन Claude Code (Anthropic का मुफ़्त प्रोग्राम, जो आपके Claude प्लान पर काम करता है) इस कंप्यूटर पर नहीं है। $1 खोलें, यह लाइन पेस्ट करें और Enter दबाएँ:"
+  },
+  "wStLoginTitle": {
+    "message": "बस थोड़ा बाकी: Claude में लॉग इन करें"
+  },
+  "wStLoginBody": {
+    "message": "Claude Code इंस्टॉल है, लेकिन अभी आपके Claude खाते में लॉग इन नहीं है। $1 खोलें, यह लाइन पेस्ट करके Enter दबाएँ, फिर जो ब्राउज़र खुले उसमें लॉग इन करें:"
+  },
+  "wStUnsupportedTitle": {
+    "message": "Errand इस डिवाइस पर नहीं चल सकता"
+  },
+  "wStUnsupportedBody": {
+    "message": "Errand को Mac, Windows या Linux कंप्यूटर चाहिए, जहाँ Claude Code चल सके। ऐसे कंप्यूटर पर Chrome में Errand इंस्टॉल करें।"
+  },
+  "wReadyTitle": {
+    "message": "Errand तैयार है"
+  },
+  "wReadyBody": {
+    "message": "सब कुछ सेट अप हो गया है। Errand खोलें और Claude को बताएँ कि क्या करना है।"
+  },
+  "wOpen": {
+    "message": "Errand खोलें"
+  },
+  "wOpenHint": {
+    "message": "ब्राउज़र में ऊपर दाईं ओर Errand के आइकन पर क्लिक करें।"
+  },
+  "wPinTitle": {
+    "message": "बाद में Errand कहाँ मिलेगा"
+  },
+  "wPinBody": {
+    "message": "Errand का आइकन ब्राउज़र के टूलबार में, ऊपर दाईं ओर है। नहीं दिख रहा? पज़ल के टुकड़े (1) पर क्लिक करें, फिर Errand के पास वाली पिन (2) पर: आइकन टूलबार में बना रहेगा।"
+  },
+  "wDetails": {
+    "message": "विवरण"
+  },
+  "wHowTitle": {
+    "message": "इसे कैसे सेट अप करें"
+  },
+  "wTabTerm": {
+    "message": "$1 से"
+  },
+  "wRecommended": {
+    "message": "सुझाया गया"
+  },
+  "wTabApp": {
+    "message": "Claude ऐप से"
+  },
+  "wT1Title": {
+    "message": "$1 खोलें"
+  },
+  "wT1BodyMac": {
+    "message": "⌘ (Command) और स्पेस बार एक साथ दबाएँ, Terminal टाइप करें और Enter दबाएँ।"
+  },
+  "wT1BodyWin": {
+    "message": "Windows कुंजी दबाएँ, PowerShell टाइप करें और Enter दबाएँ।"
+  },
+  "wT1BodyLinux": {
+    "message": "Ctrl+Alt+T दबाएँ, या अपने ऐप्स में से Terminal खोलें।"
+  },
+  "wT2Title": {
+    "message": "यह लाइन कॉपी करें"
+  },
+  "wT2Body": {
+    "message": "“कॉपी करें” पर क्लिक करें। लाइन को समझने की ज़रूरत नहीं: यह Errand हेल्पर डाउनलोड करके सेट अप करती है, और अगर Claude Code नहीं है तो उसे भी।"
+  },
+  "wT3Title": {
+    "message": "पेस्ट करें और Enter दबाएँ"
+  },
+  "wT3BodyMac": {
+    "message": "Terminal विंडो में क्लिक करें, पेस्ट करने के लिए ⌘V दबाएँ, फिर Enter दबाएँ।"
+  },
+  "wT3BodyWin": {
+    "message": "PowerShell विंडो में क्लिक करें, पेस्ट करने के लिए Ctrl+V दबाएँ (या राइट-क्लिक करें), फिर Enter दबाएँ।"
+  },
+  "wT3BodyLinux": {
+    "message": "Terminal विंडो में क्लिक करें, पेस्ट करने के लिए Ctrl+Shift+V दबाएँ, फिर Enter दबाएँ।"
+  },
+  "wT4Title": {
+    "message": "जो बताया जाए, वैसा करें"
+  },
+  "wT4Body": {
+    "message": "यह हर कदम आसान शब्दों में बताता है। अगर Claude Code में अभी लॉग इन नहीं है, तो आपका ब्राउज़र खुलेगा: अपने Claude खाते से लॉग इन करें। जब “All set” लिखा आए, तो यह पेज अपने आप “तैयार” हो जाएगा।"
+  },
+  "wA1Title": {
+    "message": "Claude ऐप खोलें और Code पर क्लिक करें"
+  },
+  "wA1Body": {
+    "message": "Code बाईं साइडबार में सबसे ऊपर है।"
+  },
+  "wA1Link": {
+    "message": "इस कंप्यूटर पर Claude ऐप नहीं है? मुफ़्त में डाउनलोड करें"
+  },
+  "wA2Title": {
+    "message": "Local, एक फ़ोल्डर और Manual चुनें"
+  },
+  "wA2Body": {
+    "message": "मैसेज बॉक्स के नीचे: चलने की जगह Local (2) पर सेट करें, फ़ोल्डर बटन पर क्लिक करके Open folder… (3; कोई भी फ़ोल्डर चलेगा, Documents ठीक है) चुनें, और मोड Manual (4) पर सेट करें। Auto नहीं: Auto में Claude शायद इंस्टॉलर न चलाए।"
+  },
+  "wA3Title": {
+    "message": "यह वाक्य पेस्ट करके भेजें"
+  },
+  "wA3Body": {
+    "message": "इसे कॉपी करें, मैसेज बॉक्स में पेस्ट करें और Enter दबाएँ।"
+  },
+  "wAppPrompt": {
+    "message": "इस कंप्यूटर पर मेरे लिए Errand इंस्टॉल करो: https://aientegre.com/errand/install.txt के निर्देश मानो और उसमें दिया गया इंस्टॉल कमांड चलाओ।"
+  },
+  "wA4Title": {
+    "message": "Claude पूछे तो हर कदम को मंज़ूरी दें"
+  },
+  "wA4Body": {
+    "message": "Claude हर कमांड चलाने से पहले पूछता है: उसे मंज़ूरी दें। अगर Claude Code में अभी लॉग इन करना बाकी है, तो यह पेज बताएगा कि कैसे करें। सब पूरा होने पर यह अपने आप “तैयार” हो जाएगा।"
+  },
+  "wWinNote": {
+    "message": "Windows पर Errand नया है। अगर कुछ काम न करे, तो कृपया हमें बताएँ, हम ठीक कर देंगे:"
+  },
+  "wWhyTitle": {
+    "message": "Errand को हेल्पर की ज़रूरत क्यों है?"
+  },
+  "wWhyBody": {
+    "message": "Chrome एक्सटेंशन को आपके कंप्यूटर पर प्रोग्राम शुरू करने नहीं देता। Errand का काम Claude Code करता है, जो Anthropic का प्रोग्राम है और आपके अपने Claude प्लान पर चलता है, और उसे सिर्फ़ Chrome में रजिस्टर किया गया एक छोटा हेल्पर ही शुरू कर सकता है। हेल्पर मुफ़्त और ओपन सोर्स है।"
+  },
+  "wNeed": {
+    "message": "आपको Pro या Max जैसा पेड Claude प्लान चाहिए: मुफ़्त प्लान में Claude Code शामिल नहीं है। Errand खुद मुफ़्त है।"
+  },
+  "wHelp": {
+    "message": "मदद और गाइड"
+  },
+  "wReport": {
+    "message": "समस्या बताएँ"
+  },
+  "rel_1_13_7": {
+    "message": "पहली बार का सेटअप अब आसान है: Errand इंस्टॉल करने के बाद एक सेटअप पेज खुलता है, जिसमें हर कदम की तस्वीरें हैं, और सब काम करने लगे तो वह अपने आप “तैयार” दिखाता है। इंस्टॉल कमांड अब Claude Code (और Node.js) न हों तो उन्हें भी इंस्टॉल करता है और Claude में लॉग इन शुरू करता है, और Claude Code न हो या लॉग आउट हो तो पैनल बताता है कि क्या बाकी है।"
   }
 }

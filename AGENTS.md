@@ -29,24 +29,17 @@ Say so plainly if it doesn't fit:
 
 ## Install (macOS; Linux experimental)
 
-Check the requirements first and stop with a clear message if one is missing:
-
-```bash
-node --version      # 18 or newer
-claude --version    # Claude Code installed
-```
-
-The user must have logged in to Claude Code once (`claude` in a terminal). Don't try to log in for them.
-
 ```bash
 curl -fsSL https://aientegre.com/errand/install | bash   # bridge to ~/.errand/app, registered for Chrome, Chromium, Brave, Edge, Arc; safe to re-run
 ```
 
+It installs what is missing first: Node.js 18+ (official nodejs.org build into `~/.errand/node`, for Errand only) and Claude Code (Anthropic's native installer). Claude Code needs a paid Claude plan. At the end it checks `claude auth status`; signing in needs a real terminal and the user's browser, so when an assistant runs it, it prints the line to run instead (`<full path of claude> auth login`). Ask the user to run that line in Terminal and sign in themselves: never log in for them, ask for a password or code, or pipe anything into it.
+
 Do **not** pass `--use-api-key` unless the user explicitly wants API billing; the default deliberately ignores `ANTHROPIC_API_KEY` so the subscription is used.
 
-On Windows (experimental), in PowerShell instead: `irm https://aientegre.com/errand/install.ps1 | iex` (bridge to `%USERPROFILE%\.errand\app`, registered for Chrome, Edge, Brave and Chromium in the current user's registry).
+On Windows (experimental), in PowerShell instead: `irm https://aientegre.com/errand/install.ps1 | iex` (the same steps; bridge to `%USERPROFILE%\.errand\app`, registered for Chrome, Edge, Brave and Chromium in the current user's registry).
 
-Then the extension: the user installs **Errand** from the Chrome Web Store (you can't click there for them), then clicks the toolbar icon or presses **⌘⇧E** (Ctrl+Shift+E on Linux). To use `--use-api-key`, re-run `~/.errand/app/install.sh --use-api-key`.
+Then the extension: the user installs **Errand** from the Chrome Web Store (you can't click there for them). Its setup page opens by itself and says Ready once the bridge answers and Claude Code is signed in; **Open Errand** there, the toolbar icon or **⌘⇧E** (Ctrl+Shift+E on Linux) opens the panel. To use `--use-api-key`, re-run `~/.errand/app/install.sh --use-api-key`.
 
 ### Verify
 
@@ -85,8 +78,9 @@ For the server view in the panel, the user's Claude Code sessions on the server 
 
 | Symptom | Fix |
 |---|---|
-| Panel says the bridge isn't installed | Run `./install.sh` again (also needed after switching Node versions with nvm), then **Retry** in the panel. The unpacked extension's ID must be `hppflfijmbcajkpdjimalpcmnijhghhh`. |
-| Claude Code exits right away | Read `~/.errand/host.log`; have the user run `claude` once in a terminal to log in. |
+| Panel says Errand isn't set up | Run `./install.sh` again (also needed after switching Node versions with nvm); the setup page and the panel notice it by themselves. The unpacked extension's ID must be `hppflfijmbcajkpdjimalpcmnijhghhh`. |
+| Panel says "sign in to Claude" | Have the user run `claude auth login` in a terminal (full path if `claude` isn't found) and sign in in the browser. |
+| Claude Code exits right away | Read `~/.errand/host.log`; check `claude auth status`. |
 | Server can't reach the browser | Computer awake, Chrome open? See `~/.errand/tunnel.log`; on the server `ss -ltn \| grep 47800`. |
 | Server view: no server set up | Run `~/.errand/app/remote-setup.sh user@server` again, then reload the extension. |
 

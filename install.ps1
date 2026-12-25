@@ -24,7 +24,8 @@ if ([int](& $Node -p "process.versions.node.split('.')[0]") -lt 18) { Fail "Node
 
 # Claude Code: a program (claude.exe, the native install) or an npm script (claude.cmd). The bridge can't start a .cmd
 # safely with the arguments it passes, so for npm it runs the package's script with node itself.
-$found = @(Get-Command claude -CommandType Application -All -ErrorAction SilentlyContinue)
+# Never an older Claude Desktop's Claude.exe in WindowsApps: it takes the name "claude" on some computers but isn't Claude Code.
+$found = @(Get-Command claude -CommandType Application -All -ErrorAction SilentlyContinue | Where-Object { $_.Source -notlike '*\WindowsApps\*' })
 $exe = $found | Where-Object { $_.Source -like '*.exe' } | Select-Object -First 1
 $ClaudeArgs = @()
 if ($exe) {
@@ -88,5 +89,5 @@ Write-Host ''
 if (Test-Path (Join-Path $Dir 'extension')) {
   Write-Host "Next: chrome://extensions -> Developer mode -> Load unpacked -> $(Join-Path $Dir 'extension')"
 } else {
-  Write-Host 'Next: open the Errand panel in Chrome and press Retry (or reopen the panel).'
+  Write-Host 'Next: the Errand setup page and panel in Chrome notice the bridge by themselves (open the panel with the toolbar icon).'
 }

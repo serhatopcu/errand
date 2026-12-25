@@ -21,8 +21,10 @@ const SHOT_MAX = 1456; // max long edge of screenshots sent to the model (px)
 import { t, setLanguage, locale } from './i18n.js';
 import { addNote, getNotes } from './notes.js';
 
-chrome.runtime.onInstalled.addListener(() => {
+chrome.runtime.onInstalled.addListener((details) => {
   chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true });
+  // A first install: the setup page walks the user through the helper on their computer (it says Ready when it already works).
+  if (details?.reason === 'install') chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html') }).catch(() => {});
   // After an uninstall Chrome opens a short "why did you leave?" page (answers are optional, no e-mail asked)
   const lang = chrome.i18n.getUILanguage().startsWith('tr') ? '' : 'en/';
   chrome.runtime.setUninstallURL(`https://aientegre.com/${lang}errand/bye?v=${chrome.runtime.getManifest().version}`);
@@ -292,6 +294,7 @@ chrome.runtime.onConnect.addListener(async (port) => {
   });
   port.onMessage.addListener((m) => onPanel(m, port).catch((e) => port.postMessage({ op: 'notice', text: e.message })));
   connectHost();
+  if (!setupDone()) checkSetup(); // Claude Code was missing or logged out: maybe not any more
   // the panel answers with { type: 'view', tabId }, which triggers 'init'
 });
 
@@ -413,13 +416,56 @@ let hostStatus = 'disconnected';
 let hostError = '';
 function hostInfo() {
   return { status: hostStatus, error: hostError, parallel: maxRuns, bridgeOld, version: bridgeVersion, canUpdate: bridgeCanUpdate,
-    behind: hostStatus === 'ready' && (bridgeOld || verCmp(bridgeVersion, BRIDGE_WANTS) < 0) };
+    behind: hostStatus === 'ready' && (bridgeOld || verCmp(bridgeVersion, BRIDGE_WANTS) < 0),
+    setup: hostStatus === 'ready' && setup ? { claude: setup.claude, loggedIn: setup.loggedIn, login: setup.login } : null };
 }
-function setHostStatus(s, err = '') { hostStatus = s; hostError = err; broadcast({ op: 'host', host: hostInfo() }); }
+function setHostStatus(s, err = '') {
+  const same = s === hostStatus && err === hostError; // the setup page retries every 2 s: don't redraw open panels for nothing
+  hostStatus = s;
+  hostError = err;
+  if (!same || s === 'ready') broadcast({ op: 'host', host: hostInfo() });
+}
+
+// Is Claude Code on this computer and logged in? A 1.13.7+ bridge answers `setup_check` (`claude auth status`); the panel
+// and the setup page (welcome.html) say what to do next when it isn't. null: not known (an older bridge, or no answer).
+const SETUP_SINCE = '1.13.7';
+let setup = null; // { claude: 'ok' | 'missing', loggedIn: true | false | null, login: [program, …args], at }
+let setupChecking = null;
+function checkSetup() {
+  if (hostStatus !== 'ready' || verCmp(bridgeVersion, SETUP_SINCE) < 0) return Promise.resolve(null);
+  if (setup && Date.now() - setup.at < 2500) return Promise.resolve(setup);
+  setupChecking ||= hostRequest('setup_check', {}, 25000).then((r) => {
+    setupChecking = null;
+    const before = JSON.stringify(hostInfo().setup);
+    setup = r.ok && (r.claude === 'ok' || r.claude === 'missing') ? {
+      claude: r.claude, loggedIn: typeof r.loggedIn === 'boolean' ? r.loggedIn : null,
+      login: Array.isArray(r.login) ? r.login.map(String).slice(0, 6) : null, // the sign-in command, by full path
+      at: Date.now(),
+    } : null;
+    if (JSON.stringify(hostInfo().setup) !== before) broadcast({ op: 'host', host: hostInfo() });
+    return setup;
+  });
+  return setupChecking;
+}
+const setupDone = () => !setup || (setup.claude === 'ok' && setup.loggedIn !== false);
+// The setup page asks every 2 s: try the helper again (it may have been installed a moment ago) and say where things stand.
+async function setupStatus() {
+  await stateReady;
+  if (!host) { clearTimeout(reconnectTimer); connectHost(); }
+  for (let i = 0; i < 40 && host && hostStatus !== 'ready'; i++) await new Promise((res) => setTimeout(res, 100));
+  if (hostStatus === 'ready') await checkSetup();
+  return { host: hostInfo() };
+}
+chrome.runtime.onMessage.addListener((m, sender, respond) => {
+  if (m?.type !== 'setup_status' || sender.id !== chrome.runtime.id || !sender.url?.startsWith(chrome.runtime.getURL('welcome.html'))) return;
+  setupStatus().then(respond, (e) => respond({ error: e.message }));
+  return true;
+});
 
 function connectHost() {
   if (host) return;
-  setHostStatus('connecting');
+  // Not installed yet, or not starting: trying again (the setup page does it every 2 s) doesn't flash "connecting" in an open panel.
+  if (hostStatus !== 'not_installed' && hostStatus !== 'error') setHostStatus('connecting');
   try {
     host = chrome.runtime.connectNative(HOST_NAME);
   } catch (e) {
@@ -475,7 +521,9 @@ async function onHost(m) {
       bridgeVersion = String(m.version || '');
       bridgeCanUpdate = !!m.canUpdate;
       if (!bridgeOld) loadConnectors(false); // refresh the list in the background (it takes a few seconds)
+      setup = null;
       setHostStatus('ready');
+      checkSetup();
       break;
     case 'license_status': case 'license': // from a bridge older than 1.12; nothing to do with it
       break;
@@ -557,6 +605,7 @@ async function onHost(m) {
       break;
     }
     case 'translate_result':
+    case 'setup_result':
     case 'update_result':
     case 'shell_result':
     case 'connectors_result':

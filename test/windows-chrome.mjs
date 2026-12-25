@@ -24,11 +24,11 @@ try {
   }));
   console.log(JSON.stringify(got));
   ok = got.type === 'ready' && got.platform === 'win32';
-  // The panel itself: no "bridge isn't installed" box.
-  await page.waitForTimeout(4000);
-  const banner = await page.evaluate(() => ({ hidden: document.getElementById('host-banner').hidden, text: document.getElementById('host-banner').textContent.slice(0, 200) }));
+  // The panel itself: no "not installed" or error box. Nobody is signed in to Claude here, so "sign in to Claude" may show.
+  await page.waitForTimeout(8000);
+  const banner = await page.evaluate(() => { const b = document.getElementById('host-banner'); return { hidden: b.hidden, kind: b.dataset.kind || '', text: b.textContent.slice(0, 200) }; });
   console.log(JSON.stringify(banner));
-  ok = ok && banner.hidden;
+  ok = ok && (banner.hidden || banner.kind === 'login');
 } finally {
   await ctx.close();
 }

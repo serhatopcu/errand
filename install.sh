@@ -82,5 +82,5 @@ if [ -d "$DIR/extension" ]; then
   echo "Next: chrome://extensions → Developer mode → Load unpacked → $DIR/extension"
   echo "The extension ID must be one of: $EXT_IDS"
 else
-  echo "Next: open the Errand panel in Chrome and press Retry (or reopen the panel)."
+  echo "Next: Errand's setup page and panel in Chrome notice the bridge by themselves (open the panel with the toolbar icon)."
 fi

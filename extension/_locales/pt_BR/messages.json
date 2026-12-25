@@ -117,13 +117,10 @@
     "message": "Copiado"
   },
   "hostNotInstalledTitle": {
-    "message": "A ponte não está instalada."
-  },
-  "hostNotInstalledBody": {
-    "message": "O Errand precisa de uma pequena ponte no seu computador e do Claude Code instalado e com login feito. Cole isto no Terminal (macOS ou Linux) e depois clique em Tentar de novo:"
+    "message": "Falta um passo: configure o Errand neste computador"
   },
   "hostErrorTitle": {
-    "message": "Não foi possível conectar à ponte."
+    "message": "O programa auxiliar do Errand não respondeu."
   },
   "retry": {
     "message": "Tentar de novo"
@@ -132,7 +129,7 @@
     "message": "Uma tarefa do seu servidor está em andamento. Espere terminar ou pare a tarefa."
   },
   "errHostLost": {
-    "message": "A conexão com a ponte caiu: $1"
+    "message": "A conexão com o programa auxiliar do Errand caiu: $1"
   },
   "errClaudeExited": {
     "message": "O Claude Code fechou inesperadamente. $1"
@@ -144,7 +141,7 @@
     "message": "O Claude ainda está trabalhando na tarefa anterior."
   },
   "errNotInstalled": {
-    "message": "A ponte não está instalada. Siga os passos no topo do painel."
+    "message": "O Errand ainda não está configurado neste computador. Siga os passos no topo do painel."
   },
   "infoStopped": {
     "message": "Parado."
@@ -864,13 +861,13 @@
     "message": "Tarefa agendada \"$1\""
   },
   "schedNotStarted": {
-    "message": "Não foi possível iniciar: a ponte não está pronta."
+    "message": "Não foi possível iniciar: o programa auxiliar do Errand não está pronto."
   },
   "schedNothing": {
     "message": "Nada a fazer."
   },
   "schedLost": {
-    "message": "A ponte parou durante a tarefa."
+    "message": "O programa auxiliar do Errand parou durante a tarefa."
   },
   "notifSchedDone": {
     "message": "$1: concluída"
@@ -976,12 +973,6 @@
   },
   "close": {
     "message": "Fechar"
-  },
-  "hostInstallAi": {
-    "message": "O mais fácil: cole isto no Claude Code e ele instala o Errand para você:"
-  },
-  "installPrompt": {
-    "message": "Instale o Errand para mim: siga https://aientegre.com/errand/install.txt"
   },
   "serverAiHint": {
     "message": "Ou deixe o Claude Code fazer: cole isto no Claude Code neste computador, com o seu servidor no lugar de user@server:"
@@ -1173,7 +1164,7 @@
     "message": "O Errand é gratuito, incluindo os recursos do servidor. Conecte abaixo um servidor seu ou obtenha um pronto da aientegre."
   },
   "bridgeOld": {
-    "message": "A ponte do Errand neste computador é uma versão antiga. Atualize: execute de novo o comando de instalação de aientegre.com/en/errand e reinicie o Chrome."
+    "message": "O programa auxiliar do Errand neste computador é uma versão antiga. Atualize: execute de novo o comando de instalação de aientegre.com/en/errand e reinicie o Chrome."
   },
   "voiceStart": {
     "message": "Falar em vez de digitar"
@@ -1313,14 +1304,11 @@
   "termJobFailed": {
     "message": "O comando em segundo plano terminou com erro (código $2): $1"
   },
-  "hostNotInstalledBodyWin": {
-    "message": "O Errand precisa de uma pequena ponte no seu computador, além do Claude Code instalado e com login feito. Cole isto no PowerShell e depois clique em Tentar de novo (o suporte ao Windows é experimental):"
-  },
   "srvNoTmuxWin": {
     "message": "Esta visualização precisa do tmux, que não existe no Windows. As sessões do Claude Code que você continua pelo Errand abrem em uma janela própria."
   },
   "bridgeUpdateTitle": {
-    "message": "A ponte neste computador precisa ser atualizada"
+    "message": "O programa auxiliar do Errand neste computador precisa ser atualizado"
   },
   "bridgeUpdateBody": {
     "message": "Alguns recursos novos não funcionam até a atualização. Leva alguns segundos e nada mais muda."
@@ -1338,16 +1326,16 @@
     "message": "Depois"
   },
   "bridgeUpdated": {
-    "message": "A ponte foi atualizada ($1)."
+    "message": "O programa auxiliar do Errand foi atualizado ($1)."
   },
   "bridgeUpdateBusy": {
     "message": "Há uma tarefa em andamento. Atualize quando ela terminar."
   },
   "bridgeUpdateNone": {
-    "message": "A nova ponte ainda não está disponível. Tente de novo mais tarde."
+    "message": "O novo programa auxiliar ainda não está disponível para download. Tente de novo mais tarde."
   },
   "bridgeUpdateFailed": {
-    "message": "A atualização não funcionou; a ponte continua igual. $1"
+    "message": "A atualização não funcionou; o programa auxiliar continua igual. $1"
   },
   "srvImageLimit": {
     "message": "Até 4 imagens, de 5 MB cada."
@@ -1387,5 +1375,179 @@
   },
   "trModelAuto": {
     "message": "Automático (Haiku para o texto da página, Sonnet para imagens e o que você escreve)"
+  },
+  "setupBannerBody": {
+    "message": "O Errand precisa de um pequeno programa auxiliar gratuito neste computador. Leva uns dois minutos, e mostramos cada passo."
+  },
+  "setupShowMe": {
+    "message": "Mostre como"
+  },
+  "setupForTech": {
+    "message": "Já usa um terminal? Cole isto:"
+  },
+  "setupAlmostBody": {
+    "message": "Abra a página de configuração para ver o último passo."
+  },
+  "wPageTitle": {
+    "message": "Configurar o Errand"
+  },
+  "wTitle": {
+    "message": "Boas-vindas ao Errand"
+  },
+  "wLead": {
+    "message": "O Errand faz o Claude trabalhar para você neste navegador. Falta só uma coisa: um pequeno programa auxiliar gratuito neste computador, que conecta o Errand ao seu Claude. Leva uns dois minutos."
+  },
+  "wChecking": {
+    "message": "Verificando este computador…"
+  },
+  "wStNoneTitle": {
+    "message": "Ainda não configurado"
+  },
+  "wStNoneBody": {
+    "message": "Siga os passos abaixo. Esta página percebe sozinha quando você terminar: não precisa recarregar."
+  },
+  "wStErrorTitle": {
+    "message": "O programa auxiliar do Errand não iniciou"
+  },
+  "wStErrorBody": {
+    "message": "Faça os passos abaixo mais uma vez: isso o conserta. Se ainda não funcionar, reinicie o computador e tente de novo."
+  },
+  "wStNoClaudeTitle": {
+    "message": "Quase lá: falta o Claude Code"
+  },
+  "wStNoClaudeBody": {
+    "message": "O programa auxiliar do Errand está instalado, mas o Claude Code (o programa gratuito da Anthropic que faz o trabalho com o seu plano do Claude) não está neste computador. Abra o $1, cole esta linha e pressione Enter:"
+  },
+  "wStLoginTitle": {
+    "message": "Quase lá: entre na sua conta do Claude"
+  },
+  "wStLoginBody": {
+    "message": "O Claude Code está instalado, mas ainda não entrou na sua conta do Claude. Abra o $1, cole esta linha e pressione Enter; depois entre na sua conta no navegador que abrir:"
+  },
+  "wStUnsupportedTitle": {
+    "message": "O Errand não funciona neste dispositivo"
+  },
+  "wStUnsupportedBody": {
+    "message": "O Errand precisa de um computador Mac, Windows ou Linux, onde o Claude Code possa rodar. Instale o Errand no Chrome de um computador assim."
+  },
+  "wReadyTitle": {
+    "message": "O Errand está pronto"
+  },
+  "wReadyBody": {
+    "message": "Tudo configurado. Abra o Errand e diga ao Claude o que fazer."
+  },
+  "wOpen": {
+    "message": "Abrir o Errand"
+  },
+  "wOpenHint": {
+    "message": "Clique no ícone do Errand no canto superior direito do navegador."
+  },
+  "wPinTitle": {
+    "message": "Onde encontrar o Errand depois"
+  },
+  "wPinBody": {
+    "message": "O ícone do Errand fica na barra de ferramentas do navegador, no canto superior direito. Não está vendo? Clique na peça de quebra-cabeça (1) e depois no alfinete ao lado do Errand (2): o ícone fica na barra de ferramentas."
+  },
+  "wDetails": {
+    "message": "Detalhes"
+  },
+  "wHowTitle": {
+    "message": "Como configurar"
+  },
+  "wTabTerm": {
+    "message": "Com o $1"
+  },
+  "wRecommended": {
+    "message": "recomendado"
+  },
+  "wTabApp": {
+    "message": "Com o app do Claude"
+  },
+  "wT1Title": {
+    "message": "Abra o $1"
+  },
+  "wT1BodyMac": {
+    "message": "Pressione ⌘ (Command) e a barra de espaço juntos, digite Terminal e pressione Enter."
+  },
+  "wT1BodyWin": {
+    "message": "Pressione a tecla Windows, digite PowerShell e pressione Enter."
+  },
+  "wT1BodyLinux": {
+    "message": "Pressione Ctrl+Alt+T ou abra o Terminal nos seus aplicativos."
+  },
+  "wT2Title": {
+    "message": "Copie esta linha"
+  },
+  "wT2Body": {
+    "message": "Clique em Copiar. Você não precisa entender a linha: ela baixa e instala o programa auxiliar do Errand, e também o Claude Code se estiver faltando."
+  },
+  "wT3Title": {
+    "message": "Cole e pressione Enter"
+  },
+  "wT3BodyMac": {
+    "message": "Clique na janela do Terminal, pressione ⌘V para colar e depois pressione Enter."
+  },
+  "wT3BodyWin": {
+    "message": "Clique na janela do PowerShell, pressione Ctrl+V (ou clique com o botão direito) para colar e depois pressione Enter."
+  },
+  "wT3BodyLinux": {
+    "message": "Clique na janela do Terminal, pressione Ctrl+Shift+V para colar e depois pressione Enter."
+  },
+  "wT4Title": {
+    "message": "Siga o que ele disser"
+  },
+  "wT4Body": {
+    "message": "Ele explica cada passo em palavras simples. Se o Claude Code ainda não estiver conectado à sua conta, o navegador abre: entre com sua conta do Claude. Quando aparecer “All set”, esta página muda sozinha para “Pronto”."
+  },
+  "wA1Title": {
+    "message": "Abra o app do Claude e clique em Code"
+  },
+  "wA1Body": {
+    "message": "Code fica no topo da barra lateral esquerda."
+  },
+  "wA1Link": {
+    "message": "Não tem o app do Claude neste computador? Baixe grátis"
+  },
+  "wA2Title": {
+    "message": "Escolha Local, uma pasta e Manual"
+  },
+  "wA2Body": {
+    "message": "Abaixo da caixa de mensagem: defina onde roda como Local (2), clique no botão de pasta e escolha Open folder… (3; qualquer pasta serve, Documentos está ótimo) e defina o modo como Manual (4). Não use Auto: no Auto, o Claude pode não rodar um instalador."
+  },
+  "wA3Title": {
+    "message": "Cole esta frase e envie"
+  },
+  "wA3Body": {
+    "message": "Copie, cole na caixa de mensagem e pressione Enter."
+  },
+  "wAppPrompt": {
+    "message": "Instale o Errand neste computador para mim: siga https://aientegre.com/errand/install.txt e rode o comando de instalação que ele indicar."
+  },
+  "wA4Title": {
+    "message": "Aprove cada passo quando o Claude pedir"
+  },
+  "wA4Body": {
+    "message": "O Claude pergunta antes de cada comando que roda: aprove. Se o Claude Code ainda precisar que você entre na sua conta, esta página mostra como. Quando tudo terminar, ela muda sozinha para “Pronto”."
+  },
+  "wWinNote": {
+    "message": "O Errand no Windows é novo. Se algo não funcionar, conte para a gente que a gente corrige:"
+  },
+  "wWhyTitle": {
+    "message": "Por que o Errand precisa de um programa auxiliar?"
+  },
+  "wWhyBody": {
+    "message": "O Chrome não deixa extensões abrirem programas no seu computador. Quem faz o trabalho do Errand é o Claude Code, o programa da Anthropic que roda com o seu próprio plano do Claude, e só um pequeno programa auxiliar registrado no Chrome consegue abri-lo. O programa auxiliar é gratuito e de código aberto."
+  },
+  "wNeed": {
+    "message": "Você precisa de um plano pago do Claude, como Pro ou Max: o plano gratuito não inclui o Claude Code. O Errand em si é gratuito."
+  },
+  "wHelp": {
+    "message": "Ajuda e guia"
+  },
+  "wReport": {
+    "message": "Relatar um problema"
+  },
+  "rel_1_13_7": {
+    "message": "A primeira configuração agora é simples: depois de instalar o Errand, abre uma página de configuração com imagens passo a passo, que mostra “Pronto” sozinha quando tudo funciona. O comando de instalação agora também instala o Claude Code (e o Node.js) se estiverem faltando e abre o login do Claude, e o painel diz o que falta quando o Claude Code não está instalado ou saiu da conta."
   }
 }

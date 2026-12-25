@@ -117,13 +117,10 @@
     "message": "Tersalin"
   },
   "hostNotInstalledTitle": {
-    "message": "Jembatan belum terpasang."
-  },
-  "hostNotInstalledBody": {
-    "message": "Errand memerlukan bridge kecil di komputer Anda, serta Claude Code yang sudah terpasang dan login. Tempel ini di Terminal (macOS atau Linux), lalu tekan Coba lagi:"
+    "message": "Tinggal satu langkah: siapkan Errand di komputer ini"
   },
   "hostErrorTitle": {
-    "message": "Tidak dapat terhubung ke jembatan."
+    "message": "Program pembantu Errand tidak menjawab."
   },
   "retry": {
     "message": "Coba lagi"
@@ -132,7 +129,7 @@
     "message": "Tugas dari server Anda sedang berjalan. Tunggu hingga selesai atau hentikan."
   },
   "errHostLost": {
-    "message": "Koneksi ke jembatan terputus: $1"
+    "message": "Koneksi ke program pembantu Errand terputus: $1"
   },
   "errClaudeExited": {
     "message": "Claude Code berhenti secara tiba-tiba. $1"
@@ -144,7 +141,7 @@
     "message": "Claude masih mengerjakan tugas sebelumnya."
   },
   "errNotInstalled": {
-    "message": "Bridge belum terpasang. Ikuti langkah di bagian atas panel."
+    "message": "Errand belum disiapkan di komputer ini. Ikuti langkah di bagian atas panel."
   },
   "infoStopped": {
     "message": "Dihentikan."
@@ -864,13 +861,13 @@
     "message": "Tugas terjadwal \"$1\""
   },
   "schedNotStarted": {
-    "message": "Tidak bisa dimulai: bridge belum siap."
+    "message": "Tidak bisa dimulai: program pembantu Errand belum siap."
   },
   "schedNothing": {
     "message": "Tidak ada yang perlu dikerjakan."
   },
   "schedLost": {
-    "message": "Bridge berhenti saat tugas berjalan."
+    "message": "Program pembantu Errand berhenti saat tugas berjalan."
   },
   "notifSchedDone": {
     "message": "$1: selesai"
@@ -976,12 +973,6 @@
   },
   "close": {
     "message": "Tutup"
-  },
-  "hostInstallAi": {
-    "message": "Paling mudah: tempel ini ke Claude Code dan ia memasang Errand untukmu:"
-  },
-  "installPrompt": {
-    "message": "Pasang Errand untukku: ikuti https://aientegre.com/errand/install.txt"
   },
   "serverAiHint": {
     "message": "Atau biarkan Claude Code melakukannya: tempel ini ke Claude Code di komputer ini, ganti user@server dengan servermu:"
@@ -1173,7 +1164,7 @@
     "message": "Errand gratis, termasuk fitur server. Hubungkan server Anda sendiri di bawah, atau dapatkan server siap pakai dari aientegre."
   },
   "bridgeOld": {
-    "message": "Bridge Errand di komputer ini versi lama. Perbarui: jalankan lagi perintah instalasi dari aientegre.com/en/errand, lalu mulai ulang Chrome."
+    "message": "Program pembantu Errand di komputer ini versi lama. Perbarui: jalankan lagi perintah instalasi dari aientegre.com/en/errand, lalu mulai ulang Chrome."
   },
   "voiceStart": {
     "message": "Bicara alih-alih mengetik"
@@ -1313,14 +1304,11 @@
   "termJobFailed": {
     "message": "Perintah di latar belakang berakhir dengan kesalahan (kode $2): $1"
   },
-  "hostNotInstalledBodyWin": {
-    "message": "Errand memerlukan jembatan kecil di komputer Anda, serta Claude Code yang sudah terpasang dan sudah login. Tempel ini ke PowerShell, lalu tekan Coba lagi (dukungan Windows masih eksperimental):"
-  },
   "srvNoTmuxWin": {
     "message": "Tampilan ini memerlukan tmux, yang tidak ada di Windows. Sesi Claude Code yang Anda lanjutkan dari Errand akan terbuka di jendelanya sendiri."
   },
   "bridgeUpdateTitle": {
-    "message": "Bridge di komputer ini perlu diperbarui"
+    "message": "Program pembantu Errand di komputer ini perlu diperbarui"
   },
   "bridgeUpdateBody": {
     "message": "Beberapa fitur baru belum berfungsi sampai diperbarui. Hanya beberapa detik dan tidak ada hal lain yang berubah."
@@ -1338,16 +1326,16 @@
     "message": "Nanti"
   },
   "bridgeUpdated": {
-    "message": "Bridge sudah diperbarui ($1)."
+    "message": "Program pembantu Errand sudah diperbarui ($1)."
   },
   "bridgeUpdateBusy": {
     "message": "Ada tugas yang sedang berjalan. Perbarui setelah selesai."
   },
   "bridgeUpdateNone": {
-    "message": "Bridge baru belum tersedia untuk diunduh. Coba lagi nanti."
+    "message": "Program pembantu yang baru belum tersedia untuk diunduh. Coba lagi nanti."
   },
   "bridgeUpdateFailed": {
-    "message": "Pembaruan gagal; bridge tidak berubah. $1"
+    "message": "Pembaruan gagal; program pembantu tidak berubah. $1"
   },
   "srvImageLimit": {
     "message": "Paling banyak 4 gambar, masing-masing 5 MB."
@@ -1387,5 +1375,179 @@
   },
   "trModelAuto": {
     "message": "Otomatis (Haiku untuk teks halaman, Sonnet untuk gambar dan tulisan Anda)"
+  },
+  "setupBannerBody": {
+    "message": "Errand memerlukan program pembantu kecil yang gratis di komputer ini. Hanya sekitar dua menit, dan kami tunjukkan setiap langkahnya."
+  },
+  "setupShowMe": {
+    "message": "Tunjukkan caranya"
+  },
+  "setupForTech": {
+    "message": "Sudah biasa memakai terminal? Tempel ini:"
+  },
+  "setupAlmostBody": {
+    "message": "Buka halaman penyiapan untuk melihat satu langkah yang tersisa."
+  },
+  "wPageTitle": {
+    "message": "Siapkan Errand"
+  },
+  "wTitle": {
+    "message": "Selamat datang di Errand"
+  },
+  "wLead": {
+    "message": "Dengan Errand, Claude bekerja untuk Anda di browser ini. Tinggal satu hal: program pembantu kecil yang gratis di komputer ini, yang menghubungkan Errand ke Claude Anda. Hanya sekitar dua menit."
+  },
+  "wChecking": {
+    "message": "Memeriksa komputer ini…"
+  },
+  "wStNoneTitle": {
+    "message": "Belum disiapkan"
+  },
+  "wStNoneBody": {
+    "message": "Ikuti langkah di bawah. Halaman ini tahu sendiri saat Anda selesai: tidak perlu memuat ulang."
+  },
+  "wStErrorTitle": {
+    "message": "Program pembantu Errand tidak berjalan"
+  },
+  "wStErrorBody": {
+    "message": "Ulangi langkah di bawah sekali lagi: itu akan memperbaikinya. Jika masih tidak berhasil, mulai ulang komputer lalu coba lagi."
+  },
+  "wStNoClaudeTitle": {
+    "message": "Hampir selesai: Claude Code belum ada"
+  },
+  "wStNoClaudeBody": {
+    "message": "Program pembantu Errand sudah terpasang, tetapi Claude Code (program gratis dari Anthropic yang mengerjakan tugas dengan paket Claude Anda) belum ada di komputer ini. Buka $1, tempel baris ini, lalu tekan Enter:"
+  },
+  "wStLoginTitle": {
+    "message": "Hampir selesai: masuk ke Claude"
+  },
+  "wStLoginBody": {
+    "message": "Claude Code sudah terpasang, tetapi belum masuk ke akun Claude Anda. Buka $1, tempel baris ini dan tekan Enter, lalu masuk di browser yang terbuka:"
+  },
+  "wStUnsupportedTitle": {
+    "message": "Errand tidak bisa berjalan di perangkat ini"
+  },
+  "wStUnsupportedBody": {
+    "message": "Errand memerlukan komputer Mac, Windows, atau Linux, tempat Claude Code bisa berjalan. Pasang Errand di Chrome pada komputer seperti itu."
+  },
+  "wReadyTitle": {
+    "message": "Errand siap"
+  },
+  "wReadyBody": {
+    "message": "Semuanya sudah terpasang. Buka Errand dan beri tahu Claude apa yang harus dikerjakan."
+  },
+  "wOpen": {
+    "message": "Buka Errand"
+  },
+  "wOpenHint": {
+    "message": "Klik ikon Errand di kanan atas browser."
+  },
+  "wPinTitle": {
+    "message": "Tempat menemukan Errand nanti"
+  },
+  "wPinBody": {
+    "message": "Ikon Errand ada di bilah alat browser, di kanan atas. Tidak terlihat? Klik kepingan puzzle (1), lalu pin di sebelah Errand (2): ikonnya akan tetap ada di bilah alat."
+  },
+  "wDetails": {
+    "message": "Detail"
+  },
+  "wHowTitle": {
+    "message": "Cara menyiapkannya"
+  },
+  "wTabTerm": {
+    "message": "Dengan $1"
+  },
+  "wRecommended": {
+    "message": "disarankan"
+  },
+  "wTabApp": {
+    "message": "Dengan aplikasi Claude"
+  },
+  "wT1Title": {
+    "message": "Buka $1"
+  },
+  "wT1BodyMac": {
+    "message": "Tekan ⌘ (Command) dan spasi bersamaan, ketik Terminal, lalu tekan Enter."
+  },
+  "wT1BodyWin": {
+    "message": "Tekan tombol Windows, ketik PowerShell, lalu tekan Enter."
+  },
+  "wT1BodyLinux": {
+    "message": "Tekan Ctrl+Alt+T, atau buka Terminal dari daftar aplikasi Anda."
+  },
+  "wT2Title": {
+    "message": "Salin baris ini"
+  },
+  "wT2Body": {
+    "message": "Klik Salin. Anda tidak perlu memahami baris ini: baris ini mengunduh dan memasang program pembantu Errand, juga Claude Code jika belum ada."
+  },
+  "wT3Title": {
+    "message": "Tempel lalu tekan Enter"
+  },
+  "wT3BodyMac": {
+    "message": "Klik di jendela Terminal, tekan ⌘V untuk menempel, lalu tekan Enter."
+  },
+  "wT3BodyWin": {
+    "message": "Klik di jendela PowerShell, tekan Ctrl+V (atau klik kanan) untuk menempel, lalu tekan Enter."
+  },
+  "wT3BodyLinux": {
+    "message": "Klik di jendela Terminal, tekan Ctrl+Shift+V untuk menempel, lalu tekan Enter."
+  },
+  "wT4Title": {
+    "message": "Ikuti petunjuknya"
+  },
+  "wT4Body": {
+    "message": "Setiap langkah dijelaskan dengan kata-kata sederhana. Jika Claude Code belum masuk, browser Anda akan terbuka: masuk dengan akun Claude Anda. Saat muncul tulisan “All set”, halaman ini otomatis berubah menjadi “Siap”."
+  },
+  "wA1Title": {
+    "message": "Buka aplikasi Claude lalu klik Code"
+  },
+  "wA1Body": {
+    "message": "Code ada di bagian paling atas bilah samping kiri."
+  },
+  "wA1Link": {
+    "message": "Belum ada aplikasi Claude di komputer ini? Unduh gratis"
+  },
+  "wA2Title": {
+    "message": "Pilih Local, sebuah folder, dan Manual"
+  },
+  "wA2Body": {
+    "message": "Di bawah kotak pesan: atur tempat berjalannya ke Local (2), klik tombol folder lalu pilih Open folder… (3; folder apa saja boleh, Documents juga bisa), dan atur mode ke Manual (4). Jangan Auto: dalam mode Auto, Claude mungkin tidak menjalankan penginstal."
+  },
+  "wA3Title": {
+    "message": "Tempel kalimat ini lalu kirim"
+  },
+  "wA3Body": {
+    "message": "Salin, tempel di kotak pesan, lalu tekan Enter."
+  },
+  "wAppPrompt": {
+    "message": "Pasang Errand di komputer ini untukku: ikuti https://aientegre.com/errand/install.txt dan jalankan perintah instalasi yang diberikannya."
+  },
+  "wA4Title": {
+    "message": "Setujui setiap langkah saat Claude bertanya"
+  },
+  "wA4Body": {
+    "message": "Claude bertanya sebelum menjalankan setiap perintah: setujui. Jika Claude Code masih perlu Anda masuk ke akun, halaman ini menunjukkan caranya. Setelah semuanya selesai, halaman ini otomatis berubah menjadi “Siap”."
+  },
+  "wWinNote": {
+    "message": "Errand untuk Windows masih baru. Jika ada yang tidak berfungsi, beri tahu kami dan kami akan memperbaikinya:"
+  },
+  "wWhyTitle": {
+    "message": "Mengapa Errand memerlukan program pembantu?"
+  },
+  "wWhyBody": {
+    "message": "Chrome tidak mengizinkan ekstensi menjalankan program di komputer Anda. Pekerjaan Errand dilakukan oleh Claude Code, program Anthropic yang berjalan dengan paket Claude Anda sendiri, dan hanya program pembantu kecil yang terdaftar di Chrome yang bisa menjalankannya. Program pembantu ini gratis dan open source."
+  },
+  "wNeed": {
+    "message": "Anda memerlukan paket Claude berbayar, seperti Pro atau Max: paket gratis tidak menyertakan Claude Code. Errand sendiri gratis."
+  },
+  "wHelp": {
+    "message": "Bantuan dan panduan"
+  },
+  "wReport": {
+    "message": "Laporkan masalah"
+  },
+  "rel_1_13_7": {
+    "message": "Penyiapan pertama kini mudah: setelah Anda memasang Errand, halaman penyiapan terbuka dengan gambar langkah demi langkah dan otomatis menampilkan “Siap” saat semuanya berfungsi. Perintah instalasi kini juga memasang Claude Code (dan Node.js) jika belum ada dan memulai proses masuk ke Claude, dan panel memberi tahu apa yang tersisa jika Claude Code belum ada atau sudah keluar dari akun."
   }
 }

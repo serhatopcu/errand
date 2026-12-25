@@ -54,6 +54,10 @@ try {
   const ready = await event((m) => m.type === 'ready', 20000, 'ready');
   check('the bridge starts from run-host.bat and says ready', ready.platform === 'win32' && ready.proFree === true, ready);
 
+  // The setup page's question: Claude Code is there, not signed in (nobody logs in here), and how to sign in.
+  let s = await ask({ type: 'setup_check' }, 60000);
+  check('setup: Claude Code found, not signed in, with the sign-in command', s.ok && s.claude === 'ok' && s.loggedIn === false && Array.isArray(s.login) && s.login.slice(-2).join(' ') === 'auth login', s);
+
   let r = await ask({ type: 'shell', command: 'Write-Output "merhaba ğüşiöç"; node -e "process.exit(3)"' });
   check('terminal: PowerShell runs, UTF-8 output, exit code of the program', r.ok && r.code === 3 && r.output.includes('merhaba ğüşiöç'), r);
 

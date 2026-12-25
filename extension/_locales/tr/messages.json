@@ -117,13 +117,10 @@
     "message": "Kopyalandı"
   },
   "hostNotInstalledTitle": {
-    "message": "Köprü kurulu değil."
-  },
-  "hostNotInstalledBody": {
-    "message": "Errand'ın bilgisayarında küçük bir köprüye ve kurulu, giriş yapılmış Claude Code'a ihtiyacı var. Bunu Terminal'e yapıştır (macOS ya da Linux), sonra Tekrar dene'ye bas:"
+    "message": "Bir adım kaldı: Errand'ı bu bilgisayara kur"
   },
   "hostErrorTitle": {
-    "message": "Köprüye bağlanılamadı."
+    "message": "Errand yardımcısı yanıt vermedi."
   },
   "retry": {
     "message": "Tekrar dene"
@@ -132,7 +129,7 @@
     "message": "Şu an sunucudan gelen bir görev çalışıyor. Bitmesini bekle ya da durdur."
   },
   "errHostLost": {
-    "message": "Köprü bağlantısı koptu: $1"
+    "message": "Errand yardımcısıyla bağlantı koptu: $1"
   },
   "errClaudeExited": {
     "message": "Claude Code beklenmedik biçimde kapandı. $1"
@@ -144,7 +141,7 @@
     "message": "Claude hâlâ önceki işi yapıyor."
   },
   "errNotInstalled": {
-    "message": "Köprü kurulu değil. Panelin üstündeki adımları izle."
+    "message": "Errand bu bilgisayarda henüz kurulmadı. Panelin üstündeki adımları izle."
   },
   "infoStopped": {
     "message": "Durduruldu."
@@ -864,13 +861,13 @@
     "message": "Planlı görev: \"$1\""
   },
   "schedNotStarted": {
-    "message": "Başlatılamadı: köprü hazır değil."
+    "message": "Başlatılamadı: Errand yardımcısı hazır değil."
   },
   "schedNothing": {
     "message": "Yapılacak bir şey yok."
   },
   "schedLost": {
-    "message": "Görev sırasında köprü durdu."
+    "message": "Görev sırasında Errand yardımcısı durdu."
   },
   "notifSchedDone": {
     "message": "$1: tamamlandı"
@@ -976,12 +973,6 @@
   },
   "close": {
     "message": "Kapat"
-  },
-  "hostInstallAi": {
-    "message": "En kolayı: bunu Claude Code'a yapıştır, Errand'ı senin yerine kursun:"
-  },
-  "installPrompt": {
-    "message": "Errand'ı benim için kur: https://aientegre.com/errand/install.txt adresindeki talimatları izle"
   },
   "serverAiHint": {
     "message": "Ya da Claude Code yapsın: bunu bu bilgisayardaki Claude Code'a yapıştır, user@server yerine kendi sunucunu yaz:"
@@ -1173,7 +1164,7 @@
     "message": "Errand ücretsiz, sunucu özellikleri dahil. Aşağıdan kendi sunucunu bağla ya da aientegre'den hazır bir sunucu al."
   },
   "bridgeOld": {
-    "message": "Bu bilgisayardaki Errand köprüsü eski sürüm. Güncelle: aientegre.com/errand adresindeki kurulum komutunu yeniden çalıştır, sonra Chrome'u yeniden başlat."
+    "message": "Bu bilgisayardaki Errand yardımcısı eski sürüm. Güncelle: aientegre.com/errand adresindeki kurulum komutunu yeniden çalıştır, sonra Chrome'u yeniden başlat."
   },
   "voiceStart": {
     "message": "Yazmak yerine konuş"
@@ -1313,14 +1304,11 @@
   "termJobFailed": {
     "message": "Arka plandaki komut hatayla bitti (kod $2): $1"
   },
-  "hostNotInstalledBodyWin": {
-    "message": "Errand'ın bilgisayarınızda küçük bir köprüye, ayrıca kurulu ve giriş yapılmış Claude Code'a ihtiyacı var. Bunu PowerShell'e yapıştırın, sonra Tekrar dene'ye basın (Windows desteği deneyseldir):"
-  },
   "srvNoTmuxWin": {
     "message": "Bu görünüm tmux gerektirir; Windows'ta tmux yok. Errand'dan sürdürdüğünüz Claude Code oturumları bunun yerine kendi penceresinde açılır."
   },
   "bridgeUpdateTitle": {
-    "message": "Bu bilgisayardaki köprünün güncellenmesi gerekiyor"
+    "message": "Bu bilgisayardaki Errand yardımcısının güncellenmesi gerekiyor"
   },
   "bridgeUpdateBody": {
     "message": "Güncellenene kadar bazı yeni özellikler çalışmaz. Birkaç saniye sürer, başka hiçbir şey değişmez."
@@ -1338,16 +1326,16 @@
     "message": "Sonra"
   },
   "bridgeUpdated": {
-    "message": "Köprü güncellendi ($1)."
+    "message": "Errand yardımcısı güncellendi ($1)."
   },
   "bridgeUpdateBusy": {
     "message": "Çalışan bir iş var. Bitince güncelle."
   },
   "bridgeUpdateNone": {
-    "message": "Yeni köprü henüz indirilebilir değil. Daha sonra yeniden dene."
+    "message": "Yeni yardımcı henüz indirilebilir değil. Daha sonra yeniden dene."
   },
   "bridgeUpdateFailed": {
-    "message": "Güncelleme olmadı; köprü olduğu gibi duruyor. $1"
+    "message": "Güncelleme olmadı; yardımcı olduğu gibi duruyor. $1"
   },
   "rel_1_13_0": {
     "message": "Çevir'in yanında Düzelt: yazdığın ya da seçtiğin metin kendi dilinde düzeltilir, sağ tık menüsünden de. Asistanlar yaptıklarını hatırlar: her işlem için Menü → Notlar → Asistan kayıtları altına kısa bir satır yazar, sonraki çalışmada okur; aynı şey iki kez paylaşılmaz ya da faturalanmaz. Alışveriş: ürün sayfasında “Bu ürünü araştır” aynı ürünü arka planda başka yerlerde arar, fiyatları ve yorumların ne dediğini bildirir; “Fiyat düşünce haber ver” bir asistan kurar. Sepete eklemez, satın almaz. Çevir düğmesi artık bütün siteyi değil tek sayfayı çevirir. Bilgisayardaki köprü eklentinin ihtiyacından eskiyse panel bunu Güncelle düğmesiyle söyler. Mağaza güncellemeleri Chrome'u yeniden başlatmadan gelir. Windows deneysel olarak destekleniyor. Lisans artık GNU AGPL v3; ad ve logo lisansa dahil değil."
@@ -1406,7 +1394,181 @@
   "rel_1_13_5": {
     "message": "Claude Code güncellenip başka klasöre taşındığında çeviri artık durmuyor; Ayarlar → Çeviri'den çeviri modelini seçebilirsiniz."
   },
+  "rel_1_13_7": {
+    "message": "İlk kurulum artık kolay: Errand'ı kurunca adım adım resimli bir kurulum sayfası açılıyor ve her şey çalışınca kendiliğinden Hazır diyor. Kurulum komutu eksikse Claude Code'u (ve Node.js'i) da kuruyor ve Claude girişini başlatıyor; Claude Code eksikse ya da çıkış yapılmışsa panel ne kaldığını söylüyor."
+  },
   "rel_1_13_6": {
     "message": "Çevrilen resimlerde çeviri artık resmin üzerinde, orijinal yazının yerinde ve onun renklerinde görünüyor (orijinali görmek için satırın üzerine gelin ya da Orijinali göster'e basın); resimleri varsayılan olarak Sonnet okuyor. 1.13.6 köprüsü gerekir; eski köprüde kart görünmeye devam eder."
+  },
+  "setupBannerBody": {
+    "message": "Errand'ın bu bilgisayarda küçük, ücretsiz bir yardımcıya ihtiyacı var. Yaklaşık iki dakika sürer; her adımı gösteriyoruz."
+  },
+  "setupShowMe": {
+    "message": "Nasıl yapılacağını göster"
+  },
+  "setupForTech": {
+    "message": "Terminal kullanıyor musun? Bunu yapıştır:"
+  },
+  "setupAlmostBody": {
+    "message": "Kalan tek adımı görmek için kurulum sayfasını aç."
+  },
+  "wPageTitle": {
+    "message": "Errand kurulumu"
+  },
+  "wTitle": {
+    "message": "Errand'a hoş geldin"
+  },
+  "wLead": {
+    "message": "Errand, Claude'un bu tarayıcıda senin için çalışmasını sağlar. Bir şey kaldı: Errand'ı Claude'una bağlayan, bu bilgisayardaki küçük ve ücretsiz bir yardımcı. Yaklaşık iki dakika sürer."
+  },
+  "wChecking": {
+    "message": "Bu bilgisayar kontrol ediliyor…"
+  },
+  "wStNoneTitle": {
+    "message": "Henüz kurulmadı"
+  },
+  "wStNoneBody": {
+    "message": "Aşağıdaki adımları izle. İşin bitince bu sayfa kendisi fark eder; yenilemen gerekmez."
+  },
+  "wStErrorTitle": {
+    "message": "Errand yardımcısı başlamadı"
+  },
+  "wStErrorBody": {
+    "message": "Aşağıdaki adımları bir kez daha yap; bu onu onarır. Yine olmazsa bilgisayarı yeniden başlatıp tekrar dene."
+  },
+  "wStNoClaudeTitle": {
+    "message": "Az kaldı: Claude Code eksik"
+  },
+  "wStNoClaudeBody": {
+    "message": "Errand yardımcısı kurulu ama Claude Code (işi Claude aboneliğinle yapan, Anthropic'in ücretsiz programı) bu bilgisayarda yok. $1'i aç, bu satırı yapıştır ve Enter'a bas:"
+  },
+  "wStLoginTitle": {
+    "message": "Az kaldı: Claude'a giriş yap"
+  },
+  "wStLoginBody": {
+    "message": "Claude Code kurulu ama henüz Claude hesabına giriş yapılmadı. $1'i aç, bu satırı yapıştırıp Enter'a bas, sonra açılan tarayıcıda giriş yap:"
+  },
+  "wStUnsupportedTitle": {
+    "message": "Errand bu cihazda çalışmaz"
+  },
+  "wStUnsupportedBody": {
+    "message": "Errand, Claude Code'un çalışabildiği bir Mac, Windows ya da Linux bilgisayar ister. Errand'ı böyle bir bilgisayardaki Chrome'a kur."
+  },
+  "wReadyTitle": {
+    "message": "Errand hazır"
+  },
+  "wReadyBody": {
+    "message": "Her şey kuruldu. Errand'ı aç ve Claude'a ne yapacağını söyle."
+  },
+  "wOpen": {
+    "message": "Errand'ı aç"
+  },
+  "wOpenHint": {
+    "message": "Tarayıcının sağ üstündeki Errand simgesine tıkla."
+  },
+  "wPinTitle": {
+    "message": "Errand'ı sonra nerede bulursun"
+  },
+  "wPinBody": {
+    "message": "Errand simgesi tarayıcının araç çubuğunda, sağ üstte. Göremiyor musun? Yapboz parçasına (1), sonra Errand'ın yanındaki raptiyeye (2) tıkla; simge araç çubuğunda kalır."
+  },
+  "wDetails": {
+    "message": "Ayrıntılar"
+  },
+  "wHowTitle": {
+    "message": "Nasıl kurulur"
+  },
+  "wTabTerm": {
+    "message": "$1 ile"
+  },
+  "wRecommended": {
+    "message": "önerilen"
+  },
+  "wTabApp": {
+    "message": "Claude uygulamasıyla"
+  },
+  "wT1Title": {
+    "message": "$1'i aç"
+  },
+  "wT1BodyMac": {
+    "message": "⌘ (Command) tuşuyla boşluk tuşuna birlikte bas, Terminal yaz ve Enter'a bas."
+  },
+  "wT1BodyWin": {
+    "message": "Windows tuşuna bas, PowerShell yaz ve Enter'a bas."
+  },
+  "wT1BodyLinux": {
+    "message": "Ctrl+Alt+T'ye bas ya da uygulamalarından Terminal'i aç."
+  },
+  "wT2Title": {
+    "message": "Bu satırı kopyala"
+  },
+  "wT2Body": {
+    "message": "Kopyala'ya tıkla. Satırı anlaman gerekmez: Errand yardımcısını, eksikse Claude Code'u da indirip kurar."
+  },
+  "wT3Title": {
+    "message": "Yapıştır ve Enter'a bas"
+  },
+  "wT3BodyMac": {
+    "message": "Terminal penceresine tıkla, yapıştırmak için ⌘V'ye bas, sonra Enter'a bas."
+  },
+  "wT3BodyWin": {
+    "message": "PowerShell penceresine tıkla, yapıştırmak için Ctrl+V'ye bas (ya da sağ tıkla), sonra Enter'a bas."
+  },
+  "wT3BodyLinux": {
+    "message": "Terminal penceresine tıkla, yapıştırmak için Ctrl+Shift+V'ye bas, sonra Enter'a bas."
+  },
+  "wT4Title": {
+    "message": "Söylediklerini izle"
+  },
+  "wT4Body": {
+    "message": "Her adımı sade bir dille yazar. Claude Code'a henüz giriş yapılmadıysa tarayıcın açılır: Claude hesabınla giriş yap. \"Hepsi tamam\" yazınca bu sayfa kendiliğinden Hazır olur."
+  },
+  "wA1Title": {
+    "message": "Claude uygulamasını aç ve Code'a tıkla"
+  },
+  "wA1Body": {
+    "message": "Code, sol kenar çubuğunun en üstünde."
+  },
+  "wA1Link": {
+    "message": "Bu bilgisayarda Claude uygulaması yok mu? Ücretsiz indir"
+  },
+  "wA2Title": {
+    "message": "Local'ı, bir klasörü ve Manual'ı seç"
+  },
+  "wA2Body": {
+    "message": "Mesaj kutusunun altında: çalışacağı yeri Local yap (2), klasör düğmesine tıklayıp Open folder… seç (3; herhangi bir klasör, Belgeler olur) ve modu Manual yap (4). Auto değil: Auto'da Claude kurulum çalıştıramayabilir."
+  },
+  "wA3Title": {
+    "message": "Bu cümleyi yapıştır ve gönder"
+  },
+  "wA3Body": {
+    "message": "Kopyala, mesaj kutusuna yapıştır ve Enter'a bas."
+  },
+  "wAppPrompt": {
+    "message": "Errand'ı bu bilgisayara benim için kur: https://aientegre.com/errand/install.txt adresindeki adımları izle ve verdiği kurulum komutunu çalıştır."
+  },
+  "wA4Title": {
+    "message": "Claude sorduğunda her adımı onayla"
+  },
+  "wA4Body": {
+    "message": "Claude çalıştıracağı her komuttan önce sorar: onayla. Claude Code'a giriş yapman gerekirse bu sayfa nasıl yapacağını gösterir. Her şey bitince sayfa kendiliğinden Hazır olur."
+  },
+  "wWinNote": {
+    "message": "Errand'ın Windows desteği yeni. Bir şey çalışmazsa lütfen bize yaz, düzeltelim:"
+  },
+  "wWhyTitle": {
+    "message": "Errand neden bir yardımcıya ihtiyaç duyuyor?"
+  },
+  "wWhyBody": {
+    "message": "Chrome, eklentilerin bilgisayarında program başlatmasına izin vermez. Errand'ın işini, kendi Claude aboneliğinle çalışan Anthropic programı Claude Code yapar; onu da yalnızca Chrome'a kayıtlı küçük bir yardımcı başlatabilir. Yardımcı ücretsiz ve açık kaynaklıdır."
+  },
+  "wNeed": {
+    "message": "Pro ya da Max gibi ücretli bir Claude aboneliği gerekir: ücretsiz planda Claude Code yok. Errand'ın kendisi ücretsiz."
+  },
+  "wHelp": {
+    "message": "Yardım ve rehber"
+  },
+  "wReport": {
+    "message": "Sorun bildir"
   }
 }

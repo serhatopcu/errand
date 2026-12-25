@@ -281,33 +281,48 @@ function onBridgeUpdate(m) {
   if (m.ok) showNotice(t('bridgeUpdated', m.version || ''), true);
   else showNotice(m.code === 'busy' ? t('bridgeUpdateBusy') : m.code === 'none' ? t('bridgeUpdateNone') : t('bridgeUpdateFailed', m.error || ''));
 }
+// The setup page (welcome.html) shows each step with pictures and turns to Ready on its own; the panel sends people there.
+const openSetup = () => chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html') });
+let hostShown = '';
 function renderHost() {
   const b = $('host-banner');
-  if (hostState.status === 'ready' && hostState.behind && !bridgeLater) { renderBridgeUpdate(b); return; }
-  if (hostState.status === 'ready' || hostState.status === 'connecting') { b.hidden = true; return; }
+  const setup = hostState.setup; // from a 1.13.7+ helper: is Claude Code there and signed in?
+  const kind = hostState.status === 'ready'
+    ? (hostState.behind && !bridgeLater ? 'update' : setup?.claude === 'missing' ? 'noclaude' : setup?.loggedIn === false ? 'login' : '')
+    : hostState.status === 'connecting' || hostState.status === 'disconnected' ? '' : hostState.status === 'not_installed' ? 'not_installed' : 'error';
+  b.dataset.kind = kind;
+  if (kind === 'update') { hostShown = ''; renderBridgeUpdate(b); return; }
+  if (!kind) { hostShown = ''; b.hidden = true; return; }
+  const key = `${kind}|${hostState.error || ''}`;
+  if (key === hostShown && !b.hidden) return; // the setup page retries every 2 s: keep "Copied" and the open details as they are
+  hostShown = key;
   b.hidden = false;
-  if (hostState.status === 'not_installed') {
-    // Easiest for people who already use Claude Code: let it do the install from the public instructions.
-    b.innerHTML = '<strong></strong><br><span class="body ai"></span><div class="install-cmd"><code class="ai"></code><button class="copy ai"></button></div>'
-      + '<span class="body sh"></span><div class="install-cmd"><code class="sh"></code><button class="copy sh"></button></div><button id="retry"></button>';
+  if (kind === 'not_installed') {
+    // People who use a terminal can still paste the command right here.
+    b.innerHTML = '<strong></strong><br><span class="body"></span><br><button id="setup-open"></button>'
+      + '<details class="tech"><summary></summary><div class="install-cmd"><code></code><button class="copy"></button></div></details>';
     b.querySelector('strong').textContent = t('hostNotInstalledTitle');
-    b.querySelector('.body.ai').textContent = t('hostInstallAi');
-    b.querySelector('.body.sh').textContent = t(IS_WIN ? 'hostNotInstalledBodyWin' : 'hostNotInstalledBody');
-    for (const [cls, text] of [['ai', t('installPrompt')], ['sh', INSTALL_CMD]]) {
-      b.querySelector(`code.${cls}`).textContent = text;
-      const copy = b.querySelector(`.copy.${cls}`);
-      copy.textContent = t('copy');
-      copy.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(text); copy.textContent = t('copied'); } catch {}
-      });
-    }
+    b.querySelector('.body').textContent = t('setupBannerBody');
+    b.querySelector('summary').textContent = t('setupForTech');
+    b.querySelector('code').textContent = INSTALL_CMD;
+    const copy = b.querySelector('.copy');
+    copy.textContent = t('copy');
+    copy.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(INSTALL_CMD); copy.textContent = t('copied'); } catch {}
+    });
+  } else if (kind === 'noclaude' || kind === 'login') {
+    b.innerHTML = '<strong></strong><br><span class="body"></span><br><button id="setup-open"></button>';
+    b.querySelector('strong').textContent = t(kind === 'login' ? 'wStLoginTitle' : 'wStNoClaudeTitle');
+    b.querySelector('.body').textContent = t('setupAlmostBody');
   } else {
-    b.innerHTML = '<strong></strong><br><span class="err"></span><br><button id="retry"></button>';
+    b.innerHTML = '<strong></strong><br><span class="err"></span><br><button id="setup-open"></button> <button id="retry" class="plain"></button>';
     b.querySelector('strong').textContent = t('hostErrorTitle');
     b.querySelector('.err').textContent = hostState.error || '';
+    b.querySelector('#retry').textContent = t('retry');
+    b.querySelector('#retry').addEventListener('click', () => post({ type: 'retry_host' }));
   }
-  b.querySelector('#retry').textContent = t('retry');
-  b.querySelector('#retry').addEventListener('click', () => post({ type: 'retry_host' }));
+  b.querySelector('#setup-open').textContent = t('setupShowMe');
+  b.querySelector('#setup-open').addEventListener('click', openSetup);
 }
 
 // Settings → Server: everything is free; a bridge from before 1.12 still asks for a key and has to be updated.
@@ -1139,7 +1154,7 @@ chrome.storage.onChanged.addListener((ch, area) => { if (area === 'local' && ch.
 $('btn-notes').addEventListener('click', () => notesView($('notes').hidden));
 
 // ---------------------------------------------------------------- about: who made it, what's new, what's next
-const RELEASES = [['1.13.6', '2026-12-23'], ['1.13.5', '2026-12-23'], ['1.13.4', '2026-12-17'], ['1.13.3', '2026-12-16'], ['1.13.2', '2026-12-15'], ['1.13.1', '2026-12-15'], ['1.13.0', '2026-12-12'], ['1.12.0', '2026-12-09'], ['1.11.0', '2026-12-08'], ['1.10.0', '2026-12-08'], ['1.9.0', '2026-12-06'], ['1.8.3', '2026-12-06'], ['1.8.2', '2026-12-06'], ['1.8.1', '2026-12-06'], ['1.8.0', '2026-12-06'], ['1.7.1', '2026-12-06'], ['1.7.0', '2026-12-04'], ['1.6.1', '2026-12-04'], ['1.6.0', '2026-12-03'], ['1.5.0', '2026-12-03'], ['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
+const RELEASES = [['1.13.7', '2026-12-26'], ['1.13.6', '2026-12-23'], ['1.13.5', '2026-12-23'], ['1.13.4', '2026-12-17'], ['1.13.3', '2026-12-16'], ['1.13.2', '2026-12-15'], ['1.13.1', '2026-12-15'], ['1.13.0', '2026-12-12'], ['1.12.0', '2026-12-09'], ['1.11.0', '2026-12-08'], ['1.10.0', '2026-12-08'], ['1.9.0', '2026-12-06'], ['1.8.3', '2026-12-06'], ['1.8.2', '2026-12-06'], ['1.8.1', '2026-12-06'], ['1.8.0', '2026-12-06'], ['1.7.1', '2026-12-06'], ['1.7.0', '2026-12-04'], ['1.6.1', '2026-12-04'], ['1.6.0', '2026-12-03'], ['1.5.0', '2026-12-03'], ['1.4.1', '2026-12-03'], ['1.4.0', '2026-12-03'], ['1.3.1', '2026-12-03'], ['1.3.0', '2026-12-03'], ['1.2.0', '2026-12-03'], ['1.1.0', '2026-12-03'], ['1.0.0', '2026-12-02']]; // newest first; notes in _locales (rel_x_y_z)
 const LINKS = {
   aientegre: 'https://aientegre.com/?utm_source=errand&utm_medium=extension',
   updates: language() === 'tr' ? 'https://aientegre.com/errand#guncellemeler' : 'https://aientegre.com/en/errand#updates',

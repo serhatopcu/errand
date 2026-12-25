@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.13.7 · 2026-12-26
+- First-time setup for people who have never used a terminal: right after installing Errand, a setup page opens. It shows the steps with drawn pictures (open Terminal or PowerShell, copy one line, paste it, press Enter), with Mac, Windows or Linux keys as fits the computer, and a second way through the Claude desktop app (Code → Local → Open folder… → Manual, then paste one sentence). It checks every two seconds and turns to **Ready** by itself, no Retry button; **Open Errand** then opens the panel, and a picture shows how to pin the icon. The panel's "not set up" box now sends people there (**Show me how**), and keeps the command for those who use a terminal.
+- The install command now does everything that was a separate step: if Node.js is missing it puts the official build from nodejs.org in `~/.errand/node` (for Errand only, checksum checked); if Claude Code is missing it runs Anthropic's official installer; then it installs the bridge as before and, if Claude Code isn't signed in, starts the sign-in (`claude auth login`) in the same window. Messages are plain, in Turkish on a Turkish computer and in English otherwise. Run by an AI assistant (no terminal), it prints the exact sign-in line for the user instead. Same on Windows (experimental).
+- When the bridge is installed but Claude Code is missing or signed out, the setup page and the panel say so and give the one line to run, instead of failing at the first message. Needs the 1.13.7 bridge (`setup_check`); with an older bridge the page says Ready as soon as the bridge answers.
+- The panel and the setup page call the bridge "Errand's helper" now.
+- Windows: an older Claude Desktop's `Claude.exe` in WindowsApps is no longer mistaken for Claude Code, and the bridge finds Claude Code again in `%USERPROFILE%\.local\bin` after it moves.
+- Optional bridge update: the Claude Code checks need the 1.13.7 bridge; everything else works with the 1.13.1 bridge.
+
 ## 1.13.6 · 2026-12-23
 - Translated pictures look like the picture: instead of a card on top of it, each translated line is drawn on the picture in place of the original text, on the colour around it and in the text's own colour, sized to fit (like Google Lens). Hover a line, or use **Show original** in the small bar in the corner, to see the original; **Copy** copies all the lines. Only the part of the picture that was on the screen is translated, and the drawing follows the picture when you scroll.
 - Pictures are now read by Sonnet when the translation model is Automatic (page text stays Haiku, what you write stays Sonnet): it finds where the text is more exactly. Errand always asks Claude Code for the newest Haiku, Sonnet or Opus.

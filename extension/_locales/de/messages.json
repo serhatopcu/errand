@@ -117,13 +117,10 @@
     "message": "Kopiert"
   },
   "hostNotInstalledTitle": {
-    "message": "Die Bridge ist nicht installiert."
-  },
-  "hostNotInstalledBody": {
-    "message": "Errand braucht eine kleine Bridge auf deinem Computer sowie ein installiertes, angemeldetes Claude Code. Füge das ins Terminal ein (macOS oder Linux) und klicke dann auf „Erneut versuchen“:"
+    "message": "Noch ein Schritt: Errand auf diesem Computer einrichten"
   },
   "hostErrorTitle": {
-    "message": "Keine Verbindung zur Bridge."
+    "message": "Der Errand-Helfer hat nicht geantwortet."
   },
   "retry": {
     "message": "Erneut versuchen"
@@ -132,7 +129,7 @@
     "message": "Eine Aufgabe von deinem Server läuft. Warte, bis sie fertig ist, oder stoppe sie."
   },
   "errHostLost": {
-    "message": "Verbindung zur Bridge verloren: $1"
+    "message": "Verbindung zum Errand-Helfer verloren: $1"
   },
   "errClaudeExited": {
     "message": "Claude Code wurde unerwartet beendet. $1"
@@ -144,7 +141,7 @@
     "message": "Claude arbeitet noch an der vorherigen Aufgabe."
   },
   "errNotInstalled": {
-    "message": "Die Bridge ist nicht installiert. Folge den Schritten oben im Panel."
+    "message": "Errand ist auf diesem Computer noch nicht eingerichtet. Folge den Schritten oben im Panel."
   },
   "infoStopped": {
     "message": "Gestoppt."
@@ -864,13 +861,13 @@
     "message": "Geplante Aufgabe „$1“"
   },
   "schedNotStarted": {
-    "message": "Start nicht möglich: Die Brücke ist nicht bereit."
+    "message": "Start nicht möglich: Der Errand-Helfer ist nicht bereit."
   },
   "schedNothing": {
     "message": "Nichts zu tun."
   },
   "schedLost": {
-    "message": "Die Brücke wurde während der Aufgabe beendet."
+    "message": "Der Errand-Helfer wurde während der Aufgabe beendet."
   },
   "notifSchedDone": {
     "message": "$1: erledigt"
@@ -976,12 +973,6 @@
   },
   "close": {
     "message": "Schließen"
-  },
-  "hostInstallAi": {
-    "message": "Am einfachsten: Füge das in Claude Code ein, und es installiert Errand für dich:"
-  },
-  "installPrompt": {
-    "message": "Installiere Errand für mich: folge https://aientegre.com/errand/install.txt"
   },
   "serverAiHint": {
     "message": "Oder lass es Claude Code machen: Füge das in Claude Code auf diesem Computer ein, mit deinem Server statt user@server:"
@@ -1173,7 +1164,7 @@
     "message": "Errand ist kostenlos, Server-Funktionen inklusive. Verbinde unten einen eigenen Server oder hol dir einen fertigen von aientegre."
   },
   "bridgeOld": {
-    "message": "Die Errand-Bridge auf diesem Computer ist veraltet. Aktualisiere sie: Führe den Installationsbefehl von aientegre.com/en/errand erneut aus und starte Chrome neu."
+    "message": "Der Errand-Helfer auf diesem Computer ist veraltet. Aktualisiere ihn: Führe den Installationsbefehl von aientegre.com/en/errand erneut aus und starte Chrome neu."
   },
   "voiceStart": {
     "message": "Sprechen statt tippen"
@@ -1313,14 +1304,11 @@
   "termJobFailed": {
     "message": "Der Hintergrundbefehl endete mit einem Fehler (Code $2): $1"
   },
-  "hostNotInstalledBodyWin": {
-    "message": "Errand braucht eine kleine Brücke auf Ihrem Computer sowie ein installiertes und angemeldetes Claude Code. Fügen Sie dies in PowerShell ein und klicken Sie dann auf Erneut versuchen (Windows-Unterstützung ist experimentell):"
-  },
   "srvNoTmuxWin": {
     "message": "Diese Ansicht braucht tmux, das es unter Windows nicht gibt. Claude-Code-Sitzungen, die Sie aus Errand fortsetzen, öffnen sich stattdessen in einem eigenen Fenster."
   },
   "bridgeUpdateTitle": {
-    "message": "Die Brücke auf diesem Computer braucht ein Update"
+    "message": "Der Errand-Helfer auf diesem Computer braucht ein Update"
   },
   "bridgeUpdateBody": {
     "message": "Einige neue Funktionen gehen erst nach dem Update. Es dauert ein paar Sekunden, sonst ändert sich nichts."
@@ -1338,16 +1326,16 @@
     "message": "Später"
   },
   "bridgeUpdated": {
-    "message": "Die Brücke ist aktualisiert ($1)."
+    "message": "Der Errand-Helfer ist aktualisiert ($1)."
   },
   "bridgeUpdateBusy": {
     "message": "Eine Aufgabe läuft. Aktualisiere, wenn sie fertig ist."
   },
   "bridgeUpdateNone": {
-    "message": "Die neue Brücke steht noch nicht zum Download bereit. Versuche es später noch einmal."
+    "message": "Der neue Helfer steht noch nicht zum Download bereit. Versuche es später noch einmal."
   },
   "bridgeUpdateFailed": {
-    "message": "Das Update hat nicht geklappt; die Brücke ist unverändert. $1"
+    "message": "Das Update hat nicht geklappt; der Helfer ist unverändert. $1"
   },
   "srvImageLimit": {
     "message": "Höchstens 4 Bilder, je 5 MB."
@@ -1387,5 +1375,179 @@
   },
   "trModelAuto": {
     "message": "Automatisch (Haiku für Seitentext, Sonnet für Bilder und deine Texte)"
+  },
+  "setupBannerBody": {
+    "message": "Errand braucht einen kleinen, kostenlosen Helfer auf diesem Computer. Das dauert etwa zwei Minuten, und wir zeigen dir jeden Schritt."
+  },
+  "setupShowMe": {
+    "message": "Zeig mir, wie"
+  },
+  "setupForTech": {
+    "message": "Du nutzt schon ein Terminal? Füge das ein:"
+  },
+  "setupAlmostBody": {
+    "message": "Öffne die Einrichtungsseite, um den letzten Schritt zu sehen."
+  },
+  "wPageTitle": {
+    "message": "Errand einrichten"
+  },
+  "wTitle": {
+    "message": "Willkommen bei Errand"
+  },
+  "wLead": {
+    "message": "Mit Errand arbeitet Claude in diesem Browser für dich. Eines fehlt noch: ein kleiner, kostenloser Helfer auf diesem Computer, der Errand mit deinem Claude verbindet. Das dauert etwa zwei Minuten."
+  },
+  "wChecking": {
+    "message": "Dieser Computer wird geprüft…"
+  },
+  "wStNoneTitle": {
+    "message": "Noch nicht eingerichtet"
+  },
+  "wStNoneBody": {
+    "message": "Folge den Schritten unten. Diese Seite merkt von selbst, wenn du fertig bist: Du musst nichts neu laden."
+  },
+  "wStErrorTitle": {
+    "message": "Der Errand-Helfer ist nicht gestartet"
+  },
+  "wStErrorBody": {
+    "message": "Mach die Schritte unten noch einmal: Das repariert ihn. Wenn es dann immer noch nicht geht, starte den Computer neu und versuche es erneut."
+  },
+  "wStNoClaudeTitle": {
+    "message": "Fast geschafft: Claude Code fehlt"
+  },
+  "wStNoClaudeBody": {
+    "message": "Der Errand-Helfer ist installiert, aber Claude Code (das kostenlose Programm von Anthropic, das die Arbeit mit deinem Claude-Abo erledigt) ist nicht auf diesem Computer. Öffne $1, füge diese Zeile ein und drücke Enter:"
+  },
+  "wStLoginTitle": {
+    "message": "Fast geschafft: Bei Claude anmelden"
+  },
+  "wStLoginBody": {
+    "message": "Claude Code ist installiert, aber noch nicht mit deinem Claude-Konto angemeldet. Öffne $1, füge diese Zeile ein, drücke Enter und melde dich dann in dem Browserfenster an, das sich öffnet:"
+  },
+  "wStUnsupportedTitle": {
+    "message": "Errand läuft auf diesem Gerät nicht"
+  },
+  "wStUnsupportedBody": {
+    "message": "Errand braucht einen Mac-, Windows- oder Linux-Computer, auf dem Claude Code laufen kann. Installiere Errand in Chrome auf so einem Computer."
+  },
+  "wReadyTitle": {
+    "message": "Errand ist bereit"
+  },
+  "wReadyBody": {
+    "message": "Alles ist eingerichtet. Öffne Errand und sag Claude, was zu tun ist."
+  },
+  "wOpen": {
+    "message": "Errand öffnen"
+  },
+  "wOpenHint": {
+    "message": "Klicke oben rechts im Browser auf das Errand-Symbol."
+  },
+  "wPinTitle": {
+    "message": "Wo du Errand später findest"
+  },
+  "wPinBody": {
+    "message": "Das Errand-Symbol ist in der Symbolleiste des Browsers, oben rechts. Du siehst es nicht? Klicke auf das Puzzleteil (1) und dann auf die Stecknadel neben Errand (2): Dann bleibt das Symbol in der Symbolleiste."
+  },
+  "wDetails": {
+    "message": "Details"
+  },
+  "wHowTitle": {
+    "message": "So richtest du es ein"
+  },
+  "wTabTerm": {
+    "message": "Mit $1"
+  },
+  "wRecommended": {
+    "message": "empfohlen"
+  },
+  "wTabApp": {
+    "message": "Mit der Claude-App"
+  },
+  "wT1Title": {
+    "message": "$1 öffnen"
+  },
+  "wT1BodyMac": {
+    "message": "Drücke ⌘ (Command) und die Leertaste gleichzeitig, tippe Terminal und drücke Enter."
+  },
+  "wT1BodyWin": {
+    "message": "Drücke die Windows-Taste, tippe PowerShell und drücke Enter."
+  },
+  "wT1BodyLinux": {
+    "message": "Drücke Ctrl+Alt+T oder öffne Terminal aus deinen Apps."
+  },
+  "wT2Title": {
+    "message": "Diese Zeile kopieren"
+  },
+  "wT2Body": {
+    "message": "Klicke auf Kopieren. Du musst die Zeile nicht verstehen: Sie lädt den Errand-Helfer herunter und richtet ihn ein, und auch Claude Code, falls es fehlt."
+  },
+  "wT3Title": {
+    "message": "Einfügen und Enter drücken"
+  },
+  "wT3BodyMac": {
+    "message": "Klicke in das Terminal-Fenster, drücke ⌘V zum Einfügen und dann Enter."
+  },
+  "wT3BodyWin": {
+    "message": "Klicke in das PowerShell-Fenster, drücke Ctrl+V (oder klicke mit der rechten Maustaste) zum Einfügen und dann Enter."
+  },
+  "wT3BodyLinux": {
+    "message": "Klicke in das Terminal-Fenster, drücke Ctrl+Shift+V zum Einfügen und dann Enter."
+  },
+  "wT4Title": {
+    "message": "Den Anweisungen folgen"
+  },
+  "wT4Body": {
+    "message": "Es erklärt dir jeden Schritt in einfachen Worten. Wenn Claude Code noch nicht angemeldet ist, öffnet sich dein Browser: Melde dich mit deinem Claude-Konto an. Wenn dort „All set“ steht, springt diese Seite von selbst auf „Bereit“."
+  },
+  "wA1Title": {
+    "message": "Die Claude-App öffnen und auf Code klicken"
+  },
+  "wA1Body": {
+    "message": "Code steht ganz oben in der linken Seitenleiste."
+  },
+  "wA1Link": {
+    "message": "Keine Claude-App auf diesem Computer? Kostenlos herunterladen"
+  },
+  "wA2Title": {
+    "message": "Local, einen Ordner und Manual wählen"
+  },
+  "wA2Body": {
+    "message": "Unter dem Nachrichtenfeld: Stell den Ort, an dem es läuft, auf Local (2), klicke auf die Ordner-Schaltfläche und wähle Open folder… (3; jeder Ordner geht, Dokumente passt gut) und stell den Modus auf Manual (4). Nicht Auto: In Auto führt Claude ein Installationsprogramm unter Umständen nicht aus."
+  },
+  "wA3Title": {
+    "message": "Diesen Satz einfügen und senden"
+  },
+  "wA3Body": {
+    "message": "Kopiere ihn, füge ihn ins Nachrichtenfeld ein und drücke Enter."
+  },
+  "wAppPrompt": {
+    "message": "Installiere Errand für mich auf diesem Computer: Folge https://aientegre.com/errand/install.txt und führe den Installationsbefehl aus, der dort steht."
+  },
+  "wA4Title": {
+    "message": "Jeden Schritt bestätigen, wenn Claude fragt"
+  },
+  "wA4Body": {
+    "message": "Claude fragt vor jedem Befehl, den es ausführt: Bestätige ihn. Wenn du dich noch bei Claude Code anmelden musst, zeigt dir diese Seite, wie. Wenn alles erledigt ist, springt sie von selbst auf „Bereit“."
+  },
+  "wWinNote": {
+    "message": "Errand unter Windows ist neu. Wenn etwas nicht funktioniert, sag uns bitte Bescheid, dann beheben wir es:"
+  },
+  "wWhyTitle": {
+    "message": "Warum braucht Errand einen Helfer?"
+  },
+  "wWhyBody": {
+    "message": "Chrome erlaubt Erweiterungen nicht, Programme auf deinem Computer zu starten. Die Arbeit von Errand erledigt Claude Code, das Programm von Anthropic, das mit deinem eigenen Claude-Abo läuft, und nur ein kleiner, bei Chrome registrierter Helfer kann es starten. Der Helfer ist kostenlos und Open Source."
+  },
+  "wNeed": {
+    "message": "Du brauchst ein bezahltes Claude-Abo wie Pro oder Max: Die kostenlose Version enthält Claude Code nicht. Errand selbst ist kostenlos."
+  },
+  "wHelp": {
+    "message": "Hilfe und Anleitung"
+  },
+  "wReport": {
+    "message": "Problem melden"
+  },
+  "rel_1_13_7": {
+    "message": "Die erste Einrichtung ist jetzt einfach: Nach der Installation von Errand öffnet sich eine Einrichtungsseite mit Bildern zu jedem Schritt, die von selbst „Bereit“ anzeigt, sobald alles funktioniert. Der Installationsbefehl installiert jetzt auch Claude Code (und Node.js), wenn sie fehlen, und startet die Anmeldung bei Claude, und das Panel sagt dir, was noch zu tun ist, wenn Claude Code fehlt oder abgemeldet ist."
   }
 }

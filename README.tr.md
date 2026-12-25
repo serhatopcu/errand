@@ -158,16 +158,16 @@ Varsayılan olarak kapalıdır. **Ayarlar → İzinler ve siteler → Terminal**
 Errand'ı benim için kur: https://aientegre.com/errand/install.txt adresindeki talimatları izle
 ```
 
-Node.js ve Claude Code'u kontrol eder, köprüyü kurar ve kendisinin yapamadığı tek adımda (eklentiyi Chrome Web Store'dan eklemek) sana yol gösterir. Sonuna "Sunucum: user@server" eklersen sunucunu da bağlar. Elle kurmak istersen:
+Köprüyü (eksikse Node.js'i ve Claude Code'u da) kurar ve kendisinin yapamadığı adımlarda sana yol gösterir: eklentiyi Chrome Web Store'dan eklemek ve Claude'a giriş yapmak. Sonuna "Sunucum: user@server" eklersen sunucunu da bağlar. Elle kurmak istersen:
 
 ### Bilgisayarında
 
-1. **Errand**'ı Chrome Web Store'dan kur.
-2. Köprüyü kur (panel de bu komutu gösterir):
+1. **Errand**'ı Chrome Web Store'dan kur. Kurulum sayfası açılır ve sonraki adımları resimlerle gösterir.
+2. Köprüyü kur (kurulum sayfası ve panel de bu komutu gösterir). Eksikse Node.js'i (yalnızca Errand için `~/.errand/node` içine) ve Claude Code'u Anthropic'in kurulumuyla kurar, Claude girişini de başlatır:
    ```bash
    curl -fsSL https://aientegre.com/errand/install | bash
    ```
-3. Simgeye tıkla ya da **⌘⇧E** / **Ctrl+Shift+E** tuşlarına bas.
+3. Kurulum sayfası kendiliğinden **Hazır** der. Oradaki **Errand'ı aç**'a ya da simgeye tıkla veya **⌘⇧E** / **Ctrl+Shift+E** tuşlarına bas.
 
 Errand'ın kendisini geliştirmek için: bu repoda `./install.sh` çalıştır ve `extension/` klasörünü paketlenmemiş olarak yükle (kimlik `hppflfijmbcajkpdjimalpcmnijhghhh`).
 
@@ -205,8 +205,8 @@ Bilgisayarın uyanık ve Chrome açık olmalı; panelin açık olması gerekmez.
 ## Gereksinimler
 
 - macOS ya da Linux (deneysel, henüz test edilmedi); Chrome (ya da Chromium, Brave, Edge, Arc) 116+
-- Node.js 18+
-- Kurulu ve giriş yapılmış [Claude Code](https://code.claude.com) (terminalde `claude` çalışıyor olmalı)
+- Ücretli bir Claude aboneliği (Pro, Max ya da üstü): ücretsiz planda Claude Code yok
+- Node.js 18+ ve giriş yapılmış [Claude Code](https://code.claude.com). Eksiklerse kurulum komutu ikisini de kurar ve girişi başlatır
 - Sunucu için: şifresiz SSH anahtarıyla giriş, sunucuda Claude Code + Node 18+, SSH port yönlendirmenin açık olması (varsayılan). Sunucu görünümü için sunucuda tmux.
 
 Varsayılan olarak köprü, Claude Code'un mevcut girişini kullanır ve ortamdaki `ANTHROPIC_API_KEY`'i yok sayar. API anahtarı kullanmak için: `./install.sh --use-api-key`. Errand hiçbir giriş bilgisini okumaz, kopyalamaz ya da başka yere iletmez. Kullanımının, kullandığın plan için [Anthropic koşullarına](https://www.anthropic.com/legal) uygun olduğundan emin ol. `claude -p` kullanımının abonelik limitlerine nasıl sayıldığı Anthropic'in politikasıdır ve değişebilir; güncel yardım sayfalarına bak.

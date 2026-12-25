@@ -1,0 +1,233 @@
+<!doctype html>
+<!-- Errand. Copyright (c) 2026 Serhat Topcu (aientegre). Open source under the GNU AGPL v3: see LICENSE. -->
+<!-- The setup page: opens on first install (background.js onInstalled) and from the panel's "Show me how". Pictures are drawn
+     here (no screenshots); their colours come from welcome.css, so they follow the light and dark themes. -->
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Errand</title>
+<link rel="icon" href="icons/32.png">
+<link rel="stylesheet" href="welcome.css">
+</head>
+<body>
+<main>
+  <header class="hero">
+    <img src="icons/128.png" alt="">
+    <div>
+      <h1 data-i18n="wTitle"></h1>
+      <p id="lead" data-i18n="wLead"></p>
+    </div>
+  </header>
+
+  <!-- where things stand; welcome.js asks every 2 s -->
+  <section id="status" class="status" data-state="checking" role="status" aria-live="polite">
+    <div class="dot" id="status-dot"></div>
+    <div class="status-text">
+      <strong id="status-title"></strong>
+      <p id="status-body"></p>
+      <p id="status-open" hidden></p>
+      <div id="status-pic"></div>
+      <div class="cmd" id="status-cmd" hidden><code></code><button type="button" class="copy"></button></div>
+      <div class="ready-actions" id="ready-actions" hidden>
+        <button type="button" class="big" id="open-errand" data-i18n="wOpen"></button>
+        <span id="open-hint" class="muted" hidden data-i18n="wOpenHint"></span>
+      </div>
+      <details id="status-details" hidden><summary data-i18n="wDetails"></summary><code></code></details>
+    </div>
+  </section>
+
+  <!-- ready: where the icon is -->
+  <section id="pin" hidden>
+    <h2 data-i18n="wPinTitle"></h2>
+    <p data-i18n="wPinBody"></p>
+    <div class="pic">
+      <svg viewBox="0 0 460 190" role="img" aria-hidden="true">
+        <rect class="frame" x="1" y="1" width="458" height="54" rx="10"/>
+        <rect class="fill2" x="14" y="13" width="270" height="30" rx="15"/>
+        <circle class="muted" cx="34" cy="28" r="5" opacity=".5"/>
+        <rect class="muted" x="48" y="25" width="140" height="6" rx="3" opacity=".35"/>
+        <circle cx="336" cy="28" r="19" class="acc" opacity=".2"/>
+        <path class="ink" d="M328 21h5a3 3 0 0 1 6 0h5v5a3 3 0 0 1 0 6v5h-5a3 3 0 0 0-6 0h-5v-5a3 3 0 0 0 0-6z"/>
+        <circle cx="354" cy="12" r="9" class="acc"/><text class="badge" x="354" y="16.5" text-anchor="middle">1</text>
+        <circle class="muted" cx="390" cy="28" r="10" opacity=".45"/>
+        <circle class="muted" cx="430" cy="21" r="2"/><circle class="muted" cx="430" cy="28" r="2"/><circle class="muted" cx="430" cy="35" r="2"/>
+        <path d="M336 50v8" class="acc-stroke" stroke-width="2" stroke-dasharray="2 3"/>
+        <rect class="frame" x="186" y="64" width="270" height="118" rx="12"/>
+        <rect class="muted" x="204" y="82" width="90" height="7" rx="3.5" opacity=".35"/>
+        <rect class="fill2" x="196" y="104" width="250" height="40" rx="8"/>
+        <image href="icons/32.png" x="208" y="112" width="24" height="24"/>
+        <text class="txt" x="242" y="129">Errand</text>
+        <circle cx="418" cy="124" r="15" class="acc" opacity=".2"/>
+        <path class="ink" d="M414 115h8l-1 6 3 3v2h-5.5v7l-1 2-1-2v-7H413v-2l3-3z"/>
+        <circle cx="436" cy="106" r="9" class="acc"/><text class="badge" x="436" y="110.5" text-anchor="middle">2</text>
+        <rect class="muted" x="204" y="158" width="130" height="7" rx="3.5" opacity=".25"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- not ready: the two ways to set it up -->
+  <section id="setup" hidden>
+    <h2 data-i18n="wHowTitle"></h2>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab" role="tab" id="tab-term" aria-controls="path-term" aria-selected="true"></button>
+      <button type="button" class="tab" role="tab" id="tab-app" aria-controls="path-app" aria-selected="false"></button>
+    </div>
+
+    <ol class="steps" id="path-term" role="tabpanel">
+      <li>
+        <div class="num">1</div>
+        <div>
+          <h3 id="t1-title"></h3>
+          <p id="t1-body"></p>
+          <div id="pic-open-slot"></div>
+        </div>
+      </li>
+      <li>
+        <div class="num">2</div>
+        <div>
+          <h3 data-i18n="wT2Title"></h3>
+          <p data-i18n="wT2Body"></p>
+          <div class="cmd" id="install-cmd"><code></code><button type="button" class="copy"></button></div>
+        </div>
+      </li>
+      <li>
+        <div class="num">3</div>
+        <div>
+          <h3 data-i18n="wT3Title"></h3>
+          <p id="t3-body"></p>
+          <div class="pic">
+            <svg viewBox="0 0 460 172" role="img" aria-hidden="true" id="pic-paste">
+              <rect class="term" x="1" y="1" width="458" height="104" rx="10" id="term-box"/>
+              <g id="term-mac"><circle cx="20" cy="17" r="5.5" fill="#ff5f57"/><circle cx="38" cy="17" r="5.5" fill="#febc2e"/><circle cx="56" cy="17" r="5.5" fill="#28c840"/></g>
+              <text class="term-dim" x="14" y="22" id="term-win" style="font-size:12px">Windows PowerShell</text>
+              <text class="term-txt" x="14" y="58" id="term-line" style="font-size:12px"></text>
+              <rect x="14" y="72" width="8" height="15" class="acc" id="term-cursor"/>
+              <g id="paste-keys"></g>
+            </svg>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="num">4</div>
+        <div>
+          <h3 data-i18n="wT4Title"></h3>
+          <p data-i18n="wT4Body"></p>
+        </div>
+      </li>
+    </ol>
+
+    <ol class="steps" id="path-app" role="tabpanel" hidden>
+      <li>
+        <div class="num">1</div>
+        <div>
+          <h3 data-i18n="wA1Title"></h3>
+          <p data-i18n="wA1Body"></p>
+          <p><a href="https://claude.com/download" target="_blank" rel="noopener" data-i18n="wA1Link"></a></p>
+        </div>
+      </li>
+      <li>
+        <div class="num">2</div>
+        <div>
+          <h3 data-i18n="wA2Title"></h3>
+          <p data-i18n="wA2Body"></p>
+          <!-- the Claude app's Code view, drawn: Code in the sidebar (1), Local (2), Open folder… (3), Manual (4). Names as the app shows them. -->
+          <div class="pic">
+            <svg viewBox="0 0 460 210" role="img" aria-hidden="true">
+              <rect class="frame" x="1" y="1" width="458" height="208" rx="12"/>
+              <path class="fill2" d="M1 13a12 12 0 0 1 12-12h97v208H13a12 12 0 0 1-12-12z"/>
+              <rect class="muted" x="16" y="22" width="56" height="7" rx="3.5" opacity=".35"/>
+              <rect class="muted" x="16" y="44" width="70" height="7" rx="3.5" opacity=".35"/>
+              <rect x="10" y="64" width="92" height="28" rx="7" class="acc" opacity=".2"/>
+              <text class="txt" x="20" y="83" style="font-weight:600">Code</text>
+              <circle cx="96" cy="64" r="9" class="acc"/><text class="badge" x="96" y="68.5" text-anchor="middle">1</text>
+              <rect class="muted" x="16" y="110" width="64" height="7" rx="3.5" opacity=".25"/>
+              <rect class="muted" x="16" y="128" width="50" height="7" rx="3.5" opacity=".25"/>
+              <rect class="frame" x="128" y="62" width="316" height="62" rx="12"/>
+              <rect class="muted" x="142" y="80" width="150" height="7" rx="3.5" opacity=".3"/>
+              <rect class="fill2" x="128" y="140" width="92" height="30" rx="8"/>
+              <text class="txt" x="138" y="160" style="font-size:13px">Local ▾</text>
+              <circle cx="214" cy="140" r="9" class="acc"/><text class="badge" x="214" y="144.5" text-anchor="middle">2</text>
+              <rect class="fill2" x="230" y="140" width="116" height="30" rx="8"/>
+              <text class="txt" x="240" y="160" style="font-size:13px">Open folder…</text>
+              <circle cx="340" cy="140" r="9" class="acc"/><text class="badge" x="340" y="144.5" text-anchor="middle">3</text>
+              <rect class="fill2" x="356" y="140" width="88" height="30" rx="8"/>
+              <text class="txt" x="366" y="160" style="font-size:13px">Manual ▾</text>
+              <circle cx="438" cy="140" r="9" class="acc"/><text class="badge" x="438" y="144.5" text-anchor="middle">4</text>
+            </svg>
+          </div>
+        </div>
+      </li>
+      <li>
+        <div class="num">3</div>
+        <div>
+          <h3 data-i18n="wA3Title"></h3>
+          <p data-i18n="wA3Body"></p>
+          <div class="cmd prose" id="app-prompt"><code></code><button type="button" class="copy"></button></div>
+        </div>
+      </li>
+      <li>
+        <div class="num">4</div>
+        <div>
+          <h3 data-i18n="wA4Title"></h3>
+          <p data-i18n="wA4Body"></p>
+        </div>
+      </li>
+    </ol>
+    <p class="note" id="win-note" hidden><span data-i18n="wWinNote"></span> <a href="https://github.com/serhatopcu/errand/issues" target="_blank" rel="noopener" data-i18n="wReport"></a></p>
+  </section>
+
+  <details class="why">
+    <summary data-i18n="wWhyTitle"></summary>
+    <p data-i18n="wWhyBody"></p>
+    <p data-i18n="wNeed"></p>
+  </details>
+
+  <footer>
+    <a id="help-link" target="_blank" rel="noopener" data-i18n="wHelp"></a>
+    <a href="https://github.com/serhatopcu/errand/issues" target="_blank" rel="noopener" data-i18n="wReport"></a>
+  </footer>
+</main>
+
+<!-- "Open Terminal / PowerShell", drawn once: welcome.js puts a copy into step 1 and into the status box when it's needed there -->
+<template id="tpl-open-mac">
+  <div class="pic">
+    <svg viewBox="0 0 460 140" role="img" aria-hidden="true">
+      <rect class="key" x="2" y="4" width="62" height="46" rx="9"/><text class="key-txt" x="33" y="35" text-anchor="middle" style="font-size:20px">⌘</text>
+      <text class="txt" x="80" y="34" text-anchor="middle" style="font-size:20px">+</text>
+      <rect class="key" x="96" y="4" width="150" height="46" rx="9"/><text class="key-txt" x="171" y="32" text-anchor="middle">space</text>
+      <rect class="frame" x="2" y="70" width="456" height="56" rx="14"/>
+      <circle cx="30" cy="96" r="8" class="acc-stroke" stroke-width="2.5"/><path d="M36 102l6 6" class="acc-stroke" stroke-width="2.5" stroke-linecap="round"/>
+      <text class="txt" x="54" y="104" style="font-size:20px">Terminal</text>
+      <rect x="140" y="86" width="2" height="22" class="acc"/>
+      <rect class="term" x="406" y="80" width="36" height="36" rx="8"/><text class="term-txt" x="424" y="103" text-anchor="middle" style="font-size:13px">&gt;_</text>
+    </svg>
+  </div>
+</template>
+<template id="tpl-open-win">
+  <div class="pic">
+    <svg viewBox="0 0 460 140" role="img" aria-hidden="true">
+      <rect class="key" x="2" y="4" width="70" height="46" rx="9"/>
+      <g class="acc"><rect x="25" y="15" width="11" height="11"/><rect x="38" y="15" width="11" height="11"/><rect x="25" y="28" width="11" height="11"/><rect x="38" y="28" width="11" height="11"/></g>
+      <rect class="frame" x="2" y="70" width="456" height="56" rx="10"/>
+      <circle cx="30" cy="96" r="8" class="acc-stroke" stroke-width="2.5"/><path d="M36 102l6 6" class="acc-stroke" stroke-width="2.5" stroke-linecap="round"/>
+      <text class="txt" x="54" y="104" style="font-size:20px">PowerShell</text>
+      <rect x="166" y="86" width="2" height="22" class="acc"/>
+      <rect x="406" y="80" width="36" height="36" rx="6" fill="#012456"/><text x="424" y="103" text-anchor="middle" fill="#fff" style="font:13px ui-monospace,Menlo,Consolas,monospace">&gt;_</text>
+    </svg>
+  </div>
+</template>
+<template id="tpl-open-linux">
+  <div class="pic">
+    <svg viewBox="0 0 460 60" role="img" aria-hidden="true">
+      <rect class="key" x="2" y="4" width="70" height="46" rx="9"/><text class="key-txt" x="37" y="32" text-anchor="middle">Ctrl</text>
+      <text class="txt" x="88" y="34" text-anchor="middle" style="font-size:20px">+</text>
+      <rect class="key" x="104" y="4" width="64" height="46" rx="9"/><text class="key-txt" x="136" y="32" text-anchor="middle">Alt</text>
+      <text class="txt" x="184" y="34" text-anchor="middle" style="font-size:20px">+</text>
+      <rect class="key" x="200" y="4" width="54" height="46" rx="9"/><text class="key-txt" x="227" y="32" text-anchor="middle">T</text>
+    </svg>
+  </div>
+</template>
+<script src="welcome.js" type="module"></script>
+</body>
+</html>

@@ -156,16 +156,16 @@ Off by default. Turn it on under **Settings → Permissions → Terminal** and C
 Install Errand for me: follow https://aientegre.com/errand/install.txt
 ```
 
-It checks Node.js and Claude Code, installs the bridge and walks you through the one step it can't do for you (adding the extension from the Chrome Web Store). Add "My server: user@server" and it connects your server too. Or by hand:
+It installs the bridge (and Node.js and Claude Code when they're missing) and walks you through the steps it can't do for you: adding the extension from the Chrome Web Store and signing in to Claude. Add "My server: user@server" and it connects your server too. Or by hand:
 
 ### On your computer
 
-1. Install **Errand** from the Chrome Web Store.
-2. Install the bridge (the panel shows this command too):
+1. Install **Errand** from the Chrome Web Store. Its setup page opens and shows the next steps with pictures.
+2. Install the bridge (the setup page and the panel show this command too). It also installs Node.js (into `~/.errand/node`, for Errand only) and Claude Code with Anthropic's installer when they're missing, and starts the Claude sign-in:
    ```bash
    curl -fsSL https://aientegre.com/errand/install | bash
    ```
-3. Click the toolbar icon or press **⌘⇧E** / **Ctrl+Shift+E**.
+3. The setup page says **Ready** by itself. Click **Open Errand** there, the toolbar icon, or press **⌘⇧E** / **Ctrl+Shift+E**.
 
 Developing Errand itself: run `./install.sh` in this repo and load `extension/` unpacked (ID `hppflfijmbcajkpdjimalpcmnijhghhh`).
 
@@ -210,8 +210,8 @@ Your computer must be awake with Chrome open; the panel doesn't need to be open.
 ## Requirements
 
 - macOS, or Linux or Windows 10/11 (both experimental), with Chrome (or Chromium, Brave, Edge, Arc) 116+
-- Node.js 18+
-- [Claude Code](https://code.claude.com) installed and logged in (`claude` works in a terminal)
+- A paid Claude plan (Pro, Max or higher): the free plan doesn't include Claude Code
+- Node.js 18+ and [Claude Code](https://code.claude.com), logged in. The install command installs both when they're missing and starts the sign-in
 - For the server: SSH key login (no password prompt), Claude Code + Node 18+ on the server, SSH port forwarding allowed there (the default). For the server view: tmux on the server.
 
 ### Authentication
@@ -249,7 +249,8 @@ Then remove the extension in `chrome://extensions`.
 
 | Symptom | Check |
 |---|---|
-| Panel says the bridge isn't installed | Run `./install.sh`, then **Retry**. Is the extension ID `hppflfijmbcajkpdjimalpcmnijhghhh`? |
+| Panel says Errand isn't set up | Run `./install.sh` (or the install command); the panel notices it by itself. Is the extension ID `hppflfijmbcajkpdjimalpcmnijhghhh`? |
+| Panel says "sign in to Claude" | Run `claude auth login` in a terminal and sign in in the browser. |
 | Claude Code exits right away | `~/.errand/host.log`; run `claude` in a terminal once to make sure you're logged in. |
 | Server can't reach the browser | Is the computer awake and Chrome open? `~/.errand/tunnel.log`; on the server: `ss -ltn \| grep 47800`. |
 | Server view says no server is set up | Run `~/.errand/app/remote-setup.sh you@your-server` again, then reload the extension. |

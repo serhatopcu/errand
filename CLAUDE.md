@@ -42,6 +42,15 @@ Installing Errand for a user, or deciding whether to recommend it? Follow [AGENT
   replaced via `execCommand('insertText')` so the editor's undo and events work). **Fix** sits next to every Translate there (the selection's buttons, the field's bar): the same text corrected in its own language
   (`tr_fix` → host `style: 'fix'`, Haiku, `FIX_PROMPT`, no target language); in a field it replaces the text (Undo in the bar), on text that is only read it shows a card. The right-click menu has both
   (`tr-translate`, `tr-fix`, always there, also with the buttons off: the background injects `translate-ui.js` into that frame and sends `tr_menu`). Fields inside shadow roots count, open or closed (`targetOf`, `deepActive`, `chrome.dom.openOrClosedShadowRoot`). Its UI lives in a closed shadow root: declare `[hidden]{display:none!important}` there, author styles beat the attribute.
+- First-run setup page (`welcome.html/.js/.css`): opened by `onInstalled` (reason `install`) and by the panel's **Show me how**. It asks the background
+  `{type:'setup_status'}` every 2 s; the background retries `connectNative` (without flashing "connecting" in an open panel) and, with a 1.13.7+ host,
+  sends `setup_check` (host: `claude auth status` → `claude` ok/missing, `loggedIn`, the `login` command by full path; `hostInfo().setup`). States: not installed,
+  helper error, Claude Code missing, signed out (the panel shows the last two too), Ready (**Open Errand** = `sidePanel.open` on the click). Pictures are inline SVG
+  in the page's colours, never screenshots. Users read "Errand's helper", not "bridge".
+- `store/get-errand.sh` / `.ps1` (the public install commands, uploaded by the owner): Node.js into `~/.errand/node` when missing (newest LTS from nodejs.org,
+  SHA-256 checked), Claude Code with Anthropic's native installer when missing (downloaded, run as a file in its own process), the bridge, then
+  `claude auth login` only with a real terminal (`/dev/tty`; on Windows not with `CI`, `ERRAND_NO_LOGIN` or redirected input), else the exact line to run.
+  Messages in Turkish or English (the .ps1 writes Turkish as `\u` escapes). Test overrides: `ERRAND_BRIDGE_URL`, `ERRAND_CLAUDE_INSTALLER`, `ERRAND_NODE_DIST`, `ERRAND_LANG`, `ERRAND_NO_LOGIN`.
 - Options page (where Menu → Settings goes; the panel itself no longer shows settings): `options.html` redirects to `sidepanel.html?full=1`; `FULL` in `sidepanel.js` + `body.full` in the CSS lay the same settings out for a whole tab
   (sections always listed, one always open). Don't build a second settings UI.
 - Usage: Claude Code's `rate_limit_event` (stream-json) carries the plan's windows (`five_hour`, `seven_day`: utilization, resetsAt); the host forwards it (`usage`),

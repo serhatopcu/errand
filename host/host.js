@@ -13,7 +13,7 @@ const net = require('net');
 const os = require('os');
 const path = require('path');
 
-const VERSION = '1.13.6';
+const VERSION = '1.13.7';
 const DATA_DIR = path.join(os.homedir(), '.errand');
 const WORK_DIR = path.join(DATA_DIR, 'work');
 const LOG_FILE = path.join(DATA_DIR, 'host.log');
@@ -27,8 +27,12 @@ const CLAUDE_PRE = Array.isArray(CONFIG.claudeArgs) ? CONFIG.claudeArgs.map(Stri
 // Claude Code moves when it is updated or reinstalled (Homebrew → npm, a new nvm Node, the native installer). If the program
 // install.sh pinned is gone, look for it again in the usual places, use it and write it into config.json.
 function claudeBin() {
-  if (WIN || CLAUDE_PRE.length || fs.existsSync(CONFIG.claude)) return CONFIG.claude;
+  if (CLAUDE_PRE.length || fs.existsSync(CONFIG.claude)) return CONFIG.claude;
   const home = os.homedir();
+  if (WIN) { // the native installer's place (not an older Claude Desktop's Claude.exe in WindowsApps: that isn't Claude Code)
+    const exe = path.join(home, '.local', 'bin', 'claude.exe');
+    return fs.existsSync(exe) ? rememberClaude(exe) : CONFIG.claude;
+  }
   const dirs = [...String(CONFIG.path || '').split(path.delimiter), ...String(process.env.PATH || '').split(path.delimiter),
     path.join(home, '.local', 'bin'), path.join(home, '.claude', 'local'), '/opt/homebrew/bin', '/usr/local/bin'];
   try {
@@ -38,11 +42,13 @@ function claudeBin() {
     for (const v of fs.readdirSync(nvm).sort(newer)) dirs.push(path.join(nvm, v, 'bin'));
   } catch {}
   const found = dirs.filter(Boolean).map((d) => path.join(d, 'claude')).find((f) => { try { fs.accessSync(f, fs.constants.X_OK); return true; } catch { return false; } });
-  if (!found) return CONFIG.claude;
+  return found ? rememberClaude(found) : CONFIG.claude;
+}
+function rememberClaude(found) {
   log('claude moved', { from: CONFIG.claude, to: found });
   CONFIG.claude = found;
   const dir = path.dirname(found);
-  if (!String(CONFIG.path || '').split(':').includes(dir)) CONFIG.path = [dir, CONFIG.path].filter(Boolean).join(':');
+  if (!String(CONFIG.path || '').split(path.delimiter).includes(dir)) CONFIG.path = [dir, CONFIG.path].filter(Boolean).join(path.delimiter);
   try { fs.writeFileSync(path.join(__dirname, 'config.json'), JSON.stringify(CONFIG, null, 2) + '\n'); } catch (e) { log('config.json not updated', { error: e.message }); }
   return found;
 }
@@ -985,10 +991,41 @@ async function onUpdate(msg) {
   }
 }
 
+// The setup page and the panel ask whether Claude Code is on this computer and logged in, so that they can say what to do next.
+// `claude auth status` prints JSON and exits 0 when logged in. claude: 'ok' | 'missing'; loggedIn: true | false | null (null: this
+// Claude Code can't say, e.g. one from before `claude auth`). Only these two go back: the JSON also has the account's e-mail.
+let setupCheck = null; // { at, promise }
+let setupLogged = '';
+function checkClaudeSetup() {
+  if (setupCheck && Date.now() - setupCheck.at < 3000) return setupCheck.promise;
+  const promise = new Promise((resolve) => {
+    const bin = claudeBin();
+    try { fs.accessSync(bin, WIN ? fs.constants.F_OK : fs.constants.X_OK); } catch { resolve({ claude: 'missing', loggedIn: null }); return; }
+    execFile(bin, [...CLAUDE_PRE, 'auth', 'status'], { cwd: WORK_DIR, env: claudeEnv(), timeout: 20000, maxBuffer: 1e6, windowsHide: true }, (e, stdout) => {
+      if (e && e.code === 'ENOENT') { resolve({ claude: 'missing', loggedIn: null }); return; }
+      let j = null;
+      try { j = JSON.parse(String(stdout).trim()); } catch {}
+      // login: the program and its arguments for `claude auth login`, by full path (a new terminal may not know `claude` yet)
+      // (~/… on macOS and Linux: shorter to read, and the page leaves it unquoted so the shell expands it)
+      const home = os.homedir();
+      const prog = !WIN && bin.startsWith(home + '/') && /^[A-Za-z0-9_./-]+$/.test(bin.slice(home.length)) ? `~${bin.slice(home.length)}` : bin;
+      resolve({ claude: 'ok', loggedIn: typeof j?.loggedIn === 'boolean' ? j.loggedIn : null, login: [prog, ...CLAUDE_PRE, 'auth', 'login'] });
+    });
+  });
+  setupCheck = { at: Date.now(), promise };
+  return promise;
+}
+
 function onExtension(msg) {
   switch (msg.type) {
     case 'hello':
       send({ type: 'ready', version: VERSION, platform: process.platform, busy: anyBusy(), parallel: MAX_RUNS, assistantsFree: true, proFree: true, canUpdate: CAN_UPDATE });
+      break;
+    case 'setup_check':
+      checkClaudeSetup().then((r) => {
+        if (JSON.stringify(r) !== setupLogged) { setupLogged = JSON.stringify(r); log('setup check', r); } // the setup page asks every few seconds
+        send({ type: 'setup_result', reqId: msg.reqId, ok: true, ...r });
+      });
       break;
     case 'update':
       onUpdate(msg);
