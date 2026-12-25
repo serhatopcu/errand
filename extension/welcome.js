@@ -153,7 +153,7 @@ function render(host) {
   $('status-cmd').hidden = !oneLine;
   if (oneLine) setCopy($('status-cmd'), state === 'login' ? login : CLAUDE_CMD);
 
-  $('lead').hidden = state === 'ready'; // "one thing is left" no longer holds
+  $('lead').hidden = ['ready', 'noclaude', 'login'].includes(state); // "one thing is left: the helper" no longer holds once it's there
   $('ready-actions').hidden = state !== 'ready';
   $('pin').hidden = state !== 'ready';
   $('setup').hidden = !['none', 'error', 'checking'].includes(state) || (state === 'checking' && !host);
