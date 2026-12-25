@@ -199,6 +199,7 @@
         Write-Host "    & '$claude' auth login"
         Write-Host ''
         Say '(Errand''s page in Chrome turns to Ready on its own once you''re signed in.)' '(Giri\u015f yap\u0131nca Chrome''daki Errand sayfas\u0131 kendili\u011finden Haz\u0131r olur.)'
+        $global:LASTEXITCODE = 0 # installed; `claude auth status` left 1 here, which a calling script would read as a failure
         return
       }
     }
@@ -206,8 +207,10 @@
     Write-Host ''
     Say '[OK] All set. Go back to Chrome: the Errand page now says Ready. (You can close this window.)' `
         '[OK] Hepsi tamam. Chrome''a d\u00f6n: Errand sayfas\u0131nda art\u0131k Haz\u0131r yaz\u0131yor. (Bu pencereyi kapatabilirsin.)'
+    $global:LASTEXITCODE = 0
   } catch {
     if ("$($_.Exception.Message)" -ne 'errand-stop') { Write-Host "ERROR: $($_.Exception.Message)" }
+    $global:LASTEXITCODE = 1 # what a script that runs this can check
   } finally {
     Remove-Item -Recurse -Force $tmp -ErrorAction SilentlyContinue
   }
