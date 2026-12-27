@@ -5,7 +5,7 @@
 // doesn't spend the plan on text nobody reads or hold up the next page. The background does the caching and talks to the bridge.
 (() => {
   if (window.__errandTr) return;
-  if (!(document.documentElement instanceof HTMLElement)) return; // an XML document: nothing to translate, and its elements have no style
+  if (!(document.createElement('div') instanceof HTMLElement)) return; // an XML document (also in Chrome's XML viewer, whose root is HTML): its elements have no style
   const S = (window.__errandTr = {
     active: false, showing: 'translated', target: '', strings: {}, auto: false,
     nodes: new Map(), // text node -> { orig, done, state: 'new' | 'sent' | 'done' | 'failed', tries }

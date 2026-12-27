@@ -9,7 +9,9 @@
 // gives no positions: then the lines are shown in a card over the picture.
 (() => {
   if (window.__errandTrUi) return;
-  if (!(document.documentElement instanceof HTMLElement)) return; // an XML document (a sitemap, a feed): elements made there have no style
+  // An XML document (a sitemap, a feed): elements made there have no style. Chrome's XML viewer gives such a page an HTML
+  // root, so ask about what matters: whether a new element is an HTML one.
+  if (!(document.createElement('div') instanceof HTMLElement)) return;
   window.__errandTrUi = true;
   let cfg = null; // { enabled, strings }
   const ready = chrome.runtime.sendMessage({ type: 'tr_ui_init' }).then((r) => { cfg = r; }).catch(() => {});
