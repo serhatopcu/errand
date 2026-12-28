@@ -1394,6 +1394,9 @@
   "rel_1_13_5": {
     "message": "Translation works again after Claude Code moves (an update or reinstall), and Settings → Translation lets you choose the translation model."
   },
+  "rel_1_13_8": {
+    "message": "Page translation now works on sites that mark the whole page \"don't translate\" (some do it to keep the browser's own translator away). Parts of a page marked that way, such as a name or code, are still left as they are."
+  },
   "rel_1_13_7": {
     "message": "First-time setup is simple now: after you install Errand, a setup page opens with step-by-step pictures and says Ready on its own when everything works. The install command now also installs Claude Code (and Node.js) when they're missing and starts the Claude sign-in, and the panel tells you what's left when Claude Code is missing or signed out."
   },

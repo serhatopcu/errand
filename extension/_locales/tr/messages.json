@@ -1394,6 +1394,9 @@
   "rel_1_13_5": {
     "message": "Claude Code güncellenip başka klasöre taşındığında çeviri artık durmuyor; Ayarlar → Çeviri'den çeviri modelini seçebilirsiniz."
   },
+  "rel_1_13_8": {
+    "message": "Sayfa çevirisi artık sayfanın tamamını \"çevirme\" diye işaretleyen sitelerde de çalışıyor (bazı siteler tarayıcının kendi çevirmenini uzak tutmak için bunu yapıyor). Böyle işaretlenmiş küçük parçalar (bir isim, kod) yine olduğu gibi kalıyor."
+  },
   "rel_1_13_7": {
     "message": "İlk kurulum artık kolay: Errand'ı kurunca adım adım resimli bir kurulum sayfası açılıyor ve her şey çalışınca kendiliğinden Hazır diyor. Kurulum komutu eksikse Claude Code'u (ve Node.js'i) da kuruyor ve Claude girişini başlatıyor; Claude Code eksikse ya da çıkış yapılmışsa panel ne kaldığını söylüyor."
   },

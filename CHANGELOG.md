@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.13.8 · 2026-12-28
+- Page translation works on sites that mark the whole page "don't translate" (`translate="no"` or `notranslate` on `<html>`, `<body>` or a wrapper around most of the text; some sites do it to keep the browser's own translator out of their app). Errand translated nothing there. Such a mark over the whole page is now passed over, since you asked Errand to translate the page; marks on parts of it (a name, a product, code) are still kept.
+- No bridge update needed.
+
 ## 1.13.7 · 2026-12-26
 - First-time setup for people who have never used a terminal: right after installing Errand, a setup page opens. It shows the steps with drawn pictures (open Terminal or PowerShell, copy one line, paste it, press Enter), with Mac, Windows or Linux keys as fits the computer, and a second way through the Claude desktop app (Code → Local → Open folder… → Manual, then paste one sentence). It checks every two seconds and turns to **Ready** by itself, no Retry button; **Open Errand** then opens the panel, and a picture shows how to pin the icon. The panel's "not set up" box now sends people there (**Show me how**), and keeps the command for those who use a terminal.
 - The install command now does everything that was a separate step: if Node.js is missing it puts the official build from nodejs.org in `~/.errand/node` (for Errand only, checksum checked); if Claude Code is missing it runs Anthropic's official installer; then it installs the bridge as before and, if Claude Code isn't signed in, starts the sign-in (`claude auth login`) in the same window. Messages are plain, in Turkish on a Turkish computer and in English otherwise. Run by an AI assistant (no terminal), it prints the exact sign-in line for the user instead. Same on Windows (experimental).

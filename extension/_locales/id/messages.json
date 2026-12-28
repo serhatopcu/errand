@@ -1547,6 +1547,9 @@
   "wReport": {
     "message": "Laporkan masalah"
   },
+  "rel_1_13_8": {
+    "message": "Terjemahan halaman kini berfungsi di situs yang menandai seluruh halaman \"jangan diterjemahkan\" (beberapa situs melakukannya agar penerjemah bawaan browser tidak ikut campur). Bagian yang ditandai seperti itu, misalnya nama atau kode, tetap dibiarkan apa adanya."
+  },
   "rel_1_13_7": {
     "message": "Penyiapan pertama kini mudah: setelah Anda memasang Errand, halaman penyiapan terbuka dengan gambar langkah demi langkah dan otomatis menampilkan “Siap” saat semuanya berfungsi. Perintah instalasi kini juga memasang Claude Code (dan Node.js) jika belum ada dan memulai proses masuk ke Claude, dan panel memberi tahu apa yang tersisa jika Claude Code belum ada atau sudah keluar dari akun."
   }

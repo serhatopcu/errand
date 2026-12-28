@@ -1547,6 +1547,9 @@
   "wReport": {
     "message": "Segnala un problema"
   },
+  "rel_1_13_8": {
+    "message": "La traduzione delle pagine ora funziona anche sui siti che segnano l'intera pagina come «non tradurre» (alcuni lo fanno per tenere lontano il traduttore del browser). Le parti segnate così, come un nome o del codice, restano invariate."
+  },
   "rel_1_13_7": {
     "message": "La prima configurazione ora è semplice: dopo aver installato Errand si apre una pagina di configurazione con immagini passo passo, che mostra “Pronto” da sola quando tutto funziona. Il comando di installazione ora installa anche Claude Code (e Node.js) se mancano e avvia l'accesso a Claude, e il pannello ti dice cosa manca quando Claude Code non c'è o non ha effettuato l'accesso."
   }

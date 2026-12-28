@@ -1547,6 +1547,9 @@
   "wReport": {
     "message": "Problem melden"
   },
+  "rel_1_13_8": {
+    "message": "Die Seitenübersetzung funktioniert jetzt auch auf Websites, die die ganze Seite als „nicht übersetzen“ markieren (manche tun das, um den eigenen Übersetzer des Browsers fernzuhalten). So markierte Teile einer Seite, etwa ein Name oder Code, bleiben weiterhin unverändert."
+  },
   "rel_1_13_7": {
     "message": "Die erste Einrichtung ist jetzt einfach: Nach der Installation von Errand öffnet sich eine Einrichtungsseite mit Bildern zu jedem Schritt, die von selbst „Bereit“ anzeigt, sobald alles funktioniert. Der Installationsbefehl installiert jetzt auch Claude Code (und Node.js), wenn sie fehlen, und startet die Anmeldung bei Claude, und das Panel sagt dir, was noch zu tun ist, wenn Claude Code fehlt oder abgemeldet ist."
   }

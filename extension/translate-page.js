@@ -13,7 +13,29 @@
     pending: 0, total: 0, failed: false, observer: null, timer: null, io: null,
   });
   const SKIP = 'script,style,noscript,code,pre,textarea,select,option,svg,math,kbd,samp,var,template,iframe,canvas,'
-    + '[translate="no"],.notranslate,[contenteditable=""],[contenteditable="true"],#errand-tr-host';
+    + '[contenteditable=""],[contenteditable="true"],#errand-tr-host';
+  // "Don't translate" marks (translate="no", class notranslate) count on parts of a page: a name, a product, code. A mark over
+  // the whole page (on <html> or <body>, or on a wrapper around most of its text: sites do that to keep the browser's own
+  // translator out of their app) doesn't: the user asked Errand to translate this page.
+  const MARK = '[translate="no"],.notranslate';
+  const wide = new WeakMap(); // mark element -> it covers the page
+  let pageLen = 0;
+  let pageAt = 0;
+  function pageWide(m) {
+    if (m === document.documentElement || m === document.body) return true;
+    let v = wide.get(m);
+    if (v === undefined) {
+      if (Date.now() - pageAt > 3000) { pageLen = (document.body?.innerText || '').length; pageAt = Date.now(); }
+      v = pageLen > 0 && (m.innerText || '').length >= pageLen * 0.6;
+      wide.set(m, v);
+    }
+    return v;
+  }
+  const skipped = (el) => {
+    if (el.closest(SKIP)) return true;
+    for (let m = el.closest(MARK); m; m = m.parentElement?.closest(MARK)) if (!pageWide(m)) return true;
+    return false;
+  };
   const ATTRS = ['placeholder', 'title', 'alt', 'aria-label'];
   const LETTER = /\p{L}/u;
   const ours = new WeakMap(); // text node -> the value we wrote, so the observer doesn't take our own writes for page changes
@@ -27,11 +49,11 @@
     return out;
   }
   function textNodes(root) {
-    if (root.nodeType === Node.TEXT_NODE) return root.parentElement && !root.parentElement.closest(SKIP) && worth(root.nodeValue.trim()) ? [root] : [];
-    if (!isRoot(root) && (root.nodeType !== Node.ELEMENT_NODE || root.closest(SKIP))) return [];
+    if (root.nodeType === Node.TEXT_NODE) return root.parentElement && !skipped(root.parentElement) && worth(root.nodeValue.trim()) ? [root] : [];
+    if (!isRoot(root) && (root.nodeType !== Node.ELEMENT_NODE || skipped(root))) return [];
     const out = [];
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-      acceptNode: (n) => (worth(n.nodeValue.trim()) && n.parentElement && !n.parentElement.closest(SKIP) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+      acceptNode: (n) => (worth(n.nodeValue.trim()) && n.parentElement && !skipped(n.parentElement) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
     });
     for (let n = w.nextNode(); n; n = w.nextNode()) out.push(n);
     return out;
@@ -41,7 +63,7 @@
     const els = [...(isRoot(root) ? [] : [root]), ...root.querySelectorAll(ATTRS.map((a) => `[${a}]`).join(',') + ',input[type=submit],input[type=button]')];
     const out = [];
     for (const el of els) {
-      if (el.closest(SKIP)) continue;
+      if (skipped(el)) continue;
       const names = [...ATTRS, ...(el.matches?.('input[type=submit],input[type=button]') ? ['value'] : [])];
       for (const name of names) {
         const v = el.getAttribute(name);
